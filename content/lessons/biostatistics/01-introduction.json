@@ -1,0 +1,75 @@
+{
+  "course": "biostatistics",
+  "slug": "01-introduction",
+  "pageTitle": "1. 강의개요 · 보건의료통계학 수업 | BigCEREE",
+  "comment": "\n  ▣ 보건의료통계학 1주차 수업 페이지 (06-cost-utility 형식)\n  - 슬라이드 이미지/PDF: lessons/bios-01/, 실습 자료: lessons/bios-data/vas.csv(합성 자료)\n",
+  "assets": {
+    "dir": "bios-01",
+    "pdf": "bios-01-slides.pdf",
+    "totalSlides": 11
+  },
+  "toc": [
+    {
+      "id": "course",
+      "label": "1. 강의 목표와 구성"
+    },
+    {
+      "id": "programs",
+      "label": "2. 수업에 쓰는 프로그램"
+    },
+    {
+      "id": "practice",
+      "label": "R 실습",
+      "children": [
+        {
+          "id": "data-practice",
+          "label": "실습. 실습 자료 처음 열어 보기"
+        }
+      ]
+    },
+    {
+      "id": "refs",
+      "label": "참고자료"
+    }
+  ],
+  "heading": {
+    "courseName": "보건의료통계학",
+    "weekLabel": "1주차",
+    "title": "1. 강의개요",
+    "meta": "Course overview · 보건의료통계학 1주차"
+  },
+  "blocks": [
+    {
+      "t": "html",
+      "html": "\n    <h2 id=\"course\">1. 강의 목표와 구성</h2>\n<p>보건의료 연구에 필요한 통계 방법을 개념과 R 실습으로 익힙니다. 기술통계와 확률분포에서 출발해 가설검정, 평균비교, 분산분석, 상관·회귀분석, 범주형 자료분석·로지스틱 회귀, 생존분석, 비모수검정까지 다룹니다.</p>\n<table>\n<tr><th>주차</th><th>내용</th><th>주차</th><th>내용</th></tr>\n<tr><td>01</td><td>강의개요</td><td>08</td><td>가설검정 개요</td></tr>\n<tr><td>02</td><td>통계분석 프로그램 소개</td><td>09</td><td>평균비교</td></tr>\n<tr><td>03</td><td>기초통계학</td><td>10</td><td>ANOVA</td></tr>\n<tr><td>04</td><td>통계학과 의학연구</td><td>11</td><td>상관분석·회귀분석</td></tr>\n<tr><td>05</td><td>기술통계 1</td><td>12</td><td>범주형자료분석·로짓회귀분석</td></tr>\n<tr><td>06</td><td>기술통계 2</td><td>13</td><td>생존분석</td></tr>\n<tr><td>07</td><td>학생발표</td><td>14</td><td>비모수검정·표본수 계산</td></tr>\n</table>\n<p>담당 교수의 연구 분야는 의·한 협진 모니터링 연구와 한의 치료기술의 경제성평가(요통·두통·암 증상, 수술 후 재활, PTSD·화병 VR 치료, 아토피피부염, 안구건조증 등)입니다.</p>\n"
+    },
+    {
+      "t": "slides",
+      "from": 1,
+      "to": 5
+    },
+    {
+      "t": "html",
+      "html": "    <p class=\"textbook-ref\">원본 슬라이드 2쪽의 사진과 연락처는 공개본에서 지웠습니다.</p>\n    <h2 id=\"programs\">2. 수업에 쓰는 프로그램</h2>\n<ul>\n<li><strong>Excel</strong>: 자료 입력, 난수 생성, 간단한 계산. [데이터] 탭의 <em>데이터 분석</em> 도구(추가 기능)를 켜 둡니다.</li>\n<li><strong>EndNote</strong>: 문헌 관리. 부산대 의학도서관(<a href=\"https://lib.pusan.ac.kr/medlib/\" target=\"_blank\" rel=\"noopener\">lib.pusan.ac.kr/medlib/</a>)에서 내려받습니다.</li>\n<li><strong>R</strong>: <a href=\"https://www.r-project.org\" target=\"_blank\" rel=\"noopener\">www.r-project.org</a>에서 설치합니다.</li>\n<li><strong>RStudio</strong>: R을 편하게 쓰는 통합 개발 환경. <a href=\"https://posit.co/download/rstudio-desktop/\" target=\"_blank\" rel=\"noopener\">posit.co/download/rstudio-desktop</a>에서 R을 먼저 설치한 뒤 RStudio를 설치합니다.</li>\n</ul>\n<p>이 사이트의 R 실습 칸은 브라우저에서 R(webR)을 실행하므로 설치 없이도 따라 할 수 있습니다. 처음 실행할 때 10~30초 정도 내려받는 시간이 걸립니다.</p>\n"
+    },
+    {
+      "t": "slides",
+      "from": 6,
+      "to": 11
+    },
+    {
+      "t": "html",
+      "html": "    <p class=\"textbook-ref\">원본 슬라이드 9쪽의 개인 EndNote 서재 화면은 공개하지 않습니다.</p>\n\n    <h2 id=\"practice\">R 실습</h2>\n    <p>각 칸의 <strong>실행</strong>을 누르면 브라우저에서 R(webR)이 실행됩니다. 코드를 고쳐 다시 실행할 수 있고, <strong>처음으로</strong>를 누르면 원래 코드로 돌아갑니다. </p>\n    <h3 id=\"data-practice\">실습. 실습 자료 처음 열어 보기</h3>\n    <p>실습 자료 <code>vas.csv</code>는 수업용 <strong>합성(synthetic) 자료</strong>입니다(60명: 대조군 30, 치료군 30 · <a href=\"../../../../lessons/bios-data/vas.csv\" download>CSV 내려받기</a> · <a href=\"../../../../lessons/bios-data/README.md\">변수 설명</a>). RStudio에서는 작업 폴더에 두고 <code>read.csv(\"vas.csv\")</code>로 읽습니다.</p><p>변수: id, treat(0 대조군·1 치료군), sex, age, ses(사회경제적 수준 1–3), cost(의료비용), qol(삶의 질 효용), vas_1·vas_2(치료 전·후 통증 VAS, 낮을수록 좋음).</p>\n"
+    },
+    {
+      "t": "r",
+      "label": "R · 실습. 실습 자료 처음 열어 보기",
+      "code": "vas <- read.csv(\"vas.csv\")\ndim(vas)\nhead(vas)\ntable(vas$treat)\n"
+    },
+    {
+      "t": "html",
+      "html": "    <h2 id=\"refs\">참고자료</h2>\n    <ul class=\"refs\">\n      <li>원본 강의 슬라이드: 상단 <strong>원본 PDF</strong> 버튼 (사진·연락처와 저작권이 있는 교재·논문·외부 그림은 서지 안내로 바꾼 공개본)</li>\n      <li>실습 자료: <a href=\"../../../../lessons/bios-data/README.md\">lessons/bios-data</a> (합성 자료 vas.csv와 생성 코드)</li>\n      <li>R Core Team. <em>R: A Language and Environment for Statistical Computing</em>. https://www.r-project.org · webR: https://docs.r-wasm.org/webr/latest/</li>\n    </ul>\n"
+    }
+  ],
+  "pageScripts": "\n"
+}

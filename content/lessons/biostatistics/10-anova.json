@@ -1,0 +1,114 @@
+{
+  "course": "biostatistics",
+  "slug": "10-anova",
+  "pageTitle": "10. ANOVA · 보건의료통계학 수업 | BigCEREE",
+  "comment": "\n  ▣ 보건의료통계학 10주차 수업 페이지 (06-cost-utility 형식)\n  - 슬라이드 이미지/PDF: lessons/bios-10/, 실습 자료: lessons/bios-data/vas.csv(합성 자료)\n",
+  "assets": {
+    "dir": "bios-10",
+    "pdf": "bios-10-slides.pdf",
+    "totalSlides": 17
+  },
+  "toc": [
+    {
+      "id": "concept",
+      "label": "1. 분산분석의 개념"
+    },
+    {
+      "id": "test",
+      "label": "2. 검정 절차"
+    },
+    {
+      "id": "posthoc",
+      "label": "3. 사후검정"
+    },
+    {
+      "id": "practice",
+      "label": "R 실습",
+      "children": [
+        {
+          "id": "aov-practice",
+          "label": "실습 1. 일원분산분석 예제"
+        },
+        {
+          "id": "posthoc-practice",
+          "label": "실습 2. 사후검정(Bonferroni, Tukey)"
+        },
+        {
+          "id": "vas-practice",
+          "label": "실습 3. ses에 따른 vas_1 평균 비교"
+        }
+      ]
+    },
+    {
+      "id": "refs",
+      "label": "참고자료"
+    }
+  ],
+  "heading": {
+    "courseName": "보건의료통계학",
+    "weekLabel": "10주차",
+    "title": "10. ANOVA",
+    "meta": "Analysis of variance · 보건의료통계학 10주차"
+  },
+  "blocks": [
+    {
+      "t": "html",
+      "html": "\n    <h2 id=\"concept\">1. 분산분석의 개념</h2>\n<p>세 집단 이상에서 연속변수의 평균을 비교합니다. 전체 변동을 집단 간 변동과 집단 내 변동으로 나누고, 두 변동의 비(분산비)로 검정합니다.</p>\n<div class=\"formula\">SST = SSB + SSW, &nbsp; MSB = SSB/(k − 1), &nbsp; MSW = SSW/(N − k), &nbsp; F = MSB/MSW</div>\n<p>H<sub>0</sub>가 참이면 두 추정치가 비슷해 F ≈ 1이고, F는 자유도 (k − 1, N − k)인 F 분포를 따릅니다.</p>\n<p><strong>예제</strong>: 4개 치료군 쥐 10마리의 체중(g) — 군 평균 111.9, 52.7, 78.65, 77.5. SSB = 5,295.5(자유도 3), SSW = 493.6(자유도 6), F = 21.46, p = 0.0013(실습 1).</p>\n"
+    },
+    {
+      "t": "slides",
+      "from": 4,
+      "to": 12
+    },
+    {
+      "t": "html",
+      "html": "    <p class=\"textbook-ref\">원본 슬라이드 8쪽의 F 분포 그래프(외부 그림)는 생략했습니다.</p>\n    <h2 id=\"test\">2. 검정 절차</h2>\n<ol>\n<li>자료: 세 군 이상의 연속변수 / 2. 가정: 정규성, 등분산, 독립 / 3. 가설: H<sub>0</sub>: μ<sub>1</sub> = μ<sub>2</sub> = μ<sub>3</sub>, H<sub>A</sub>: 모두 같지는 않음</li>\n<li>검정통계량: 분산비 / 5. 분포: F(분자 df, 분모 df) / 6. 결정 원칙: α = 0.05에서 F 임계값을 넘으면 기각</li>\n</ol>\n<p>등분산은 Bartlett 검정(<code>bartlett.test</code>)으로 확인합니다. 예) 사회경제적 수준(ses, 3군)에 따라 치료 전 통증(vas_1) 평균이 다른가?</p>\n"
+    },
+    {
+      "t": "slides",
+      "from": 13,
+      "to": 15
+    },
+    {
+      "t": "html",
+      "html": "    <p class=\"textbook-ref\">원본 슬라이드의 실행 결과는 이전 실습 자료(MMPI 변수) 기준이라 아래 R 실습(vas.csv) 결과와 숫자가 다릅니다.</p>\n    <h2 id=\"posthoc\">3. 사후검정</h2>\n<p>ANOVA에서 H<sub>0</sub>가 기각되면 어느 군끼리 다른지 사후검정을 합니다. 여러 번 비교하면 오류가 커지므로(1 − (1 − 0.05)<sup>k</sup>) 보정합니다.</p>\n<table>\n<tr><th>방법</th><th>군간 표본 수</th><th>특성</th></tr>\n<tr><td>Bonferroni</td><td>같음</td><td>유의수준을 비교 횟수로 나눔(α = 0.05/비교 횟수)</td></tr>\n<tr><td>Scheffe</td><td>달라도 됨</td><td>보수적인 방법, 많이 사용</td></tr>\n<tr><td>Tukey</td><td>같음</td><td>표본 수가 같으면 Scheffe보다 검정력이 높음</td></tr>\n</table>\n<p>RStudio 스크립트는 Scheffe 검정에 DescTools 패키지의 <code>ScheffeTest()</code>를 씁니다. 브라우저 R에는 이 패키지가 없어 아래 실습은 Bonferroni와 Tukey만 실행합니다.</p>\n"
+    },
+    {
+      "t": "slides",
+      "from": 16,
+      "to": 17
+    },
+    {
+      "t": "html",
+      "html": "\n    <h2 id=\"practice\">R 실습</h2>\n    <p>각 칸의 <strong>실행</strong>을 누르면 브라우저에서 R(webR)이 실행됩니다. 코드를 고쳐 다시 실행할 수 있고, <strong>처음으로</strong>를 누르면 원래 코드로 돌아갑니다. RStudio에서 쓸 전체 실습 스크립트: <a href=\"../../../../lessons/bios-10/bios-10.R\" download>bios-10.R</a></p>\n    <h3 id=\"aov-practice\">실습 1. 일원분산분석 예제</h3>\n"
+    },
+    {
+      "t": "r",
+      "label": "R · 실습 1. 일원분산분석 예제",
+      "code": "aov_df <- data.frame(treatment = factor(c(1, 1, 1, 2, 2, 2, 3, 3, 4, 4)),\n                     weight = c(117.5, 113.8, 104.4, 48.9, 50.4, 58.9, 70.4, 86.9, 87.7, 67.3))\naov1 <- aov(weight ~ treatment, data = aov_df)\nsummary(aov1)\ntapply(aov_df$weight, aov_df$treatment, mean)\nboxplot(weight ~ treatment, data = aov_df)\n"
+    },
+    {
+      "t": "html",
+      "html": "    <h3 id=\"posthoc-practice\">실습 2. 사후검정(Bonferroni, Tukey)</h3>\n"
+    },
+    {
+      "t": "r",
+      "label": "R · 실습 2. 사후검정(Bonferroni, Tukey)",
+      "code": "aov_df <- data.frame(treatment = factor(c(1, 1, 1, 2, 2, 2, 3, 3, 4, 4)),\n                     weight = c(117.5, 113.8, 104.4, 48.9, 50.4, 58.9, 70.4, 86.9, 87.7, 67.3))\npairwise.t.test(aov_df$weight, aov_df$treatment, p.adj = \"bonf\")\nTukeyHSD(aov(weight ~ treatment, data = aov_df))\n"
+    },
+    {
+      "t": "html",
+      "html": "    <h3 id=\"vas-practice\">실습 3. ses에 따른 vas_1 평균 비교</h3>\n    <p>실습 자료 <code>vas.csv</code>는 수업용 <strong>합성(synthetic) 자료</strong>입니다(60명: 대조군 30, 치료군 30 · <a href=\"../../../../lessons/bios-data/vas.csv\" download>CSV 내려받기</a> · <a href=\"../../../../lessons/bios-data/README.md\">변수 설명</a>). RStudio에서는 작업 폴더에 두고 <code>read.csv(\"vas.csv\")</code>로 읽습니다.</p>\n"
+    },
+    {
+      "t": "r",
+      "label": "R · 실습 3. ses에 따른 vas_1 평균 비교",
+      "code": "vas <- read.csv(\"vas.csv\")\nvas$ses <- as.factor(vas$ses)\nbartlett.test(vas_1 ~ ses, data = vas)\naov2 <- aov(vas_1 ~ ses, data = vas)\nsummary(aov2)\nround(tapply(vas$vas_1, vas$ses, mean), 2)\nTukeyHSD(aov2)                         # 직접 해 보기: 사후검정\nsummary(aov(vas_1 ~ ses + treat, data = vas))   # 이원분산분석\n"
+    },
+    {
+      "t": "html",
+      "html": "    <h2 id=\"refs\">참고자료</h2>\n    <ul class=\"refs\">\n      <li>원본 강의 슬라이드: 상단 <strong>원본 PDF</strong> 버튼 (사진·연락처와 저작권이 있는 교재·논문·외부 그림은 서지 안내로 바꾼 공개본)</li>\n      <li>실습 자료: <a href=\"../../../../lessons/bios-data/README.md\">lessons/bios-data</a> (합성 자료 vas.csv와 생성 코드)</li>\n      <li>R Core Team. <em>R: A Language and Environment for Statistical Computing</em>. https://www.r-project.org · webR: https://docs.r-wasm.org/webr/latest/</li>\n    </ul>\n"
+    }
+  ],
+  "pageScripts": "\n"
+}

@@ -1,0 +1,153 @@
+{
+  "course": "biostatistics",
+  "slug": "06-descriptive-2",
+  "pageTitle": "6. 기술통계 2 · 보건의료통계학 수업 | BigCEREE",
+  "comment": "\n  ▣ 보건의료통계학 6주차 수업 페이지 (06-cost-utility 형식)\n  - 슬라이드 이미지/PDF: lessons/bios-06/, 실습 자료: lessons/bios-data/vas.csv(합성 자료)\n",
+  "assets": {
+    "dir": "bios-06",
+    "pdf": "bios-06-slides.pdf",
+    "totalSlides": 21
+  },
+  "toc": [
+    {
+      "id": "estimation",
+      "label": "1. 추정"
+    },
+    {
+      "id": "z-ci",
+      "label": "2. 모평균의 신뢰구간: z 분포"
+    },
+    {
+      "id": "t-ci",
+      "label": "3. 모평균의 신뢰구간: t 분포"
+    },
+    {
+      "id": "diff-ci",
+      "label": "4. 두 모평균 차이의 신뢰구간(모분산을 알 때)"
+    },
+    {
+      "id": "prop-ci",
+      "label": "5. 모비율과 비율 차이의 신뢰구간"
+    },
+    {
+      "id": "practice",
+      "label": "R 실습",
+      "children": [
+        {
+          "id": "norm-practice",
+          "label": "실습 1. 정규분포 함수"
+        },
+        {
+          "id": "ci-practice",
+          "label": "실습 2. 평균의 신뢰구간(stat6_1 ~ stat6_3)"
+        },
+        {
+          "id": "prop-practice",
+          "label": "실습 3. 비율의 신뢰구간"
+        },
+        {
+          "id": "plot-practice",
+          "label": "실습 4. 기본 그래프(vas.csv)"
+        }
+      ]
+    },
+    {
+      "id": "refs",
+      "label": "참고자료"
+    }
+  ],
+  "heading": {
+    "courseName": "보건의료통계학",
+    "weekLabel": "6주차",
+    "title": "6. 기술통계 2",
+    "meta": "Estimation and confidence intervals · 보건의료통계학 6주차"
+  },
+  "blocks": [
+    {
+      "t": "html",
+      "html": "\n    <h2 id=\"estimation\">1. 추정</h2>\n<ul>\n<li>통계적 추측은 <strong>추정</strong>과 <strong>가설검정</strong>으로 나뉩니다. 모집단 전체를 관찰하기 어렵거나 비용이 너무 커서 표본으로 추정합니다.</li>\n<li><strong>점추정</strong>: 모수를 하나의 값으로(예: x̄ = Σx/n). <strong>구간추정</strong>: 신뢰수준과 함께 모수를 포함하는 구간</li>\n<li><strong>불편성</strong>: 여러 추정식 중 무엇을 고를지 판단하는 기준</li>\n<li><strong>표본추출 모집단</strong>(실제로 표본이 뽑힌 집단, 예: 특정 병원 환자)과 <strong>대상 모집단</strong>(추측하려는 집단, 예: 모든 류마티즘 환자)을 구분합니다.</li>\n</ul>\n"
+    },
+    {
+      "t": "slides",
+      "from": 4,
+      "to": 6
+    },
+    {
+      "t": "html",
+      "html": "    <h2 id=\"z-ci\">2. 모평균의 신뢰구간: z 분포</h2>\n<div class=\"formula\">x̄ ± z<sub>1−α/2</sub> · σ/√n &nbsp; (90%: 1.645, 95%: 1.96, 99%: 2.58)</div>\n<p>같은 크기의 표본을 100번 뽑아 구간을 만들면 약 100(1 − α)개가 모평균을 포함한다는 뜻입니다.</p>\n<p><strong>예제(stat6_1)</strong>: 환자 35명의 예약 지체 시간 평균 17.2분, 과거 연구의 표준편차 8분. μ의 90% 신뢰구간은? (모집단이 정규분포가 아니어도 n ≥ 30이라 z 사용)</p>\n"
+    },
+    {
+      "t": "slides",
+      "from": 7,
+      "to": 8
+    },
+    {
+      "t": "html",
+      "html": "    <h2 id=\"t-ci\">3. 모평균의 신뢰구간: t 분포</h2>\n<p>표본이 작고(30 미만) 모집단이 정규분포이며 모분산을 모를 때 t 분포를 씁니다. t 분포는 평균 0, 좌우 대칭이고, 자유도 n − 1에 따라 모양이 달라지며 자유도가 커지면 정규분포에 가까워집니다.</p>\n<div class=\"formula\">x̄ ± t<sub>(n−1, 1−α/2)</sub> · s/√n</div>\n<p><strong>예제(stat6_2)</strong>: 건강한 15명의 혈청 아밀라아제 평균 96, 표준편차 35(단위/100mL). t(14, 0.025) = 2.144이므로 95% 신뢰구간은 96 ± 2.144 × 9.04 = (76.6, 115.4)</p>\n"
+    },
+    {
+      "t": "slides",
+      "from": 9,
+      "to": 13
+    },
+    {
+      "t": "html",
+      "html": "    <h2 id=\"diff-ci\">4. 두 모평균 차이의 신뢰구간(모분산을 알 때)</h2>\n<div class=\"formula\">(x̄<sub>1</sub> − x̄<sub>2</sub>) ± z<sub>1−α/2</sub> · √(σ<sub>1</sub>²/n<sub>1</sub> + σ<sub>2</sub>²/n<sub>2</sub>)</div>\n<p><strong>예제(stat6_3)</strong>: 몽골리즘 환자 12명의 혈청 요산 평균 4.5, 정상인 15명 3.4(mg/100mL), 두 모집단 분산 1. 95% 신뢰구간 = (0.34, 1.86)</p>\n"
+    },
+    {
+      "t": "slides",
+      "from": 14,
+      "to": 15
+    },
+    {
+      "t": "html",
+      "html": "    <h2 id=\"prop-ci\">5. 모비율과 비율 차이의 신뢰구간</h2>\n<div class=\"formula\">p̂ ± z<sub>1−α/2</sub> √{p̂(1 − p̂)/n}, &nbsp; (p̂<sub>1</sub> − p̂<sub>2</sub>) ± z<sub>1−α/2</sub> √{p̂<sub>1</sub>(1 − p̂<sub>1</sub>)/n<sub>1</sub> + p̂<sub>2</sub>(1 − p̂<sub>2</sub>)/n<sub>2</sub>}</div>\n<p><strong>예제</strong>: 성인 300명 중 123명이 1년 내 구강검사를 받음 → p̂ = 0.41, 95% 신뢰구간 (0.354, 0.466).</p>\n<p><strong>예제</strong>: 두 치료법 각 100명에서 3일 내 회복 90명과 78명 → 차이 0.12, 95% 신뢰구간 (0.020, 0.220).</p>\n"
+    },
+    {
+      "t": "slides",
+      "from": 16,
+      "to": 21
+    },
+    {
+      "t": "html",
+      "html": "\n    <h2 id=\"practice\">R 실습</h2>\n    <p>각 칸의 <strong>실행</strong>을 누르면 브라우저에서 R(webR)이 실행됩니다. 코드를 고쳐 다시 실행할 수 있고, <strong>처음으로</strong>를 누르면 원래 코드로 돌아갑니다. RStudio에서 쓸 전체 실습 스크립트: <a href=\"../../../../lessons/bios-06/bios-06.R\" download>bios-06.R</a></p>\n    <h3 id=\"norm-practice\">실습 1. 정규분포 함수</h3>\n    <p>d(밀도), p(누적확률), q(분위수), r(난수) 함수입니다. t 분포는 dt, pt, qt, rt를 씁니다.</p>\n"
+    },
+    {
+      "t": "r",
+      "label": "R · 실습 1. 정규분포 함수",
+      "code": "dnorm(0)\npnorm(-1.96)\nqnorm(c(0.5, 0.95, 0.975, 0.025))\nset.seed(1); rnorm(5)\n"
+    },
+    {
+      "t": "html",
+      "html": "    <h3 id=\"ci-practice\">실습 2. 평균의 신뢰구간(stat6_1 ~ stat6_3)</h3>\n"
+    },
+    {
+      "t": "r",
+      "label": "R · 실습 2. 평균의 신뢰구간(stat6_1 ~ stat6_3)",
+      "code": "stat6_1 <- function(n, mean, sigma, cipct) {\n  z <- qnorm(cipct / 100 + (100 - cipct) / 200)\n  c(z = z, lower = mean - z * sigma / sqrt(n), upper = mean + z * sigma / sqrt(n)) }\nstat6_2 <- function(n, mean, s, cipct) {\n  t <- qt(cipct / 100 + (100 - cipct) / 200, n - 1)\n  c(t = t, lower = mean - t * s / sqrt(n), upper = mean + t * s / sqrt(n)) }\nstat6_3 <- function(x1, n1, v1, x2, n2, v2, cipct = 95) {\n  z <- qnorm(cipct / 100 + (100 - cipct) / 200); se <- sqrt(v1 / n1 + v2 / n2)\n  c(lower = (x1 - x2) - z * se, upper = (x1 - x2) + z * se) }\nstat6_1(35, 17.2, 8, 90)     # 예약 지체 시간 90% CI\nstat6_2(15, 96, 35, 95)      # 혈청 아밀라아제 95% CI\nstat6_3(4.5, 12, 1, 3.4, 15, 1)  # 혈청 요산 차이 95% CI\n"
+    },
+    {
+      "t": "html",
+      "html": "    <h3 id=\"prop-practice\">실습 3. 비율의 신뢰구간</h3>\n"
+    },
+    {
+      "t": "r",
+      "label": "R · 실습 3. 비율의 신뢰구간",
+      "code": "z <- qnorm(0.975)\np <- 123 / 300; se <- sqrt(p * (1 - p) / 300)\nc(p = p, se = se, lower = p - z * se, upper = p + z * se)\np1 <- 90 / 100; p2 <- 78 / 100\nse2 <- sqrt(p1 * (1 - p1) / 100 + p2 * (1 - p2) / 100)\nc(diff = p1 - p2, se = se2, lower = p1 - p2 - z * se2, upper = p1 - p2 + z * se2)\n"
+    },
+    {
+      "t": "html",
+      "html": "    <h3 id=\"plot-practice\">실습 4. 기본 그래프(vas.csv)</h3>\n    <p>실습 자료 <code>vas.csv</code>는 수업용 <strong>합성(synthetic) 자료</strong>입니다(60명: 대조군 30, 치료군 30 · <a href=\"../../../../lessons/bios-data/vas.csv\" download>CSV 내려받기</a> · <a href=\"../../../../lessons/bios-data/README.md\">변수 설명</a>). RStudio에서는 작업 폴더에 두고 <code>read.csv(\"vas.csv\")</code>로 읽습니다.</p>\n"
+    },
+    {
+      "t": "r",
+      "label": "R · 실습 4. 기본 그래프(vas.csv)",
+      "code": "vas <- read.csv(\"vas.csv\")\nhist(vas$cost, main = \"Cost Histogram\", xlab = \"비용\", col = \"skyblue\")\nboxplot(vas_1 ~ treat, data = vas, names = c(\"Control\", \"Treatment\"),\n        main = \"vas1 for Treatment\", col = c(\"skyblue\", \"lightgreen\"))\nfit <- lm(qol ~ cost, data = vas)\nplot(qol ~ cost, data = vas, main = \"QOL vs Cost\"); abline(fit, col = \"blue\", lwd = 2)\nround(coef(fit), 8)\n"
+    },
+    {
+      "t": "html",
+      "html": "    <h2 id=\"refs\">참고자료</h2>\n    <ul class=\"refs\">\n      <li>원본 강의 슬라이드: 상단 <strong>원본 PDF</strong> 버튼 (사진·연락처와 저작권이 있는 교재·논문·외부 그림은 서지 안내로 바꾼 공개본)</li>\n      <li>실습 자료: <a href=\"../../../../lessons/bios-data/README.md\">lessons/bios-data</a> (합성 자료 vas.csv와 생성 코드)</li>\n      <li>R Core Team. <em>R: A Language and Environment for Statistical Computing</em>. https://www.r-project.org · webR: https://docs.r-wasm.org/webr/latest/</li>\n    </ul>\n"
+    }
+  ],
+  "pageScripts": "\n"
+}

@@ -1,0 +1,127 @@
+{
+  "course": "biostatistics",
+  "slug": "14-nonparametric",
+  "pageTitle": "14. 비모수검정·표본수 계산 · 보건의료통계학 수업 | BigCEREE",
+  "comment": "\n  ▣ 보건의료통계학 14주차 수업 페이지 (06-cost-utility 형식)\n  - 슬라이드 이미지/PDF: lessons/bios-14/, 실습 자료: lessons/bios-data/vas.csv(합성 자료)\n",
+  "assets": {
+    "dir": "bios-14",
+    "pdf": "bios-14-slides.pdf",
+    "totalSlides": 20
+  },
+  "toc": [
+    {
+      "id": "concept",
+      "label": "1. 비모수 통계의 개념"
+    },
+    {
+      "id": "tests",
+      "label": "2. 부호검정, 부호순위검정, 순위합검정"
+    },
+    {
+      "id": "samplesize",
+      "label": "3. 표본 수 계산"
+    },
+    {
+      "id": "report",
+      "label": "4. 임상시험 통계분석 실습 표"
+    },
+    {
+      "id": "practice",
+      "label": "R 실습",
+      "children": [
+        {
+          "id": "ss-practice",
+          "label": "실습 1. 표본 수 계산"
+        },
+        {
+          "id": "np-practice",
+          "label": "실습 2. 소표본(20명)의 비모수 검정"
+        },
+        {
+          "id": "kw-practice",
+          "label": "실습 3. Kruskal-Wallis와 Spearman 상관"
+        }
+      ]
+    },
+    {
+      "id": "refs",
+      "label": "참고자료"
+    }
+  ],
+  "heading": {
+    "courseName": "보건의료통계학",
+    "weekLabel": "14주차",
+    "title": "14. 비모수검정·표본수 계산",
+    "meta": "Nonparametric tests and sample size · 보건의료통계학 14주차"
+  },
+  "blocks": [
+    {
+      "t": "html",
+      "html": "\n    <h2 id=\"concept\">1. 비모수 통계의 개념</h2>\n<p>모수적 통계는 표본이 속한 모집단의 분포를 가정하고, 비모수 통계는 그 분포를 가정할 수 없을 때 씁니다. 표본이 30 이상이거나 정규분포를 따르면 모수적 방법이 바람직하고, 서열이나 분류 자체가 목적이면 비모수 방법이 좋습니다.</p>\n<ul>\n<li><strong>순위검정</strong>: 원자료 대신 순위로 중위수를 검정</li>\n<li><strong>순열검정</strong>: 분포 가정 없이 두 표본이 같은 모집단에서 왔는지 검정</li>\n<li><strong>부트스트래핑</strong>: 반복 표본추출로 얻은 값들로 오차 범위를 파악</li>\n</ul>\n<table>\n<tr><th>모수적 검정</th><th>비모수 검정</th></tr>\n<tr><td>Paired t test</td><td>Wilcoxon signed rank test</td></tr>\n<tr><td>Independent t test</td><td>Wilcoxon rank sum test (Mann-Whitney U)</td></tr>\n<tr><td>ANOVA</td><td>Kruskal-Wallis test</td></tr>\n<tr><td>Pearson correlation</td><td>Spearman correlation</td></tr>\n</table>\n"
+    },
+    {
+      "t": "slides",
+      "from": 4,
+      "to": 5
+    },
+    {
+      "t": "html",
+      "html": "    <h2 id=\"tests\">2. 부호검정, 부호순위검정, 순위합검정</h2>\n<ul>\n<li><strong>부호검정(sign test)</strong>: 중위수가 특정 값인지. 자료가 20 미만이면 이항분포로, 20 이상이면 z = {(k + 0.5) − 0.5n}/(0.5√n)로 p값을 구합니다.</li>\n<li><strong>부호순위검정(signed rank test)</strong>: 짝지은 자료의 차이에 절댓값 순위를 매기고 부호를 붙여 W<sub>+</sub>, W<sub>−</sub> 중 작은 값을 W로 씁니다. paired t의 비모수 방법</li>\n<li><strong>순위합검정(rank sum test)</strong>: 두 독립군 자료를 합쳐 순위를 매기고 U = min(U<sub>1</sub>, U<sub>2</sub>)로 검정. 독립 t의 비모수 방법</li>\n</ul>\n<p>슬라이드 10쪽 예: W = 7, 기댓값 39, 표준편차 12.73 → z = −2.51, 양측 p = 0.012.</p>\n"
+    },
+    {
+      "t": "slides",
+      "from": 6,
+      "to": 12
+    },
+    {
+      "t": "html",
+      "html": "    <p class=\"textbook-ref\">원본 슬라이드 10쪽의 p값(1.988)은 양측 p = 0.012로 바로잡은 공개본입니다.</p>\n    <h2 id=\"samplesize\">3. 표본 수 계산</h2>\n<p>독립된 두 군의 평균 차이를 검정하는 임상시험의 표본 수입니다. 1종 오류(α = 0.05), 2종 오류(β = 0.2, 검정력 80%), 두 군의 추정 평균과 표준편차(선행연구, 예비연구)가 필요합니다.</p>\n<div class=\"formula\">n<sub>1</sub> ≥ 2(z<sub>α/2</sub> + z<sub>β</sub>)² σ² / (μ<sub>1</sub> − μ<sub>2</sub>)², &nbsp; σ<sub>pooled</sub> = √{(SD<sub>1</sub>² + SD<sub>2</sub>²)/2}</div>\n<p>예) 평균 7.1과 13.93, 표준편차 11.24와 11.6 → 군당 약 44명. G*Power 프로그램으로도 계산하고, 탈락률(예: 10%)을 더해 모집 수를 정합니다.</p>\n"
+    },
+    {
+      "t": "slides",
+      "from": 13,
+      "to": 16
+    },
+    {
+      "t": "html",
+      "html": "    <h2 id=\"report\">4. 임상시험 통계분석 실습 표</h2>\n<p>최종 과제 표: (1) 두 군의 기저 특성, (2) 삶의 질·비용·결과 변수 간 상관, (3) 두 군의 치료 전후 개선(군내 paired t, 군간 independent t), (4) G*Power 표본 수 계산(1차 결과변수, α = 0.05, β = 0.2, 탈락률 0.1). 지금까지의 실습 코드로 vas.csv에서 같은 표를 만들어 봅니다.</p>\n"
+    },
+    {
+      "t": "slides",
+      "from": 17,
+      "to": 20
+    },
+    {
+      "t": "html",
+      "html": "    <p class=\"textbook-ref\">원본 슬라이드 15–20쪽은 이전 실습 자료(MMPI) 기준의 예시입니다.</p>\n\n    <h2 id=\"practice\">R 실습</h2>\n    <p>각 칸의 <strong>실행</strong>을 누르면 브라우저에서 R(webR)이 실행됩니다. 코드를 고쳐 다시 실행할 수 있고, <strong>처음으로</strong>를 누르면 원래 코드로 돌아갑니다. RStudio에서 쓸 전체 실습 스크립트: <a href=\"../../../../lessons/bios-14/bios-14.R\" download>bios-14.R</a></p>\n    <h3 id=\"ss-practice\">실습 1. 표본 수 계산</h3>\n"
+    },
+    {
+      "t": "r",
+      "label": "R · 실습 1. 표본 수 계산",
+      "code": "u1 <- 7.1; u2 <- 13.93; sd1 <- 11.24; sd2 <- 11.6\nsdp <- sqrt((sd1^2 + sd2^2) / 2)\nn1 <- 2 * (qnorm(0.975) + qnorm(0.8))^2 * sdp^2 / (u1 - u2)^2\nc(sd_pooled = sdp, n_per_group = n1, n_round = ceiling(n1), with_dropout_10pct = ceiling(ceiling(n1) / 0.9))\npower.t.test(delta = u2 - u1, sd = sdp, sig.level = 0.05, power = 0.8)   # t 분포 기준(약간 큼)\n"
+    },
+    {
+      "t": "html",
+      "html": "    <h3 id=\"np-practice\">실습 2. 소표본(20명)의 비모수 검정</h3>\n    <p>실습 자료 <code>vas.csv</code>는 수업용 <strong>합성(synthetic) 자료</strong>입니다(60명: 대조군 30, 치료군 30 · <a href=\"../../../../lessons/bios-data/vas.csv\" download>CSV 내려받기</a> · <a href=\"../../../../lessons/bios-data/README.md\">변수 설명</a>). RStudio에서는 작업 폴더에 두고 <code>read.csv(\"vas.csv\")</code>로 읽습니다. <code>set.seed(123)</code>으로 20명을 뽑으므로 RStudio에서도 같은 표본이 뽑힙니다.</p>\n"
+    },
+    {
+      "t": "r",
+      "label": "R · 실습 2. 소표본(20명)의 비모수 검정",
+      "code": "vas <- read.csv(\"vas.csv\")\nset.seed(123)\nnparvas <- vas[sample(nrow(vas), 20), ]\nnparvas$diff <- nparvas$vas_1 - nparvas$vas_2    # 통증 개선량\nshapiro.test(nparvas$age)\nwilcox.test(nparvas$age, mu = 24, exact = FALSE)              # 단일집단(중위수)\nwilcox.test(nparvas$vas_1, nparvas$vas_2, paired = TRUE, exact = FALSE)  # 부호순위\nwilcox.test(diff ~ treat, data = nparvas, exact = FALSE)      # 순위합\n"
+    },
+    {
+      "t": "html",
+      "html": "    <h3 id=\"kw-practice\">실습 3. Kruskal-Wallis와 Spearman 상관</h3>\n"
+    },
+    {
+      "t": "r",
+      "label": "R · 실습 3. Kruskal-Wallis와 Spearman 상관",
+      "code": "vas <- read.csv(\"vas.csv\")\nset.seed(123)\nnparvas <- vas[sample(nrow(vas), 20), ]\nnparvas$diff <- nparvas$vas_1 - nparvas$vas_2\ntable(nparvas$ses)\nkruskal.test(diff ~ ses, data = nparvas)\ncor.test(nparvas$qol, nparvas$vas_1)                              # Pearson\ncor.test(nparvas$qol, nparvas$vas_1, method = \"spearman\", exact = FALSE)\n"
+    },
+    {
+      "t": "html",
+      "html": "    <h2 id=\"refs\">참고자료</h2>\n    <ul class=\"refs\">\n      <li>원본 강의 슬라이드: 상단 <strong>원본 PDF</strong> 버튼 (사진·연락처와 저작권이 있는 교재·논문·외부 그림은 서지 안내로 바꾼 공개본)</li>\n      <li>실습 자료: <a href=\"../../../../lessons/bios-data/README.md\">lessons/bios-data</a> (합성 자료 vas.csv와 생성 코드)</li>\n      <li>R Core Team. <em>R: A Language and Environment for Statistical Computing</em>. https://www.r-project.org · webR: https://docs.r-wasm.org/webr/latest/</li>\n    </ul>\n"
+    }
+  ],
+  "pageScripts": "\n"
+}

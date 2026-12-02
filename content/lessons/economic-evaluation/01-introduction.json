@@ -1,0 +1,123 @@
+{
+  "course": "economic-evaluation",
+  "slug": "01-introduction",
+  "pageTitle": "1. 경제성평가 연구 개요 · 경제성평가 수업 | BigCEREE",
+  "comment": "\n  ▣ 1주차 수업 페이지 (06-cost-utility 템플릿 기반)\n  - 슬라이드 이미지/PDF는 /lessons/econ-01/ 폴더에 있습니다 (lessons/econ-01/README.md 참고).\n",
+  "toc": [
+    {
+      "id": "course",
+      "label": "강의 개요"
+    },
+    {
+      "id": "overview",
+      "label": "경제성평가의 개요",
+      "children": [
+        {
+          "id": "definition",
+          "label": "정의와 활용"
+        },
+        {
+          "id": "purpose",
+          "label": "목적"
+        },
+        {
+          "id": "types",
+          "label": "조건과 종류"
+        },
+        {
+          "id": "question",
+          "label": "연구 질문과 계획"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "label": "실습",
+      "children": [
+        {
+          "id": "spree-practice",
+          "label": "Shopping spree"
+        },
+        {
+          "id": "choice-practice",
+          "label": "Competing choice"
+        }
+      ]
+    },
+    {
+      "id": "refs",
+      "label": "참고자료"
+    }
+  ],
+  "heading": {
+    "courseName": "경제성평가",
+    "weekLabel": "1주차",
+    "title": "1. 경제성평가 연구 개요",
+    "meta": "Introduction to Economic Evaluation in Health Care · 경제성평가 1주차"
+  },
+  "blocks": [
+    {
+      "t": "html",
+      "html": "\n    <!-- ===================== 1. 강의 개요 ===================== -->\n    <h2 id=\"course\">1. 강의 개요</h2>\n\n    <h3>1) 경제성평가 연구 로드맵</h3>\n    <p>임상시험과 함께 하는 경제성평가는 시험 계획 단계부터 끝까지 이어지는 작업입니다. Edwards 등(2008)은 임상시험단(CTU)을 위한 표준운영절차로, 연구비 신청 전 경제성평가 그룹 구성과 문헌 검토, 자료 수집 기간의 경제 자료 관리·모니터링, 자료 수집 후 경제·통계 분석과 출판까지의 흐름을 제시했습니다.</p>\n    <p>이 수업이 따르는 연구 로드맵은 다음 10단계입니다.</p>\n    <ol>\n      <li>연구 주제 정하기 (FINGER 기준)</li>\n      <li>연구팀 구성</li>\n      <li>연구비 확보와 역할 분담</li>\n      <li>체계적 문헌고찰</li>\n      <li>임상시험 병행 경제성평가 프로토콜 개발</li>\n      <li>모델링 분석 설계</li>\n      <li>빅데이터 분석</li>\n      <li>체계적 문헌고찰 갱신, 정책·벤치마크 분석, 중간 분석</li>\n      <li>임상시험 병행 경제성평가와 모델링 분석 수행</li>\n      <li>급여 결정을 위한 문서화</li>\n    </ol>\n\n    <h3>2) 임상연구팀과 경제성평가팀의 협업</h3>\n    <table>\n      <tr><th>단계</th><th>임상연구팀</th><th>경제성평가팀</th></tr>\n      <tr><td>준비</td><td>임상연구 계획</td><td>선행 경제성평가 연구 고찰, 체계적 문헌고찰</td></tr>\n      <tr><td>기획</td><td colspan=\"2\">경제성평가 연구계획서·증례보고서(CRF) 함께 개발</td></tr>\n      <tr><td>수행</td><td>임상연구 수행</td><td>임상연구 병행 경제성평가 수행, 모델링을 이용한 경제성평가</td></tr>\n      <tr><td>종료</td><td colspan=\"2\">연구 대상 치료기술의 효과성·비용효과성 근거 확보와 보장성 강화</td></tr>\n    </table>\n\n    <h3>3) 경제성평가 연구 수행 사례</h3>\n    <p>한의표준임상진료지침 개발사업, 한의혁신기술개발사업, 의·한 협진 시범사업, 디지털 헬스케어 개발사업의 경제성평가와 외부 의뢰 연구를 수행해 왔습니다. 수술 후 한의 재활, PTSD·화병 VR 치료, 교통사고 환자 의·한 협진, 아토피피부염, 안구건조증, 관상동맥질환 시술, 견비통 도인운동, 파킨슨병 치료 등이 대상입니다.</p>\n"
+    },
+    {
+      "t": "slides",
+      "from": 5,
+      "to": 9
+    },
+    {
+      "t": "html",
+      "html": "\n    <!-- ===================== 2. 경제성평가의 개요 ===================== -->\n    <h2 id=\"overview\">2. 경제성평가의 개요</h2>\n\n    <h3 id=\"definition\">1) 경제적 의사결정과 경제성평가의 정의</h3>\n    <p>개인은 “10달러로 커피와 차 중 무엇을 마실까?”처럼 돈과 만족을 함께 고려해 결정합니다. 사회도 마찬가지로, 의사는 독감 예방접종, 치과의사는 보철, 한의사는 한방물리요법에 자원을 달라고 주장하는 상황에서 “그 치료가 비용을 들일 가치가 있음을 보여 달라”고 요구합니다. 비용과 효과를 함께 따져 이 결정을 돕는 것이 경제성평가입니다.</p>\n    <div class=\"keybox\"><strong>경제성평가</strong>: 대안들을 그 <strong>비용과 결과</strong> 측면에서 비교하는 것 (Drummond 등).</div>\n    <p>예산 제약 속에서 결정을 내려야 하는 모든 분야가 대상입니다. 환경·건설(사회간접자본 투자), 보건의료(건강보험, 복지 예산), 개인·병원 경영자·민간보험사 등이 있습니다.</p>\n    <p>보건의료에서는 주로 세 가지에 쓰입니다.</p>\n    <ul>\n      <li><strong>국가 보건사업의 자원배분</strong>: 예) 금연 패치 vs. 금연 침</li>\n      <li><strong>신의약품·신의료기술의 의료기술평가(HTA)</strong>: 건강보험 급여 목록 등재 결정 (기존 중재 vs. 새 중재)</li>\n      <li><strong>임상진료지침 개발</strong>: 치료 우선순위와 권고 결정 (예: 만성 아토피피부염에 스테로이드 vs. 침)</li>\n    </ul>\n\n    <h3 id=\"purpose\">2) 경제성평가의 목적</h3>\n    <table>\n      <tr><th></th><th>대안 중 최선 고르기</th><th>예산 안에서 목록 정하기</th></tr>\n      <tr><td>재화의 관계</td><td>대체재 (하나만 선택)</td><td>보완재 (여러 개를 함께 선택)</td></tr>\n      <tr><td>개인의 예</td><td>커피 또는 차?</td><td>커피와 크림과 설탕과…</td></tr>\n      <tr><td>사회의 예</td><td>신장이식 또는 투석?</td><td>요양시설과 침 치료와…</td></tr>\n      <tr><td>방법</td><td><strong>Competing choice</strong>: 증분비용효과비(ICER) 비교</td><td><strong>Shopping spree</strong>: 비용효과비가 좋은 순서로 예산이 다할 때까지 선택</td></tr>\n    </table>\n    <p>Competing choice의 예로, 6개 항고혈압제를 효과 순으로 늘어놓고 바로 앞 약물과 비교한 ICER 표가 있습니다(Kim SY 등, 2000). 이런 표를 읽을 때는 <strong>우월(dominance)</strong>과 <strong>확장우월(extended dominance)</strong>을 먼저 걸러야 합니다.</p>\n    <ul>\n      <li><strong>우월</strong>: 다른 대안보다 비용이 많고 효과는 같거나 적은 대안은 제외합니다. 표에 음수 ICER가 나타나면 우월 관계가 있다는 신호이며, 음수 ICER 자체를 “비용효과적”으로 해석하면 안 됩니다.</li>\n      <li><strong>확장우월</strong>: 어떤 대안의 ICER가 그다음(더 효과적인) 대안의 ICER보다 크면, 두 이웃 대안을 섞는 편이 더 효율적이므로 그 대안을 제외합니다.</li>\n      <li>남은 대안들(효율적 경계)에 대해 ICER를 다시 계산하고, 임계값 이하인 대안 가운데 가장 효과가 큰 것을 고릅니다. 실습 2에서 연습합니다.</li>\n    </ul>\n    <p>Shopping spree의 예로, Russell의 표는 9개 예방·치료 중재의 생명연수 1년당 비용과 100만 달러로 얻는 생명연수를 비교합니다. 65세 이상 독감 예방접종은 생명연수당 130달러로 100만 달러에 약 7,692 생명연수를 얻지만, 저위험 남성의 로바스타틴은 1,084,000달러로 약 1 생명연수에 그칩니다(원본 슬라이드의 7,750은 7,692로 바로잡았습니다). 실습 1에서 연습합니다.</p>\n"
+    },
+    {
+      "t": "slides",
+      "from": 10,
+      "to": 17
+    },
+    {
+      "t": "html",
+      "html": "    <p class=\"textbook-ref\">10–12쪽의 그림은 이용 허락을 확인하기 어려워 문구로 바꾸었고, 16쪽의 학술지 표는 ‘논문 참조’ 안내로 대신했습니다.</p>\n\n    <h3 id=\"types\">3) 완전한 경제성평가의 조건과 종류</h3>\n    <p>두 가지 질문으로 연구를 구분합니다. ① 두 개 이상의 대안을 비교하는가? ② 비용과 결과를 모두 검토하는가? 둘 다 “예”일 때만 <strong>완전한 경제성평가</strong>입니다.</p>\n    <table>\n      <tr><th></th><th>결과만 검토</th><th>비용만 검토</th><th>비용과 결과 모두</th></tr>\n      <tr><td>대안 비교 없음</td><td>결과 기술</td><td>비용 기술</td><td>비용-결과 기술</td></tr>\n      <tr><td>대안 비교 있음</td><td>효능·효과 평가 (예: RCT)</td><td>비용분석</td><td><strong>완전한 경제성평가</strong> (CEA·CUA·CBA)</td></tr>\n    </table>\n    <p><strong>분석 목적에 따른 종류</strong></p>\n    <ul>\n      <li>비용분석(Cost analysis): 비용 비교</li>\n      <li>비용효과분석(CEA): 자연단위 효과 (생존연수, 혈압 등)</li>\n      <li>비용효용분석(CUA): QALY</li>\n      <li>비용편익분석(CBA): 화폐 단위 편익</li>\n    </ul>\n    <p><strong>분석 방법에 따른 종류</strong></p>\n    <ul>\n      <li>환자 수준 자료·조사를 이용한 분석: RCT piggyback, 실용적 RCT (예: 요추 수술 후 비급성 통증의 전기침 병행치료 RCT 병행 비용효과분석)</li>\n      <li>의사결정분석 모형을 이용한 분석: 의사결정나무, 마코프 모형 (예: 만성요통 통상치료와 침 협진치료의 마코프 모형 분석)</li>\n    </ul>\n"
+    },
+    {
+      "t": "slides",
+      "from": 18,
+      "to": 20
+    },
+    {
+      "t": "html",
+      "html": "    <p class=\"textbook-ref\">교재 참조(Drummond 4판 Ch.1): 원본 슬라이드 18쪽의 구분표는 저작권 보호를 위해 생략하고 위 표로 설명했습니다.</p>\n\n    <h3 id=\"question\">4) 연구 질문에서 연구 계획으로</h3>\n    <p>좋은 임상연구 질문의 일반 기준(FINGER)과 함께, 임상연구 병행 경제성평가에서는 다음을 따로 검토합니다.</p>\n    <table>\n      <tr><th>일반 기준</th><th>뜻</th></tr>\n      <tr><td>Feasible</td><td>실행 가능한가</td></tr>\n      <tr><td>Interesting</td><td>흥미로운가</td></tr>\n      <tr><td>Novel</td><td>새로운가</td></tr>\n      <tr><td>Good for your career</td><td>연구자의 경력에 도움이 되는가</td></tr>\n      <tr><td>Ethical</td><td>윤리적인가</td></tr>\n      <tr><td>Relevant</td><td>현실과 정책에 의미가 있는가</td></tr>\n    </table>\n    <ul>\n      <li><strong>질환과 환자 상태</strong>: 어떤 질환의 어떤 단계 환자인가</li>\n      <li><strong>효능 연구인가 효과 연구인가</strong>: 통제된 조건(efficacy)인가 실제 진료 조건(effectiveness)인가</li>\n      <li><strong>보완재인가 대체재인가</strong>: 예) 뜸과 항고혈압제는 함께 쓰는가, 하나를 대신하는가</li>\n    </ul>\n    <p>연구 계획은 다섯 가지 서식으로 구체화합니다.</p>\n    <ol>\n      <li><strong>연구 관심</strong>: 질환, 행위, 비교 대안, 이유(현황·관점)</li>\n      <li><strong>연구 질문</strong>: Patient, Intervention, Comparator, Outcome, Setting, Study design</li>\n      <li><strong>연구 질문 평가표</strong>: Feasibility, Interesting, Novel, G.F.C(Good for your career), Ethical, Relevant를 각 1–5점으로 평가</li>\n      <li><strong>체계적 문헌고찰 계획</strong>: 검색엔진(국내·국외), 검색전략, 검색식, 검색결과, 질 평가, 논문 선정, 모델 추출, 정리</li>\n      <li><strong>모델링 계획</strong>: 분석전략, 모델 개발, 모수 설정, 기저분석, 민감도 분석 항목과 분석, 정보가치 분석, 결과 고찰</li>\n    </ol>\n    <p>이 과정을 거친 연구 사례로 얼굴마비·아토피피부염의 임상연구 병행 경제성평가 프로토콜 개발을 위한 체계적 문헌고찰과 만성요통 마코프 모형 분석이 있습니다.</p>\n"
+    },
+    {
+      "t": "slides",
+      "from": 21,
+      "to": 28
+    },
+    {
+      "t": "html",
+      "html": "\n    <!-- ===================== 실습 ===================== -->\n    <h2 id=\"practice\">실습</h2>\n    <p>위쪽의 입력창과 그래프로 직접 해 보고, 아래 R 코드로 같은 결과를 확인합니다. R은 브라우저에서 실행되며, 처음 실행할 때 내려받기 때문에 인터넷 연결이 필요합니다.</p>\n\n    <h3 id=\"spree-practice\">실습 1. Shopping spree: 예산 안에서 중재 고르기</h3>\n    <p>Russell 표의 생명연수당 비용(달러)으로 9개 중재를 줄 세우고, 비용효과비가 좋은 것부터 예산이 다할 때까지 채웁니다. 각 중재에 쓸 수 있는 최대 금액(규모)은 원본에 없어 <strong>예시 값</strong>으로 정했습니다.</p>\n    <div class=\"widget\">\n      <div class=\"widget-row\">\n        <label for=\"budget\">예산</label>\n        <input id=\"budget\" type=\"range\" min=\"0\" max=\"3000000\" step=\"50000\" value=\"1000000\">\n        <strong id=\"budget-value\"></strong>\n      </div>\n      <table id=\"spree-table\">\n        <thead><tr><th>순위</th><th>중재</th><th>생명연수당 비용 ($)</th><th>최대 규모 ($, 예시)</th><th>배정액 ($)</th><th>얻는 생명연수</th></tr></thead>\n        <tbody></tbody>\n      </table>\n      <p class=\"verdict ok\" id=\"spree-verdict\" aria-live=\"polite\"></p>\n    </div>\n"
+    },
+    {
+      "t": "r",
+      "label": "R · 실습 1",
+      "code": "iv <- data.frame(\n  name = c(\"Propranolol\", \"Pap smear 3y\", \"Bypass left main\", \"Lovastatin low-risk\",\n           \"Influenza vaccine 65+\", \"CCU low-risk\", \"Thyroid screening 5y\",\n           \"Hip arthroplasty 85\", \"Tetanus booster 10y\"),\n  cost_per_ly = c(19700, 27500, 10800, 1084000, 130, 435372, 10300, 6064, 275247),\n  max_spend   = c(300000, 400000, 500000, 200000, 200000, 300000, 250000, 300000, 200000))  # 예시 값\niv$ly_per_1M <- round(1e6 / iv$cost_per_ly)\nspree <- function(budget) {\n  d <- iv[order(iv$cost_per_ly), ]\n  d$spend <- 0\n  for (i in seq_len(nrow(d))) {\n    d$spend[i] <- min(d$max_spend[i], budget)\n    budget <- budget - d$spend[i]\n  }\n  d$life_years <- round(d$spend / d$cost_per_ly, 1)\n  d\n}\nres <- spree(1000000)\nres[, c(\"name\", \"cost_per_ly\", \"ly_per_1M\", \"spend\", \"life_years\")]\nsum(res$life_years)\n"
+    },
+    {
+      "t": "html",
+      "html": "    <p class=\"widget-help\">생명연수당 비용 출처: 원본 슬라이드 17쪽 Russell 표(독감 예방접종의 100만 달러당 생명연수는 7,692로 바로잡음). 최대 규모는 예시 값입니다.</p>\n\n    <h3 id=\"choice-practice\">실습 2. Competing choice: 우월·확장우월과 효율적 경계</h3>\n    <p>다섯 가지 전략 A–E의 1인당 비용(만 원)과 효과(QALY)를 예시 값으로 정했습니다. ① 우월 대안 제거 → ② 확장우월 대안 제거 → ③ 남은 대안의 ICER 계산 → ④ 임계값 이하에서 가장 효과가 큰 전략 선택 순서로 진행합니다.</p>\n    <div class=\"widget\">\n      <div class=\"widget-row\">\n        <label for=\"wtp\">임계값 λ</label>\n        <input id=\"wtp\" type=\"range\" min=\"0\" max=\"6000\" step=\"100\" value=\"3000\">\n        <strong id=\"wtp-value\"></strong>\n      </div>\n      <table id=\"choice-table\">\n        <thead><tr><th>전략</th><th>비용 (만 원)</th><th>QALY</th><th>판정</th><th>ICER (만 원/QALY)</th></tr></thead>\n        <tbody></tbody>\n      </table>\n      <p class=\"verdict ok\" id=\"choice-verdict\" aria-live=\"polite\"></p>\n      <svg id=\"frontier\" class=\"chart\" viewBox=\"0 0 640 360\" role=\"img\" aria-label=\"비용효과 평면의 효율적 경계\"></svg>\n      <p class=\"widget-help\">선은 효율적 경계입니다. 회색 점은 우월(D) 또는 확장우월(ED)로 제외된 전략입니다.</p>\n    </div>\n"
+    },
+    {
+      "t": "r",
+      "label": "R · 실습 2",
+      "code": "st <- data.frame(strategy = c(\"A\", \"B\", \"C\", \"D\", \"E\"),\n                 cost = c(200, 350, 400, 500, 900),        # 만 원 (예시 값)\n                 qaly = c(1.00, 1.05, 1.04, 1.15, 1.25))\nfrontier <- function(st) {\n  st <- st[order(st$cost, -st$qaly), ]\n  st$status <- \"\"\n  for (i in seq_len(nrow(st)))                         # 1) 우월: 더 싸거나 같고 효과는 같거나 큰 대안이 있으면 제외\n    if (any(st$cost[-i] <= st$cost[i] & st$qaly[-i] >= st$qaly[i] &\n            (st$cost[-i] < st$cost[i] | st$qaly[-i] > st$qaly[i]))) st$status[i] <- \"D\"\n  repeat {                                             # 2) 확장우월: ICER가 다음 대안보다 크면 제외\n    k <- which(st$status == \"\")\n    icer <- c(NA, diff(st$cost[k]) / diff(st$qaly[k]))\n    bad <- which(head(icer, -1) > tail(icer, -1))\n    if (length(bad) == 0) break\n    st$status[k[bad[1]]] <- \"ED\"\n  }\n  st$icer <- NA\n  k <- which(st$status == \"\")\n  st$icer[k] <- c(NA, diff(st$cost[k]) / diff(st$qaly[k]))\n  st\n}\nres <- frontier(st); res\nlambda <- 3000\nok <- res[res$status == \"\" & (is.na(res$icer) | res$icer <= lambda), ]\nok$strategy[which.max(ok$qaly)]     # λ에서 선택할 전략\n"
+    },
+    {
+      "t": "html",
+      "html": "\n    <!-- ===================== 참고자료 ===================== -->\n    <h2 id=\"refs\">참고자료</h2>\n    <ul class=\"refs\">\n      <li>Drummond MF, Sculpher MJ, Claxton K, Stoddart GL, Torrance GW. <em>Methods for the Economic Evaluation of Health Care Programmes</em>. 4th ed. Oxford University Press; 2015. (Chapter 1)</li>\n      <li>Edwards RT 등. Economic evaluation alongside pragmatic randomised trials: developing a standard operating procedure for clinical trials units. <em>Trials</em>. 2008.</li>\n      <li>Kim SY 등. 항고혈압제의 비용효과분석. <em>Korean Health Economic Review</em>. 2000;6(1).</li>\n      <li>Kim N 등. An economic analysis of usual care and acupuncture collaborative treatment on chronic low back pain: a Markov model decision analysis. <em>BMC Complementary and Alternative Medicine</em>. 2010;10:74.</li>\n    </ul>\n"
+    }
+  ],
+  "pageScripts": "\n<script>\n  // =========================================================\n  //  실습 위젯 (Shopping spree · Competing choice)\n  //  자료를 바꾸려면 SPREE / STRATEGIES만 수정하고, 아래 R 코드도 같이 고칩니다.\n  // =========================================================\n  const SPREE = [ // 생명연수당 비용: 원본 슬라이드 17쪽 Russell 표 / 최대 규모: 예시 값\n    { name: \"Propranolol\", label: \"프로프라놀롤 (미국 인구)\", cpl: 19700, max: 300000 },\n    { name: \"Pap smear 3y\", label: \"3년마다 자궁경부 세포검사\", cpl: 27500, max: 400000 },\n    { name: \"Bypass left main\", label: \"좌주간부 질환 우회술 (중년 남성)\", cpl: 10800, max: 500000 },\n    { name: \"Lovastatin low-risk\", label: \"로바스타틴 (35–44세 저위험 남성)\", cpl: 1084000, max: 200000 },\n    { name: \"Influenza vaccine 65+\", label: \"독감 예방접종 (65세 이상)\", cpl: 130, max: 200000 },\n    { name: \"CCU low-risk\", label: \"저위험 환자 관상동맥 집중치료\", cpl: 435372, max: 300000 },\n    { name: \"Thyroid screening 5y\", label: \"5년마다 갑상선 선별검사 (여성)\", cpl: 10300, max: 250000 },\n    { name: \"Hip arthroplasty 85\", label: \"고관절 치환술 (85세 남성)\", cpl: 6064, max: 300000 },\n    { name: \"Tetanus booster 10y\", label: \"10년마다 파상풍 추가접종\", cpl: 275247, max: 200000 } ];\n  const STRATEGIES = [ { s: \"A\", cost: 200, qaly: 1.00 }, { s: \"B\", cost: 350, qaly: 1.05 }, { s: \"C\", cost: 400, qaly: 1.04 },\n                       { s: \"D\", cost: 500, qaly: 1.15 }, { s: \"E\", cost: 900, qaly: 1.25 } ]; // 예시 값\n\n  const fmt = (x, d = 0) => Number(x).toLocaleString(\"ko-KR\", { minimumFractionDigits: d, maximumFractionDigits: d });\n  const r1 = x => Math.round(x * 10) / 10;\n  const NS = \"http://www.w3.org/2000/svg\";\n  function el(tag, attrs = {}, text) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; return e; }\n\n  // ---------- 실습 1: Shopping spree ----------\n  const budgetEl = document.getElementById(\"budget\");\n  function runSpree() {\n    let left = +budgetEl.value, total = 0;\n    budgetEl.style.setProperty(\"--fill\", (+budgetEl.value / +budgetEl.max * 100) + \"%\");\n    document.getElementById(\"budget-value\").textContent = \"$\" + fmt(+budgetEl.value);\n    const rows = [...SPREE].sort((a, b) => a.cpl - b.cpl).map((x, i) => {\n      const spend = Math.min(x.max, left); left -= spend; const ly = r1(spend / x.cpl); total += ly;\n      return `<tr${spend > 0 ? \"\" : ' style=\"color:var(--muted)\"'}><td>${i + 1}</td><td>${x.label}</td><td>${fmt(x.cpl)}</td><td>${fmt(x.max)}</td><td>${fmt(spend)}</td><td>${fmt(ly, 1)}</td></tr>`;\n    });\n    document.querySelector(\"#spree-table tbody\").innerHTML = rows.join(\"\");\n    document.getElementById(\"spree-verdict\").textContent = `예산 $${fmt(+budgetEl.value)}로 얻는 생명연수 합계 ≈ ${fmt(r1(total), 1)}년` + (left > 0 ? ` (남은 예산 $${fmt(left)})` : \"\");\n  }\n  budgetEl.oninput = runSpree; runSpree();\n\n  // ---------- 실습 2: 우월 · 확장우월 · 효율적 경계 ----------\n  function frontier(list) {\n    const st = list.map(x => ({ ...x, status: \"\", icer: null })).sort((a, b) => a.cost - b.cost || b.qaly - a.qaly);\n    st.forEach((x, i) => { if (st.some((y, j) => j !== i && y.cost <= x.cost && y.qaly >= x.qaly && (y.cost < x.cost || y.qaly > x.qaly))) x.status = \"D\"; });\n    for (;;) {\n      const k = st.filter(x => x.status === \"\");\n      const icer = k.map((x, i) => i === 0 ? null : (x.cost - k[i - 1].cost) / (x.qaly - k[i - 1].qaly));\n      let bad = -1; for (let i = 1; i < k.length - 1; i++) if (icer[i] > icer[i + 1]) { bad = i; break; }\n      if (bad < 0) { k.forEach((x, i) => x.icer = icer[i]); break; }\n      k[bad].status = \"ED\";\n    }\n    return st;\n  }\n  const FR = frontier(STRATEGIES);\n  const wtpEl = document.getElementById(\"wtp\");\n  function runChoice() {\n    const lam = +wtpEl.value;\n    wtpEl.style.setProperty(\"--fill\", (lam / +wtpEl.max * 100) + \"%\");\n    document.getElementById(\"wtp-value\").textContent = fmt(lam) + \"만 원/QALY\";\n    const ok = FR.filter(x => x.status === \"\" && (x.icer === null || x.icer <= lam));\n    const pick = ok.reduce((a, b) => (b.qaly > a.qaly ? b : a));\n    const label = { \"\": \"효율적\", D: \"우월로 제외 (D)\", ED: \"확장우월로 제외 (ED)\" };\n    document.querySelector(\"#choice-table tbody\").innerHTML = FR.map(x =>\n      `<tr${x.status ? ' style=\"color:var(--muted)\"' : \"\"}><td>${x.s}${x === pick ? \" ★\" : \"\"}</td><td>${fmt(x.cost)}</td><td>${x.qaly.toFixed(2)}</td><td>${label[x.status]}</td><td>${x.icer === null ? (x.status ? \"—\" : \"기준\") : fmt(Math.round(x.icer))}</td></tr>`).join(\"\");\n    document.getElementById(\"choice-verdict\").textContent = `λ = ${fmt(lam)}만 원/QALY에서 선택: 전략 ${pick.s} (ICER가 λ 이하인 효율적 전략 중 효과가 가장 큼)`;\n    const svg = document.getElementById(\"frontier\"); svg.replaceChildren();\n    const L = 80, R = 610, T = 25, B = 300, X = c => L + (c - 100) / 900 * (R - L), Y = q => B - (q - 0.95) / 0.35 * (B - T);\n    [1.0, 1.1, 1.2, 1.3].forEach(t => { svg.append(el(\"line\", { x1: L, x2: R, y1: Y(t), y2: Y(t), class: \"grid\" }));\n      svg.append(el(\"text\", { x: L - 10, y: Y(t) + 4, class: \"tick\", \"text-anchor\": \"end\" }, t.toFixed(1))); });\n    [200, 400, 600, 800, 1000].forEach(t => svg.append(el(\"text\", { x: X(t), y: B + 22, class: \"tick\", \"text-anchor\": \"middle\" }, t)));\n    svg.append(el(\"line\", { x1: L, x2: L, y1: T, y2: B, class: \"axis\" }));\n    svg.append(el(\"line\", { x1: L, x2: R, y1: B, y2: B, class: \"axis\" }));\n    svg.append(el(\"text\", { x: (L + R) / 2, y: B + 48, class: \"axis-label\", \"text-anchor\": \"middle\" }, \"비용 (만 원)\"));\n    svg.append(el(\"text\", { x: 22, y: (T + B) / 2, class: \"axis-label\", \"text-anchor\": \"middle\", transform: `rotate(-90 22 ${(T + B) / 2})` }, \"QALY\"));\n    const eff = FR.filter(x => x.status === \"\");\n    svg.append(el(\"polyline\", { points: eff.map(x => `${X(x.cost)},${Y(x.qaly)}`).join(\" \"), class: \"line\" }));\n    FR.forEach(x => { const g = el(\"g\");\n      g.append(el(\"circle\", { cx: X(x.cost), cy: Y(x.qaly), r: x === pick ? 8 : 6, class: x.status ? \"dot\" : \"ce-dot ok\", style: x.status ? \"fill:#cbd5e1;stroke:#94a3b8\" : \"\" }));\n      g.append(el(\"title\", {}, `${x.s}: ${x.cost}만 원, ${x.qaly} QALY ${x.status}`)); svg.append(g);\n      svg.append(el(\"text\", { x: X(x.cost) + 10, y: Y(x.qaly) - 8, class: \"val\" }, x.s + (x.status ? ` (${x.status})` : \"\"))); });\n  }\n  wtpEl.oninput = runChoice; runChoice();\n</script>\n\n",
+  "raw": {
+    "assets": "<script>\n  const LESSON = {\n    assetDir: \"../../../../lessons/econ-01/\",   // 슬라이드·PDF·데이터 폴더\n    slidePdf: \"econ-01-slides.pdf\",             // 원본 PDF 파일명\n    slidePattern: n => `original-p${String(n).padStart(2, \"0\")}.webp`, // 슬라이드 이미지 파일명 규칙\n    totalSlides: 28\n  };\n</script>\n",
+    "runtime": "<script type=\"module\">\n  // ---------- R 실습 (webR: 브라우저에서 R 실행) ----------\n  const SETUP_R = `invisible(NULL)`;\n  let webRPromise = null;\n  function getWebR() {\n    if (!webRPromise) {\n      webRPromise = (async () => {\n        const { WebR } = await import(\"https://webr.r-wasm.org/v0.6.1/webr.mjs\");\n        const webR = new WebR();\n        await webR.init();\n        await webR.evalRVoid(SETUP_R);\n        return webR;\n      })();\n    }\n    return webRPromise;\n  }\n\n  document.querySelectorAll(\".r-cell\").forEach(cell => {\n    const ta = cell.querySelector(\"textarea\");\n    const out = cell.querySelector(\".r-out\");\n    const original = ta.value;\n    const autosize = () => { ta.style.height = \"auto\"; ta.style.height = ta.scrollHeight + 4 + \"px\"; };\n    autosize(); ta.addEventListener(\"input\", autosize);\n\n    cell.querySelector(\".reset-btn\").onclick = () => { ta.value = original; autosize(); out.textContent = \"\"; cell.querySelectorAll(\"img.r-plot\").forEach(i => i.remove()); };\n\n    cell.querySelector(\".run-btn\").onclick = async () => {\n      out.textContent = \"R 준비 중… (처음 실행 시 10~30초)\";\n      cell.querySelectorAll(\"img.r-plot\").forEach(i => i.remove());\n      try {\n        const webR = await getWebR();\n        out.textContent = \"실행 중…\";\n        const shelter = await new webR.Shelter();\n        try {\n          const res = await shelter.captureR(ta.value, {\n            withAutoprint: true, captureStreams: true, captureConditions: false,\n            captureGraphics: { width: 640, height: 400 }\n          });\n          out.textContent = res.output.map(o => (o.type === \"stderr\" ? \"⚠ \" : \"\") + o.data).join(\"\\n\") || \"(출력 없음)\";\n          for (const bmp of res.images || []) {\n            const canvas = document.createElement(\"canvas\");\n            canvas.width = bmp.width; canvas.height = bmp.height;\n            canvas.getContext(\"2d\").drawImage(bmp, 0, 0);\n            const img = document.createElement(\"img\");\n            img.className = \"r-plot\"; img.src = canvas.toDataURL(\"image/png\");\n            img.style.cssText = \"display:block;max-width:100%;background:#fff;border-top:1px solid #e2e8f0\";\n            cell.append(img);\n          }\n        } finally { shelter.purge(); }\n      } catch (e) {\n        out.textContent = \"오류: \" + (e && e.message ? e.message : e);\n      }\n    };\n  });\n</script>\n"
+  }
+}

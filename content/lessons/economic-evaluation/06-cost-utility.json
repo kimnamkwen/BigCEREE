@@ -1,0 +1,139 @@
+{
+  "course": "economic-evaluation",
+  "slug": "06-cost-utility",
+  "pageTitle": "6. 비용효용분석 · 경제성평가 수업 | BigCEREE",
+  "comment": "\n  ▣ 주차별 수업 페이지 템플릿\n  - 새 수업을 만들 때: 이 폴더(06-cost-utility)를 복사해 07-cost-benefit 처럼 이름을 바꾸고\n    아래 LESSON 설정과 본문을 수정합니다.\n  - 슬라이드 이미지/PDF는 /lessons/econ-06/ 폴더에 넣습니다 (lessons/econ-06/README.md 참고).\n",
+  "toc": [
+    {
+      "id": "overview",
+      "label": "개요"
+    },
+    {
+      "id": "utility",
+      "label": "효용"
+    },
+    {
+      "id": "maui",
+      "label": "다속성건강측정도구(MAUI)"
+    },
+    {
+      "id": "qaly",
+      "label": "QALYs"
+    },
+    {
+      "id": "practice",
+      "label": "실습",
+      "children": [
+        {
+          "id": "eq-practice",
+          "label": "EQ-5D 계산"
+        },
+        {
+          "id": "qaly-practice",
+          "label": "QALY 계산"
+        },
+        {
+          "id": "compare",
+          "label": "비용과 효과 비교"
+        },
+        {
+          "id": "threshold",
+          "label": "임계값 적용"
+        }
+      ]
+    },
+    {
+      "id": "refs",
+      "label": "참고자료"
+    }
+  ],
+  "heading": {
+    "courseName": "경제성평가",
+    "weekLabel": "6주차",
+    "title": "6. 비용효용분석",
+    "meta": "Cost-Utility Analysis (CUA) · 경제성평가 6주차"
+  },
+  "blocks": [
+    {
+      "t": "html",
+      "html": "\n    <!-- ===================== 1. 개요 ===================== -->\n    <h2 id=\"overview\">1. 개요</h2>\n\n    <h3>1) CUA vs. CEA</h3>\n    <p>비용효과분석(CEA)은 생존연수, 혈압 감소량, 발견된 환자 수처럼 <strong>단일 자연단위</strong>로 결과를 측정합니다. 비용효용분석(CUA)은 결과를 <strong>질보정수명(QALY)</strong>처럼 삶의 양과 질을 함께 반영한 공통 단위로 측정하므로, 질환이나 중재가 달라도 서로 비교할 수 있습니다.</p>\n    <table>\n      <tr><th></th><th>CEA</th><th>CUA</th></tr>\n      <tr><td>결과 단위</td><td>자연단위 (LYG, mmHg, 사례 수 등)</td><td>QALY (또는 DALY)</td></tr>\n      <tr><td>삶의 질 반영</td><td>제한적</td><td>선호 기반 효용 가중치로 반영</td></tr>\n      <tr><td>비교 범위</td><td>같은 결과지표를 쓰는 중재끼리</td><td>질환·분야를 넘어 비교 가능</td></tr>\n      <tr><td>결과 지표</td><td>ICER (원/자연단위)</td><td>ICER (원/QALY)</td></tr>\n    </table>\n\n    <h3>2) CUA 개발 배경</h3>\n    <p>1970년대에 생존기간만으로는 만성질환 중재의 가치를 충분히 설명하기 어렵다는 문제의식이 커졌습니다. 이에 건강상태에 대한 사람들의 선호를 0(사망)~1(완전한 건강) 척도의 가중치로 측정하고, 이를 생존기간과 곱해 하나의 지표로 만드는 접근이 발전했습니다. 이 흐름이 오늘날 QALY와 CUA의 토대가 되었습니다.</p>\n\n    <h3>3) CUA의 차별성</h3>\n    <ul>\n      <li>결과의 <strong>양(생존)과 질(건강 관련 삶의 질)</strong>을 동시에 반영합니다.</li>\n      <li>건강상태의 가치를 환자·일반인의 <strong>선호(preference)</strong>에 근거해 측정합니다.</li>\n      <li>공통 단위 덕분에 서로 다른 보건의료 프로그램 사이의 <strong>자원배분 비교</strong>가 가능합니다.</li>\n    </ul>\n\n    <h3>4) CUA가 필요한 경우</h3>\n    <ul>\n      <li>건강 관련 삶의 질이 중재의 <strong>핵심 결과</strong>일 때 (예: 관절염 치료)</li>\n      <li>중재가 <strong>사망률과 이환율(삶의 질)</strong>에 동시에 영향을 줄 때</li>\n      <li>결과가 <strong>여러 차원</strong>이어서 하나의 지표로 통합해야 할 때</li>\n      <li>이미 CUA로 평가된 <strong>다른 프로그램과 비교</strong>해야 할 때</li>\n      <li>급여·가격 결정 기관이 QALY 기반 근거를 <strong>요구</strong>할 때</li>\n    </ul>\n"
+    },
+    {
+      "t": "slides",
+      "from": 5,
+      "to": 9
+    },
+    {
+      "t": "html",
+      "html": "\n    <!-- ===================== 2. 효용 ===================== -->\n    <h2 id=\"utility\">2. 효용</h2>\n\n    <h3>1) 효용 이론 개요</h3>\n    <p>보건경제학에서 효용(utility)은 특정 건강상태에 대해 개인이 부여하는 <strong>바람직함의 정도</strong>를 수치로 나타낸 것입니다. 기대효용이론(von Neumann–Morgenstern)에 따르면 불확실성 아래에서 합리적 개인은 기대효용을 최대화하는 선택을 합니다.</p>\n\n    <h3>2) Utility, Value, Preference</h3>\n    <ul>\n      <li><strong>Preference(선호)</strong>: 건강상태의 바람직함을 나타내는 포괄적 개념</li>\n      <li><strong>Value(가치)</strong>: <em>확실성</em> 하에서 측정한 선호 (예: Rating scale, TTO)</li>\n      <li><strong>Utility(효용)</strong>: <em>불확실성(위험)</em> 하에서 측정한 선호 (예: Standard gamble)</li>\n    </ul>\n    <div class=\"keybox\">위험에 대한 태도(위험회피·위험중립·위험선호)에 따라 같은 건강상태라도 value와 utility 값이 다르게 측정될 수 있습니다.</div>\n\n    <h3>3) Measuring Preference</h3>\n    <table>\n      <tr><th>방법</th><th>원리</th><th>특징</th></tr>\n      <tr><td>Rating Scale (VAS)</td><td>0~100 척도 위에 건강상태를 직접 표시</td><td>쉽고 빠르지만 선택(trade-off)이 없음</td></tr>\n      <tr><td>Standard Gamble (SG)</td><td>건강상태 i를 확실히 유지 vs. 완전한 건강(확률 p)·사망(1−p) 도박 사이 무차별점 p를 찾음 → U<sub>i</sub> = p</td><td>기대효용이론에 부합, 응답 부담 큼</td></tr>\n      <tr><td>Time Trade-Off (TTO)</td><td>건강상태 i로 t년 vs. 완전한 건강으로 x년 사이 무차별점 → U<sub>i</sub> = x / t</td><td>이해하기 쉬움, 국가 가치세트 산출에 널리 쓰임</td></tr>\n    </table>\n    <p class=\"textbook-ref\">교재 참조(Drummond 4판 Ch.5–6): 원본 슬라이드 15·16·19·20쪽의 표·그림(Table 6.1, 위험 태도 곡선, Fig. 6.2 표준도박, Fig. 6.4 시간교환)은 저작권 보호를 위해 생략했습니다.</p>\n"
+    },
+    {
+      "t": "slides",
+      "from": 10,
+      "to": 20
+    },
+    {
+      "t": "html",
+      "html": "\n    <!-- ===================== 3. MAUI ===================== -->\n    <h2 id=\"maui\">3. 다속성건강측정도구(MAUI)</h2>\n    <h3>1) 개요</h3>\n    <p>MAUI(Multi-Attribute Utility Instrument)는 여러 건강 차원으로 구성된 설문으로 응답자의 건강상태를 분류하고, 미리 추정된 <strong>가치세트(value set, 점수 산출식)</strong>를 적용해 효용값을 계산하는 도구입니다. 연구자가 직접 SG·TTO를 시행하지 않아도 효용을 얻을 수 있습니다.</p>\n    <table>\n      <tr><th>도구</th><th>구성</th><th>비고</th></tr>\n      <tr><td>EQ-5D-3L / 5L</td><td>이동성, 자기관리, 일상활동, 통증/불편, 불안/우울 (3 또는 5수준)</td><td>국내 가치세트 존재, 가장 널리 사용</td></tr>\n      <tr><td>SF-6D</td><td>SF-36/SF-12 문항에서 6차원 도출</td><td>SG 기반 가치세트</td></tr>\n      <tr><td>HUI2 / HUI3</td><td>감각, 이동, 정서, 인지, 통증 등</td><td>캐나다 개발, SG 기반</td></tr>\n    </table>\n"
+    },
+    {
+      "t": "slides",
+      "from": 21,
+      "to": 22
+    },
+    {
+      "t": "html",
+      "html": "\n    <!-- ===================== 4. QALY ===================== -->\n    <h2 id=\"qaly\">4. Quality-adjusted life-years (QALYs)</h2>\n    <h3>1) 개요</h3>\n    <p>QALY는 각 건강상태에 머문 기간에 그 상태의 효용 가중치를 곱해 합산한 값입니다. 완전한 건강으로 1년을 사는 것이 1 QALY, 효용 0.5인 상태로 2년을 사는 것도 1 QALY입니다.</p>\n    <h3>2) 계산</h3>\n    <div class=\"formula\">QALY = Σ<sub>t</sub> U<sub>t</sub> × Δt × 1/(1+r)<sup>t</sup> &nbsp;&nbsp;(U: 효용, Δt: 기간, r: 할인율)</div>\n    <p>두 중재를 비교할 때 얻은 QALY(QALY gained)는 두 건강 프로파일 곡선 사이의 면적이며, 이를 증분비용과 함께 <strong>ICER = ΔC / ΔQALY</strong>로 요약합니다.</p>\n    <p class=\"textbook-ref\">교재 참조(Drummond 4판 Ch.5–6): 원본 슬라이드 25쪽의 QALY 계산 그림은 저작권 보호를 위해 생략했습니다.</p>\n"
+    },
+    {
+      "t": "slides",
+      "from": 23,
+      "to": 25
+    },
+    {
+      "t": "html",
+      "html": "\n    <!-- ===================== 실습 ===================== -->\n    <h2 id=\"practice\">실습</h2>\n    <p>예시 자료는 대조군(Control)과 치료군(Treatment) 각 8명이 0·3·6·12개월에 응답한 EQ-5D-5L 코드와 1년 총비용입니다(<a href=\"../../../../lessons/econ-06/cost-utility-synthetic.csv\" download>CSV 내려받기</a>). 위쪽의 입력창과 그래프로 직접 해 보고, 아래 R 코드로 같은 결과를 확인합니다. R은 브라우저에서 실행되며, 처음 실행할 때 내려받기 때문에 인터넷 연결이 필요합니다.</p>\n\n    <h3 id=\"eq-practice\">실습 1. EQ-5D 계산</h3>\n    <p>다섯 차원(이동성·자기관리·일상활동·통증/불편·불안/우울)의 코드에 Kim 등(2016)의 한국 EQ-5D-5L 가치세트를 적용합니다. 어느 차원이든 수준 4 이상이 있으면 0.078을 추가로 뺍니다.</p>\n    <div class=\"widget\">\n      <div class=\"widget-row\">\n        <label for=\"profile\">건강상태 코드</label>\n        <input id=\"profile\" inputmode=\"numeric\" maxlength=\"5\" value=\"21232\" aria-describedby=\"profile-help\">\n        <button class=\"tool-btn run-btn\" id=\"score\" type=\"button\">계산</button>\n      </div>\n      <p class=\"widget-help\" id=\"profile-help\">각 자리: 1–5</p>\n      <div class=\"bigresult\" id=\"utility-result\" aria-live=\"polite\"></div>\n      <p class=\"widget-detail\" id=\"utility-detail\"></p>\n    </div>\n"
+    },
+    {
+      "t": "r",
+      "label": "R · 실습 1",
+      "code": "# Korean EQ-5D-5L: Kim et al. (2016)  — 차원 순서: MO, SC, UA, PD, AD\nweights <- rbind(\n  MO = c(0, .046, .058, .133, .251),\n  SC = c(0, .032, .050, .078, .122),\n  UA = c(0, .021, .051, .100, .175),\n  PD = c(0, .042, .053, .166, .207),\n  AD = c(0, .033, .046, .102, .137))\neq5d_kr <- function(profile) {\n  vapply(as.character(profile), function(s) {\n    if (is.na(s) || !grepl(\"^[1-5]{5}$\", s))\n      stop(\"Profile must contain exactly five digits, each 1 to 5.\")\n    z <- as.integer(strsplit(s, \"\")[[1]])\n    if (all(z == 1)) return(1)\n    round(1 - .096 - sum(weights[cbind(1:5, z)]) - .078 * any(z >= 4), 3)\n  }, numeric(1), USE.NAMES = FALSE)\n}\n\neq5d_kr(c(\"11111\", \"21232\", \"55555\"))\n"
+    },
+    {
+      "t": "html",
+      "html": "    <p class=\"widget-help\">계수 출처: Kim SH 등(2016), EuroQol 한국 EQ-5D-5L 계산식.</p>\n\n    <h3 id=\"qaly-practice\">실습 2. QALY 계산</h3>\n    <p>측정 시점 사이의 효용이 직선으로 변한다고 가정하고 사다리꼴 면적을 더합니다. 시간 단위는 년입니다.</p>\n    <div class=\"formula\">QALY = Σ [(u<sub>j</sub> + u<sub>j+1</sub>)/2] × (t<sub>j+1</sub> − t<sub>j</sub>)</div>\n    <div class=\"widget\">\n      <div class=\"widget-row\">\n        <label for=\"patient\">환자</label>\n        <select id=\"patient\"></select>\n      </div>\n      <svg id=\"qaly-chart\" class=\"chart\" viewBox=\"0 0 640 360\" role=\"img\" aria-label=\"환자별 건강효용 곡선\"></svg>\n      <p class=\"widget-detail\" id=\"qaly-detail\"></p>\n    </div>\n"
+    },
+    {
+      "t": "r",
+      "label": "R · 실습 2",
+      "code": "time <- c(0, 3, 6, 12)/12\nu <- eq5d_kr(c(\"33333\", \"32323\", \"22222\", \"11111\"))   # T01\ndata.frame(month = time * 12, utility = u)\nqaly(u, time)\n"
+    },
+    {
+      "t": "html",
+      "html": "\n    <h3 id=\"compare\">실습 3. 비용과 효과 비교</h3>\n    <p>환자별 QALY를 계산한 뒤 각 군의 평균 비용과 평균 QALY를 비교합니다.</p>\n    <div class=\"widget\">\n      <table id=\"group-table\">\n        <thead><tr><th>군</th><th>환자 수</th><th>평균 총비용 (원)</th><th>평균 QALY</th></tr></thead>\n        <tbody></tbody>\n      </table>\n      <div class=\"formula\">ΔC = C̄<sub>T</sub> − C̄<sub>C</sub>　 ΔE = Q̄<sub>T</sub> − Q̄<sub>C</sub>　 ICER = ΔC / ΔE</div>\n      <p class=\"widget-detail\" id=\"compare-detail\"></p>\n    </div>\n"
+    },
+    {
+      "t": "r",
+      "label": "R · 실습 3",
+      "code": "aggregate(cbind(cost, qaly) ~ group, data = dat, FUN = mean)\nc(delta_cost = dC, delta_qaly = dE, ICER = dC/dE)\n"
+    },
+    {
+      "t": "html",
+      "html": "\n    <h3 id=\"threshold\">실습 4. 임계값 적용</h3>\n    <p>임계값(λ)은 QALY 한 단위를 더 얻는 데 지불할 수 있는 비용의 기준입니다. 효용 환산에 쓰는 가치세트(national tariff)와는 다른 개념입니다. 이 자료처럼 비용과 효과가 모두 늘면 ICER와 λ를 비교하며, <strong>ICER ≤ λ</strong>이면 그 λ에서 비용효과적입니다.</p>\n    <div class=\"widget\">\n      <div class=\"widget-row\">\n        <label for=\"lambda\">λ (원/QALY)</label>\n        <input id=\"lambda\" type=\"range\" min=\"0\" max=\"100000000\" step=\"500000\" value=\"25000000\">\n        <strong id=\"lambda-value\"></strong>\n      </div>\n      <p class=\"verdict\" id=\"lambda-verdict\" aria-live=\"polite\"></p>\n      <svg id=\"ce-plane\" class=\"chart\" viewBox=\"0 0 640 380\" role=\"img\" aria-label=\"비용효과 평면\"></svg>\n      <p class=\"widget-help\">비용효과 평면. 점은 두 군의 평균 차이(Treatment − Control)입니다. 실선의 기울기는 ICER, 점선의 기울기는 λ이며, 점선 아래 영역이 λ에서 비용효과적인 영역입니다.</p>\n    </div>\n"
+    },
+    {
+      "t": "r",
+      "label": "R · 실습 4",
+      "code": "ICER <- dC / dE\nlambda <- c(25000000, 50000000)\ndata.frame(lambda, ICER, cost_effective = ICER <= lambda)\n"
+    },
+    {
+      "t": "html",
+      "html": "\n    <!-- ===================== 참고자료 ===================== -->\n    <h2 id=\"refs\">참고자료</h2>\n    <ul class=\"refs\">\n      <li>Drummond MF, Sculpher MJ, Claxton K, Stoddart GL, Torrance GW. <em>Methods for the Economic Evaluation of Health Care Programmes</em>. 4th ed. Oxford University Press; 2015. (Chapter 5–6)</li>\n      <li>Kim SH, et al. The EQ-5D-5L valuation study in Korea. <em>Qual Life Res</em>. 2016. <a href=\"https://pubmed.ncbi.nlm.nih.gov/26961008/\" target=\"_blank\" rel=\"noopener\">PubMed</a></li>\n      <li>EuroQol. South Korea (5L) value set — <a href=\"https://euroqol.org/south-korea-5l-kim-tto-2016/\" target=\"_blank\" rel=\"noopener\">euroqol.org</a></li>\n      <li>건강보험심사평가원. 의약품 경제성평가 지침 — <a href=\"https://www.hira.or.kr/ebooksc/ebook_617/ebook_617_202012220247334120.pdf\" target=\"_blank\" rel=\"noopener\">PDF</a></li>\n    </ul>\n"
+    }
+  ],
+  "pageScripts": "\n<script>\n  // =========================================================\n  //  실습 위젯 (EQ-5D 계산기 · QALY 곡선 · 군 비교 · 비용효과 평면)\n  //  계수와 자료를 바꾸려면 아래 VALUE_SET / PRACTICE_CSV만 수정하면 됩니다.\n  // =========================================================\n  const VALUE_SET = {                       // 한국 EQ-5D-5L 가치세트 (Kim et al., 2016)\n    constant: 0.096,\n    weights: [ [0, .046, .058, .133, .251],  // MO 이동성\n               [0, .032, .050, .078, .122],  // SC 자기관리\n               [0, .021, .051, .100, .175],  // UA 일상활동\n               [0, .042, .053, .166, .207],  // PD 통증/불편\n               [0, .033, .046, .102, .137] ],// AD 불안/우울\n    severe: { level: 4, decrement: 0.078 },  // 어느 차원이든 4 이상이면 추가 감점\n    decimals: 3\n  };\n  const PRACTICE_CSV = `id,group,p0,p3,p6,p12,cost\nC01,Control,33333,33333,32333,32323,1800000\nC02,Control,22232,22232,22222,22222,1500000\nC03,Control,33343,33333,33333,32333,2600000\nC04,Control,23232,23232,22232,22222,1700000\nC05,Control,32333,32333,32323,22323,2100000\nC06,Control,22222,22222,21222,21222,1200000\nC07,Control,34343,33343,33333,33333,3000000\nC08,Control,23233,23233,23232,22232,1900000\nT01,Treatment,33333,32323,22222,11111,4800000\nT02,Treatment,22232,21222,11121,11111,3900000\nT03,Treatment,33343,33333,32323,22222,5600000\nT04,Treatment,23232,22222,21222,11121,4300000\nT05,Treatment,32333,22323,22222,21222,5200000\nT06,Treatment,22222,21222,11111,11111,3500000\nT07,Treatment,34343,33333,32323,22232,6300000\nT08,Treatment,23233,22232,21222,11121,4700000`;\n  window.PRACTICE_CSV = PRACTICE_CSV;\n  const MONTHS = [0, 3, 6, 12];\n\n  const fmt = (x, d = 0) => Number(x).toLocaleString(\"ko-KR\", { minimumFractionDigits: d, maximumFractionDigits: d });\n  const round = (x, d) => Math.round(x * 10 ** d) / 10 ** d;\n\n  function eq5d(profile) {\n    if (!/^[1-5]{5}$/.test(profile)) return null;\n    const z = profile.split(\"\").map(Number);\n    if (z.every(v => v === 1)) return { value: 1, parts: [], severe: 0 };\n    const parts = z.map((lv, i) => VALUE_SET.weights[i][lv - 1]);\n    const severe = z.some(v => v >= VALUE_SET.severe.level) ? VALUE_SET.severe.decrement : 0;\n    const value = round(1 - VALUE_SET.constant - parts.reduce((a, b) => a + b, 0) - severe, VALUE_SET.decimals);\n    return { value, parts, severe };\n  }\n  const qalyOf = u => { let s = 0; for (let j = 0; j < u.length - 1; j++) s += (u[j] + u[j + 1]) / 2 * (MONTHS[j + 1] - MONTHS[j]) / 12; return s; };\n\n  const rows = PRACTICE_CSV.trim().split(\"\\n\").slice(1).map(l => {\n    const [id, group, p0, p3, p6, p12, cost] = l.split(\",\");\n    const codes = [p0, p3, p6, p12]; const u = codes.map(c => eq5d(c).value);\n    return { id, group, codes, u, cost: +cost, qaly: qalyOf(u) };\n  });\n\n  // ---------- SVG 도우미 ----------\n  const NS = \"http://www.w3.org/2000/svg\";\n  function el(tag, attrs = {}, text) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; return e; }\n\n  // ---------- 실습 1: EQ-5D 계산기 ----------\n  const profileEl = document.getElementById(\"profile\");\n  function runScore() {\n    const v = profileEl.value.trim(); const r = eq5d(v);\n    const out = document.getElementById(\"utility-result\"), det = document.getElementById(\"utility-detail\");\n    profileEl.setAttribute(\"aria-invalid\", r ? \"false\" : \"true\");\n    if (!r) { out.innerHTML = `<span class=\"err\">입력 오류</span>`; det.textContent = \"1~5 사이 숫자 다섯 자리를 입력하세요 (예: 21232).\"; return; }\n    out.innerHTML = `${r.value.toFixed(3)}<small>건강효용값</small>`;\n    if (!r.parts.length) { det.textContent = \"11111은 완전한 건강 상태이므로 1.000입니다.\"; return; }\n    const terms = [VALUE_SET.constant, ...r.parts].map(x => x.toFixed(3));\n    if (r.severe) terms.push(`${r.severe.toFixed(3)}(수준 4 이상)`);\n    det.textContent = `1 − ${terms.join(\" − \")} = ${r.value.toFixed(3)}`;\n  }\n  document.getElementById(\"score\").onclick = runScore;\n  profileEl.addEventListener(\"keydown\", e => { if (e.key === \"Enter\") runScore(); });\n  profileEl.addEventListener(\"input\", () => { profileEl.value = profileEl.value.replace(/[^0-9]/g, \"\"); });\n  runScore();\n\n  // ---------- 실습 2: 환자별 QALY 곡선 ----------\n  const sel = document.getElementById(\"patient\");\n  rows.forEach(r => sel.append(new Option(`${r.id} · ${r.group}`, r.id)));\n  sel.value = \"T01\";\n  function drawQaly() {\n    const r = rows.find(x => x.id === sel.value), svg = document.getElementById(\"qaly-chart\");\n    svg.replaceChildren();\n    const L = 70, R = 610, T = 30, B = 300, X = m => L + (m / 12) * (R - L), Y = u => B - Math.max(0, Math.min(1, u)) * (B - T);\n    [0, .25, .5, .75, 1].forEach(t => {\n      svg.append(el(\"line\", { x1: L, x2: R, y1: Y(t), y2: Y(t), class: \"grid\" }));\n      svg.append(el(\"text\", { x: L - 10, y: Y(t) + 4, class: \"tick\", \"text-anchor\": \"end\" }, t));\n    });\n    MONTHS.forEach(m => svg.append(el(\"text\", { x: X(m), y: B + 22, class: \"tick\", \"text-anchor\": \"middle\" }, m)));\n    svg.append(el(\"line\", { x1: L, x2: L, y1: T, y2: B, class: \"axis\" }));\n    svg.append(el(\"line\", { x1: L, x2: R, y1: B, y2: B, class: \"axis\" }));\n    svg.append(el(\"text\", { x: (L + R) / 2, y: B + 50, class: \"axis-label\", \"text-anchor\": \"middle\" }, \"시간 (개월)\"));\n    svg.append(el(\"text\", { x: 18, y: (T + B) / 2, class: \"axis-label\", \"text-anchor\": \"middle\", transform: `rotate(-90 18 ${(T + B) / 2})` }, \"건강효용\"));\n    const pts = MONTHS.map((m, i) => [X(m), Y(r.u[i])]);\n    svg.append(el(\"path\", { d: `M${X(0)},${B} ` + pts.map(p => `L${p[0]},${p[1]}`).join(\" \") + ` L${X(12)},${B} Z`, class: \"area\" }));\n    svg.append(el(\"polyline\", { points: pts.map(p => p.join(\",\")).join(\" \"), class: \"line\" }));\n    pts.forEach((p, i) => {\n      const g = el(\"g\"); g.append(el(\"circle\", { cx: p[0], cy: p[1], r: 5, class: \"dot\" }));\n      g.append(el(\"title\", {}, `${MONTHS[i]}개월 · ${r.codes[i]} → ${r.u[i].toFixed(3)}`));\n      svg.append(g);\n      svg.append(el(\"text\", { x: p[0], y: p[1] - 12, class: \"val\", \"text-anchor\": i === 0 ? \"start\" : (i === 3 ? \"end\" : \"middle\") }, r.u[i].toFixed(3)));\n    });\n    document.getElementById(\"qaly-detail\").textContent =\n      `${r.id}의 코드: ${r.codes.join(\" → \")} · 1년 QALY = ${round(r.qaly, 5)}`;\n  }\n  sel.onchange = drawQaly; drawQaly();\n\n  // ---------- 실습 3: 군별 비교 ----------\n  const groups = [\"Control\", \"Treatment\"].map(g => {\n    const rs = rows.filter(r => r.group === g);\n    return { g, n: rs.length, cost: rs.reduce((a, r) => a + r.cost, 0) / rs.length, qaly: rs.reduce((a, r) => a + r.qaly, 0) / rs.length };\n  });\n  document.querySelector(\"#group-table tbody\").innerHTML =\n    groups.map(x => `<tr><td>${x.g}</td><td>${x.n}</td><td>${fmt(x.cost)}</td><td>${x.qaly.toFixed(5)}</td></tr>`).join(\"\");\n  const dC = groups[1].cost - groups[0].cost, dE = groups[1].qaly - groups[0].qaly, ICER = dC / dE;\n  document.getElementById(\"compare-detail\").innerHTML =\n    `이 자료의 ΔC는 <strong>${fmt(dC)}원</strong>, ΔE는 약 <strong>${dE.toFixed(5)} QALY</strong>이며, ICER는 약 <strong>${fmt(ICER / 1e4)}만 원/QALY</strong>입니다.`;\n\n  // ---------- 실습 4: 임계값 + 비용효과 평면 ----------\n  const lam = document.getElementById(\"lambda\");\n  function drawPlane() {\n    const lambda = +lam.value;\n    lam.style.setProperty(\"--fill\", (lambda / +lam.max * 100) + \"%\");\n    document.getElementById(\"lambda-value\").textContent = fmt(lambda) + \"원\";\n    const ok = ICER <= lambda;\n    const v = document.getElementById(\"lambda-verdict\");\n    v.className = \"verdict \" + (ok ? \"ok\" : \"no\");\n    v.textContent = `ICER ${fmt(Math.round(ICER))}원/QALY ${ok ? \"≤\" : \">\"} λ ${fmt(lambda)}원 → ${ok ? \"비용효과적\" : \"비용효과적이지 않음\"}`;\n\n    const svg = document.getElementById(\"ce-plane\"); svg.replaceChildren();\n    const L = 80, R = 610, T = 25, B = 310, xMax = 0.3, yMax = 6e6;\n    const X = e => L + e / xMax * (R - L), Y = c => B - c / yMax * (B - T);\n    // λ 아래(비용효과적) 영역 음영\n    const yAtEnd = lambda * xMax;\n    const poly = yAtEnd <= yMax ? `${X(0)},${Y(0)} ${X(xMax)},${Y(yAtEnd)} ${X(xMax)},${Y(0)}`\n                                : `${X(0)},${Y(0)} ${X(yMax / lambda)},${Y(yMax)} ${X(xMax)},${Y(yMax)} ${X(xMax)},${Y(0)}`;\n    if (lambda > 0) svg.append(el(\"polygon\", { points: poly, class: \"ce-zone\" }));\n    [0, 2, 4, 6].forEach(t => { svg.append(el(\"line\", { x1: L, x2: R, y1: Y(t * 1e6), y2: Y(t * 1e6), class: \"grid\" }));\n      svg.append(el(\"text\", { x: L - 10, y: Y(t * 1e6) + 4, class: \"tick\", \"text-anchor\": \"end\" }, t)); });\n    [0, .1, .2, .3].forEach(t => svg.append(el(\"text\", { x: X(t), y: B + 22, class: \"tick\", \"text-anchor\": \"middle\" }, t)));\n    svg.append(el(\"line\", { x1: L, x2: L, y1: T, y2: B, class: \"axis\" }));\n    svg.append(el(\"line\", { x1: L, x2: R, y1: B, y2: B, class: \"axis\" }));\n    svg.append(el(\"text\", { x: (L + R) / 2, y: B + 50, class: \"axis-label\", \"text-anchor\": \"middle\" }, \"추가 QALY (ΔE)\"));\n    svg.append(el(\"text\", { x: 22, y: (T + B) / 2, class: \"axis-label\", \"text-anchor\": \"middle\", transform: `rotate(-90 22 ${(T + B) / 2})` }, \"추가 비용 (백만 원)\"));\n    const clipEnd = slope => (slope * xMax <= yMax) ? [X(xMax), Y(slope * xMax)] : [X(yMax / slope), Y(yMax)];\n    const [lx, ly] = clipEnd(Math.max(lambda, 1));\n    svg.append(el(\"line\", { x1: X(0), y1: Y(0), x2: lx, y2: ly, class: \"lambda-line\" }));\n    svg.append(el(\"text\", { x: lx - 6, y: ly + (ly <= T + 2 ? 16 : -8), class: \"line-label lam\", \"text-anchor\": \"end\" }, \"λ\"));\n    const [ix, iy] = clipEnd(ICER);\n    svg.append(el(\"line\", { x1: X(0), y1: Y(0), x2: ix, y2: iy, class: \"icer-line\" }));\n    svg.append(el(\"text\", { x: ix + 6, y: iy + 14, class: \"line-label\" }, \"ICER\"));\n    const g = el(\"g\"); g.append(el(\"circle\", { cx: X(dE), cy: Y(dC), r: 7, class: \"ce-dot \" + (ok ? \"ok\" : \"no\") }));\n    g.append(el(\"title\", {}, `ΔE ${dE.toFixed(5)}, ΔC ${fmt(dC)}원`)); svg.append(g);\n    svg.append(el(\"text\", { x: X(dE) + 12, y: Y(dC) + 4, class: \"val\" }, \"Treatment − Control\"));\n  }\n  lam.oninput = drawPlane; drawPlane();\n</script>\n\n",
+  "raw": {
+    "assets": "<script>\n  const LESSON = {\n    assetDir: \"../../../../lessons/econ-06/\",   // 슬라이드·PDF·데이터 폴더\n    slidePdf: \"econ-06-slides.pdf\",             // 원본 PDF 파일명\n    slidePattern: n => `original-p${String(n).padStart(2, \"0\")}.webp`, // 슬라이드 이미지 파일명 규칙\n    totalSlides: 25\n  };\n</script>\n",
+    "runtime": "<script type=\"module\">\n  // ---------- R 실습 (webR: 브라우저에서 R 실행) ----------\n  const SETUP_R = `\nweights <- rbind(\n  MO = c(0, .046, .058, .133, .251), SC = c(0, .032, .050, .078, .122),\n  UA = c(0, .021, .051, .100, .175), PD = c(0, .042, .053, .166, .207),\n  AD = c(0, .033, .046, .102, .137))\neq5d_kr <- function(profile) {\n  vapply(as.character(profile), function(s) {\n    if (is.na(s) || !grepl(\"^[1-5]{5}$\", s)) stop(\"Profile must contain exactly five digits, each 1 to 5.\")\n    z <- as.integer(strsplit(s, \"\")[[1]])\n    if (all(z == 1)) return(1)\n    round(1 - .096 - sum(weights[cbind(1:5, z)]) - .078 * any(z >= 4), 3)\n  }, numeric(1), USE.NAMES = FALSE)\n}\nqaly <- function(u, time = c(0, 3, 6, 12)/12) {\n  stopifnot(length(u) == length(time), all(diff(time) > 0))\n  sum((head(u, -1) + tail(u, -1))/2 * diff(time))\n}\ndat <- read.csv(text = csv_text, colClasses = c(\"character\", \"character\", rep(\"character\", 4), \"numeric\"))\nU <- sapply(dat[c(\"p0\", \"p3\", \"p6\", \"p12\")], eq5d_kr)\ndat$qaly <- apply(U, 1, qaly)\nctrl <- subset(dat, group == \"Control\"); trt <- subset(dat, group == \"Treatment\")\ndE <- mean(trt$qaly) - mean(ctrl$qaly)\ndC <- mean(trt$cost) - mean(ctrl$cost)\n`;\n  let webRPromise = null;\n  function getWebR() {\n    if (!webRPromise) {\n      webRPromise = (async () => {\n        const { WebR } = await import(\"https://webr.r-wasm.org/v0.6.1/webr.mjs\");\n        const webR = new WebR();\n        await webR.init();\n        // 실습 2~4에서 쓰는 함수와 자료를 미리 준비 (실습 1을 건너뛰어도 동작)\n        await webR.objs.globalEnv.bind(\"csv_text\", window.PRACTICE_CSV);\n        await webR.evalRVoid(SETUP_R);\n        return webR;\n      })();\n    }\n    return webRPromise;\n  }\n\n  document.querySelectorAll(\".r-cell\").forEach(cell => {\n    const ta = cell.querySelector(\"textarea\");\n    const out = cell.querySelector(\".r-out\");\n    const original = ta.value;\n    const autosize = () => { ta.style.height = \"auto\"; ta.style.height = ta.scrollHeight + 4 + \"px\"; };\n    autosize(); ta.addEventListener(\"input\", autosize);\n\n    cell.querySelector(\".reset-btn\").onclick = () => { ta.value = original; autosize(); out.textContent = \"\"; cell.querySelectorAll(\"img.r-plot\").forEach(i => i.remove()); };\n\n    cell.querySelector(\".run-btn\").onclick = async () => {\n      out.textContent = \"R 준비 중… (처음 실행 시 10~30초)\";\n      cell.querySelectorAll(\"img.r-plot\").forEach(i => i.remove());\n      try {\n        const webR = await getWebR();\n        out.textContent = \"실행 중…\";\n        const shelter = await new webR.Shelter();\n        try {\n          const res = await shelter.captureR(ta.value, {\n            withAutoprint: true, captureStreams: true, captureConditions: false,\n            captureGraphics: { width: 640, height: 400 }\n          });\n          out.textContent = res.output.map(o => (o.type === \"stderr\" ? \"⚠ \" : \"\") + o.data).join(\"\\n\") || \"(출력 없음)\";\n          for (const bmp of res.images || []) {\n            const canvas = document.createElement(\"canvas\");\n            canvas.width = bmp.width; canvas.height = bmp.height;\n            canvas.getContext(\"2d\").drawImage(bmp, 0, 0);\n            const img = document.createElement(\"img\");\n            img.className = \"r-plot\"; img.src = canvas.toDataURL(\"image/png\");\n            img.style.cssText = \"display:block;max-width:100%;background:#fff;border-top:1px solid #e2e8f0\";\n            cell.append(img);\n          }\n        } finally { shelter.purge(); }\n      } catch (e) {\n        out.textContent = \"오류: \" + (e && e.message ? e.message : e);\n      }\n    };\n  });\n</script>\n"
+  }
+}

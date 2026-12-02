@@ -1,0 +1,120 @@
+{
+  "course": "biostatistics",
+  "slug": "08-hypothesis-testing",
+  "pageTitle": "8. 가설검정 개요 · 보건의료통계학 수업 | BigCEREE",
+  "comment": "\n  ▣ 보건의료통계학 8주차 수업 페이지 (06-cost-utility 형식)\n  - 슬라이드 이미지/PDF: lessons/bios-08/, 실습 자료: lessons/bios-data/vas.csv(합성 자료)\n",
+  "assets": {
+    "dir": "bios-08",
+    "pdf": "bios-08-slides.pdf",
+    "totalSlides": 23
+  },
+  "toc": [
+    {
+      "id": "concept",
+      "label": "1. 가설과 오류"
+    },
+    {
+      "id": "steps",
+      "label": "2. 가설검정의 9단계"
+    },
+    {
+      "id": "rdata",
+      "label": "3. R 데이터 구조와 그래프"
+    },
+    {
+      "id": "practice",
+      "label": "R 실습",
+      "children": [
+        {
+          "id": "desc-practice",
+          "label": "실습 1. 군별 기술통계"
+        },
+        {
+          "id": "crosstab-practice",
+          "label": "실습 2. 교차표(gmodels::CrossTable)"
+        },
+        {
+          "id": "ggplot-practice",
+          "label": "실습 3. ggplot2 그래프"
+        }
+      ]
+    },
+    {
+      "id": "refs",
+      "label": "참고자료"
+    }
+  ],
+  "heading": {
+    "courseName": "보건의료통계학",
+    "weekLabel": "8주차",
+    "title": "8. 가설검정 개요",
+    "meta": "Hypothesis testing · 보건의료통계학 8주차"
+  },
+  "blocks": [
+    {
+      "t": "html",
+      "html": "\n    <h2 id=\"concept\">1. 가설과 오류</h2>\n<ul>\n<li><strong>연구가설</strong>: 연구 목적을 위해 연구자가 세운 가설(예: 비염 환자에게 첩약 치료는 효과가 있을 것이다)</li>\n<li><strong>통계가설</strong>: 귀무가설 H<sub>0</sub>(기각하고자 하는 가설, 예: μ<sub>A</sub> = μ<sub>B</sub>)과 대립가설 H<sub>1</sub>(증명하고자 하는 가설, 예: μ<sub>A</sub> ≠ μ<sub>B</sub>)</li>\n</ul>\n<table>\n<tr><th rowspan=\"2\">검정 결과</th><th colspan=\"2\">실제</th></tr>\n<tr><th>H<sub>0</sub> 참</th><th>H<sub>0</sub> 거짓</th></tr>\n<tr><td>H<sub>0</sub> 수용</td><td>옳은 결정(1 − α, 신뢰수준)</td><td>2종 오류(β)</td></tr>\n<tr><td>H<sub>0</sub> 기각</td><td>1종 오류(α)</td><td>옳은 결정(1 − β, 검정력)</td></tr>\n</table>\n<p>1종 오류는 효과 없는 약의 효과를 “입증”하는 오류, 2종 오류는 효과 있는 약의 효과 입증에 실패하는 오류입니다.</p>\n"
+    },
+    {
+      "t": "slides",
+      "from": 4,
+      "to": 8
+    },
+    {
+      "t": "html",
+      "html": "    <h2 id=\"steps\">2. 가설검정의 9단계</h2>\n<ol>\n<li><strong>자료</strong>: 자료의 특성(개수인지 측정치인지)을 파악하고 분석 방법을 정함</li>\n<li><strong>가정</strong>: 모집단 분포의 정규성, 분산의 동일성, 표본의 독립성</li>\n<li><strong>가설</strong>: H<sub>0</sub>와 H<sub>1</sub>. 예) H<sub>0</sub>: μ = 50, H<sub>1</sub>: μ ≠ 50(양측) / H<sub>0</sub>: μ ≤ 50, H<sub>1</sub>: μ &gt; 50(단측)</li>\n<li><strong>검정통계량</strong>: (표본통계량 − 가설상의 모수) / 표본통계량의 표준오차, 예) z = (x̄ − μ<sub>0</sub>)/(σ/√n)</li>\n<li><strong>검정통계량의 분포</strong>: H<sub>0</sub>가 옳고 가정이 맞으면 z는 표준정규분포</li>\n<li><strong>결정 원칙</strong>: 유의수준 α로 기각역과 수용역을 정함</li>\n<li><strong>검정통계량 산출</strong>: 표본에서 값을 계산해 기각역과 비교</li>\n<li><strong>통계적 결정</strong>: 기각역에 들면 H<sub>0</sub> 기각</li>\n<li><strong>결론</strong>: H<sub>0</sub>가 기각되면 H<sub>1</sub>이 사실이라고, 기각되지 않으면 H<sub>0</sub>가 사실일지도 모른다고 결론</li>\n</ol>\n<p>가설검정은 가설을 증명하는 것이 아니라, 얻은 자료가 그 가설을 지지하는지 알아보는 것입니다.</p>\n"
+    },
+    {
+      "t": "slides",
+      "from": 9,
+      "to": 18
+    },
+    {
+      "t": "html",
+      "html": "    <h2 id=\"rdata\">3. R 데이터 구조와 그래프</h2>\n<p>vector(같은 유형의 원소), factor(범주형, 순서가 있으면 ordinal), matrix(2차원, 같은 형식), array(3차원 이상), data frame(열마다 다른 유형 가능, 통계분석의 기본 구조), list(서로 다른 구조를 묶음). 그래프는 ggplot2로 그립니다.</p>\n"
+    },
+    {
+      "t": "slides",
+      "from": 19,
+      "to": 23
+    },
+    {
+      "t": "html",
+      "html": "    <p class=\"textbook-ref\">원본 슬라이드 19쪽의 외부 도식(Data Structures in R)은 생략했습니다.</p>\n\n    <h2 id=\"practice\">R 실습</h2>\n    <p>각 칸의 <strong>실행</strong>을 누르면 브라우저에서 R(webR)이 실행됩니다. 코드를 고쳐 다시 실행할 수 있고, <strong>처음으로</strong>를 누르면 원래 코드로 돌아갑니다. RStudio에서 쓸 전체 실습 스크립트: <a href=\"../../../../lessons/bios-08/bios-08.R\" download>bios-08.R</a></p>\n    <h3 id=\"desc-practice\">실습 1. 군별 기술통계</h3>\n    <p>실습 자료 <code>vas.csv</code>는 수업용 <strong>합성(synthetic) 자료</strong>입니다(60명: 대조군 30, 치료군 30 · <a href=\"../../../../lessons/bios-data/vas.csv\" download>CSV 내려받기</a> · <a href=\"../../../../lessons/bios-data/README.md\">변수 설명</a>). RStudio에서는 작업 폴더에 두고 <code>read.csv(\"vas.csv\")</code>로 읽습니다.</p>\n"
+    },
+    {
+      "t": "r",
+      "label": "R · 실습 1. 군별 기술통계",
+      "code": "vas <- read.csv(\"vas.csv\")\nc(mean = mean(vas$age), sd = sd(vas$age))\nround(tapply(vas$age, vas$treat, mean), 2)\nround(tapply(vas$age, vas$treat, sd), 2)\nround(tapply(vas$vas_1, vas$treat, mean), 2)\ntable(sex = vas$sex, treat = vas$treat)\n"
+    },
+    {
+      "t": "html",
+      "html": "    <h3 id=\"crosstab-practice\">실습 2. 교차표(gmodels::CrossTable)</h3>\n"
+    },
+    {
+      "t": "r",
+      "label": "R · 실습 2. 교차표(gmodels::CrossTable)",
+      "pkgs": [
+        "gmodels"
+      ],
+      "code": "library(gmodels)\nvas <- read.csv(\"vas.csv\")\nCrossTable(vas$ses, vas$treat, prop.chisq = FALSE)\n"
+    },
+    {
+      "t": "html",
+      "html": "    <h3 id=\"ggplot-practice\">실습 3. ggplot2 그래프</h3>\n"
+    },
+    {
+      "t": "r",
+      "label": "R · 실습 3. ggplot2 그래프",
+      "pkgs": [
+        "ggplot2"
+      ],
+      "code": "library(ggplot2)\nvas <- read.csv(\"vas.csv\")\nggplot(vas, aes(x = age, fill = as.factor(treat))) +\n  geom_histogram(position = \"identity\", alpha = 0.5, bins = 15) + labs(fill = \"Treatment\")\nggplot(vas, aes(x = as.factor(treat), fill = as.factor(sex))) + geom_bar() +\n  scale_x_discrete(labels = c(\"0\" = \"Control\", \"1\" = \"Treatment\")) + labs(x = \"Treatment\", fill = \"Sex\")\n"
+    },
+    {
+      "t": "html",
+      "html": "    <h2 id=\"refs\">참고자료</h2>\n    <ul class=\"refs\">\n      <li>원본 강의 슬라이드: 상단 <strong>원본 PDF</strong> 버튼 (사진·연락처와 저작권이 있는 교재·논문·외부 그림은 서지 안내로 바꾼 공개본)</li>\n      <li>실습 자료: <a href=\"../../../../lessons/bios-data/README.md\">lessons/bios-data</a> (합성 자료 vas.csv와 생성 코드)</li>\n      <li>R Core Team. <em>R: A Language and Environment for Statistical Computing</em>. https://www.r-project.org · webR: https://docs.r-wasm.org/webr/latest/</li>\n    </ul>\n"
+    }
+  ],
+  "pageScripts": "\n"
+}

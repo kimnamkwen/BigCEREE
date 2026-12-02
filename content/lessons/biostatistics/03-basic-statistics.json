@@ -1,0 +1,169 @@
+{
+  "course": "biostatistics",
+  "slug": "03-basic-statistics",
+  "pageTitle": "3. 기초통계학 · 보건의료통계학 수업 | BigCEREE",
+  "comment": "\n  ▣ 보건의료통계학 3주차 수업 페이지 (06-cost-utility 형식)\n  - 슬라이드 이미지/PDF: lessons/bios-03/, 실습 자료: lessons/bios-data/vas.csv(합성 자료)\n",
+  "assets": {
+    "dir": "bios-03",
+    "pdf": "bios-03-slides.pdf",
+    "totalSlides": 45
+  },
+  "toc": [
+    {
+      "id": "concept",
+      "label": "1. 통계학의 개념"
+    },
+    {
+      "id": "summary",
+      "label": "2. 자료의 정리"
+    },
+    {
+      "id": "probability",
+      "label": "3. 확률이론"
+    },
+    {
+      "id": "bayes",
+      "label": "4. Bayes 정리와 진단검사"
+    },
+    {
+      "id": "distribution",
+      "label": "5. 확률분포"
+    },
+    {
+      "id": "rprog",
+      "label": "6. R 프로그램"
+    },
+    {
+      "id": "practice",
+      "label": "R 실습",
+      "children": [
+        {
+          "id": "dplyr-practice",
+          "label": "실습 1. dplyr로 자료 정리하기"
+        },
+        {
+          "id": "spread-practice",
+          "label": "실습 2. 평균·분산·변동계수"
+        },
+        {
+          "id": "bayes-practice",
+          "label": "실습 3. 진단검사 사후확률 함수"
+        },
+        {
+          "id": "dist-practice",
+          "label": "실습 4. 확률분포 계산"
+        }
+      ]
+    },
+    {
+      "id": "refs",
+      "label": "참고자료"
+    }
+  ],
+  "heading": {
+    "courseName": "보건의료통계학",
+    "weekLabel": "3주차",
+    "title": "3. 기초통계학",
+    "meta": "Basic statistics and probability · 보건의료통계학 3주차"
+  },
+  "blocks": [
+    {
+      "t": "html",
+      "html": "\n    <h2 id=\"concept\">1. 통계학의 개념</h2>\n<p>통계학은 자료를 수집·정리·요약하고, 일부 자료(표본)만 보고 전체(모집단)의 특성을 추측하는 학문입니다.</p>\n<ul>\n<li><strong>기술통계학</strong>: 자료를 정리하고 요약 / <strong>추측통계학</strong>: 표본으로 전체를 판단</li>\n<li><strong>변수</strong>: 양적 변수(신장, 체중, 나이), 질적 변수(사회경제적 수준 상·중·하, 진단명)</li>\n<li><strong>확률변수</strong>: 이산형(환자 수, 충치 수처럼 0, 1, 2…), 연속형(신장, 체중)</li>\n<li><strong>모집단과 표본</strong>: 유한·무한 모집단, 표본은 모집단의 일부. 표본에서 구한 값은 <em>통계량</em>, 모집단의 값은 <em>모수</em></li>\n</ul>\n"
+    },
+    {
+      "t": "slides",
+      "from": 4,
+      "to": 8
+    },
+    {
+      "t": "html",
+      "html": "    <h2 id=\"summary\">2. 자료의 정리</h2>\n<p>자료를 도수분포표와 히스토그램으로 정리하고, 중앙집중성(평균·중앙값·최빈값)과 산포성(분산·표준편차)으로 요약합니다.</p>\n<div class=\"formula\">모분산 σ² = Σ(x<sub>i</sub> − μ)² / N, &nbsp; 표준편차 = √분산, &nbsp; 변동계수 CV = 표준편차 / 평균 × 100</div>\n<p>슬라이드 13쪽 예: A = (2, 3, 4)와 B = (1, 3, 5)는 평균이 모두 3이지만 분산은 0.667과 2.667(N으로 나눈 값)로 B가 더 흩어져 있습니다. R의 <code>var()</code>는 표본분산(n − 1로 나눔)이라 1과 4가 나옵니다(실습 2).</p>\n"
+    },
+    {
+      "t": "slides",
+      "from": 9,
+      "to": 13
+    },
+    {
+      "t": "html",
+      "html": "    <p class=\"textbook-ref\">원본 슬라이드 9쪽의 표는 이전 실습 자료 화면입니다. 지금은 vas.csv를 씁니다.</p>\n    <h2 id=\"probability\">3. 확률이론</h2>\n<ul>\n<li><strong>기본 성질</strong>: P(E) ≥ 0, 모든 사상의 확률 합 = 1, 배타적이면 P(E<sub>i</sub> 또는 E<sub>j</sub>) = P(E<sub>i</sub>) + P(E<sub>j</sub>)</li>\n<li><strong>경우의 수</strong>: 팩토리얼 n!, 순열 <sub>n</sub>P<sub>r</sub> = n!/(n − r)!, 조합 <sub>n</sub>C<sub>r</sub> = n!/{r!(n − r)!}, 같은 것이 있는 순열 n!/(p!q!)</li>\n<li><strong>조건부확률</strong>: P(B|A) = P(A∩B)/P(A). 예) 의사 50명 중 30세 이상 10명 → 10/50 = 0.2</li>\n<li><strong>가산법칙</strong>: P(A∪B) = P(A) + P(B) − P(A∩B), <strong>승산법칙</strong>: P(A∩B) = P(A|B)·P(B)</li>\n</ul>\n"
+    },
+    {
+      "t": "slides",
+      "from": 14,
+      "to": 23
+    },
+    {
+      "t": "html",
+      "html": "    <h2 id=\"bayes\">4. Bayes 정리와 진단검사</h2>\n<p>검사 전 확률(사전확률)과 검사의 민감도·특이도로 검사 후 확률(사후확률)을 구합니다.</p>\n<ul>\n<li>민감도(Sensitivity) = P(양성 | 질병 있음), 특이도(Specificity) = P(음성 | 질병 없음)</li>\n</ul>\n<div class=\"formula\">양성일 때 사후확률 P(D|+) = P(D)·Sens / { P(D)·Sens + (1 − P(D))·(1 − Spec) }</div>\n<p>오즈로 계산할 수도 있습니다: 사전 오즈 × 우도비(LR) = 사후 오즈, 오즈 = p/(1 − p), p = 오즈/(1 + 오즈).</p>\n<p><strong>예제 1</strong>: 스트레스와 피로를 호소하는 50세 남성, 경험상 우울증 확률 40%. 민감도 60%, 특이도 80%인 설문에서 양성이면? → 0.24/(0.24 + 0.12) = <strong>66.7%</strong>(실습 3).</p>\n<p><strong>예제 2</strong>: 황달 소견 환자 10명 중 3명이 간질환(사전확률 30%). AST 검사의 민감도·특이도는 <a href=\"http://getthediagnosis.org/\" target=\"_blank\" rel=\"noopener\">getthediagnosis.org</a>에서 찾아 계산합니다. 슬라이드의 함수 예는 <code>postprobdg(0.3, 0.74, 0.92)</code>입니다.</p>\n"
+    },
+    {
+      "t": "slides",
+      "from": 24,
+      "to": 30
+    },
+    {
+      "t": "html",
+      "html": "    <p class=\"textbook-ref\">원본 슬라이드 30쪽의 외부 사이트 화면은 생략했습니다.</p>\n    <h2 id=\"distribution\">5. 확률분포</h2>\n<ul>\n<li><strong>표본분포와 중심극한정리</strong>: 모집단 평균 μ, 표준편차 σ일 때 표본 수가 충분히 크면(n ≥ 30) 표본평균은 평균 μ, 표준오차 σ/√n인 정규분포를 따릅니다.</li>\n<li><strong>이산확률분포</strong>: 보건간호사가 맡은 50가구의 자녀 수 1·2·3·4·5명이 15·25·5·3·2가구 → 5명일 확률 2/50 = 0.04, 5명보다 적을 누적확률 48/50 = 0.96</li>\n<li><strong>연속확률분포·확률밀도함수</strong>: 곡선 아래 전체 면적이 1이고, 두 값 사이의 면적이 확률입니다.</li>\n<li><strong>이항분포</strong>: 성공 확률 p인 독립 베르누이 시행 n번 중 x번 성공, f(x) = <sub>n</sub>C<sub>x</sub> p<sup>x</sup> q<sup>n−x</sup>. 예) 출생의 52%가 남아일 때 5명 중 3명이 남아일 확률</li>\n<li><strong>포아송분포</strong>: 일정 시간·공간에서 드물게 일어나는 사건 수, f(x) = e<sup>−λ</sup>λ<sup>x</sup>/x!. 예) 응급실 평균 3명(λ = 3)일 때 2명이 올 확률</li>\n<li><strong>정규분포</strong>: 평균 중심 대칭, 평균 = 중앙값 = 최빈값. μ ± σ에 약 68%, ± 2σ에 95%, ± 3σ에 99%. 표준정규분포는 z = (x − μ)/σ</li>\n</ul>\n"
+    },
+    {
+      "t": "slides",
+      "from": 31,
+      "to": 43
+    },
+    {
+      "t": "html",
+      "html": "    <h2 id=\"rprog\">6. R 프로그램</h2>\n<p>dplyr로 자료를 정리합니다. 행: <code>filter</code>(조건), <code>slice</code>(순서), <code>arrange</code>(정렬) / 열: <code>select</code>(선택), <code>rename</code>(이름 변경), <code>mutate</code>(새 변수), <code>relocate</code>(위치 변경), <code>summarise</code>(요약).</p>\n"
+    },
+    {
+      "t": "slides",
+      "from": 44,
+      "to": 45
+    },
+    {
+      "t": "html",
+      "html": "\n    <h2 id=\"practice\">R 실습</h2>\n    <p>각 칸의 <strong>실행</strong>을 누르면 브라우저에서 R(webR)이 실행됩니다. 코드를 고쳐 다시 실행할 수 있고, <strong>처음으로</strong>를 누르면 원래 코드로 돌아갑니다. RStudio에서 쓸 전체 실습 스크립트: <a href=\"../../../../lessons/bios-03/bios-03.R\" download>bios-03.R</a></p>\n    <h3 id=\"dplyr-practice\">실습 1. dplyr로 자료 정리하기</h3>\n    <p>RStudio 스크립트는 <code>library(tidyverse)</code>와 lessR의 <code>details()</code>를 씁니다. 브라우저에서는 가벼운 dplyr만 불러옵니다.</p>\n"
+    },
+    {
+      "t": "r",
+      "label": "R · 실습 1. dplyr로 자료 정리하기",
+      "pkgs": [
+        "dplyr"
+      ],
+      "code": "library(dplyr)\nvas <- read.csv(\"vas.csv\")\ndf <- filter(vas, ses == 1 | ses == 2)      # 사회경제적 수준 1, 2만\ndf <- slice(df, 1:30)\ndf <- arrange(df, age, desc(cost))\ndf <- select(df, id, treat, age, vas_1)\ndf <- rename(df, age2 = age)\ndf <- mutate(df, agegrp = ifelse(age2 > 25, 1, 0))\ndf <- relocate(df, treat, .before = 1)\nhead(df)\nsummarise(df, meanage = mean(age2, na.rm = TRUE))\n"
+    },
+    {
+      "t": "html",
+      "html": "    <h3 id=\"spread-practice\">실습 2. 평균·분산·변동계수</h3>\n"
+    },
+    {
+      "t": "r",
+      "label": "R · 실습 2. 평균·분산·변동계수",
+      "code": "A <- c(2, 3, 4); B <- c(1, 3, 5)\npopvar <- function(x) mean((x - mean(x))^2)     # N으로 나눈 모분산\nrbind(mean = c(A = mean(A), B = mean(B)),\n      popvar = c(popvar(A), popvar(B)),\n      var_n1 = c(var(A), var(B)))               # R의 var()는 n-1로 나눔\nvas <- read.csv(\"vas.csv\")\nc(cv_cost = sd(vas$cost) / mean(vas$cost) * 100)\nhist(vas$vas_1 - vas$vas_2, main = \"통증 개선량(vas_1 - vas_2)\", border = \"blue\")\n"
+    },
+    {
+      "t": "html",
+      "html": "    <h3 id=\"bayes-practice\">실습 3. 진단검사 사후확률 함수</h3>\n"
+    },
+    {
+      "t": "r",
+      "label": "R · 실습 3. 진단검사 사후확률 함수",
+      "code": "postprobdg <- function(prior, sensitivity, specificity) {\n  post <- (prior * sensitivity) / ((prior * sensitivity) + (1 - prior) * (1 - specificity))\n  sprintf(\"검사 양성인 경우 사후확률은 %.2f%%\", post * 100)\n}\nnegativedgprob <- function(prior, sensitivity, specificity) {\n  priorodd <- prior / (1 - prior)\n  negativeLR <- (1 - sensitivity) / specificity\n  postodd <- priorodd * negativeLR\n  sprintf(\"검사 음성인 경우 사후확률은 %.2f%%\", postodd / (1 + postodd) * 100)\n}\npostprobdg(0.4, 0.6, 0.8)        # 예제 1: 우울증\npostprobdg(0.3, 0.74, 0.92)      # 슬라이드 함수 예\nnegativedgprob(0.3, 0.74, 0.92)\n"
+    },
+    {
+      "t": "html",
+      "html": "    <h3 id=\"dist-practice\">실습 4. 확률분포 계산</h3>\n"
+    },
+    {
+      "t": "r",
+      "label": "R · 실습 4. 확률분포 계산",
+      "code": "kids <- c(15, 25, 5, 3, 2)               # 자녀 1~5명인 가구 수\nc(p5 = kids[5] / sum(kids), p_lt5 = sum(kids[1:4]) / sum(kids))\ndbinom(3, size = 5, prob = 0.52)         # 이항분포: 5명 중 남아 3명\ndpois(2, lambda = 3)                     # 포아송분포: 평균 3명일 때 2명\npnorm(c(1, 2, 3)) - pnorm(c(-1, -2, -3)) # 정규분포 68-95-99.7 규칙\n"
+    },
+    {
+      "t": "html",
+      "html": "    <h2 id=\"refs\">참고자료</h2>\n    <ul class=\"refs\">\n      <li>원본 강의 슬라이드: 상단 <strong>원본 PDF</strong> 버튼 (사진·연락처와 저작권이 있는 교재·논문·외부 그림은 서지 안내로 바꾼 공개본)</li>\n      <li>실습 자료: <a href=\"../../../../lessons/bios-data/README.md\">lessons/bios-data</a> (합성 자료 vas.csv와 생성 코드)</li>\n      <li>R Core Team. <em>R: A Language and Environment for Statistical Computing</em>. https://www.r-project.org · webR: https://docs.r-wasm.org/webr/latest/</li>\n    </ul>\n"
+    }
+  ],
+  "pageScripts": "\n"
+}

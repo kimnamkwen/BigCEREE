@@ -1,0 +1,101 @@
+{
+  "course": "biostatistics",
+  "slug": "11-correlation-regression",
+  "pageTitle": "11. 상관분석·회귀분석 · 보건의료통계학 수업 | BigCEREE",
+  "comment": "\n  ▣ 보건의료통계학 11주차 수업 페이지 (06-cost-utility 형식)\n  - 슬라이드 이미지/PDF: lessons/bios-11/, 실습 자료: lessons/bios-data/vas.csv(합성 자료)\n",
+  "assets": {
+    "dir": "bios-11",
+    "pdf": "bios-11-slides.pdf",
+    "totalSlides": 17
+  },
+  "toc": [
+    {
+      "id": "cor",
+      "label": "1. 상관분석"
+    },
+    {
+      "id": "reg",
+      "label": "2. 단순선형회귀분석"
+    },
+    {
+      "id": "practice",
+      "label": "R 실습",
+      "children": [
+        {
+          "id": "cor-practice",
+          "label": "실습 1. 공분산으로 상관계수 직접 계산"
+        },
+        {
+          "id": "reg-practice",
+          "label": "실습 2. 단순선형회귀"
+        },
+        {
+          "id": "diag-practice",
+          "label": "실습 3. 회귀진단 그래프"
+        }
+      ]
+    },
+    {
+      "id": "refs",
+      "label": "참고자료"
+    }
+  ],
+  "heading": {
+    "courseName": "보건의료통계학",
+    "weekLabel": "11주차",
+    "title": "11. 상관분석·회귀분석",
+    "meta": "Correlation and regression · 보건의료통계학 11주차"
+  },
+  "blocks": [
+    {
+      "t": "html",
+      "html": "\n    <h2 id=\"cor\">1. 상관분석</h2>\n<p>두 연속변수 사이의 선형 관계의 정도를 상관계수로 나타내고 유의성을 검정합니다. 모집단 상관계수 ρ, 표본 상관계수 r, −1 ≤ ρ ≤ 1이며 부호는 방향, 크기는 강도입니다.</p>\n<div class=\"formula\">r = Cov(X, Y) / √{Var(X)·Var(Y)}, &nbsp; t = r √{(n − 2)/(1 − r²)} &nbsp;(자유도 n − 2)</div>\n<p>가정: 정규성, 이변량 정규성, 등분산. H<sub>0</sub>: ρ = 0, H<sub>A</sub>: ρ ≠ 0. 순위를 쓰는 Spearman·Kendall 상관도 있습니다. 예) 비용(cost)과 삶의 질(qol)의 상관.</p>\n"
+    },
+    {
+      "t": "slides",
+      "from": 4,
+      "to": 8
+    },
+    {
+      "t": "html",
+      "html": "    <p class=\"textbook-ref\">원본 슬라이드의 실행 결과는 이전 실습 자료(MMPI 변수) 기준이라 아래 R 실습(vas.csv) 결과와 숫자가 다릅니다.</p>\n    <h2 id=\"reg\">2. 단순선형회귀분석</h2>\n<p>종속변수(결과)와 독립변수(예측변수)의 관계를 회귀계수로 추정하고, 모형과 회귀계수의 유의성을 검정합니다.</p>\n<ul>\n<li><strong>가정</strong>: 선형성, 정규성, 등분산, 독립성</li>\n<li><strong>최소자승직선</strong>: Σ(Y<sub>i</sub> − Ŷ<sub>i</sub>)²을 최소로 하는 직선 Ŷ = β<sub>0</sub> + β<sub>1</sub>X, 기울기 b = Cov(X, Y)/Var(X)</li>\n<li><strong>모형 전체</strong>: 설명력 R² = SSM/SST, F 검정(H<sub>0</sub>: 모든 회귀계수 = 0)</li>\n<li><strong>회귀계수</strong>: t = β<sub>1</sub>/SE(β<sub>1</sub>), 자유도 n − 2 (Wald test)</li>\n</ul>\n<p>RStudio 스크립트는 olsrr 패키지의 <code>ols_regress()</code>로 표를 정리합니다. 아래 실습은 기본 함수 <code>summary()</code>와 <code>anova()</code>로 같은 내용을 봅니다.</p>\n"
+    },
+    {
+      "t": "slides",
+      "from": 9,
+      "to": 17
+    },
+    {
+      "t": "html",
+      "html": "\n    <h2 id=\"practice\">R 실습</h2>\n    <p>각 칸의 <strong>실행</strong>을 누르면 브라우저에서 R(webR)이 실행됩니다. 코드를 고쳐 다시 실행할 수 있고, <strong>처음으로</strong>를 누르면 원래 코드로 돌아갑니다. RStudio에서 쓸 전체 실습 스크립트: <a href=\"../../../../lessons/bios-11/bios-11.R\" download>bios-11.R</a></p>\n    <h3 id=\"cor-practice\">실습 1. 공분산으로 상관계수 직접 계산</h3>\n    <p>실습 자료 <code>vas.csv</code>는 수업용 <strong>합성(synthetic) 자료</strong>입니다(60명: 대조군 30, 치료군 30 · <a href=\"../../../../lessons/bios-data/vas.csv\" download>CSV 내려받기</a> · <a href=\"../../../../lessons/bios-data/README.md\">변수 설명</a>). RStudio에서는 작업 폴더에 두고 <code>read.csv(\"vas.csv\")</code>로 읽습니다.</p>\n"
+    },
+    {
+      "t": "r",
+      "label": "R · 실습 1. 공분산으로 상관계수 직접 계산",
+      "code": "vas <- read.csv(\"vas.csv\")\nr <- cov(vas$qol, vas$cost) / sqrt(var(vas$qol) * var(vas$cost))\nn <- nrow(vas)\nt <- r * sqrt((n - 2) / (1 - r^2))\nc(r = r, t = t, p = 2 * (1 - pt(abs(t), df = n - 2)))\ncor.test(vas$qol, vas$cost)\nc(spearman = cor(vas$qol, vas$cost, method = \"spearman\"), kendall = cor(vas$qol, vas$cost, method = \"kendall\"))\n"
+    },
+    {
+      "t": "html",
+      "html": "    <h3 id=\"reg-practice\">실습 2. 단순선형회귀</h3>\n"
+    },
+    {
+      "t": "r",
+      "label": "R · 실습 2. 단순선형회귀",
+      "code": "vas <- read.csv(\"vas.csv\")\nfit <- lm(cost ~ qol, data = vas)\nsummary(fit)\nanova(fit)\nplot(cost ~ qol, data = vas); abline(fit, col = \"blue\")\n"
+    },
+    {
+      "t": "html",
+      "html": "    <h3 id=\"diag-practice\">실습 3. 회귀진단 그래프</h3>\n"
+    },
+    {
+      "t": "r",
+      "label": "R · 실습 3. 회귀진단 그래프",
+      "code": "vas <- read.csv(\"vas.csv\")\nfit <- lm(cost ~ qol, data = vas)\nc(rmse = sqrt(mean(residuals(fit)^2)))\npar(mfrow = c(2, 2)); plot(fit, las = 1); par(mfrow = c(1, 1))\n"
+    },
+    {
+      "t": "html",
+      "html": "    <h2 id=\"refs\">참고자료</h2>\n    <ul class=\"refs\">\n      <li>원본 강의 슬라이드: 상단 <strong>원본 PDF</strong> 버튼 (사진·연락처와 저작권이 있는 교재·논문·외부 그림은 서지 안내로 바꾼 공개본)</li>\n      <li>실습 자료: <a href=\"../../../../lessons/bios-data/README.md\">lessons/bios-data</a> (합성 자료 vas.csv와 생성 코드)</li>\n      <li>R Core Team. <em>R: A Language and Environment for Statistical Computing</em>. https://www.r-project.org · webR: https://docs.r-wasm.org/webr/latest/</li>\n    </ul>\n"
+    }
+  ],
+  "pageScripts": "\n"
+}

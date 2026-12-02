@@ -1,0 +1,35 @@
+{
+  "course": "biostatistics",
+  "slug": "07-presentation",
+  "pageTitle": "7. 학생발표 · 보건의료통계학 수업 | BigCEREE",
+  "comment": "\n  ▣ 보건의료통계학 7주차 수업 페이지 (06-cost-utility 형식)\n  - 슬라이드 이미지/PDF: lessons/bios-07/, 실습 자료: lessons/bios-data/vas.csv(합성 자료)\n",
+  "assets": {
+    "dir": "bios-07",
+    "pdf": "bios-07-slides.pdf",
+    "totalSlides": 0
+  },
+  "pdfButton": false,
+  "toc": [
+    {
+      "id": "guide",
+      "label": "학생발표"
+    },
+    {
+      "id": "refs",
+      "label": "참고자료"
+    }
+  ],
+  "heading": {
+    "courseName": "보건의료통계학",
+    "weekLabel": "7주차",
+    "title": "7. 학생발표",
+    "meta": "Student presentations · 보건의료통계학 7주차"
+  },
+  "blocks": [
+    {
+      "t": "html",
+      "html": "\n    <h2 id=\"guide\">학생발표</h2>\n<p>7주차는 학생 발표 시간입니다. 발표 주제와 순서, 준비 방법은 수업 시간에 안내합니다.</p>\n<p>발표 준비에 참고할 지난 주차 내용:</p>\n<ul>\n<li><a href=\"../../04-medical-research/present/index.html\">4주차 통계학과 의학연구</a> — 연구 질문, 연구 디자인, 변수, 통계 분석 계획</li>\n<li><a href=\"../../05-descriptive-1/present/index.html\">5주차 기술통계 1</a>, <a href=\"../../06-descriptive-2/present/index.html\">6주차 기술통계 2</a> — 표본분포와 신뢰구간</li>\n</ul>\n    <h2 id=\"refs\">참고자료</h2>\n    <ul class=\"refs\">\n    </ul>\n"
+    }
+  ],
+  "pageScripts": "\n"
+}

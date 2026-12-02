@@ -1,0 +1,124 @@
+{
+  "course": "economic-evaluation",
+  "slug": "10-decision-tree",
+  "pageTitle": "10. Decision tree model · 경제성평가 수업 | BigCEREE",
+  "comment": "\n  ▣ 10주차 수업 페이지 (06-cost-utility 템플릿 기반)\n  - 슬라이드 이미지/PDF는 /lessons/econ-10/ 폴더에 있습니다 (lessons/econ-10/README.md 참고).\n",
+  "assets": {
+    "dir": "econ-10",
+    "pdf": "econ-10-slides.pdf",
+    "totalSlides": 24
+  },
+  "toc": [
+    {
+      "id": "overview",
+      "label": "Decision tree 개요"
+    },
+    {
+      "id": "case",
+      "label": "사례: 일본뇌염"
+    },
+    {
+      "id": "analysis",
+      "label": "모델링 분석",
+      "children": [
+        {
+          "id": "structure",
+          "label": "문제 구조화"
+        },
+        {
+          "id": "build",
+          "label": "나무 만들기"
+        },
+        {
+          "id": "base",
+          "label": "기저분석"
+        },
+        {
+          "id": "sens",
+          "label": "민감도 분석"
+        },
+        {
+          "id": "voi",
+          "label": "정보의 가치"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "label": "실습",
+      "children": [
+        {
+          "id": "tree-practice",
+          "label": "뇌염 의사결정나무"
+        },
+        {
+          "id": "evpi-practice",
+          "label": "EVPI"
+        }
+      ]
+    },
+    {
+      "id": "refs",
+      "label": "참고자료"
+    }
+  ],
+  "heading": {
+    "courseName": "경제성평가",
+    "weekLabel": "10주차",
+    "title": "10. Decision tree model",
+    "meta": "Decision Tree Modelling · 경제성평가 10주차"
+  },
+  "blocks": [
+    {
+      "t": "html",
+      "html": "\n    <h2 id=\"overview\">1. Decision tree 개요</h2>\n    <p>의사결정나무는 결정 마디·확률 마디·종결 마디와 서로 배타적인 가지로 이루어지고, 경로 확률은 가지의 확률을 곱해 구합니다(9주차). 분석은 ① 문제 구조화 → ② 나무 만들기 → ③ 기저분석(기댓값, 정보의 가치) → ④ 민감도 분석(일원·이원·임계값) 순서입니다.</p>\n"
+    },
+    {
+      "t": "slides",
+      "from": 5,
+      "to": 9
+    },
+    {
+      "t": "html",
+      "html": "    <p class=\"textbook-ref\">원본 슬라이드 6쪽의 논문 그림(Evans 등)은 논문 참조 안내로 바꾸었습니다.</p>\n\n    <h2 id=\"case\">2. 사례: 일본뇌염 유행 예상 지역의 살충제 살포</h2>\n    <p>이 사례는 Sue Goldie와 Lee의 강의 예제를 바탕으로 합니다.</p>\n    <div class=\"keybox\">\n      <p>모기가 옮기는 뇌염의 유행이 보고되었습니다. 당국은 인구 100,000명 도시에 살충제를 뿌릴지 정해야 합니다.</p>\n      <ul>\n        <li>유행 확률은 20%이며, 유행하면 2주 동안 인구의 2%가 뇌염에 걸립니다. 그중 30%는 사망하고 70%는 후유증을 안고 회복합니다.</li>\n        <li>살충제를 뿌리면 유행하더라도 발병은 0.1%로 줄지만, 살충제 독성으로 노출자의 0.1%가 사망합니다(뇌염 생존자는 살충제로 사망하지 않는다고 가정).</li>\n        <li>유행 여부를 검사하면 확실히 알 수 있지만 1주일이 걸리고, 그동안 인구의 1%가 뇌염에 걸립니다.</li>\n      </ul>\n    </div>\n"
+    },
+    {
+      "t": "slides",
+      "from": 10,
+      "to": 13
+    },
+    {
+      "t": "html",
+      "html": "    <p class=\"textbook-ref\">원본 슬라이드 10쪽의 질환백과 화면은 자료 참조 안내로 바꾸었습니다.</p>\n\n    <h2 id=\"analysis\">3. Decision tree 모델링 분석</h2>\n    <h3 id=\"structure\">1) 문제 구조화</h3>\n    <table>\n      <tr><th>항목</th><th>내용</th></tr>\n      <tr><td>시작점</td><td>도시의 뇌염 유행 가능성</td></tr>\n      <tr><td>분석 기간</td><td>2주</td></tr>\n      <tr><td>대안</td><td>살포 / 검사 후 결정 / 살포 안 함</td></tr>\n      <tr><td>확률</td><td>유행 0.2, 살포 시 뇌염 0.001, 살포 안 할 때 뇌염 0.02, 검사 기간 중 뇌염 0.01</td></tr>\n      <tr><td>결과(사망 확률)</td><td>뇌염 사망 0.3, 비감염자의 살충제 사망 0.001, 살포하지 않으면 0</td></tr>\n    </table>\n    <p class=\"widget-help\">원본 슬라이드 15쪽의 “살충제 투여 안 하는 경우 뇌염 발생확률 0.2”는 문제(2%)와 18쪽 나무에 맞춰 0.02로 바로잡았습니다.</p>\n    <h3 id=\"build\">2) 나무 만들기</h3>\n    <p>살포·검사·살포 안 함의 세 가지에서 유행/비유행, 뇌염/비뇌염 가지를 그립니다. 검사 가지에서는 유행이면 살포, 비유행이면 살포하지 않습니다. 각 가지 끝에 사망 확률을 붙입니다.</p>\n    <h3 id=\"base\">3) 기저분석</h3>\n    <table>\n      <tr><th>대안</th><th>기대 사망 확률</th><th>기대 사망자 (10만 명)</th></tr>\n      <tr><td>살포</td><td>0.2×(0.001×0.3 + 0.999×0.001) + 0.8×0.001 = 0.0010598</td><td>106명</td></tr>\n      <tr><td>검사</td><td>0.2×(0.01×0.3 + 0.99×0.001) + 0.8×0 = 0.000798</td><td><strong>80명</strong></td></tr>\n      <tr><td>살포 안 함</td><td>0.2×0.02×0.3 = 0.0012</td><td>120명</td></tr>\n    </table>\n    <h3 id=\"sens\">4) 민감도 분석</h3>\n    <p>살충제 사망 확률 p를 바꿔 봅니다(신뢰구간 0.0005–0.002). 살포와 살포 안 함의 사망자가 같아지는 p는 0.00114이며, 세 대안을 함께 보면 <strong>p &lt; 0.00067이면 살포, 0.00067–0.00303이면 검사, p &gt; 0.00303이면 살포 안 함</strong>이 최선입니다(임계값 분석). 실습 1에서 확인합니다.</p>\n    <h3 id=\"voi\">5) 정보의 가치</h3>\n    <p>검사 정보가 정확하다면, 검사로 얻는 정보의 가치는 살포(106명)와 검사(80명)의 차이인 <strong>26명</strong>입니다. 확률적 분석에서는 반복마다 최선의 대안을 골랐을 때의 기대 순편익과, 현재 정보로 고른 대안의 기대 순편익의 차이가 <strong>완전정보의 기대가치(EVPI)</strong>입니다. 실습 2에서 계산합니다.</p>\n"
+    },
+    {
+      "t": "slides",
+      "from": 14,
+      "to": 24
+    },
+    {
+      "t": "html",
+      "html": "    <p class=\"textbook-ref\">원본 슬라이드 24쪽의 EVPI 예시표는 문헌 참조 안내로 바꾸고, 같은 숫자로 실습 2를 만들었습니다.</p>\n\n    <h2 id=\"practice\">실습</h2>\n    <h3 id=\"tree-practice\">실습 1. 뇌염 의사결정나무와 임계값</h3>\n    <div class=\"widget\">\n      <div class=\"widget-row\"><label for=\"ps\">살충제 사망 확률 p</label><input id=\"ps\" type=\"range\" min=\"0\" max=\"0.005\" step=\"0.00001\" value=\"0.001\"><strong id=\"ps-value\"></strong></div>\n      <table id=\"tree-table\"><thead><tr><th>대안</th><th>기대 사망 확률</th><th>기대 사망자 (10만 명)</th></tr></thead><tbody></tbody></table>\n      <p class=\"verdict ok\" id=\"tree-verdict\" aria-live=\"polite\"></p>\n      <svg id=\"tree-chart\" class=\"chart\" viewBox=\"0 0 640 320\" role=\"img\" aria-label=\"살충제 사망 확률에 따른 기대 사망 확률\"></svg>\n      <p class=\"widget-help\">세 직선은 p에 따른 대안별 기대 사망 확률이고, 세로선은 임계값(0.00067, 0.00303)과 현재 p입니다.</p>\n    </div>\n"
+    },
+    {
+      "t": "r",
+      "label": "R · 실습 1",
+      "code": "tree <- function(p_spray, N = 1e5) {\n  spray <- 0.2 * (0.001 * 0.3 + 0.999 * p_spray) + 0.8 * p_spray\n  test  <- 0.2 * (0.01 * 0.3 + 0.99 * p_spray)\n  none  <- 0.2 * 0.02 * 0.3\n  ev <- c(spray = spray, test = test, no_spray = none)\n  rbind(prob_death = round(ev, 7), deaths = round(ev * N))\n}\ntree(0.001)\n# 임계값: 살포 = 검사, 검사 = 살포 안 함, 살포 = 살포 안 함\nf <- function(p) tree(p)[\"prob_death\", ]\nc(spray_vs_test = uniroot(function(p) f(p)[1] - f(p)[2], c(0, 0.01))$root,\n  test_vs_none  = uniroot(function(p) f(p)[2] - f(p)[3], c(0, 0.01))$root,\n  spray_vs_none = uniroot(function(p) f(p)[1] - f(p)[3], c(0, 0.01))$root)\n"
+    },
+    {
+      "t": "html",
+      "html": "\n    <h3 id=\"evpi-practice\">실습 2. 완전정보의 기대가치(EVPI)</h3>\n    <p>확률적 민감도 분석 5회 반복에서 대안 A–D의 순편익이 아래와 같을 때, 현재 정보로는 기대 순편익이 가장 큰 대안을 고르고, 완전정보가 있으면 반복마다 최선을 고릅니다.</p>\n    <div class=\"widget\">\n      <table id=\"evpi-table\"><thead><tr><th>반복</th><th>A</th><th>B</th><th>C</th><th>D</th><th>최선</th><th>최대 순편익</th><th>기회손실</th></tr></thead><tbody></tbody></table>\n      <p class=\"verdict ok\" id=\"evpi-verdict\"></p>\n    </div>\n"
+    },
+    {
+      "t": "r",
+      "label": "R · 실습 2",
+      "code": "nb <- rbind(c(9, 12, 14, 8), c(12, 10, 8, 7), c(14, 20, 15, 12), c(11, 10, 12, 9), c(14, 13, 11, 10))\ncolnames(nb) <- c(\"A\", \"B\", \"C\", \"D\")\nbest_now <- which.max(colMeans(nb))            # 현재 정보로 고른 대안\nc(expected_NB = colMeans(nb), choice = best_now)\nc(EV_perfect = mean(apply(nb, 1, max)), EV_current = max(colMeans(nb)),\n  EVPI = mean(apply(nb, 1, max)) - max(colMeans(nb)))\n"
+    },
+    {
+      "t": "html",
+      "html": "    <h2 id=\"refs\">참고자료</h2>\n    <ul class=\"refs\">\n      <li>Drummond MF, Sculpher MJ, Claxton K, Stoddart GL, Torrance GW. <em>Methods for the Economic Evaluation of Health Care Programmes</em>. 4th ed. Oxford University Press; 2015.</li>\n      <li>Briggs A, Claxton K, Sculpher M. <em>Decision Modelling for Health Economic Evaluation</em>. Oxford University Press; 2006.</li>\n      <li>Evans KW 등. Economic evaluation of oral sumatriptan compared with oral caffeine/ergotamine for migraine.</li>\n    </ul>\n"
+    }
+  ],
+  "setupR": "invisible(NULL)",
+  "pageScripts": "<script>\n  const fmt = (x, d = 0) => Number(x).toLocaleString(\"ko-KR\", { minimumFractionDigits: d, maximumFractionDigits: d });\n  const $ = id => document.getElementById(id);\n  const NS = \"http://www.w3.org/2000/svg\";\n  function el(tag, attrs = {}, text) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; return e; }\n  function axes(svg, L, R, T, B, X, Y, xt, yt, xl, yl, yfmt = v => v) {\n    yt.forEach(t => { svg.append(el(\"line\", { x1: L, x2: R, y1: Y(t), y2: Y(t), class: \"grid\" })); svg.append(el(\"text\", { x: L - 10, y: Y(t) + 4, class: \"tick\", \"text-anchor\": \"end\" }, yfmt(t))); });\n    xt.forEach(t => svg.append(el(\"text\", { x: X(t), y: B + 22, class: \"tick\", \"text-anchor\": \"middle\" }, t)));\n    svg.append(el(\"line\", { x1: L, x2: L, y1: T, y2: B, class: \"axis\" })); svg.append(el(\"line\", { x1: L, x2: R, y1: B, y2: B, class: \"axis\" }));\n    svg.append(el(\"text\", { x: (L + R) / 2, y: B + 46, class: \"axis-label\", \"text-anchor\": \"middle\" }, xl));\n    svg.append(el(\"text\", { x: 20, y: (T + B) / 2, class: \"axis-label\", \"text-anchor\": \"middle\", transform: `rotate(-90 20 ${(T + B) / 2})` }, yl));\n  }\n\n  // ---------- 실습 1 ----------\n  const ev = p => ({ spray: 0.2 * (0.001 * 0.3 + 0.999 * p) + 0.8 * p, test: 0.2 * (0.01 * 0.3 + 0.99 * p), none: 0.2 * 0.02 * 0.3 });\n  const T1 = (0.0006 - 0.00006) / (0.9998 - 0.198), T2 = (0.0012 - 0.0006) / 0.198;   // 살포=검사, 검사=살포 안 함\n  const psEl = $(\"ps\"), names = { spray: \"살포\", test: \"검사 후 결정\", none: \"살포 안 함\" };\n  function runTree() {\n    const p = +psEl.value; psEl.style.setProperty(\"--fill\", p / 0.005 * 100 + \"%\"); $(\"ps-value\").textContent = p.toFixed(5);\n    const e = ev(p), best = Object.keys(e).reduce((a, b) => (e[b] < e[a] ? b : a));\n    $(\"tree-table\").querySelector(\"tbody\").innerHTML = Object.keys(e).map(k =>\n      `<tr><td>${names[k]}${k === best ? \" ★\" : \"\"}</td><td>${e[k].toFixed(7)}</td><td>${fmt(Math.round(e[k] * 1e5))}</td></tr>`).join(\"\");\n    $(\"tree-verdict\").textContent = `p = ${p.toFixed(5)}에서 최선: ${names[best]} · 임계값 ${T1.toFixed(5)}(살포↔검사), ${T2.toFixed(5)}(검사↔살포 안 함)`;\n    const svg = $(\"tree-chart\"); svg.replaceChildren();\n    const L = 80, R = 610, T = 20, B = 260, X = q => L + q / 0.005 * (R - L), Y = y => B - y / 0.006 * (B - T);\n    axes(svg, L, R, T, B, X, Y, [0, 0.001, 0.002, 0.003, 0.004, 0.005], [0, 0.002, 0.004, 0.006], \"살충제 사망 확률 p\", \"기대 사망 확률\");\n    const line = (k, style) => svg.append(el(\"line\", { x1: X(0), y1: Y(ev(0)[k]), x2: X(0.005), y2: Y(ev(0.005)[k]), class: \"line\", style }));\n    line(\"spray\", \"stroke:#16a34a\"); line(\"test\", \"stroke:#dc2626\"); line(\"none\", \"stroke:#1e4f91\");\n    [[\"살포\", \"spray\", \"#16a34a\"], [\"검사\", \"test\", \"#dc2626\"], [\"살포 안 함\", \"none\", \"#1e4f91\"]].forEach(([t, k, c], i) =>\n      svg.append(el(\"text\", { x: R - 4, y: Y(ev(0.005)[k]) - 6, class: \"val\", \"text-anchor\": \"end\", style: `fill:${c}` }, t)));\n    [T1, T2].forEach(t => svg.append(el(\"line\", { x1: X(t), x2: X(t), y1: T, y2: B, class: \"grid\", style: \"stroke-dasharray:4 4\" })));\n    svg.append(el(\"line\", { x1: X(p), x2: X(p), y1: T, y2: B, class: \"lambda-line\" }));\n  }\n  psEl.oninput = runTree; runTree();\n  // ---------- 실습 2 ----------\n  (function () {\n    const nb = [[9, 12, 14, 8], [12, 10, 8, 7], [14, 20, 15, 12], [11, 10, 12, 9], [14, 13, 11, 10]], L = [\"A\", \"B\", \"C\", \"D\"];\n    const mean = L.map((_, j) => nb.reduce((s, r) => s + r[j], 0) / nb.length), now = mean.indexOf(Math.max(...mean));\n    let sumMax = 0, sumLoss = 0;\n    const rows = nb.map((r, i) => { const m = Math.max(...r), b = r.indexOf(m); sumMax += m; sumLoss += m - r[now];\n      return `<tr><td>${i + 1}</td>${r.map(v => `<td>${v}</td>`).join(\"\")}<td>${L[b]}</td><td>${m}</td><td>${m - r[now]}</td></tr>`; });\n    rows.push(`<tr><th>기대값</th>${mean.map((v, j) => `<th>${j === now ? \"<u>\" + v.toFixed(1) + \"</u>\" : v.toFixed(1)}</th>`).join(\"\")}<th></th><th>${(sumMax / nb.length).toFixed(1)}</th><th>${(sumLoss / nb.length).toFixed(1)}</th></tr>`);\n    $(\"evpi-table\").querySelector(\"tbody\").innerHTML = rows.join(\"\");\n    $(\"evpi-verdict\").textContent = `현재 정보로는 ${L[now]}(기대 순편익 ${mean[now].toFixed(1)}), 완전정보의 기대 순편익 ${(sumMax / nb.length).toFixed(1)} → EVPI = ${(sumMax / nb.length - mean[now]).toFixed(1)} (= 기대 기회손실)`;\n  })();\n\n</script>\n\n"
+}

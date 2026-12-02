@@ -1,0 +1,154 @@
+{
+  "course": "economic-evaluation",
+  "slug": "12-markov-2",
+  "pageTitle": "12. Markov model 2 · 경제성평가 수업 | BigCEREE",
+  "comment": "\n  ▣ 12주차 수업 페이지 (06-cost-utility 템플릿 기반)\n  - 슬라이드 이미지/PDF는 /lessons/econ-12/ 폴더에 있습니다 (lessons/econ-12/README.md 참고).\n",
+  "assets": {
+    "dir": "econ-12",
+    "pdf": "econ-12-slides.pdf",
+    "totalSlides": 26
+  },
+  "toc": [
+    {
+      "id": "tp",
+      "label": "전이확률"
+    },
+    {
+      "id": "rate",
+      "label": "Rates vs. Probabilities"
+    },
+    {
+      "id": "reduction",
+      "label": "감소 모수 (HR·OR·RR)"
+    },
+    {
+      "id": "survival",
+      "label": "모수적 생존함수"
+    },
+    {
+      "id": "exp",
+      "label": "Exponential 모형"
+    },
+    {
+      "id": "weibull",
+      "label": "Weibull 모형"
+    },
+    {
+      "id": "memory",
+      "label": "마코프 가정의 완화"
+    },
+    {
+      "id": "practice",
+      "label": "실습",
+      "children": [
+        {
+          "id": "conv-practice",
+          "label": "율·확률 변환"
+        },
+        {
+          "id": "weibull-practice",
+          "label": "시간 의존 전이확률"
+        }
+      ]
+    },
+    {
+      "id": "refs",
+      "label": "참고자료"
+    }
+  ],
+  "heading": {
+    "courseName": "경제성평가",
+    "weekLabel": "12주차",
+    "title": "12. Markov model 2",
+    "meta": "Markov Models II · 경제성평가 12주차"
+  },
+  "blocks": [
+    {
+      "t": "html",
+      "html": "\n    <h2 id=\"tp\">1. Transition probabilities</h2>\n    <p>11주차 예제의 전이행렬(Well→Well 0.6, →Disease 0.3, →Dead 0.1, Disease→Disease 0.8, →Dead 0.2)의 각 확률은 서로 다른 자료에서 옵니다. Well→Well은 질병 예방에 관한 역학 연구, Well→Disease는 질병 발생에 관한 코호트·레지스트리·임상시험, Disease→Dead는 임상시험·코호트·레지스트리·사망통계입니다.</p>\n"
+    },
+    {
+      "t": "slides",
+      "from": 5,
+      "to": 5
+    },
+    {
+      "t": "html",
+      "html": "\n    <h2 id=\"rate\">2. Rates vs. Probabilities</h2>\n    <table>\n      <tr><th></th><th>율 (rate)</th><th>확률 (probability)</th></tr>\n      <tr><td>뜻</td><td>단위 시간·단위 환자당 사건 수 (순간값)</td><td>주어진 기간에 사건이 일어날 가능성</td></tr>\n      <tr><td>범위</td><td>0 ~ ∞</td><td>0 ~ 1</td></tr>\n      <tr><td>연산</td><td>더하고 빼고 시간으로 나눌 수 있음</td><td>기간에 비례해 단순히 곱하거나 나눌 수 없음</td></tr>\n    </table>\n    <div class=\"formula\">p = 1 − exp(−r·t) &nbsp;&nbsp;|&nbsp;&nbsp; r = −ln(1 − p) / t &nbsp;&nbsp;|&nbsp;&nbsp; 주기 확률 <sub>1</sub>p = 1 − (1 − <sub>t</sub>p)<sup>1/t</sup></div>\n    <p>예) 100명을 5년 추적해 10명에게 사건이 생기면 5년 확률은 0.1이지만, 1년 확률은 0.02가 아니라 1 − 0.9<sup>1/5</sup> ≈ 0.0209입니다. 20명이면 5년 확률 0.2 → 1년 율 0.0446 → 1년 확률 0.0436입니다. 실습 1에서 확인합니다.</p>\n"
+    },
+    {
+      "t": "slides",
+      "from": 6,
+      "to": 9
+    },
+    {
+      "t": "html",
+      "html": "\n    <h2 id=\"reduction\">3. 감소 모수 (Reduction parameters)</h2>\n    <table>\n      <tr><th>모수</th><th>얻는 연구</th><th>정의</th><th>모형에 넣는 법</th></tr>\n      <tr><td>위험비 (HR)</td><td>코호트·레지스트리, 생존분석</td><td>r<sub>tx</sub> / r<sub>notx</sub></td><td>율이므로 율에 곱한 뒤 확률로 바꿔 시점별 표로 사용</td></tr>\n      <tr><td>오즈비 (OR)</td><td>환자-대조군, 로지스틱 회귀 exp(b)</td><td>[p<sub>tx</sub>/(1−p<sub>tx</sub>)] / [p<sub>notx</sub>/(1−p<sub>notx</sub>)]</td><td>RR로 바꿔 사용</td></tr>\n      <tr><td>상대위험 (RR)</td><td>단면조사·레지스트리·코호트</td><td>p<sub>tx</sub> / p<sub>notx</sub></td><td>전이행렬의 확률에 곱해서 사용</td></tr>\n    </table>\n    <div class=\"formula\">RR = OR / [(1 − p<sub>notx</sub>) + (p<sub>notx</sub> × OR)]</div>\n"
+    },
+    {
+      "t": "slides",
+      "from": 10,
+      "to": 13
+    },
+    {
+      "t": "html",
+      "html": "\n    <h2 id=\"survival\">4. 모수적 생존함수</h2>\n    <table>\n      <tr><th>함수</th><th>뜻</th></tr>\n      <tr><td>확률밀도함수 f(t)</td><td>시점 t에 사건이 일어날 확률</td></tr>\n      <tr><td>누적분포함수 F(t)</td><td>시점 t까지 사건이 일어날 누적 확률</td></tr>\n      <tr><td>생존함수 S(t) = Pr(T &gt; t) = 1 − F(t)</td><td>시점 t를 넘어 생존할 확률</td></tr>\n      <tr><td>위험함수 h(t) = f(t) / S(t)</td><td>t까지 생존했을 때 바로 사건이 일어날 순간 가능성 (율)</td></tr>\n      <tr><td>누적위험함수 H(t) = ∫<sub>0</sub><sup>t</sup> h(u) du</td><td>t까지 위험의 누적, S(t) = exp{−H(t)}</td></tr>\n    </table>\n    <p>한 함수를 알면 나머지를 모두 구할 수 있습니다(f(t) = h(t) × S(t)). 경제성평가에서는 지수 모형과 Weibull 모형을 주로 씁니다.</p>\n"
+    },
+    {
+      "t": "slides",
+      "from": 14,
+      "to": 18
+    },
+    {
+      "t": "html",
+      "html": "\n    <h2 id=\"exp\">5. Exponential 모형</h2>\n    <p>위험이 시간과 무관하게 일정한(h(t) = λ) 모형입니다: f(t) = λ exp(−λt), S(t) = exp(−λt), H(t) = λt. 주기 길이 u의 전이확률은 <strong>tp = 1 − exp(−λu)</strong>로 매 주기 같습니다. 예) 급성심근경색의 일간 위험 4.9119 × 10<sup>−5</sup>이면 연간 전이확률은 1 − exp(−4.9119×10<sup>−5</sup> × 365) ≈ <strong>1.78%</strong>.</p>\n"
+    },
+    {
+      "t": "slides",
+      "from": 19,
+      "to": 20
+    },
+    {
+      "t": "html",
+      "html": "\n    <h2 id=\"weibull\">6. Weibull 모형</h2>\n    <p>위험이 시간에 따라 변할 수 있는 모형입니다: h(t) = λγt<sup>γ−1</sup>, S(t) = exp(−λt<sup>γ</sup>), H(t) = λt<sup>γ</sup>. γ(형태 모수) &gt; 1이면 위험 증가, γ = 1이면 지수 모형, γ &lt; 1이면 위험 감소이며, λ는 척도 모수입니다. 주기 [t−u, t]의 전이확률은 다음과 같습니다.</p>\n    <div class=\"formula\">tp(t) = 1 − exp{λ(t − u)<sup>γ</sup> − λt<sup>γ</sup>} = 1 − S(t) / S(t − u)</div>\n    <p>예) 916명, 사건 52건, 위험 노출 1,058,651일의 Weibull 생존분석(Stata) 결과 상수항 −8.0589, ln p = −0.3040 → λ = exp(−8.0589) ≈ 0.000316, γ ≈ 0.7378. 일 단위 시간으로 계산한 연간 전이확률은 1년 2.43%, 2년 1.63%, 10년 1.00%로 줄어듭니다. 실습 2에서 확인합니다.</p>\n"
+    },
+    {
+      "t": "slides",
+      "from": 21,
+      "to": 23
+    },
+    {
+      "t": "html",
+      "html": "\n    <h2 id=\"memory\">7. 마코프 가정 제약의 완화</h2>\n    <ul>\n      <li><strong>마코프 가정</strong>: 환자에게 과거에 무슨 일이 있었는지 기억하지 않습니다. 많은 연구에서는 문제가 되지 않지만, 암 모형처럼 국소·국부 재발 중 어느 상태에 얼마나 머물렀는지가 관해로의 전이에 영향을 주면 문제가 됩니다.</li>\n      <li><strong>준마코프 과정</strong>: 상태를 추가해 기억을 만듭니다. 터널 상태(관해 1년차 → 2년차 → 2년 이후)로 시간 의존성을 넣습니다.</li>\n      <li><strong>미시 시뮬레이션</strong>: 개인 단위 1차 몬테카를로 시뮬레이션으로 환자가 상태를 옮겨 가며 과거력을 쌓고, 그 과거력이 관해 같은 미래 사건을 일부 결정합니다. 많은 수의 개인을 모형에 넣습니다.</li>\n    </ul>\n"
+    },
+    {
+      "t": "slides",
+      "from": 24,
+      "to": 26
+    },
+    {
+      "t": "html",
+      "html": "    <p class=\"textbook-ref\">원본 슬라이드 24·25쪽의 상태 전이도는 문헌 그림 참조 안내로 바꾸었습니다.</p>\n\n    <h2 id=\"practice\">실습</h2>\n    <h3 id=\"conv-practice\">실습 1. 율·확률·주기 변환과 OR → RR</h3>\n    <div class=\"widget\">\n      <div class=\"widget-row\"><label for=\"cp\">t년 확률</label><input id=\"cp\" class=\"num-in\" inputmode=\"decimal\" value=\"0.2\"><label for=\"ct\">t (년)</label><input id=\"ct\" class=\"num-in\" inputmode=\"decimal\" value=\"5\"></div>\n      <div class=\"widget-row\"><label for=\"or\">OR</label><input id=\"or\" class=\"num-in\" inputmode=\"decimal\" value=\"0.5\"><label for=\"p0\">기저 확률 p<sub>notx</sub></label><input id=\"p0\" class=\"num-in\" inputmode=\"decimal\" value=\"0.2\"></div>\n      <table id=\"conv-table\"><thead><tr><th>항목</th><th>값</th></tr></thead><tbody></tbody></table>\n    </div>\n"
+    },
+    {
+      "t": "r",
+      "label": "R · 실습 1",
+      "code": "p_t <- 0.2; t <- 5\nr <- -log(1 - p_t) / t                       # 연간 율\np1 <- 1 - exp(-r)                            # 연간 확률 (= 1 - (1 - p_t)^(1/t))\nor_to_rr <- function(or, p0) or / ((1 - p0) + p0 * or)\nround(c(rate = r, annual_prob = p1, naive = p_t / t, RR = or_to_rr(0.5, 0.2)), 4)\n"
+    },
+    {
+      "t": "html",
+      "html": "\n    <h3 id=\"weibull-practice\">실습 2. 지수 vs. Weibull 연간 전이확률</h3>\n    <p>원본 슬라이드의 추정값(지수: 일간 위험 4.9119×10<sup>−5</sup>, Weibull: λ = 0.000316275, γ = 0.7378419, 시간 단위 일)으로 10년간 연간 전이확률을 계산합니다.</p>\n    <div class=\"widget\">\n      <table id=\"wb-table\"><thead><tr><th>연도</th><th>지수 모형</th><th>Weibull 모형</th></tr></thead><tbody></tbody></table>\n      <svg id=\"wb-chart\" class=\"chart\" viewBox=\"0 0 640 300\" role=\"img\" aria-label=\"연간 전이확률\"></svg>\n    </div>\n"
+    },
+    {
+      "t": "r",
+      "label": "R · 실습 2",
+      "code": "lambda <- 0.000316275; gamma <- 0.7378419; daily <- 4.9119e-5\nt <- (1:10) * 365; u <- 365\ntp_exp <- 1 - exp(-daily * u)\ntp_wb  <- 1 - exp(lambda * (t - u)^gamma - lambda * t^gamma)\ndata.frame(year = 1:10, exponential = round(100 * tp_exp, 2), weibull = round(100 * tp_wb, 2))   # %\n"
+    },
+    {
+      "t": "html",
+      "html": "    <h2 id=\"refs\">참고자료</h2>\n    <ul class=\"refs\">\n      <li>Briggs A, Claxton K, Sculpher M. <em>Decision Modelling for Health Economic Evaluation</em>. Oxford University Press; 2006.</li>\n    </ul>\n"
+    }
+  ],
+  "setupR": "invisible(NULL)",
+  "pageScripts": "<script>\n  const fmt = (x, d = 0) => Number(x).toLocaleString(\"ko-KR\", { minimumFractionDigits: d, maximumFractionDigits: d });\n  const $ = id => document.getElementById(id);\n  const NS = \"http://www.w3.org/2000/svg\";\n  function el(tag, attrs = {}, text) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; return e; }\n  function axes(svg, L, R, T, B, X, Y, xt, yt, xl, yl, yfmt = v => v) {\n    yt.forEach(t => { svg.append(el(\"line\", { x1: L, x2: R, y1: Y(t), y2: Y(t), class: \"grid\" })); svg.append(el(\"text\", { x: L - 10, y: Y(t) + 4, class: \"tick\", \"text-anchor\": \"end\" }, yfmt(t))); });\n    xt.forEach(t => svg.append(el(\"text\", { x: X(t), y: B + 22, class: \"tick\", \"text-anchor\": \"middle\" }, t)));\n    svg.append(el(\"line\", { x1: L, x2: L, y1: T, y2: B, class: \"axis\" })); svg.append(el(\"line\", { x1: L, x2: R, y1: B, y2: B, class: \"axis\" }));\n    svg.append(el(\"text\", { x: (L + R) / 2, y: B + 46, class: \"axis-label\", \"text-anchor\": \"middle\" }, xl));\n    svg.append(el(\"text\", { x: 20, y: (T + B) / 2, class: \"axis-label\", \"text-anchor\": \"middle\", transform: `rotate(-90 20 ${(T + B) / 2})` }, yl));\n  }\n\n  // ---------- 실습 1 ----------\n  function runConv() {\n    const p = +$(\"cp\").value, t = +$(\"ct\").value, or = +$(\"or\").value, p0 = +$(\"p0\").value;\n    const ok = p > 0 && p < 1 && t > 0, r = -Math.log(1 - p) / t, p1 = 1 - Math.exp(-r), rr = or / ((1 - p0) + p0 * or);\n    $(\"conv-table\").querySelector(\"tbody\").innerHTML = ok ?\n      `<tr><td>연간 율 r = −ln(1 − p)/t</td><td>${r.toFixed(4)}</td></tr><tr><td>연간 확률 1 − exp(−r)</td><td><strong>${p1.toFixed(4)}</strong></td></tr>` +\n      `<tr><td>잘못된 단순 나눗셈 p/t</td><td>${(p / t).toFixed(4)}</td></tr><tr><td>RR = OR / [(1 − p<sub>0</sub>) + p<sub>0</sub>·OR]</td><td>${rr.toFixed(4)}</td></tr>`\n      : `<tr><td colspan=\"2\"><span class=\"err\">0 &lt; 확률 &lt; 1, t &gt; 0으로 입력하세요.</span></td></tr>`;\n  }\n  [\"cp\", \"ct\", \"or\", \"p0\"].forEach(id => $(id).addEventListener(\"input\", runConv)); runConv();\n  // ---------- 실습 2 ----------\n  (function () {\n    const lam = 0.000316275, g = 0.7378419, daily = 4.9119e-5, u = 365, ex = 1 - Math.exp(-daily * u);\n    const wb = [...Array(10)].map((_, i) => { const t = (i + 1) * 365; return 1 - Math.exp(lam * (t - u) ** g - lam * t ** g); });\n    $(\"wb-table\").querySelector(\"tbody\").innerHTML = wb.map((v, i) => `<tr><td>${i + 1}</td><td>${(100 * ex).toFixed(2)}%</td><td>${(100 * v).toFixed(2)}%</td></tr>`).join(\"\");\n    const svg = $(\"wb-chart\"), L = 70, R = 610, T = 20, B = 240, X = y => L + y / 11 * (R - L), Y = p => B - p / 0.03 * (B - T);\n    axes(svg, L, R, T, B, X, Y, [1, 2, 4, 6, 8, 10], [0, 0.01, 0.02, 0.03], \"연도\", \"연간 전이확률\", v => (v * 100).toFixed(0) + \"%\");\n    svg.append(el(\"polyline\", { points: wb.map((v, i) => `${X(i + 1)},${Y(ex)}`).join(\" \"), class: \"line\", style: \"stroke:#94a3b8\" }));\n    svg.append(el(\"polyline\", { points: wb.map((v, i) => `${X(i + 1)},${Y(v)}`).join(\" \"), class: \"line\" }));\n    svg.append(el(\"text\", { x: X(10), y: Y(ex) - 8, class: \"val\", \"text-anchor\": \"end\" }, \"지수\"));\n    svg.append(el(\"text\", { x: X(10), y: Y(wb[9]) + 16, class: \"val\", \"text-anchor\": \"end\" }, \"Weibull\"));\n  })();\n\n</script>\n\n"
+}

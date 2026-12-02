@@ -1,0 +1,140 @@
+{
+  "course": "biostatistics",
+  "slug": "05-descriptive-1",
+  "pageTitle": "5. 기술통계 1 · 보건의료통계학 수업 | BigCEREE",
+  "comment": "\n  ▣ 보건의료통계학 5주차 수업 페이지 (06-cost-utility 형식)\n  - 슬라이드 이미지/PDF: lessons/bios-05/, 실습 자료: lessons/bios-data/vas.csv(합성 자료)\n",
+  "assets": {
+    "dir": "bios-05",
+    "pdf": "bios-05-slides.pdf",
+    "totalSlides": 25
+  },
+  "toc": [
+    {
+      "id": "sample",
+      "label": "1. 확률표본과 표본분포"
+    },
+    {
+      "id": "mean-dist",
+      "label": "2. 표본평균의 분포와 확률 계산"
+    },
+    {
+      "id": "diff-dist",
+      "label": "3. 두 표본평균 차이의 분포"
+    },
+    {
+      "id": "prop-dist",
+      "label": "4. 표본비율과 두 표본비율 차이의 분포"
+    },
+    {
+      "id": "rprog",
+      "label": "5. R 프로그램과 온라인 강의"
+    },
+    {
+      "id": "practice",
+      "label": "R 실습",
+      "children": [
+        {
+          "id": "sampling-practice",
+          "label": "실습 1. 표본평균의 분포 만들기"
+        },
+        {
+          "id": "loop-practice",
+          "label": "실습 2. 조건문과 반복문"
+        },
+        {
+          "id": "prob-practice",
+          "label": "실습 3. 표본분포 확률 계산(stat5_1 ~ stat5_5)"
+        }
+      ]
+    },
+    {
+      "id": "refs",
+      "label": "참고자료"
+    }
+  ],
+  "heading": {
+    "courseName": "보건의료통계학",
+    "weekLabel": "5주차",
+    "title": "5. 기술통계 1",
+    "meta": "Sampling distributions · 보건의료통계학 5주차"
+  },
+  "blocks": [
+    {
+      "t": "html",
+      "html": "\n    <h2 id=\"sample\">1. 확률표본과 표본분포</h2>\n<ul>\n<li><strong>확률표본</strong>: 모집단의 모든 구성요소가 표본에 뽑힐 확률이 같은 표본. 모집단이 작으면 전수조사를 합니다.</li>\n<li><strong>단순확률표본</strong>: 크기 n인 모든 가능한 표본이 뽑힐 확률이 같을 때. 추출법은 복원추출과 비복원추출</li>\n<li><strong>표본분포</strong>: 같은 크기의 가능한 모든 표본에서 구한 통계량 값들의 분포. 모든 표본을 뽑고 → 통계량을 계산하고 → 값과 빈도를 정리합니다.</li>\n</ul>\n"
+    },
+    {
+      "t": "slides",
+      "from": 4,
+      "to": 7
+    },
+    {
+      "t": "html",
+      "html": "    <h2 id=\"mean-dist\">2. 표본평균의 분포와 확률 계산</h2>\n<p>모집단 (2, 4, 6, 8, 10)에서 크기 2인 표본을 복원추출하면 25개 표본평균의 분포는 가운데가 높은 모양이 되고, 평균은 모평균 6과 같으며 분산은 모분산/n(8/2 = 4)입니다(실습 1).</p>\n<ul>\n<li>정규 모집단: 표본평균 x̄는 정규분포, 평균 μ, 분산 σ²/n</li>\n<li>비정규 모집단: n이 크면 중심극한정리에 따라 근사적으로 정규분포</li>\n<li>비복원추출이고 n/N이 5% 이상이면 유한모집단 보정 (N − n)/(N − 1)을 곱합니다.</li>\n</ul>\n<div class=\"formula\">z = (x̄ − μ) / (σ/√n)</div>\n<p><strong>예제(stat5_1)</strong>: 건강한 남자의 혈청 철분치 평균 120, 표준편차 10(μg/100mL)일 때 100명 표본평균이 118~122일 확률 → 약 0.954</p>\n"
+    },
+    {
+      "t": "slides",
+      "from": 8,
+      "to": 14
+    },
+    {
+      "t": "html",
+      "html": "    <h2 id=\"diff-dist\">3. 두 표본평균 차이의 분포</h2>\n<div class=\"formula\">평균 μ<sub>1</sub> − μ<sub>2</sub>, 분산 σ<sub>1</sub>²/n<sub>1</sub> + σ<sub>2</sub>²/n<sub>2</sub>, &nbsp; z = {(x̄<sub>1</sub> − x̄<sub>2</sub>) − (μ<sub>1</sub> − μ<sub>2</sub>)} / √(σ<sub>1</sub>²/n<sub>1</sub> + σ<sub>2</sub>²/n<sub>2</sub>)</div>\n<p><strong>예제(stat5_2)</strong>: 두 집단의 지능점수 표준편차 20, 각 15명 표본평균 92와 105. 차이가 없다면 이 이상 차이 날 확률은?</p>\n"
+    },
+    {
+      "t": "slides",
+      "from": 15,
+      "to": 17
+    },
+    {
+      "t": "html",
+      "html": "    <h2 id=\"prop-dist\">4. 표본비율과 두 표본비율 차이의 분포</h2>\n<p>표본 수가 크면 표본비율도 중심극한정리에 따라 정규분포를 따릅니다(np와 n(1 − p)가 5보다 클 때).</p>\n<div class=\"formula\">z = (p̂ − p) / √{p(1 − p)/n}, &nbsp; 두 비율 차이: z = {(p̂<sub>1</sub> − p̂<sub>2</sub>) − (p<sub>1</sub> − p<sub>2</sub>)} / √{p<sub>1</sub>(1 − p<sub>1</sub>)/n<sub>1</sub> + p<sub>2</sub>(1 − p<sub>2</sub>)/n<sub>2</sub>}</div>\n<p><strong>예제(stat5_3)</strong>: 색맹 비율 0.08인 집단에서 150명을 뽑을 때 표본 비율이 0.15보다 클 확률. <strong>예제(stat5_4)</strong>: 마약류 사용 비율 0.5와 0.33인 두 집단에서 각 100명을 뽑을 때 차이가 0.3 이상일 확률.</p>\n"
+    },
+    {
+      "t": "slides",
+      "from": 18,
+      "to": 23
+    },
+    {
+      "t": "html",
+      "html": "    <h2 id=\"rprog\">5. R 프로그램과 온라인 강의</h2>\n<p>조건문(<code>if</code>, <code>else if</code>, <code>else</code>, <code>ifelse</code>)과 반복문(<code>for</code>, <code>while</code>, <code>repeat</code>·<code>break</code>, <code>next</code>)으로 함수를 만들어 계산합니다. 과제: <code>gogodan(3)</code>으로 3단이 출력되는 구구단 함수 만들기.</p>\n<p>국립보건연구원 온라인 강의(<a href=\"https://library.nih.go.kr/spec/main.do\" target=\"_blank\" rel=\"noopener\">library.nih.go.kr/spec</a>) 수료도 안내합니다.</p>\n"
+    },
+    {
+      "t": "slides",
+      "from": 24,
+      "to": 25
+    },
+    {
+      "t": "html",
+      "html": "\n    <h2 id=\"practice\">R 실습</h2>\n    <p>각 칸의 <strong>실행</strong>을 누르면 브라우저에서 R(webR)이 실행됩니다. 코드를 고쳐 다시 실행할 수 있고, <strong>처음으로</strong>를 누르면 원래 코드로 돌아갑니다. RStudio에서 쓸 전체 실습 스크립트: <a href=\"../../../../lessons/bios-05/bios-05.R\" download>bios-05.R</a></p>\n    <h3 id=\"sampling-practice\">실습 1. 표본평균의 분포 만들기</h3>\n"
+    },
+    {
+      "t": "r",
+      "label": "R · 실습 1. 표본평균의 분포 만들기",
+      "code": "alldata <- c(2, 4, 6, 8, 10)\nm <- outer(alldata, alldata, \"+\") / 2     # 크기 2인 표본 25개(복원추출)의 평균\ntable(m)\npopvar <- function(x) mean((x - mean(x))^2)\nc(mean_of_means = mean(m), var_of_means = popvar(m), popvar_over_n = popvar(alldata) / 2)\nhist(m, breaks = seq(1, 11, 1), main = \"표본평균의 분포\")\n"
+    },
+    {
+      "t": "html",
+      "html": "    <h3 id=\"loop-practice\">실습 2. 조건문과 반복문</h3>\n"
+    },
+    {
+      "t": "r",
+      "label": "R · 실습 2. 조건문과 반복문",
+      "code": "score <- 95\nif (score >= 96) {\n  print(\"A+ 입니다.\")\n} else if (score >= 90) {\n  print(\"A 입니다.\")\n} else {\n  print(\"B+ 이하입니다.\")\n}\nfor (i in 1:5) {\n  if (i %% 2 != 0) next\n  print(i)\n}\ngogodan <- function(i) for (j in 1:9) cat(i, \"x\", j, \"=\", i * j, \"\\n\")\ngogodan(3)\n"
+    },
+    {
+      "t": "html",
+      "html": "    <h3 id=\"prob-practice\">실습 3. 표본분포 확률 계산(stat5_1 ~ stat5_5)</h3>\n"
+    },
+    {
+      "t": "r",
+      "label": "R · 실습 3. 표본분포 확률 계산(stat5_1 ~ stat5_5)",
+      "code": "stat5_1 <- function(mu, sigma, n, a, b) pnorm(a, mu, sigma / sqrt(n)) - pnorm(b, mu, sigma / sqrt(n))\nstat5_2 <- function(n1, n2, sd1, sd2, dif, x1, x2) {\n  z <- ((x1 - x2) - dif) / sqrt(sd1^2 / n1 + sd2^2 / n2); c(z = z, p = 1 - pnorm(z)) }\nstat5_3 <- function(phat, p, n) { z <- (phat - p) / sqrt(p * (1 - p) / n); c(z = z, p = 1 - pnorm(z)) }\nstat5_4 <- function(p1, p2, n1, n2, diff) {\n  d <- p1 - p2; z <- (diff - d) / sqrt(p1 * (1 - p1) / n1 + p2 * (1 - p2) / n2)\n  c(d = d, z = z, p = 1 - pnorm(z)) }\nstat5_5 <- function(n, x, p) choose(n, x) * p^x * (1 - p)^(n - x)\nstat5_1(120, 10, 100, 122, 118)    # 혈청 철분치\nstat5_2(15, 15, 20, 20, 0, 105, 92) # 지능점수 차이\nstat5_3(0.15, 0.08, 150)            # 색맹 비율\nstat5_4(0.5, 0.33, 100, 100, 0.3)   # 두 비율 차이\nstat5_5(5, 3, 0.52)                 # 이항분포\n"
+    },
+    {
+      "t": "html",
+      "html": "    <h2 id=\"refs\">참고자료</h2>\n    <ul class=\"refs\">\n      <li>원본 강의 슬라이드: 상단 <strong>원본 PDF</strong> 버튼 (사진·연락처와 저작권이 있는 교재·논문·외부 그림은 서지 안내로 바꾼 공개본)</li>\n      <li>실습 자료: <a href=\"../../../../lessons/bios-data/README.md\">lessons/bios-data</a> (합성 자료 vas.csv와 생성 코드)</li>\n      <li>R Core Team. <em>R: A Language and Environment for Statistical Computing</em>. https://www.r-project.org · webR: https://docs.r-wasm.org/webr/latest/</li>\n    </ul>\n"
+    }
+  ],
+  "pageScripts": "\n"
+}

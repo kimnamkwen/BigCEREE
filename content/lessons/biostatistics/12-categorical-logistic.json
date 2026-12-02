@@ -1,0 +1,127 @@
+{
+  "course": "biostatistics",
+  "slug": "12-categorical-logistic",
+  "pageTitle": "12. 범주형자료분석·로짓회귀분석 · 보건의료통계학 수업 | BigCEREE",
+  "comment": "\n  ▣ 보건의료통계학 12주차 수업 페이지 (06-cost-utility 형식)\n  - 슬라이드 이미지/PDF: lessons/bios-12/, 실습 자료: lessons/bios-data/vas.csv(합성 자료)\n",
+  "assets": {
+    "dir": "bios-12",
+    "pdf": "bios-12-slides.pdf",
+    "totalSlides": 25
+  },
+  "toc": [
+    {
+      "id": "chisq",
+      "label": "1. 카이제곱 분포와 검정"
+    },
+    {
+      "id": "gof",
+      "label": "2. 적합도 검정"
+    },
+    {
+      "id": "indep",
+      "label": "3. 독립성 검정, McNemar 검정, Kappa"
+    },
+    {
+      "id": "logit",
+      "label": "4. 로지스틱 회귀분석"
+    },
+    {
+      "id": "practice",
+      "label": "R 실습",
+      "children": [
+        {
+          "id": "gof-practice",
+          "label": "실습 1. 적합도 검정"
+        },
+        {
+          "id": "indep-practice",
+          "label": "실습 2. 독립성 검정과 Fisher 정확검정"
+        },
+        {
+          "id": "logit-practice",
+          "label": "실습 3. 로지스틱 회귀"
+        }
+      ]
+    },
+    {
+      "id": "refs",
+      "label": "참고자료"
+    }
+  ],
+  "heading": {
+    "courseName": "보건의료통계학",
+    "weekLabel": "12주차",
+    "title": "12. 범주형자료분석·로짓회귀분석",
+    "meta": "Chi-square tests and logistic regression · 보건의료통계학 12주차"
+  },
+  "blocks": [
+    {
+      "t": "html",
+      "html": "\n    <h2 id=\"chisq\">1. 카이제곱 분포와 검정</h2>\n<p>표준정규변수 z의 제곱은 자유도 1인 카이제곱 분포, k개 제곱합은 자유도 k인 카이제곱 분포를 따릅니다(평균 = 자유도, 분산 = 2 × 자유도). 카이제곱 검정은 관찰도수와 기대도수의 차이로 적합도·독립성·동질성을 검정합니다.</p>\n<div class=\"formula\">χ² = Σ (O<sub>i</sub> − E<sub>i</sub>)² / E<sub>i</sub></div>\n"
+    },
+    {
+      "t": "slides",
+      "from": 4,
+      "to": 6
+    },
+    {
+      "t": "html",
+      "html": "    <h2 id=\"gof\">2. 적합도 검정</h2>\n<p>관찰 자료의 분포가 가정한 분포(균등분포, 정규분포 등)와 맞는지 검정합니다. 구간 나누기 → 관찰도수 → 가정한 분포의 기대도수 → χ² 계산 → 임계값 비교.</p>\n<p><strong>예제</strong>: 주사위 60번(4, 10, 7, 12, 9, 18회)이 공정한가? <strong>예제</strong>: 병원 280곳의 병상이용률 분포가 정규분포를 따르는가? (평균 69.46, 표준편차 19.02)</p>\n"
+    },
+    {
+      "t": "slides",
+      "from": 7,
+      "to": 9
+    },
+    {
+      "t": "html",
+      "html": "    <h2 id=\"indep\">3. 독립성 검정, McNemar 검정, Kappa</h2>\n<ul>\n<li><strong>독립성 검정</strong>: 두 분류 기준이 서로 관련 있는지. H<sub>0</sub>: 두 기준은 독립. 자유도 (행 − 1)(열 − 1). 기대도수 5 미만 칸이 있으면 <strong>Fisher 정확검정</strong></li>\n<li><strong>McNemar 검정</strong>: 짝지은 범주형 자료(치료 전후 등). 불일치 쌍 b, c로 χ² = (|b − c| − 1)²/(b + c), 불일치 쌍이 20 이상일 때</li>\n<li><strong>Kappa</strong>: 두 평가의 일치도. K = (P<sub>관찰</sub> − P<sub>기대</sub>)/(1 − P<sub>기대</sub>). 0.75 초과 우수, 0.4–0.75 양호, 0.4 이하 미흡</li>\n</ul>\n<p>예) 치료군(treat)과 성별(sex)이 독립인가?</p>\n"
+    },
+    {
+      "t": "slides",
+      "from": 10,
+      "to": 15
+    },
+    {
+      "t": "html",
+      "html": "    <h2 id=\"logit\">4. 로지스틱 회귀분석</h2>\n<p>종속변수가 이분형(가입/미가입, 이용/미이용, 건강/불건강)일 때 씁니다. 선형확률모형(OLS)은 해석이 쉽지만 예측확률이 0보다 작거나 1보다 클 수 있고 이분산이 생깁니다. 그래서 확률이 0과 1 사이에서 S자로 변하는 로짓·프로빗 모형을 씁니다.</p>\n<div class=\"formula\">ln{p/(1 − p)} = b<sub>0</sub> + b<sub>1</sub>x<sub>1</sub>, &nbsp; 오즈비 = exp(b<sub>1</sub>), &nbsp; p = 오즈/(1 + 오즈)</div>\n<p>예) b<sub>1</sub> = 0.2 → exp(0.2) = 1.22: x<sub>1</sub>이 1 증가하면 오즈가 22% 증가합니다.</p>\n<p>실습: 통증 개선량(vas_1 − vas_2)이 평균보다 크면 회복(1)으로 두고, 치료군 여부로 회복을 설명합니다.</p>\n"
+    },
+    {
+      "t": "slides",
+      "from": 16,
+      "to": 25
+    },
+    {
+      "t": "html",
+      "html": "    <p class=\"textbook-ref\">원본 슬라이드 19쪽의 교재 그림(Stock &amp; Watson, Introduction to Econometrics의 주택담보대출 예제)은 교재 참조 안내로 바꾸었습니다. 23쪽의 확률 변환식은 p = 오즈/(1 + 오즈)로 바로잡았습니다.</p>\n\n    <h2 id=\"practice\">R 실습</h2>\n    <p>각 칸의 <strong>실행</strong>을 누르면 브라우저에서 R(webR)이 실행됩니다. 코드를 고쳐 다시 실행할 수 있고, <strong>처음으로</strong>를 누르면 원래 코드로 돌아갑니다. RStudio에서 쓸 전체 실습 스크립트: <a href=\"../../../../lessons/bios-12/bios-12.R\" download>bios-12.R</a></p>\n    <h3 id=\"gof-practice\">실습 1. 적합도 검정</h3>\n"
+    },
+    {
+      "t": "r",
+      "label": "R · 실습 1. 적합도 검정",
+      "code": "observed <- c(4, 10, 7, 12, 9, 18)\nchisq.test(observed, p = rep(1 / 6, 6))\nhospitals <- c(16, 18, 22, 81, 62, 55, 22, 4)\nmid <- c(19.5, 44.5, 54.5, 64.5, 74.5, 84.5, 94.5, 104.5)\nm <- sum(mid * hospitals) / sum(hospitals)\ns <- sqrt(sum((mid - m)^2 * hospitals) / sum(hospitals))\nc(mean = m, sd = s)\npr <- pnorm(c(39.5, 49.5, 59.5, 69.5, 79.5, 89.5, 99.5, 109.5), m, s) -\n      pnorm(c(-0.5, 39.5, 49.5, 59.5, 69.5, 79.5, 89.5, 99.5), m, s)\nround(sum(hospitals) * pr, 1)          # 기대도수\nchisq.test(hospitals, p = pr, rescale.p = TRUE)\n"
+    },
+    {
+      "t": "html",
+      "html": "    <h3 id=\"indep-practice\">실습 2. 독립성 검정과 Fisher 정확검정</h3>\n    <p>실습 자료 <code>vas.csv</code>는 수업용 <strong>합성(synthetic) 자료</strong>입니다(60명: 대조군 30, 치료군 30 · <a href=\"../../../../lessons/bios-data/vas.csv\" download>CSV 내려받기</a> · <a href=\"../../../../lessons/bios-data/README.md\">변수 설명</a>). RStudio에서는 작업 폴더에 두고 <code>read.csv(\"vas.csv\")</code>로 읽습니다.</p>\n"
+    },
+    {
+      "t": "r",
+      "label": "R · 실습 2. 독립성 검정과 Fisher 정확검정",
+      "code": "vas <- read.csv(\"vas.csv\")\nctable <- table(treat = vas$treat, sex = vas$sex)\nctable\nchi1 <- chisq.test(ctable)\nchi1\nchi1$expected\nfisher.test(ctable)\n"
+    },
+    {
+      "t": "html",
+      "html": "    <h3 id=\"logit-practice\">실습 3. 로지스틱 회귀</h3>\n"
+    },
+    {
+      "t": "r",
+      "label": "R · 실습 3. 로지스틱 회귀",
+      "code": "vas <- read.csv(\"vas.csv\")\nvasdiff <- vas$vas_1 - vas$vas_2           # 통증 개선량\nvas$recovery <- ifelse(vasdiff > mean(vasdiff), 1, 0)\ntable(recovery = vas$recovery, treat = vas$treat)\nlogitfit <- glm(recovery ~ treat, family = binomial(link = \"logit\"), data = vas)\nsummary(logitfit)$coefficients\nexp(coef(logitfit)[\"treat\"])                # 오즈비\nexp(confint(logitfit)[2, ])                 # 오즈비 95% 신뢰구간(프로파일)\n"
+    },
+    {
+      "t": "html",
+      "html": "    <h2 id=\"refs\">참고자료</h2>\n    <ul class=\"refs\">\n      <li>원본 강의 슬라이드: 상단 <strong>원본 PDF</strong> 버튼 (사진·연락처와 저작권이 있는 교재·논문·외부 그림은 서지 안내로 바꾼 공개본)</li>\n      <li>실습 자료: <a href=\"../../../../lessons/bios-data/README.md\">lessons/bios-data</a> (합성 자료 vas.csv와 생성 코드)</li>\n      <li>R Core Team. <em>R: A Language and Environment for Statistical Computing</em>. https://www.r-project.org · webR: https://docs.r-wasm.org/webr/latest/</li>\n    </ul>\n"
+    }
+  ],
+  "pageScripts": "\n"
+}

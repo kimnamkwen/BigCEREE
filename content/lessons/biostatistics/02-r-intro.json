@@ -1,0 +1,143 @@
+{
+  "course": "biostatistics",
+  "slug": "02-r-intro",
+  "pageTitle": "2. 통계분석 프로그램 소개 · 보건의료통계학 수업 | BigCEREE",
+  "comment": "\n  ▣ 보건의료통계학 2주차 수업 페이지 (06-cost-utility 형식)\n  - 슬라이드 이미지/PDF: lessons/bios-02/, 실습 자료: lessons/bios-data/vas.csv(합성 자료)\n",
+  "assets": {
+    "dir": "bios-02",
+    "pdf": "bios-02-slides.pdf",
+    "totalSlides": 14
+  },
+  "toc": [
+    {
+      "id": "excel",
+      "label": "1. Excel과 난수로 분석 자료 만들기"
+    },
+    {
+      "id": "programs",
+      "label": "2. 의학 분야 통계분석 프로그램"
+    },
+    {
+      "id": "datatype",
+      "label": "3. R의 데이터 종류"
+    },
+    {
+      "id": "library",
+      "label": "4. 라이브러리(패키지)"
+    },
+    {
+      "id": "practice",
+      "label": "R 실습",
+      "children": [
+        {
+          "id": "basic-practice",
+          "label": "실습 1. 기초 명령어와 벡터"
+        },
+        {
+          "id": "type-practice",
+          "label": "실습 2. factor · matrix · data frame · list"
+        },
+        {
+          "id": "data-practice",
+          "label": "실습 3. 자료 불러오기와 구조 확인"
+        },
+        {
+          "id": "plot-practice",
+          "label": "실습 4. 간단한 그래프"
+        }
+      ]
+    },
+    {
+      "id": "refs",
+      "label": "참고자료"
+    }
+  ],
+  "heading": {
+    "courseName": "보건의료통계학",
+    "weekLabel": "2주차",
+    "title": "2. 통계분석 프로그램 소개",
+    "meta": "Introduction to R · 보건의료통계학 2주차"
+  },
+  "blocks": [
+    {
+      "t": "html",
+      "html": "\n    <h2 id=\"excel\">1. Excel과 난수로 분석 자료 만들기</h2>\n<p>Excel의 <code>RANDBETWEEN()</code>과 <code>RAND()</code>로 변수별 최솟값·최댓값 범위의 난수를 만들어 연습용 자료를 만들 수 있습니다. 예) 0.5~1 사이 삶의 질: <code>ROUND(0.5 + RAND()*(1-0.5), 3)</code>.</p>\n<p>이 수업의 실습 자료 <code>vas.csv</code>도 같은 생각으로 R 난수로 만든 합성 자료입니다(<a href=\"../../../../lessons/bios-data/make_vas_synthetic.R\">생성 코드</a>).</p>\n"
+    },
+    {
+      "t": "slides",
+      "from": 4,
+      "to": 5
+    },
+    {
+      "t": "html",
+      "html": "    <h2 id=\"programs\">2. 의학 분야 통계분석 프로그램</h2>\n<p>Excel, SPSS, SAS, STATA, R, Python이 주로 쓰입니다. 이 수업은 무료이고 재현 가능한 분석이 쉬운 <strong>R</strong>을 씁니다.</p>\n<h3>R의 특징</h3>\n<ol>\n<li>데이터의 효율적인 조작과 저장</li>\n<li>배열·행렬 연산</li>\n<li>다양한 데이터 분석 도구</li>\n<li>분석과 표현을 위한 그래픽 도구</li>\n<li>프로그래밍 언어로서 S 언어 지원</li>\n</ol>\n<p>R이라는 이름은 두 저자(Robert Gentleman, Ross Ihaka)의 첫 글자와, 1976년 Bell Lab에서 개발된 S 언어에서 왔습니다. GNU GPL에 따른 자유 소프트웨어로, 어떤 목적으로든 실행하고, 고치고, 다시 배포할 수 있습니다.</p>\n<h3>RStudio와 Posit Cloud</h3>\n<p>RStudio는 스크립트 창(위)과 콘솔 창(아래), 환경·그래프 창으로 구성됩니다. 설치가 어려우면 브라우저에서 쓰는 <a href=\"https://posit.cloud/\" target=\"_blank\" rel=\"noopener\">Posit Cloud</a>를 이용합니다.</p>\n"
+    },
+    {
+      "t": "slides",
+      "from": 6,
+      "to": 10
+    },
+    {
+      "t": "html",
+      "html": "    <p class=\"textbook-ref\">원본 슬라이드 10쪽의 Posit Cloud 홍보 화면은 생략했습니다.</p>\n    <h2 id=\"datatype\">3. R의 데이터 종류</h2>\n<table>\n<tr><th>종류</th><th>설명</th></tr>\n<tr><td>Vector</td><td>1차원 자료. 숫자형, 문자형, 논리형(logical)</td></tr>\n<tr><td>Factor</td><td>범주형 자료(예: 남성 = 1, 여성 = 0)</td></tr>\n<tr><td>Matrix</td><td>2차원 자료, 행렬 연산용</td></tr>\n<tr><td>Array</td><td>3차원 이상, 배열 연산용(Python의 tensor와 비슷)</td></tr>\n<tr><td>List</td><td>여러 형태가 섞인 묶음</td></tr>\n<tr><td>Data frame</td><td>통계분석에 주로 쓰는 다변량 자료 구조</td></tr>\n</table>\n"
+    },
+    {
+      "t": "slides",
+      "from": 11,
+      "to": 11
+    },
+    {
+      "t": "html",
+      "html": "    <h2 id=\"library\">4. 라이브러리(패키지)</h2>\n<ul>\n<li><code>search()</code>: 현재 불러온 패키지 확인, <code>install.packages(\"이름\")</code>: 설치, <code>library(이름)</code>: 불러오기</li>\n<li><strong>tidyverse</strong>: dplyr(자료 가공), ggplot2(그래프), readr(자료 읽기), tidyr(자료 정리), purrr, tibble, stringr, forcats, lubridate를 묶은 패키지</li>\n</ul>\n"
+    },
+    {
+      "t": "slides",
+      "from": 12,
+      "to": 14
+    },
+    {
+      "t": "html",
+      "html": "\n    <h2 id=\"practice\">R 실습</h2>\n    <p>각 칸의 <strong>실행</strong>을 누르면 브라우저에서 R(webR)이 실행됩니다. 코드를 고쳐 다시 실행할 수 있고, <strong>처음으로</strong>를 누르면 원래 코드로 돌아갑니다. RStudio에서 쓸 전체 실습 스크립트: <a href=\"../../../../lessons/bios-02/bios-02.R\" download>bios-02.R</a></p>\n    <h3 id=\"basic-practice\">실습 1. 기초 명령어와 벡터</h3>\n"
+    },
+    {
+      "t": "r",
+      "label": "R · 실습 1. 기초 명령어와 벡터",
+      "code": "(1 + 2) / 3\n10 < 11\nvar1 <- c(1, 2, 5, 7, 8)\nvar3 <- seq(1, 5)\nvar4 <- seq(1, 10, 2)\nvar3 + var4\nx <- c(1, 2, 3)\nc(mean = mean(x), max = max(x), min = min(x))\npaste(c(\"a\", \"b\", \"c\"), collapse = \" \")\n"
+    },
+    {
+      "t": "html",
+      "html": "    <h3 id=\"type-practice\">실습 2. factor · matrix · data frame · list</h3>\n"
+    },
+    {
+      "t": "r",
+      "label": "R · 실습 2. factor · matrix · data frame · list",
+      "code": "review <- c(\"very low\", \"low\", \"middle\", \"high\", \"very high\")\nreview.factor <- as.factor(review)\nlevels(review.factor)          # 알파벳 순서로 수준이 정해짐\nas.numeric(review.factor)\n\nmat2 <- matrix(1:12, 3, 4, byrow = TRUE,\n               dimnames = list(c(\"R1\", \"R2\", \"R3\"), c(\"C1\", \"C2\", \"C3\", \"C4\")))\nmat2\nmat2[2, 3]\n\ndata1 <- data.frame(name = c(\"k\", \"l\", \"n\"), math = c(21, 31, 41), eng = c(22, 10, 15))\ndata1\nlst1 <- list(title = \"List Example\", numbers = 1:3)\nlst1$numbers\n"
+    },
+    {
+      "t": "html",
+      "html": "    <h3 id=\"data-practice\">실습 3. 자료 불러오기와 구조 확인</h3>\n    <p>실습 자료 <code>vas.csv</code>는 수업용 <strong>합성(synthetic) 자료</strong>입니다(60명: 대조군 30, 치료군 30 · <a href=\"../../../../lessons/bios-data/vas.csv\" download>CSV 내려받기</a> · <a href=\"../../../../lessons/bios-data/README.md\">변수 설명</a>). RStudio에서는 작업 폴더에 두고 <code>read.csv(\"vas.csv\")</code>로 읽습니다.</p>\n"
+    },
+    {
+      "t": "r",
+      "label": "R · 실습 3. 자료 불러오기와 구조 확인",
+      "code": "vas <- read.csv(\"vas.csv\")\nstr(vas)\nsummary(vas)\nmean(vas$age)\ntable(vas$treat)\n"
+    },
+    {
+      "t": "html",
+      "html": "    <h3 id=\"plot-practice\">실습 4. 간단한 그래프</h3>\n    <p>ggplot2 그래프는 처음 실행할 때 패키지를 내려받아 시간이 조금 더 걸립니다.</p>\n"
+    },
+    {
+      "t": "r",
+      "label": "R · 실습 4. 간단한 그래프",
+      "pkgs": [
+        "ggplot2"
+      ],
+      "code": "library(ggplot2)\nvas <- read.csv(\"vas.csv\")\nhist(vas$cost)\nscatter.smooth(y = vas$qol, x = vas$cost)\nggplot(vas, aes(x = age, y = cost)) + geom_point()\n"
+    },
+    {
+      "t": "html",
+      "html": "    <h2 id=\"refs\">참고자료</h2>\n    <ul class=\"refs\">\n      <li>원본 강의 슬라이드: 상단 <strong>원본 PDF</strong> 버튼 (사진·연락처와 저작권이 있는 교재·논문·외부 그림은 서지 안내로 바꾼 공개본)</li>\n      <li>실습 자료: <a href=\"../../../../lessons/bios-data/README.md\">lessons/bios-data</a> (합성 자료 vas.csv와 생성 코드)</li>\n      <li>R Core Team. <em>R: A Language and Environment for Statistical Computing</em>. https://www.r-project.org · webR: https://docs.r-wasm.org/webr/latest/</li>\n    </ul>\n"
+    }
+  ],
+  "pageScripts": "\n"
+}

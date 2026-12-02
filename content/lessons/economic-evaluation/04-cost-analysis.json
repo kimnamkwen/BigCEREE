@@ -1,0 +1,102 @@
+{
+  "course": "economic-evaluation",
+  "slug": "04-cost-analysis",
+  "pageTitle": "4. 비용분석연구 · 경제성평가 수업 | BigCEREE",
+  "comment": "\n  ▣ 4주차 수업 페이지 (06-cost-utility 템플릿 기반)\n  - 슬라이드 이미지/PDF는 /lessons/econ-04/ 폴더에 있습니다.\n",
+  "assets": {
+    "dir": "econ-04",
+    "pdf": "econ-04-slides.pdf",
+    "totalSlides": 31
+  },
+  "toc": [
+    {
+      "id": "concept",
+      "label": "비용분석 개념"
+    },
+    {
+      "id": "estimate",
+      "label": "비용 추정 방법"
+    },
+    {
+      "id": "precision",
+      "label": "비용 추정 강도"
+    },
+    {
+      "id": "practice",
+      "label": "실습",
+      "children": [
+        {
+          "id": "eac-practice",
+          "label": "자본비용의 연간등가비용"
+        },
+        {
+          "id": "alloc-practice",
+          "label": "경상비 배분"
+        }
+      ]
+    },
+    {
+      "id": "refs",
+      "label": "참고자료"
+    }
+  ],
+  "heading": {
+    "courseName": "경제성평가",
+    "weekLabel": "4주차",
+    "title": "4. 비용분석연구",
+    "meta": "Cost Analysis · 경제성평가 4주차"
+  },
+  "blocks": [
+    {
+      "t": "html",
+      "html": "\n    <h2 id=\"concept\">1. 비용분석 개념</h2>\n    <h3>1) 개요</h3>\n    <p>비용분석은 독자적인 경제성평가의 한 분야이면서, 모든 경제성평가에 공통으로 들어가는 분석입니다. 자료의 한계가 있어도 일반 지침에 따라 수행합니다. 특히 세 가지가 쟁점입니다: <strong>경상비(overhead)</strong>, <strong>발생 시점의 차이</strong>(할인, 자본지출의 연간화), <strong>생산성 비용</strong>.</p>\n    <h3>2) 비용 항목의 고려 사항</h3>\n    <ul>\n      <li><strong>과정</strong>: 확인(identification) → 측정(measurement) → 가치화(valuation)</li>\n      <li><strong>발생 영역</strong>: 보건의료 부문, 그 밖의 부문, 생산성 변화</li>\n      <li><strong>분석 관점</strong>: 관점에 따라 포함되는 비용이 달라집니다. 환자의 교통비는 환자 관점에는 들어가지만 보험자 관점에는 빠집니다. 유급 보상은 정부에는 지출, 환자에게는 수입인 <strong>이전지출</strong>이라 사회적 관점에서는 상쇄됩니다.</li>\n      <li><strong>관점의 종류</strong>: 사회적 관점, 복지부·건강보험자 관점, 환자 관점. 다른 관점으로 분석하더라도 <strong>사회적 관점은 반드시 함께 제시</strong>합니다.</li>\n      <li><strong>관점의 영향</strong>: 지역사회 관리 프로그램은 치료비만 보면 비싸지만, 사회적 비용과 환자의 생산성 개선까지 보면 오히려 더 저렴하게 추정될 수 있습니다.</li>\n      <li><strong>조사 범위</strong>: 비교 대안 모두에 공통인 비용은 빼는 것이 효율적이지만, 대안이 추가될 가능성이 있으면 신중히 결정합니다. 결과에 영향이 거의 없는 항목은 생략할 수 있으나, 자원봉사 시간·레저 시간·기부처럼 시장 밖 자원도 넓게 검토해야 합니다.</li>\n    </ul>\n"
+    },
+    {
+      "t": "slides",
+      "from": 5,
+      "to": 9
+    },
+    {
+      "t": "html",
+      "html": "    <p class=\"textbook-ref\">교재 참조(Drummond 4판 Ch.4): 원본 슬라이드 8쪽의 표는 저작권 보호를 위해 생략했습니다.</p>\n\n    <h2 id=\"estimate\">2. 비용 추정 방법</h2>\n    <h3>1) 비용 = 자원 사용량(q) × 단위비용(p)</h3>\n    <ul>\n      <li><strong>자원 사용량</strong>: 임상시험 병행이면 증례기록서(CRF), 별도 연구면 의무기록 검토나 병원 정형 자료, 방문간호 횟수 같은 항목은 설문이나 환자 일지로 조사합니다.</li>\n      <li><strong>단위비용</strong>: 경제성평가의 비용은 기회비용 관점입니다. 시장가격을 조사하되, 제3자가 일부를 지불하면 시장가격이 전체 비용이 아닐 수 있습니다.</li>\n    </ul>\n    <h3>2) 비시장재의 가치</h3>\n    <p>자원봉사·레저 시간은 시장 임금률로 가치화합니다. 잃어버린 레저 시간을 얼마로 볼지(평소의 2배? 절반?)는 어려운 문제라, 기저분석에서는 레저 시간을 0으로 둡니다. 보호자의 간병 시간이 많이 들거나 새 치료가 환자·보호자의 시간 비용을 줄인다면 반영합니다.</p>\n    <h3>3) 시장가격의 보정</h3>\n    <p>보건의료 시장은 불완전해서 병원비(독점, 교차보조), 의사 수가(기술·시간 반영 불충분), 약가(협상으로 결정)가 기회비용을 완전히 반영하지 못합니다. 그래도 시장가격을 쓰는 것이 원칙이며, <strong>① 시장가격이 확실히 편향되어 있고 ② 명확하고 객관적인 보정 방법이 있을 때만</strong> 보정합니다. 예) 병원 수준·부서별 <strong>비용/청구비 비(CCR = cost / charges)</strong>. 부서별 CCR을 쓰면 절대값은 바뀌어도 대안 간 순서는 바뀌지 않는 경우가 많지만, 다기관·다국가 연구에서는 결과에 영향을 줄 수 있습니다.</p>\n    <h3>4) 비용 추적 기간</h3>\n    <p>대상(병원 → 다른 보건기관 → 환자·가족)과 함께 기간(퇴원까지 → 1년 → 평생)을 정해야 합니다. 기간을 잘못 정하면 결과가 틀어집니다. 예) CABG는 퇴원 시점에는 PTCA보다 비싸지만, 추적하면 반복 시술 때문에 두 비용이 비슷해집니다. 한쪽에 유리하게 기간을 정하지 말고, 가능하면 평생 추적으로 관련 비용을 모두 포함합니다. 도입 초기 비용(학습곡선: 약 낭비, 수술시간 연장)을 장기 분석에 그대로 쓰지 않도록 주의합니다.</p>\n    <h3>5) 비교 대안과 관련 없는 미래 비용</h3>\n    <ul>\n      <li>환자가 오래 살아서 생기는 관련 없는 미래 의료비(예: 고혈압 선별검사 비용에 먼 미래의 항암치료비)를 프로그램에 부과하는 것은 부적절하다는 견해가 일반적입니다.</li>\n      <li>판단 원칙: ① 그 추가 의료가 프로그램의 <strong>필연적 결과</strong>인가, ② 자료를 쓸 수 있는가. 예) 패혈증 신약 평가에서 해당 에피소드 치료비, 선별검사로 확진된 질병의 진단·치료비는 포함하고, 고지혈증 신약으로 늘어난 수명 동안 생길 관련 없는 암 치료비는 포함하지 않습니다.</li>\n      <li>관련 비용만 포함한다면 무엇을 왜 뺐는지 밝힙니다. 추가 수명의 연간 의료비는 연령별 의료비 방정식으로 추정해 일차 분석이나 민감도 분석에서 다룹니다.</li>\n      <li>관련 없는 <strong>비보건의료 비용</strong>(생산·소비)은 관점에 따라 다르게 처리합니다. 후생경제학 관점은 포함, 다른 관점은 제외, 의사결정자 관점은 민감도 분석을 선호합니다.</li>\n    </ul>\n    <h3>6) 자본비용(장비, 건물, 토지)</h3>\n    <p>자본비용은 한 번 투자해 여러 해 쓰는 자산의 비용입니다. 두 요소가 있습니다: ① 자산에 묶인 돈의 <strong>기회비용</strong>(이자율로 가치화), ② 시간에 따른 <strong>감가상각</strong>(토지는 감가상각 없음). 경제성평가에서는 ① <strong>연간등가비용</strong>으로 환산하거나, ② 회계상 감가상각에 기회비용을 더하거나, ③ 임대료처럼 시장가격이 있으면 그대로 씁니다. 자본비용도 경상비처럼 배분이 필요합니다.</p>\n    <div class=\"formula\">연간등가비용 E = (K − S / (1 + r)<sup>n</sup>) / A(n, r), &nbsp; A(n, r) = [1 − (1 + r)<sup>−n</sup>] / r &nbsp;&nbsp;(K: 구입비, S: 잔존가치, n: 내용연수, r: 할인율)</div>\n    <h3>7) 평균비용과 한계비용</h3>\n    <table>\n      <tr><th>용어</th><th>뜻</th></tr>\n      <tr><td>총비용 (TC)</td><td>일정량을 생산하는 데 드는 비용 = f(Q)</td></tr>\n      <tr><td>고정비용 (FC)</td><td>단기(약 1년) 안에 생산량과 무관한 비용 (임대료, 장비 리스, 일부 인건비)</td></tr>\n      <tr><td>변동비용 (VC)</td><td>생산량에 따라 변하는 비용 (소모품, 식품, 서비스 수수료)</td></tr>\n      <tr><td>평균비용 (AC)</td><td>TC / Q</td></tr>\n      <tr><td>한계비용 (MC)</td><td>한 단위를 더 생산할 때의 추가 비용 = TC(x+1) − TC(x)</td></tr>\n    </table>\n    <p>입원 초기에 치료비가 몰리므로, 재원일수를 하루 늘리거나 줄일 때의 비용 변화(한계비용)는 평균 일당비용보다 작습니다. 재원일수 단축의 절감액을 평균비용으로 계산하면 과대평가됩니다.</p>\n    <h3>8) 경상비(간접비) 배분</h3>\n    <table>\n      <tr><th>방법</th><th>지원 부서 간 상호작용</th></tr>\n      <tr><td>직접 배분 (direct)</td><td>무시</td></tr>\n      <tr><td>단계 배분 (step-down)</td><td>일부 반영</td></tr>\n      <tr><td>반복 단계 배분 (step-down with iteration)</td><td>완전 반영</td></tr>\n      <tr><td>동시 배분 (simultaneous)</td><td>완전 반영</td></tr>\n    </table>\n    <p>가장 쉬운 방법은 <strong>프로그램 병원비용 = 직접 배분 비용 + (순 병원지출 / 총 재원일수) × 프로그램 재원일수</strong>이며, 최근에는 활동기준원가(ABC)를 씁니다.</p>\n"
+    },
+    {
+      "t": "slides",
+      "from": 10,
+      "to": 29
+    },
+    {
+      "t": "html",
+      "html": "    <p class=\"textbook-ref\">교재 참조(Drummond 4판 Ch.4): 원본 슬라이드 16·17·18·26·27·28·29쪽의 표·그림·Box는 저작권 보호를 위해 생략하고 위 설명으로 대신했습니다.</p>\n\n    <h2 id=\"precision\">3. 비용 추정 강도</h2>\n    <table>\n      <tr><th>정밀도</th><th>방법</th></tr>\n      <tr><td>가장 정밀</td><td>미시원가(micro-costing): 검사·병동 재원일·약 등 자원 하나하나의 사용량과 단위비용</td></tr>\n      <tr><td></td><td>환자군(case-mix group)별 비용: 재원일수를 반영, 환자군 구분의 세밀함에 따라 정밀도가 달라짐</td></tr>\n      <tr><td></td><td>질병별 일당비용</td></tr>\n      <tr><td>가장 거침</td><td>평균 일당비용: 모든 환자군의 평균, 대부분의 의료체계에서 구할 수 있음</td></tr>\n    </table>\n    <p>비용 추정 모형의 예로, 환자 특성과 합병증 발생 여부를 넣어 연간 비용을 회귀식으로 추정하는 UKPDS 당뇨 합병증 비용 계산기가 있습니다.</p>\n"
+    },
+    {
+      "t": "slides",
+      "from": 30,
+      "to": 31
+    },
+    {
+      "t": "html",
+      "html": "    <p class=\"textbook-ref\">원본 슬라이드 30쪽(Drummond Box 4.6)은 교재 참조로, 31쪽 UKPDS 계산기 화면은 자료 참조 안내로 바꾸었습니다.</p>\n\n    <h2 id=\"practice\">실습</h2>\n    <p>숫자는 모두 수업용 <strong>예시 값</strong>입니다. 위쪽의 입력창으로 해 보고 아래 R 코드로 같은 결과를 확인합니다.</p>\n    <h3 id=\"eac-practice\">실습 1. 자본비용의 연간등가비용</h3>\n    <div class=\"widget\">\n      <div class=\"widget-row\"><label for=\"k\">구입비 K (만 원)</label><input id=\"k\" class=\"num-in\" inputmode=\"decimal\" value=\"5000\"><label for=\"s\">잔존가치 S</label><input id=\"s\" class=\"num-in\" inputmode=\"decimal\" value=\"0\"></div>\n      <div class=\"widget-row\"><label for=\"n\">내용연수 n (년)</label><input id=\"n\" class=\"num-in\" inputmode=\"numeric\" value=\"5\"><label for=\"r\">할인율 r (%)</label><input id=\"r\" class=\"num-in\" inputmode=\"decimal\" value=\"5\"></div>\n      <div class=\"bigresult\" id=\"eac-result\" aria-live=\"polite\"></div>\n      <p class=\"widget-detail\" id=\"eac-detail\"></p>\n    </div>\n"
+    },
+    {
+      "t": "r",
+      "label": "R · 실습 1",
+      "code": "annuity <- function(n, r) (1 - (1 + r)^(-n)) / r\neac <- function(K, S, n, r) (K - S / (1 + r)^n) / annuity(n, r)\nc(annuity_factor = annuity(5, 0.05), EAC = eac(5000, 0, 5, 0.05))   # 만 원\nc(straight_line_depreciation = 5000 / 5)                             # 기회비용을 뺀 단순 감가상각과 비교\n"
+    },
+    {
+      "t": "html",
+      "html": "\n    <h3 id=\"alloc-practice\">실습 2. 경상비 배분: 직접 배분 vs. 단계 배분</h3>\n    <p>지원 부서 A(관리, 1,000만 원)와 B(세탁, 600만 원)의 비용을 진료 부서 X(3,000만 원)와 Y(2,000만 원)에 배분합니다. A는 인원(B 10명, X 40명, Y 50명), B는 세탁량(X 60%, Y 40%) 기준입니다. 단계 배분은 A를 B·X·Y에 먼저 나누고, B는 받은 몫까지 합쳐 X·Y에 나눕니다.</p>\n    <div class=\"widget\">\n      <table id=\"alloc-table\"><thead><tr><th>진료 부서</th><th>직접비</th><th>직접 배분 후</th><th>단계 배분 후</th></tr></thead><tbody></tbody></table>\n      <p class=\"widget-detail\" id=\"alloc-detail\"></p>\n    </div>\n"
+    },
+    {
+      "t": "r",
+      "label": "R · 실습 2",
+      "code": "A <- 1000; B <- 600; direct_cost <- c(X = 3000, Y = 2000)       # 만 원 (예시 값)\nstaff <- c(B = 10, X = 40, Y = 50); laundry <- c(X = 60, Y = 40)\n# 직접 배분: 지원 부서끼리 주고받는 몫은 무시\ndirect <- direct_cost + A * staff[c(\"X\", \"Y\")] / sum(staff[c(\"X\", \"Y\")]) + B * laundry / sum(laundry)\n# 단계 배분: A → (B, X, Y), 그다음 B(받은 몫 포함) → (X, Y)\na_share <- A * staff / sum(staff)\nstep <- direct_cost + a_share[c(\"X\", \"Y\")] + (B + a_share[\"B\"]) * laundry / sum(laundry)\nround(rbind(direct_cost, direct, step), 2)\n"
+    },
+    {
+      "t": "html",
+      "html": "\n    <h2 id=\"refs\">참고자료</h2>\n    <ul class=\"refs\">\n      <li>Drummond MF, Sculpher MJ, Claxton K, Stoddart GL, Torrance GW. <em>Methods for the Economic Evaluation of Health Care Programmes</em>. 4th ed. Oxford University Press; 2015. (Chapter 4)</li>\n    </ul>\n"
+    }
+  ],
+  "setupR": "invisible(NULL)",
+  "pageScripts": "\n<script>\n  const fmt = (x, d = 0) => Number(x).toLocaleString(\"ko-KR\", { minimumFractionDigits: d, maximumFractionDigits: d });\n  const $ = id => document.getElementById(id);\n  // ---------- 실습 1: 연간등가비용 ----------\n  function runEac() {\n    const K = +$(\"k\").value, S = +$(\"s\").value, n = +$(\"n\").value, r = +$(\"r\").value / 100;\n    if (!(K > 0) || !(n >= 1) || !(r > 0) || S < 0) { $(\"eac-result\").innerHTML = '<span class=\"err\">입력 오류</span>'; $(\"eac-detail\").textContent = \"K > 0, n ≥ 1, r > 0으로 입력하세요.\"; return; }\n    const A = (1 - (1 + r) ** -n) / r, E = (K - S / (1 + r) ** n) / A;\n    $(\"eac-result\").innerHTML = `${fmt(E, 1)}<small>만 원 / 년</small>`;\n    $(\"eac-detail\").textContent = `A(${n}, ${fmt(r * 100, 1)}%) = ${A.toFixed(4)} → E = (${fmt(K)} − ${fmt(S)} / ${(1 + r).toFixed(2)}^${n}) / ${A.toFixed(4)} = ${fmt(E, 1)} (단순 감가상각 ${fmt((K - S) / n, 1)}보다 기회비용만큼 큼)`;\n  }\n  [\"k\", \"s\", \"n\", \"r\"].forEach(id => $(id).addEventListener(\"input\", runEac)); runEac();\n  // ---------- 실습 2: 경상비 배분 ----------\n  (function () {\n    const A = 1000, B = 600, dc = { X: 3000, Y: 2000 }, staff = { B: 10, X: 40, Y: 50 }, laundry = { X: 60, Y: 40 };\n    const sXY = staff.X + staff.Y, sAll = staff.B + staff.X + staff.Y, lAll = laundry.X + laundry.Y;\n    const direct = k => dc[k] + A * staff[k] / sXY + B * laundry[k] / lAll;\n    const aB = A * staff.B / sAll, step = k => dc[k] + A * staff[k] / sAll + (B + aB) * laundry[k] / lAll;\n    $(\"alloc-table\").querySelector(\"tbody\").innerHTML = [\"X\", \"Y\"].map(k =>\n      `<tr><td>${k}</td><td>${fmt(dc[k])}</td><td>${fmt(direct(k), 2)}</td><td>${fmt(step(k), 2)}</td></tr>`).join(\"\");\n    $(\"alloc-detail\").textContent = `단계 배분에서는 A가 B에 넘긴 ${fmt(aB, 2)}만 원이 세탁량 비율로 다시 X·Y에 나뉘어, X는 ${fmt(step(\"X\") - direct(\"X\"), 2)}만 원 늘고 Y는 같은 만큼 줄었습니다. 합계는 두 방법 모두 ${fmt(direct(\"X\") + direct(\"Y\"))}만 원입니다.`;\n  })();\n</script>\n\n"
+}
