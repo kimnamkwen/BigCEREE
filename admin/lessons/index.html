@@ -4,67 +4,94 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <meta name="robots" content="noindex" />
-  <title>수업 자료 관리 (시연)</title>
-  <style>
-    body { margin: 0 auto; max-width: 1100px; padding: 16px; font: 15px/1.5 system-ui, "Noto Sans KR", sans-serif; color: #0f172a; }
-    h1 { font-size: 1.3rem; margin: 0 0 4px; }
-    h2 { font-size: 1.05rem; margin: 24px 0 8px; border-bottom: 1px solid #e2e8f0; padding-bottom: 4px; }
-    .note { color: #475569; margin: 0 0 12px; }
-    label { display: inline-flex; gap: 6px; align-items: center; margin: 4px 12px 4px 0; }
-    select, input, textarea, button { font: inherit; }
-    input[type=text] { min-width: 8rem; }
-    select, input { max-width: 100%; box-sizing: border-box; }
-    label { flex-wrap: wrap; max-width: 100%; }
-    td { overflow-wrap: anywhere; }
-    table { display: block; overflow-x: auto; }
-    textarea { width: 100%; box-sizing: border-box; font-family: ui-monospace, Consolas, monospace; font-size: 13px; }
-    button { min-height: 36px; padding: 4px 12px; cursor: pointer; }
-    table { border-collapse: collapse; width: 100%; }
-    th, td { border: 1px solid #e2e8f0; padding: 6px 8px; text-align: left; vertical-align: top; }
-    .practice { border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px; margin: 10px 0; }
-    .row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
-    .error { color: #b91c1c; }
-    .ok { color: #047857; }
-    img.page { max-width: 240px; border: 1px solid #e2e8f0; }
-    [hidden] { display: none !important; }
-  </style>
+  <title>수업 자료 관리</title>
+  <link rel="stylesheet" href="admin.css">
+  <script type="module" src="app.js"></script>
 </head>
 <body>
-  <h1>수업 자료 관리 (시연)</h1>
-  <p class="note">시연용 화면입니다. 저장소에 바로 저장하지 않고, 고친 파일을 내려받아 <code>content/lessons/</code>에 넣은 뒤 PR로 올립니다.</p>
+  <div class="app">
+    <aside class="sidebar" aria-label="관리 메뉴">
+      <div class="brand"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2" y="3" width="20" height="18" rx="3" fill="#0369a1"></rect><path d="M7 9h10M7 13h6" stroke="#fff" stroke-width="1.5" stroke-linecap="round"></path></svg>수업 자료 관리 <span class="badge">시연</span></div>
+      <div class="picker">
+        <label for="lesson">수업</label>
+        <select id="lesson"></select>
+      </div>
+      <nav class="nav" aria-label="설정 항목">
+        <p class="nav-group">수업</p>
+        <button type="button" data-section="overview">개요</button>
+        <button type="button" data-section="practices">R 실습 <span class="count" data-count="practices"></span></button>
+        <button type="button" data-section="recommendations">추천 실습 <span class="count" data-count="recommendations"></span></button>
+        <p class="nav-group">공개 전 확인</p>
+        <button type="button" data-section="review">삭제 제안 <span class="count" data-count="review"></span></button>
+        <button type="button" data-section="export">내보내기 <span class="count" data-count="problems"></span></button>
+      </nav>
+    </aside>
 
-  <label>수업 <select id="lesson"></select></label>
-  <p id="status" role="status"></p>
+    <main class="main" id="main">
+      <div class="content">
+        <section data-panel="overview" aria-labelledby="overview-title">
+          <h1 class="page-title" id="overview-title">개요</h1>
+          <div class="group" id="overview"></div>
+        </section>
 
-  <section aria-labelledby="practice-heading">
-    <h2 id="practice-heading">R 실습</h2>
-    <div id="practices"></div>
-    <div class="row">
-      <label>추가할 템플릿 <select id="new-template"></select></label>
-      <label>넣을 위치 <select id="new-position"></select></label>
-      <button type="button" id="add-practice">실습 추가</button>
-    </div>
-  </section>
+        <section data-panel="practices" aria-labelledby="practices-title" hidden>
+          <h1 class="page-title" id="practices-title">R 실습</h1>
+          <div id="practices"></div>
+          <div class="group">
+            <div class="group-title">실습 추가</div>
+            <div class="setting">
+              <label class="setting-label" for="new-template">템플릿</label>
+              <div class="setting-control"><select id="new-template"></select></div>
+            </div>
+            <div class="setting">
+              <label class="setting-label" for="new-position">위치</label>
+              <div class="setting-control"><select id="new-position"></select><button type="button" class="btn primary" id="add-practice">추가</button></div>
+            </div>
+          </div>
+        </section>
 
-  <section aria-labelledby="recommend-heading">
-    <h2 id="recommend-heading">추천 실습</h2>
-    <ul id="recommendations"></ul>
-  </section>
+        <section data-panel="recommendations" aria-labelledby="recommendations-title" hidden>
+          <h1 class="page-title" id="recommendations-title">추천 실습</h1>
+          <div class="group" id="recommendations"></div>
+        </section>
 
-  <section aria-labelledby="review-heading">
-    <h2 id="review-heading">삭제 제안 검토</h2>
-    <p class="note"><code>.materials/&lt;과목&gt;/&lt;주차&gt;/review.json</code>을 불러와 제안마다 승인하거나 반려합니다.</p>
-    <label>review.json <input type="file" id="review-file" accept="application/json"></label>
-    <div id="review"></div>
-    <button type="button" id="download-review" hidden>review.json 내려받기</button>
-  </section>
+        <section data-panel="review" aria-labelledby="review-title" hidden>
+          <h1 class="page-title" id="review-title">삭제 제안</h1>
+          <div class="group">
+            <div class="setting">
+              <div class="setting-label">review.json</div>
+              <div class="setting-control">
+                <label class="btn file">불러오기<input type="file" id="review-file" accept="application/json"></label>
+              </div>
+            </div>
+          </div>
+          <div id="review"></div>
+        </section>
 
-  <section aria-labelledby="export-heading">
-    <h2 id="export-heading">내보내기</h2>
-    <ul id="problems"></ul>
-    <button type="button" id="download-lesson">수업 데이터 내려받기</button>
-  </section>
+        <section data-panel="export" aria-labelledby="export-title" hidden>
+          <h1 class="page-title" id="export-title">내보내기</h1>
+          <div class="group"><ul class="problems" id="problems"></ul></div>
+          <div class="group">
+            <div class="setting">
+              <div class="setting-label">수업 데이터</div>
+              <div class="setting-control"><button type="button" class="btn" data-download="lesson">내려받기</button></div>
+            </div>
+            <div class="setting">
+              <div class="setting-label">삭제 제안 결정</div>
+              <div class="setting-control"><button type="button" class="btn" data-download="review">내려받기</button></div>
+            </div>
+          </div>
+        </section>
+      </div>
 
-  <script type="module" src="app.js"></script>
+      <div class="savebar" id="savebar">
+        <p id="status" role="status">불러오는 중</p>
+        <div class="savebar-actions">
+          <button type="button" class="btn" id="discard">변경 취소</button>
+          <button type="button" class="btn primary" data-download="lesson">내려받기</button>
+        </div>
+      </div>
+    </main>
+  </div>
 </body>
 </html>

@@ -4,212 +4,290 @@ import { fillTemplate, recommendTemplates, templateDefaults } from '../../script
 import { actions, kinds, validateReview } from '../../scripts/class-materials/review.mjs';
 
 const $ = id => document.getElementById(id);
-const base = new URL('../../', import.meta.url);
-const getJson = async path => {
-  const response = await fetch(new URL(path, base), { cache: 'no-store' });
+const root = new URL('../../', import.meta.url);
+const sections = ['overview', 'practices', 'recommendations', 'review', 'export'];
+const templates = new Map();
+const state = { lesson: undefined, original: '', review: undefined, reviewOriginal: '', reviewName: 'review.json' };
+
+async function getJson(path) {
+  const response = await fetch(new URL(path, root), { cache: 'no-store' });
   if (!response.ok) throw new Error(`${path}: HTTP ${response.status}`);
   return response.json();
-};
+}
 
-const templates = new Map();
-let lesson;
-let review;
-let reviewName = 'review.json';
+function h(tag, props = {}, ...children) {
+  const node = document.createElement(tag);
+  for (const [key, value] of Object.entries(props)) {
+    if (key.startsWith('on')) node.addEventListener(key.slice(2), value);
+    else if (key in node) node[key] = value;
+    else node.setAttribute(key, value);
+  }
+  node.append(...children.flat().filter(child => child !== undefined && child !== null && child !== false));
+  return node;
+}
 
-function element(tag, props = {}, ...children) {
-  const node = Object.assign(document.createElement(tag), props);
-  node.append(...children);
+const setting = (label, control, { help, stack } = {}) => h('div', { className: stack ? 'setting stack' : 'setting' },
+  h('div', {}, h('div', { className: 'setting-label' }, label), help && h('div', { className: 'setting-help' }, help)),
+  h('div', { className: 'setting-control' }, control));
+
+const group = (title, rows, actionsNode) => h('div', { className: 'group' },
+  title && h('div', { className: 'group-title' }, h('span', {}, title), actionsNode), rows);
+
+function segmented(options, value, onChange) {
+  return h('div', { className: 'segmented', role: 'group' }, options.map(([key, label]) =>
+    h('button', { type: 'button', 'aria-pressed': String(key === value), onclick: () => onChange(key) }, label)));
+}
+
+function select(options, value, onChange) {
+  const node = h('select', { onchange: () => onChange(node.value) }, options.map(([key, label]) => new Option(label, key)));
+  node.value = value;
   return node;
 }
 
 function download(name, value) {
   const url = URL.createObjectURL(new Blob([JSON.stringify(value, null, 2) + '\n'], { type: 'application/json' }));
-  element('a', { href: url, download: name }).click();
+  h('a', { href: url, download: name }).click();
   URL.revokeObjectURL(url);
 }
 
-// Places a new practice can go: the end, or after a section heading.
-function positions() {
-  const list = [{ label: '본문 끝', index: lesson.blocks.length }];
-  lesson.blocks.forEach((block, index) => {
-    if (block.t !== 'html') return;
-    for (const match of block.html.matchAll(/<h[23] id="([^"]+)">(.*?)<\/h[23]>/g)) {
-      list.push({ label: `${match[2].replace(/<[^>]+>/g, '')} 아래`, index: index + 1 });
-    }
-  });
-  return list;
-}
+// ---------- lesson data ----------
+
+const practices = () => state.lesson.blocks.filter(block => block.t === 'r');
 
 function practiceCode(block) {
   return block.template ? fillTemplate(templates.get(block.template), block.values) : block.code;
 }
 
-function renderPractice(block, number) {
-  const box = element('div', { className: 'practice' });
-  const label = element('input', { type: 'text', value: block.label });
-  label.addEventListener('input', () => { block.label = label.value; renderProblems(); });
-  const mode = element('select');
-  mode.add(new Option('직접 쓴 코드', ''));
-  for (const template of templates.values()) mode.add(new Option(`템플릿: ${template.title}`, template.id));
-  mode.value = block.template ?? '';
-  const params = element('div', { className: 'row' });
-  const code = element('textarea', { rows: 8 });
-  const remove = element('button', { type: 'button', textContent: '삭제' });
-
-  function refresh() {
-    params.replaceChildren();
-    if (block.template) {
-      const template = templates.get(block.template);
-      for (const param of template.params) {
-        const input = element('input', { type: 'text', value: block.values?.[param.name] ?? param.default });
-        input.addEventListener('input', () => {
-          block.values = { ...block.values, [param.name]: input.value };
-          showCode();
-        });
-        params.append(element('label', {}, param.label, input));
-      }
-    }
-    showCode();
-  }
-  function showCode() {
-    code.readOnly = Boolean(block.template);
+function problems() {
+  const list = [];
+  for (const block of practices()) {
+    if (!block.label?.trim()) list.push('이름이 없는 실습');
     try {
-      code.value = practiceCode(block);
+      if (!practiceCode(block)?.trim()) list.push(`${block.label}: 코드 없음`);
     } catch (error) {
-      code.value = `오류: ${error.message}`;
+      list.push(`${block.label}: ${error.message}`);
     }
-    renderProblems();
   }
-  mode.addEventListener('change', () => {
-    if (mode.value) {
-      block.template = mode.value;
-      block.values = {};
+  if (state.review) {
+    list.push(...validateReview(state.review, Math.max(1, ...state.review.proposals.map(p => p.page))));
+    const pending = state.review.proposals.filter(p => p.decision === 'pending').length;
+    if (pending) list.push(`결정하지 않은 삭제 제안 ${pending}건`);
+  }
+  return list;
+}
+
+// Places a new practice can go: the end of the body or below a section heading.
+function positions() {
+  const list = [['end', '본문 끝']];
+  state.lesson.blocks.forEach((block, index) => {
+    if (block.t !== 'html') return;
+    for (const match of block.html.matchAll(/<h[23] id="[^"]+">(.*?)<\/h[23]>/g)) {
+      list.push([String(index + 1), `${match[1].replace(/<[^>]+>/g, '')} 아래`]);
+    }
+  });
+  return list;
+}
+
+function addPractice(templateId, position = 'end') {
+  const template = templates.get(templateId);
+  const index = position === 'end' ? state.lesson.blocks.length : Number(position);
+  state.lesson.blocks.splice(index, 0, {
+    t: 'r', label: `R · 실습 ${practices().length + 1}. ${template.title}`, template: templateId, values: templateDefaults(template),
+  });
+  render();
+}
+
+// ---------- panels ----------
+
+function renderOverview() {
+  const { lesson } = state;
+  const used = practices().filter(block => block.template).length;
+  const pageUrl = new URL(`classes/${lesson.course}/${lesson.slug}/present/index.html?preview=1`, root);
+  $('overview').replaceChildren(
+    setting('과목', h('span', { className: 'value' }, lesson.heading?.courseName ?? lesson.course)),
+    setting('제목', h('span', { className: 'value' }, lesson.heading?.title ?? lesson.slug)),
+    setting('원본 슬라이드', h('span', { className: 'value' }, `${lesson.assets?.totalSlides ?? '-'}쪽`)),
+    setting('R 실습', h('span', { className: 'value' }, `${practices().length}개 (템플릿 ${used}개)`)),
+    setting('수업 화면', h('a', { className: 'btn', href: pageUrl, target: '_blank', rel: 'noopener' }, '열기')),
+  );
+}
+
+function renderPractice(block, number) {
+  const templateOptions = [...templates.values()].map(template => [template.id, template.title]);
+  const switchMode = mode => {
+    if (mode === 'template' && !block.template) {
+      block.template = templateOptions[0][0];
+      block.values = templateDefaults(templates.get(block.template));
       delete block.code;
-    } else {
+    } else if (mode === 'code' && block.template) {
       block.code = practiceCode(block);
       delete block.template;
       delete block.values;
     }
-    refresh();
-    renderRecommendations();
-  });
-  code.addEventListener('input', () => { if (!block.template) { block.code = code.value; renderProblems(); } });
-  remove.addEventListener('click', () => {
-    lesson.blocks.splice(lesson.blocks.indexOf(block), 1);
     render();
+  };
+  const code = h('textarea', {
+    readOnly: Boolean(block.template), spellcheck: false, 'aria-label': `실습 ${number} 코드`,
+    oninput: () => { block.code = code.value; updateChrome(); },
   });
-  box.append(
-    element('div', { className: 'row' }, element('strong', { textContent: `실습 ${number}` }), element('label', {}, '이름', label), element('label', {}, '방식', mode), remove),
-    params,
-    code,
-  );
-  refresh();
-  return box;
+  const showCode = () => {
+    try { code.value = practiceCode(block); } catch (error) { code.value = `오류: ${error.message}`; }
+  };
+  showCode();
+
+  const rows = [
+    setting('이름', h('input', { type: 'text', value: block.label, oninput: event => { block.label = event.target.value; updateChrome(); } })),
+    setting('방식', segmented([['code', '직접 작성'], ['template', '템플릿']], block.template ? 'template' : 'code', switchMode)),
+  ];
+  if (block.template) {
+    const template = templates.get(block.template);
+    rows.push(setting('템플릿', select(templateOptions, block.template, id => {
+      block.template = id;
+      block.values = templateDefaults(templates.get(id));
+      render();
+    })));
+    rows.push(setting('값', h('div', { className: 'params' }, template.params.map(param => h('label', {}, param.label,
+      h('input', { type: 'text', value: block.values?.[param.name] ?? param.default, oninput: event => {
+        block.values = { ...block.values, [param.name]: event.target.value };
+        showCode();
+        updateChrome();
+      } })))), { stack: true }));
+  }
+  rows.push(setting('코드', code, { stack: true }));
+  const remove = h('button', { type: 'button', className: 'btn danger', onclick: () => {
+    state.lesson.blocks.splice(state.lesson.blocks.indexOf(block), 1);
+    render();
+  } }, '삭제');
+  return group(`실습 ${number}`, rows, remove);
+}
+
+function renderPractices() {
+  const list = practices();
+  $('practices').replaceChildren(...(list.length ? list.map((block, index) => renderPractice(block, index + 1)) : [group(null, h('p', { className: 'empty' }, 'R 실습 없음'))]));
+  const position = $('new-position');
+  position.replaceChildren(...positions().map(([key, label]) => new Option(label, key)));
 }
 
 function renderRecommendations() {
-  const list = $('recommendations');
-  const items = recommendTemplates(lesson, [...templates.values()]);
-  list.replaceChildren(...items.map(item => {
-    const add = element('button', { type: 'button', textContent: '추가' });
-    add.addEventListener('click', () => addPractice(item.id, lesson.blocks.length));
-    return element('li', {}, `${item.title} (일치: ${item.matched.join(', ')}) `, add);
-  }));
-  if (!items.length) list.append(element('li', { textContent: '이 수업 내용과 맞는 템플릿이 없습니다.' }));
-}
-
-function addPractice(templateId, index) {
-  const count = lesson.blocks.filter(block => block.t === 'r').length;
-  const template = templates.get(templateId);
-  lesson.blocks.splice(index, 0, { t: 'r', label: `R · 실습 ${count + 1}. ${template.title}`, template: templateId, values: templateDefaults(template) });
-  render();
+  const items = recommendTemplates(state.lesson, [...templates.values()]);
+  $('recommendations').replaceChildren(...(items.length
+    ? items.map(item => setting(item.title, h('button', { type: 'button', className: 'btn', onclick: () => addPractice(item.id) }, '추가'),
+      { help: h('span', {}, item.matched.map(word => h('span', { className: 'tag' }, word))) }))
+    : [h('p', { className: 'empty' }, '추천 없음')]));
+  return items.length;
 }
 
 function renderReview() {
   const container = $('review');
-  $('download-review').hidden = !review;
-  if (!review) { container.replaceChildren(); return; }
-  const errors = validateReview(review, Math.max(...review.proposals.map(p => p.page), 1));
-  const rows = review.proposals.map(proposal => {
-    const decision = element('select');
-    for (const [value, text] of [['pending', '미결정'], ['approve', '승인'], ['reject', '반려']]) decision.add(new Option(text, value));
-    decision.value = proposal.decision;
-    decision.addEventListener('change', () => { proposal.decision = decision.value; renderReview(); renderProblems(); });
-    const action = element('select');
-    for (const [value, text] of Object.entries(actions)) action.add(new Option(text, value));
-    action.value = proposal.action;
-    action.addEventListener('change', () => { proposal.action = action.value; renderReview(); });
-    const image = element('img', { className: 'page', alt: `${proposal.page}쪽`, loading: 'lazy' });
-    image.src = new URL(`../../.materials/${lesson.course}/${lesson.slug.slice(0, 2)}/pages/p${String(proposal.page).padStart(2, '0')}.webp`, import.meta.url);
-    image.onerror = () => image.remove();
-    return element('tr', {},
-      element('td', { textContent: proposal.id }),
-      element('td', {}, `${proposal.page}쪽`, element('br'), image),
-      element('td', { textContent: `${kinds[proposal.kind] ?? proposal.kind}: ${proposal.text ?? ''}` }),
-      element('td', { textContent: `${proposal.reason} (${proposal.source === 'claude' ? 'Claude' : '자동 검사'})` }),
-      element('td', {}, action),
-      element('td', {}, decision));
-  });
-  const head = element('tr', {}, ...['ID', '쪽', '내용', '이유', '처리', '결정'].map(text => element('th', { textContent: text })));
-  container.replaceChildren(
-    element('table', {}, element('thead', {}, head), element('tbody', {}, ...rows)),
-    ...errors.map(error => element('p', { className: 'error', textContent: error })),
-  );
+  if (!state.review) { container.replaceChildren(); return; }
+  const week = state.lesson.slug.slice(0, 2);
+  container.replaceChildren(...state.review.proposals.map(proposal => {
+    const image = h('img', { className: 'thumb', alt: `${proposal.page}쪽`, loading: 'lazy', onerror: () => image.remove() });
+    image.src = new URL(`.materials/${state.lesson.course}/${week}/pages/p${String(proposal.page).padStart(2, '0')}.webp`, root);
+    const decisionLabel = { pending: '미결정', approve: '승인', reject: '반려' }[proposal.decision];
+    return group(`${proposal.id} · ${proposal.page}쪽 · ${kinds[proposal.kind] ?? proposal.kind}`, [
+      setting('이유', h('span', { className: 'value' }, proposal.reason), {
+        help: [proposal.text, proposal.source === 'claude' ? 'Claude 제안' : '자동 검사'].filter(Boolean).join(' · '),
+      }),
+      setting('처리', select(Object.entries(actions), proposal.action, value => { proposal.action = value; render(); })),
+      setting('결정', segmented([['approve', '승인'], ['reject', '반려']], proposal.decision, value => {
+        proposal.decision = proposal.decision === value ? 'pending' : value;
+        render();
+      })),
+      setting('쪽', image, { stack: true }),
+    ], h('span', { className: `decision-${proposal.decision}` }, decisionLabel));
+  }));
 }
 
 function renderProblems() {
-  const problems = [];
-  lesson.blocks.forEach(block => {
-    if (block.t !== 'r') return;
-    if (!block.label?.trim()) problems.push('이름이 없는 실습이 있습니다.');
-    try { if (!practiceCode(block)?.trim()) problems.push(`${block.label}: 코드가 비어 있습니다.`); } catch (error) { problems.push(`${block.label}: ${error.message}`); }
-  });
-  const pending = review?.proposals.filter(p => p.decision === 'pending').length ?? 0;
-  if (pending) problems.push(`결정하지 않은 삭제 제안이 ${pending}건 있습니다. 모두 결정해야 공개할 수 있습니다.`);
-  $('problems').replaceChildren(...(problems.length ? problems.map(text => element('li', { className: 'error', textContent: text })) : [element('li', { className: 'ok', textContent: '내보낼 수 있습니다.' })]));
+  const list = problems();
+  $('problems').replaceChildren(...(list.length
+    ? list.map(text => h('li', { className: 'error' }, text))
+    : [h('li', { className: 'ok' }, '문제 없음')]));
+  return list.length;
+}
+
+// Counts in the menu and the save bar follow every edit.
+function updateChrome(recommendationCount) {
+  const counts = {
+    practices: practices().length,
+    review: state.review?.proposals.filter(p => p.decision === 'pending').length ?? '',
+    problems: renderProblems() || '',
+  };
+  if (recommendationCount !== undefined) counts.recommendations = recommendationCount || '';
+  for (const [key, value] of Object.entries(counts)) {
+    const node = document.querySelector(`[data-count="${key}"]`);
+    node.textContent = value;
+    node.classList.toggle('attention', key !== 'practices' && Boolean(value));
+  }
+  const dirty = JSON.stringify(state.lesson) !== state.original || (state.review && JSON.stringify(state.review) !== state.reviewOriginal);
+  $('savebar').classList.toggle('dirty', Boolean(dirty));
+  $('status').textContent = dirty ? '저장하지 않은 변경 있음' : '변경 없음';
+  $('discard').disabled = !dirty;
+  document.querySelector('[data-download="review"]').disabled = !state.review;
 }
 
 function render() {
-  const practices = lesson.blocks.filter(block => block.t === 'r');
-  $('practices').replaceChildren(...practices.map((block, index) => renderPractice(block, index + 1)));
-  if (!practices.length) $('practices').append(element('p', { textContent: '이 수업에는 R 실습이 없습니다.' }));
-  $('new-position').replaceChildren(...positions().map(item => new Option(item.label, item.index)));
-  renderRecommendations();
+  renderOverview();
+  renderPractices();
   renderReview();
-  renderProblems();
+  updateChrome(renderRecommendations());
+}
+
+function showSection(name) {
+  const section = sections.includes(name) ? name : 'overview';
+  for (const panel of document.querySelectorAll('[data-panel]')) panel.hidden = panel.dataset.panel !== section;
+  for (const button of document.querySelectorAll('[data-section]')) {
+    if (button.dataset.section === section) button.setAttribute('aria-current', 'page');
+    else button.removeAttribute('aria-current');
+  }
 }
 
 async function openLesson(key) {
   const [course, slug] = key.split('/');
-  lesson = await getJson(`content/lessons/${course}/${slug}.json`);
-  review = undefined;
+  state.lesson = await getJson(`content/lessons/${course}/${slug}.json`);
+  state.original = JSON.stringify(state.lesson);
+  state.review = undefined;
   $('review-file').value = '';
-  $('status').textContent = `${lesson.heading?.title ?? slug}: R 실습 ${lesson.blocks.filter(b => b.t === 'r').length}개`;
   render();
 }
 
 async function start() {
   const [lessons, templateIds] = await Promise.all([getJson('content/lessons/index.json'), getJson('content/r-templates/index.json')]);
   for (const id of templateIds) templates.set(id, await getJson(`content/r-templates/${id}.json`));
-  for (const item of lessons) $('lesson').add(new Option(`${item.course} · ${item.title}`, `${item.course}/${item.slug}`));
-  for (const template of templates.values()) $('new-template').add(new Option(template.title, template.id));
+  $('lesson').replaceChildren(...lessons.map(item => new Option(item.title, `${item.course}/${item.slug}`)));
+  $('new-template').replaceChildren(...[...templates.values()].map(template => new Option(template.title, template.id)));
+
   $('lesson').addEventListener('change', () => openLesson($('lesson').value));
-  $('add-practice').addEventListener('click', () => addPractice($('new-template').value, Number($('new-position').value)));
-  $('download-lesson').addEventListener('click', () => download(`${lesson.slug}.json`, lesson));
-  $('download-review').addEventListener('click', () => download(reviewName, review));
+  $('add-practice').addEventListener('click', () => addPractice($('new-template').value, $('new-position').value));
+  $('discard').addEventListener('click', () => {
+    state.lesson = JSON.parse(state.original);
+    if (state.review) state.review = JSON.parse(state.reviewOriginal);
+    render();
+  });
+  for (const button of document.querySelectorAll('[data-download]')) {
+    button.addEventListener('click', () => {
+      if (button.dataset.download === 'lesson') download(`${state.lesson.slug}.json`, state.lesson);
+      else if (state.review) download(state.reviewName, state.review);
+    });
+  }
+  for (const button of document.querySelectorAll('[data-section]')) {
+    button.addEventListener('click', () => { history.replaceState(null, '', `#${button.dataset.section}`); showSection(button.dataset.section); });
+  }
   $('review-file').addEventListener('change', async event => {
     const file = event.target.files[0];
     if (!file) return;
     try {
-      review = JSON.parse(await file.text());
-      reviewName = file.name;
+      state.review = JSON.parse(await file.text());
+      state.reviewOriginal = JSON.stringify(state.review);
+      state.reviewName = file.name;
     } catch {
-      review = undefined;
-      $('status').textContent = 'review.json을 읽을 수 없습니다.';
+      state.review = undefined;
+      $('status').textContent = '파일을 읽을 수 없습니다';
     }
-    renderReview();
-    renderProblems();
+    render();
   });
+  showSection(location.hash.slice(1));
   await openLesson($('lesson').value);
 }
 
