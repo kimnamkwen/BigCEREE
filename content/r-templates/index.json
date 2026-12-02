@@ -1,0 +1,10 @@
+[
+  "chi-square-test",
+  "describe-by-group",
+  "icer-nmb",
+  "odds-ratio-to-relative-risk",
+  "rate-probability",
+  "simple-regression",
+  "two-sample-t-test",
+  "weibull-transition"
+]

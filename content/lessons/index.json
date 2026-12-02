@@ -1,0 +1,137 @@
+[
+  {
+    "course": "biostatistics",
+    "slug": "01-introduction",
+    "title": "1. 강의개요"
+  },
+  {
+    "course": "biostatistics",
+    "slug": "02-r-intro",
+    "title": "2. 통계분석 프로그램 소개"
+  },
+  {
+    "course": "biostatistics",
+    "slug": "03-basic-statistics",
+    "title": "3. 기초통계학"
+  },
+  {
+    "course": "biostatistics",
+    "slug": "04-medical-research",
+    "title": "4. 통계학과 의학연구"
+  },
+  {
+    "course": "biostatistics",
+    "slug": "05-descriptive-1",
+    "title": "5. 기술통계 1"
+  },
+  {
+    "course": "biostatistics",
+    "slug": "06-descriptive-2",
+    "title": "6. 기술통계 2"
+  },
+  {
+    "course": "biostatistics",
+    "slug": "07-presentation",
+    "title": "7. 학생발표"
+  },
+  {
+    "course": "biostatistics",
+    "slug": "08-hypothesis-testing",
+    "title": "8. 가설검정 개요"
+  },
+  {
+    "course": "biostatistics",
+    "slug": "09-mean-comparison",
+    "title": "9. 평균비교"
+  },
+  {
+    "course": "biostatistics",
+    "slug": "10-anova",
+    "title": "10. ANOVA"
+  },
+  {
+    "course": "biostatistics",
+    "slug": "11-correlation-regression",
+    "title": "11. 상관분석·회귀분석"
+  },
+  {
+    "course": "biostatistics",
+    "slug": "12-categorical-logistic",
+    "title": "12. 범주형자료분석·로짓회귀분석"
+  },
+  {
+    "course": "biostatistics",
+    "slug": "13-survival",
+    "title": "13. 생존분석"
+  },
+  {
+    "course": "biostatistics",
+    "slug": "14-nonparametric",
+    "title": "14. 비모수검정·표본수 계산"
+  },
+  {
+    "course": "economic-evaluation",
+    "slug": "01-introduction",
+    "title": "1. 경제성평가 연구 개요"
+  },
+  {
+    "course": "economic-evaluation",
+    "slug": "02-types",
+    "title": "2. 경제성평가 연구 종류"
+  },
+  {
+    "course": "economic-evaluation",
+    "slug": "03-literature-search",
+    "title": "3. 경제성평가 논문 검색"
+  },
+  {
+    "course": "economic-evaluation",
+    "slug": "04-cost-analysis",
+    "title": "4. 비용분석연구"
+  },
+  {
+    "course": "economic-evaluation",
+    "slug": "05-cost-effectiveness",
+    "title": "5. 비용효과분석"
+  },
+  {
+    "course": "economic-evaluation",
+    "slug": "06-cost-utility",
+    "title": "6. 비용효용분석"
+  },
+  {
+    "course": "economic-evaluation",
+    "slug": "07-cost-benefit",
+    "title": "7. 비용편익분석"
+  },
+  {
+    "course": "economic-evaluation",
+    "slug": "08-paper-review",
+    "title": "8. 논문리뷰 및 토론"
+  },
+  {
+    "course": "economic-evaluation",
+    "slug": "09-modelling-intro",
+    "title": "9. 경제성평가 모델링 개요 및 프로그램 소개"
+  },
+  {
+    "course": "economic-evaluation",
+    "slug": "10-decision-tree",
+    "title": "10. Decision tree model"
+  },
+  {
+    "course": "economic-evaluation",
+    "slug": "11-markov-1",
+    "title": "11. Markov model 1"
+  },
+  {
+    "course": "economic-evaluation",
+    "slug": "12-markov-2",
+    "title": "12. Markov model 2"
+  },
+  {
+    "course": "economic-evaluation",
+    "slug": "13-trial-based-ee",
+    "title": "13. 임상연구 병행 경제성평가"
+  }
+]

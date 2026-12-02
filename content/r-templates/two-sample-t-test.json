@@ -1,0 +1,37 @@
+{
+  "id": "two-sample-t-test",
+  "title": "두 집단 평균 비교(t검정)",
+  "description": "vas.csv에서 두 집단의 평균을 독립표본 t검정으로 비교합니다.",
+  "courses": [
+    "biostatistics"
+  ],
+  "tags": [
+    "mean-comparison"
+  ],
+  "keywords": [
+    "t검정",
+    "t-test",
+    "평균비교",
+    "평균 비교",
+    "두 집단",
+    "독립표본"
+  ],
+  "params": [
+    {
+      "name": "var",
+      "label": "변수",
+      "default": "qol"
+    },
+    {
+      "name": "group",
+      "label": "집단 변수(두 값)",
+      "default": "treat"
+    }
+  ],
+  "code": "vas <- read.csv(\"vas.csv\")\nvar.test({{var}} ~ {{group}}, data = vas)\nt.test({{var}} ~ {{group}}, data = vas, var.equal = TRUE)\n",
+  "example": {
+    "expect": [
+      "t = -0.68382"
+    ]
+  }
+}

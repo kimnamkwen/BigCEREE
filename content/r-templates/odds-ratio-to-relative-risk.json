@@ -1,0 +1,38 @@
+{
+  "id": "odds-ratio-to-relative-risk",
+  "title": "오즈비를 상대위험으로 변환",
+  "description": "기저 확률을 이용해 OR을 RR로 바꾸고 처치군 확률을 구합니다.",
+  "courses": [
+    "economic-evaluation"
+  ],
+  "tags": [
+    "markov",
+    "effect"
+  ],
+  "keywords": [
+    "오즈비",
+    "odds ratio",
+    "상대위험",
+    "relative risk",
+    "감소 모수"
+  ],
+  "params": [
+    {
+      "name": "or",
+      "label": "오즈비(OR)",
+      "default": "0.5"
+    },
+    {
+      "name": "p0",
+      "label": "기저 확률",
+      "default": "0.2"
+    }
+  ],
+  "code": "or <- {{or}}; p0 <- {{p0}}\nrr <- or / ((1 - p0) + p0 * or)\nround(c(RR = rr, p_treatment = p0 * rr), 4)\n",
+  "example": {
+    "expect": [
+      "0.5556",
+      "0.1111"
+    ]
+  }
+}

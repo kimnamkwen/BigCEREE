@@ -1,0 +1,40 @@
+{
+  "id": "rate-probability",
+  "title": "율과 확률 변환",
+  "description": "t년 확률을 연간 율과 연간 확률로 바꾸고, 단순 나눗셈과 비교합니다.",
+  "courses": [
+    "economic-evaluation"
+  ],
+  "tags": [
+    "markov",
+    "transition"
+  ],
+  "keywords": [
+    "율",
+    "rate",
+    "확률",
+    "probability",
+    "전이확률",
+    "마코프",
+    "markov"
+  ],
+  "params": [
+    {
+      "name": "p_t",
+      "label": "t년 확률",
+      "default": "0.2"
+    },
+    {
+      "name": "t",
+      "label": "기간(년)",
+      "default": "5"
+    }
+  ],
+  "code": "p_t <- {{p_t}}; t <- {{t}}\nr <- -log(1 - p_t) / t           # 연간 율\np1 <- 1 - exp(-r)                # 연간 확률\nround(c(rate = r, annual_prob = p1, naive = p_t / t), 4)\n",
+  "example": {
+    "expect": [
+      "0.0446",
+      "0.0436"
+    ]
+  }
+}

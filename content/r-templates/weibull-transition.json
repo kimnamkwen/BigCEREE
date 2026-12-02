@@ -1,0 +1,49 @@
+{
+  "id": "weibull-transition",
+  "title": "지수·Weibull 전이확률",
+  "description": "일 단위 위험으로 주기별 전이확률을 지수 모형과 Weibull 모형으로 비교합니다.",
+  "courses": [
+    "economic-evaluation"
+  ],
+  "tags": [
+    "markov",
+    "survival"
+  ],
+  "keywords": [
+    "weibull",
+    "지수 모형",
+    "exponential",
+    "생존함수",
+    "전이확률",
+    "시간 의존"
+  ],
+  "params": [
+    {
+      "name": "lambda",
+      "label": "Weibull 척도(λ)",
+      "default": "0.000316275"
+    },
+    {
+      "name": "gamma",
+      "label": "Weibull 형태(γ)",
+      "default": "0.7378419"
+    },
+    {
+      "name": "daily",
+      "label": "지수 모형 일간 위험",
+      "default": "4.9119e-5"
+    },
+    {
+      "name": "years",
+      "label": "기간(년)",
+      "default": "10"
+    }
+  ],
+  "code": "lambda <- {{lambda}}; gamma <- {{gamma}}; daily <- {{daily}}\nyears <- 1:{{years}}; u <- 365; t <- years * u\ntp_exp <- 1 - exp(-daily * u)\ntp_wb  <- 1 - exp(lambda * (t - u)^gamma - lambda * t^gamma)\ndata.frame(year = years, exponential = round(100 * tp_exp, 2), weibull = round(100 * tp_wb, 2))   # %\n",
+  "example": {
+    "expect": [
+      "2.43",
+      "1.00"
+    ]
+  }
+}

@@ -2,10 +2,34 @@
 // renderLesson(lesson) writes a page; parseLesson(html) reads one back.
 // A part that does not follow the shared layout is kept as written in `raw`,
 // so every existing page regenerates unchanged.
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { fillTemplate, validateTemplate } from '../class-materials/r-templates.mjs';
 
 const templateDir = new URL('./templates/', import.meta.url);
+const rTemplateDir = new URL('../../content/r-templates/', import.meta.url);
 const templates = new Map();
+let rTemplates;
+
+// R practice templates from content/r-templates/, checked once per run.
+export function loadRTemplates() {
+  if (!rTemplates) {
+    rTemplates = new Map();
+    const files = existsSync(rTemplateDir) ? readdirSync(rTemplateDir).filter(name => name.endsWith('.json') && name !== 'index.json').sort() : [];
+    for (const name of files) {
+      const template = JSON.parse(readFileSync(new URL(name, rTemplateDir), 'utf8'));
+      const errors = validateTemplate(template, name);
+      if (errors.length) throw new Error(errors.join('\n'));
+      rTemplates.set(template.id, template);
+    }
+  }
+  return rTemplates;
+}
+
+function rTemplate(id) {
+  const template = loadRTemplates().get(id);
+  if (!template) throw new Error(`Unknown R template: ${id}`);
+  return template;
+}
 
 function template(name) {
   if (!templates.has(name)) {
@@ -76,7 +100,7 @@ function renderBlock(block) {
   switch (block.t) {
     case 'html': return block.html;
     case 'slides': return `    <details class="slides" data-from="${block.from}" data-to="${block.to}"><summary>원본 슬라이드 보기</summary></details>\n`;
-    case 'r': return renderRCell(block);
+    case 'r': return renderRCell(block.template ? { ...block, code: fillTemplate(rTemplate(block.template), block.values) } : block);
     default: throw new Error(`Unknown block type: ${block.t}`);
   }
 }
@@ -116,6 +140,39 @@ export function renderLesson(lesson) {
     lesson.ending ?? '',
     '</body>\n</html>\n',
   ].join('');
+}
+
+// Checks a lesson written from data (a new or converted lesson).
+export function validateLesson(lesson) {
+  const errors = [];
+  const where = `${lesson?.course}/${lesson?.slug}`;
+  if (!/^\d{2}-[a-z0-9]+(?:-[a-z0-9]+)*$/.test(lesson?.slug ?? '')) errors.push(`${where}: slug must look like 14-reporting`);
+  if (!lesson?.pageTitle) errors.push(`${where}: pageTitle is missing`);
+  const { assets, heading } = lesson ?? {};
+  if (!lesson?.raw?.assets && (!assets?.dir || !assets?.pdf || !Number.isInteger(assets?.totalSlides))) errors.push(`${where}: assets need dir, pdf and totalSlides`);
+  if (!lesson?.raw?.heading && ['courseName', 'weekLabel', 'title', 'meta'].some(key => !heading?.[key])) errors.push(`${where}: heading is incomplete`);
+  if (!Array.isArray(lesson?.blocks) || !lesson.blocks.length) return [...errors, `${where}: blocks are empty`];
+  const html = lesson.blocks.filter(block => block.t === 'html').map(block => block.html).join('');
+  const ids = new Set([...html.matchAll(/\sid="([^"]+)"/g)].map(match => match[1]));
+  const tocIds = (items = []) => items.flatMap(item => [item.id, ...tocIds(item.children)]);
+  for (const id of lesson.raw?.toc ? [] : tocIds(lesson.toc)) {
+    if (!ids.has(id)) errors.push(`${where}: table of contents links to #${id}, which is not in the body`);
+  }
+  for (const block of lesson.blocks) {
+    if (block.t === 'slides' && !(block.from >= 1 && block.to >= block.from && block.to <= (assets?.totalSlides ?? Infinity))) {
+      errors.push(`${where}: slides ${block.from}-${block.to} are out of range`);
+    }
+    if (block.t === 'r') {
+      if (!block.label) errors.push(`${where}: an R practice has no label`);
+      if (block.template) {
+        if (!loadRTemplates().has(block.template)) errors.push(`${where}: unknown R template ${block.template}`);
+      } else if (typeof block.code !== 'string' || !block.code.trim()) {
+        errors.push(`${where}: an R practice has no code`);
+      }
+    }
+    if (!['html', 'slides', 'r'].includes(block.t)) errors.push(`${where}: unknown block ${block.t}`);
+  }
+  return errors;
 }
 
 // ---------- parse ----------

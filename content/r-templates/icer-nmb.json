@@ -1,0 +1,54 @@
+{
+  "id": "icer-nmb",
+  "title": "ICER와 순편익",
+  "description": "두 대안의 비용과 효과로 증분비용효과비(ICER)와 순편익(NMB)을 계산합니다.",
+  "courses": [
+    "economic-evaluation"
+  ],
+  "tags": [
+    "cost-effectiveness"
+  ],
+  "keywords": [
+    "icer",
+    "증분비용",
+    "비용효과",
+    "비용효용",
+    "qaly",
+    "순편익",
+    "nmb",
+    "지불의사"
+  ],
+  "params": [
+    {
+      "name": "cost_new",
+      "label": "새 대안 비용",
+      "default": "5000000"
+    },
+    {
+      "name": "cost_old",
+      "label": "기존 대안 비용",
+      "default": "3000000"
+    },
+    {
+      "name": "effect_new",
+      "label": "새 대안 효과(QALY)",
+      "default": "1.25"
+    },
+    {
+      "name": "effect_old",
+      "label": "기존 대안 효과(QALY)",
+      "default": "1.15"
+    },
+    {
+      "name": "wtp",
+      "label": "지불의사 한계(원/QALY)",
+      "default": "30000000"
+    }
+  ],
+  "code": "dC <- {{cost_new}} - {{cost_old}}\ndE <- {{effect_new}} - {{effect_old}}\nwtp <- {{wtp}}\nresult <- c(dC = dC, dE = dE, ICER = dC / dE, NMB = wtp * dE - dC)\nnoquote(format(round(result, 4), big.mark = \",\", scientific = FALSE))\n",
+  "example": {
+    "expect": [
+      "20,000,000"
+    ]
+  }
+}

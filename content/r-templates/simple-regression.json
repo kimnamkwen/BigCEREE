@@ -1,0 +1,38 @@
+{
+  "id": "simple-regression",
+  "title": "단순선형회귀",
+  "description": "vas.csv의 두 변수로 상관계수와 단순선형회귀를 구하고 산점도에 회귀선을 그립니다.",
+  "courses": [
+    "biostatistics"
+  ],
+  "tags": [
+    "regression"
+  ],
+  "keywords": [
+    "회귀",
+    "regression",
+    "상관",
+    "correlation",
+    "산점도",
+    "회귀분석"
+  ],
+  "params": [
+    {
+      "name": "y",
+      "label": "종속변수",
+      "default": "cost"
+    },
+    {
+      "name": "x",
+      "label": "독립변수",
+      "default": "qol"
+    }
+  ],
+  "code": "vas <- read.csv(\"vas.csv\")\ncor.test(vas${{x}}, vas${{y}})\nfit <- lm({{y}} ~ {{x}}, data = vas)\nsummary(fit)\nplot({{y}} ~ {{x}}, data = vas); abline(fit)\n",
+  "example": {
+    "expect": [
+      "0.3355595",
+      "442415"
+    ]
+  }
+}

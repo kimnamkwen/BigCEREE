@@ -1,0 +1,36 @@
+{
+  "id": "chi-square-test",
+  "title": "교차표와 카이제곱검정",
+  "description": "vas.csv의 두 범주형 변수로 교차표를 만들고 카이제곱검정을 합니다.",
+  "courses": [
+    "biostatistics"
+  ],
+  "tags": [
+    "categorical"
+  ],
+  "keywords": [
+    "카이제곱",
+    "chi-square",
+    "교차표",
+    "범주형",
+    "분할표"
+  ],
+  "params": [
+    {
+      "name": "row",
+      "label": "행 변수",
+      "default": "treat"
+    },
+    {
+      "name": "col",
+      "label": "열 변수",
+      "default": "ses"
+    }
+  ],
+  "code": "vas <- read.csv(\"vas.csv\")\ntab <- table(vas${{row}}, vas${{col}})\ntab\nprop.table(tab, 1)\nchisq.test(tab, correct = FALSE)\n",
+  "example": {
+    "expect": [
+      "X-squared = 4.8"
+    ]
+  }
+}
