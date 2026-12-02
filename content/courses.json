@@ -1,0 +1,4 @@
+[
+  { "id": "economic-evaluation", "name": "경제성평가", "asset": "econ" },
+  { "id": "biostatistics", "name": "보건의료통계학", "asset": "bios" }
+]

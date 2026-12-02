@@ -22,12 +22,12 @@ export const kinds = {
 };
 
 const rules = [
-  { kind: 'email', pattern: /[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g, reason: '연락처가 공개됩니다.' },
-  { kind: 'phone', pattern: /(?<!\d)(?:\+82[-\s]?)?0\d{1,2}[-.\s)]\s?\d{3,4}[-.\s]\d{4}(?!\d)/g, reason: '연락처가 공개됩니다.' },
-  { kind: 'resident-id', pattern: /(?<!\d)\d{6}[-\s]?[1-4]\d{6}(?!\d)/g, reason: '주민등록번호 형식입니다.' },
-  { kind: 'student-id', pattern: /학번\s*[:：]?\s*\d{8,10}/g, reason: '학번이 공개됩니다.' },
-  { kind: 'copyright', pattern: /©|\(c\)\s*\d{4}|copyright|all rights reserved|무단\s*전재|저작권/gi, reason: '저작권 표시가 있는 자료입니다. 공개 가능 여부를 확인해야 합니다.' },
-  { kind: 'third-party-figure', pattern: /^(?:출처|자료|source|reprinted|adapted|from)\s*[:：]|(?:reprinted|adapted) (?:from|with permission)/gi, reason: '다른 자료에서 가져온 그림·표일 수 있습니다.' },
+  { kind: 'email', pattern: /[\w.+-]+@[\w-]+(?:\.[\w-]+)+/, reason: '연락처가 공개됩니다.' },
+  { kind: 'phone', pattern: /(?<!\d)(?:\+82[-\s]?)?0\d{1,2}[-.\s)]\s?\d{3,4}[-.\s]\d{4}(?!\d)/, reason: '연락처가 공개됩니다.' },
+  { kind: 'resident-id', pattern: /(?<!\d)\d{6}[-\s]?[1-4]\d{6}(?!\d)/, reason: '주민등록번호 형식입니다.' },
+  { kind: 'student-id', pattern: /학번\s*[:：]?\s*\d{8,10}/, reason: '학번이 공개됩니다.' },
+  { kind: 'copyright', pattern: /©|\(c\)\s*\d{4}|copyright|all rights reserved|무단\s*전재|저작권/i, reason: '저작권 표시가 있는 자료입니다. 공개 가능 여부를 확인해야 합니다.' },
+  { kind: 'third-party-figure', pattern: /^(?:출처|자료|source|reprinted|adapted|from)\s*[:：]|(?:reprinted|adapted) (?:from|with permission)/i, reason: '다른 자료에서 가져온 그림·표일 수 있습니다.' },
 ];
 
 const defaultAction = { email: 'mask', phone: 'mask', 'resident-id': 'mask', 'student-id': 'mask', copyright: 'replace-page', 'third-party-figure': 'replace-page' };
@@ -38,7 +38,9 @@ export function scanPages(pages) {
   for (const { n, lines } of pages) {
     for (const line of lines) {
       for (const rule of rules) {
-        for (const match of line.text.matchAll(rule.pattern)) {
+        // One proposal per rule and line: a line with two copyright marks needs one decision.
+        const match = rule.pattern.exec(line.text);
+        if (match) {
           proposals.push({
             page: n,
             kind: rule.kind,

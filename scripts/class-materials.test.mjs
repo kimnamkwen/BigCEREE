@@ -1,15 +1,19 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs';
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 import test from 'node:test';
 import { PDFDocument, StandardFonts } from 'pdf-lib';
 import { syncMaterials } from './class-materials/drive.mjs';
 import { readPdfPages } from './class-materials/pdf.mjs';
-import { fillTemplate, recommendTemplates, validateTemplate } from './class-materials/r-templates.mjs';
+import { fillTemplate, recommendTemplates, validateTemplate } from './lessons/r-templates.mjs';
 import { pagePlan, scanPages, validateReview } from './class-materials/review.mjs';
-import { loadRTemplates, renderLesson, validateLesson } from './lessons/format.mjs';
+import { renderLesson } from './lessons/format.mjs';
+import { loadRTemplates } from './lessons/r-template-store.mjs';
+import { validateLesson } from './lessons/validate.mjs';
+import { apply } from './class-materials/publish.mjs';
+import { openWeek, prepare } from './class-materials/workspace.mjs';
 
 async function makePdf(pages) {
   const pdf = await PDFDocument.create();
@@ -30,7 +34,7 @@ test('the scan proposes removing contacts and copyright notices with their locat
   const proposals = scanPages(pages);
   assert.deepEqual(proposals.map(p => [p.page, p.kind, p.action]), [
     [2, 'email', 'mask'], [2, 'phone', 'mask'], [2, 'third-party-figure', 'replace-page'],
-    [3, 'copyright', 'replace-page'], [3, 'copyright', 'replace-page'],
+    [3, 'copyright', 'replace-page'],
   ]);
   assert.ok(proposals.every(p => p.decision === 'pending' && p.box.every(v => v >= 0 && v <= 1)));
   assert.deepEqual(validateReview({ proposals }, pages.length), []);
@@ -56,7 +60,7 @@ test('R templates are valid, fill parameters and are recommended by lesson conte
   for (const template of templates) assert.deepEqual(validateTemplate(template, `${template.id}.json`), []);
   const icer = loadRTemplates().get('icer-nmb');
   assert.match(fillTemplate(icer, { wtp: '25000000' }), /wtp <- 25000000/);
-  assert.throws(() => fillTemplate(icer, { wtp: '1\nsystem("x")' }), /one line/);
+  assert.throws(() => fillTemplate(icer, { wtp: '1\nsystem("x")' }), /한 줄/);
   const lesson = {
     course: 'economic-evaluation',
     heading: { title: '12. Markov model 2', meta: '' },
@@ -117,4 +121,61 @@ test('Drive sync downloads changed files only and keeps no Drive IDs', async t =
   const manifest = readFileSync(join(workDir, 'economic-evaluation', '14', 'manifest.json'), 'utf8');
   assert.doesNotMatch(manifest, /secret-file-id|token/);
   assert.match(manifest, /"folderName": "14-reporting"/);
+});
+
+test('prepare and apply publish only approved materials into a copy of the site', async t => {
+  const root = mkdtempSync(join(tmpdir(), 'site-'));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const repo = new URL('../', import.meta.url);
+  for (const path of ['classes/index.html', 'classes/economic-evaluation/index.html']) {
+    mkdirSync(join(root, dirname(path)), { recursive: true });
+    copyFileSync(new URL(path, repo), join(root, path));
+  }
+  const week = openWeek(root, 'economic-evaluation/14');
+  mkdirSync(week.file('source'), { recursive: true });
+  writeFileSync(week.file('source/slides.pdf'), await makePdf([
+    ['Reporting economic evaluations'],
+    ['Email: lecturer@example.ac.kr'],
+    ['1. CHEERS 2022 checklist'],
+    ['Q&A'],
+  ]));
+  writeFileSync(week.file('source/icer.R'), 'dC / dE\n');
+  writeFileSync(week.file('manifest.json'), JSON.stringify({ folderName: '14-reporting', files: [] }));
+
+  const prepared = await prepare(week);
+  assert.equal(prepared.slug, '14-reporting');
+  assert.equal(prepared.totalPages, 4);
+  await assert.rejects(apply(week), /본문 블록이 없습니다|결정하지 않은 삭제 제안/);
+
+  const draft = JSON.parse(readFileSync(week.file('draft.json'), 'utf8'));
+  draft.toc = [{ id: 'cheers', label: 'CHEERS' }];
+  draft.blocks = [
+    { t: 'html', html: '    <h2 id="cheers">1. CHEERS 2022 checklist</h2>\n' },
+    { t: 'slides', from: 1, to: 4 },
+    { t: 'r', label: 'R · 실습 1', template: 'icer-nmb', values: {} },
+  ];
+  writeFileSync(week.file('draft.json'), JSON.stringify(draft));
+  const review = JSON.parse(readFileSync(week.file('review.json'), 'utf8'));
+  assert.deepEqual(review.proposals.map(p => [p.page, p.kind]), [[2, 'email']]);
+  review.proposals[0].decision = 'approve';
+  review.proposals.push({ id: 'r002', page: 4, kind: 'other', action: 'exclude-page', reason: '빈 쪽', source: 'claude', decision: 'approve' });
+  writeFileSync(week.file('review.json'), JSON.stringify(review));
+
+  const result = await apply(week);
+  assert.deepEqual(result.excluded, [4]);
+  const assets = readdirSync(join(root, 'lessons', 'econ-14')).sort();
+  assert.deepEqual(assets, ['econ-14-slides.pdf', 'icer.R', 'original-p01.webp', 'original-p02.webp', 'original-p03.webp']);
+  const publicPdf = await readPdfPages(readFileSync(join(root, 'lessons', 'econ-14', 'econ-14-slides.pdf')), { width: 200 });
+  assert.equal(publicPdf.length, 3);
+  assert.ok(publicPdf.every(page => !page.lines.length), 'the public PDF has no text layer');
+  const lesson = JSON.parse(readFileSync(join(root, 'content', 'lessons', 'economic-evaluation', '14-reporting.json'), 'utf8'));
+  assert.deepEqual(lesson.blocks[1], { t: 'slides', from: 1, to: 3 });
+  const page = readFileSync(join(root, 'classes', 'economic-evaluation', '14-reporting', 'present', 'index.html'), 'utf8');
+  assert.match(page, /wtp &lt;- 30000000/);
+  assert.match(readFileSync(join(root, 'classes', 'economic-evaluation', 'index.html'), 'utf8'), /href="14-reporting\/present\/index.html">입장/);
+  assert.match(readFileSync(join(root, 'classes', 'index.html'), 'utf8'), /href="economic-evaluation\/14-reporting\/present\/index.html">입장/);
+  const description = readFileSync(result.prBody, 'utf8');
+  assert.doesNotMatch(description, /lecturer@example/);
+  await assert.rejects(apply(week), /--replace/);
+  await apply(week, { replace: true });
 });

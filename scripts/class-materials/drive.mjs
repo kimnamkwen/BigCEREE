@@ -4,14 +4,14 @@ import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { driveRequest } from '../publication-drive.mjs';
-import { courses, parseWeekFolder } from './courses.mjs';
+import { isCourse, parseWeekFolder } from './courses.mjs';
 
 const folderType = 'application/vnd.google-apps.folder';
 const allowed = /\.(pdf|r|csv)$/i;
-export const maxFileBytes = 50 * 1024 * 1024;
+const maxFileBytes = 50 * 1024 * 1024;
 
 async function listChildren(folderId, accessToken) {
-  if (!/^[A-Za-z0-9_-]+$/.test(folderId)) throw new Error('Invalid Google Drive folder ID');
+  if (!/^[A-Za-z0-9_-]+$/.test(folderId)) throw new Error('Drive 폴더 ID 형식이 올바르지 않습니다.');
   const files = [];
   let pageToken;
   do {
@@ -31,17 +31,17 @@ async function listChildren(folderId, accessToken) {
 }
 
 // File names become local paths, so keep only plain names.
-export function safeFileName(name) {
+function safeFileName(name) {
   const clean = name.normalize('NFC').replace(/[\\/:*?"<>|\u0000-\u001f]/g, '_').trim();
-  if (!clean || clean.startsWith('.')) throw new Error(`Unsupported file name: ${name}`);
+  if (!clean || clean.startsWith('.')) throw new Error(`쓸 수 없는 파일 이름입니다: ${name}`);
   return clean;
 }
 
-export async function listMaterials({ folderId, accessToken, only }) {
+async function listMaterials({ folderId, accessToken, only }) {
   const weeks = [];
   const skipped = [];
   for (const courseFolder of await listChildren(folderId, accessToken)) {
-    if (courseFolder.mimeType !== folderType || !courses[courseFolder.name]) continue;
+    if (courseFolder.mimeType !== folderType || !isCourse(courseFolder.name)) continue;
     for (const weekFolder of await listChildren(courseFolder.id, accessToken)) {
       if (weekFolder.mimeType !== folderType) continue;
       const parsed = parseWeekFolder(weekFolder.name);
@@ -82,9 +82,9 @@ export async function syncMaterials({ folderId, accessToken, workDir, only }) {
       if (!known || known.md5 !== file.md5Checksum || !existsSync(path)) {
         const response = await driveRequest('/' + encodeURIComponent(file.id), { alt: 'media', supportsAllDrives: 'true' }, accessToken);
         const bytes = Buffer.from(await response.arrayBuffer());
-        if (bytes.length > maxFileBytes) throw new Error(`${week.course}/${week.week}/${name}: file is too large`);
+        if (bytes.length > maxFileBytes) throw new Error(`${week.course}/${week.week}/${name}: 파일이 너무 큽니다.`);
         if (file.md5Checksum && createHash('md5').update(bytes).digest('hex') !== file.md5Checksum) {
-          throw new Error(`${week.course}/${week.week}/${name}: download does not match Drive checksum`);
+          throw new Error(`${week.course}/${week.week}/${name}: 받은 파일이 Drive 체크섬과 다릅니다.`);
         }
         writeFileSync(path, bytes);
         changed++;

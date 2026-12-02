@@ -1,6 +1,6 @@
 // Administration demo (D5): choose R practice templates for a lesson, decide
 // removal proposals, and download the edited files. Nothing is saved to the repository.
-import { fillTemplate, recommendTemplates, templateDefaults } from '../../scripts/class-materials/r-templates.mjs';
+import { fillTemplate, recommendTemplates, templateDefaults } from '../../scripts/lessons/r-templates.mjs';
 import { actions, kinds, validateReview } from '../../scripts/class-materials/review.mjs';
 
 const $ = id => document.getElementById(id);

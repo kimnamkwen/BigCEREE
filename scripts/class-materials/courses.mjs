@@ -1,14 +1,15 @@
-// Courses whose lesson materials come from Drive. The ID is the folder name in
+// Courses with lesson pages (content/courses.json). The ID is the folder name in
 // classes/ and in the Drive folder; `asset` prefixes lessons/<asset>-NN/.
-export const courses = {
-  'economic-evaluation': { asset: 'econ', name: '경제성평가' },
-  biostatistics: { asset: 'bios', name: '보건의료통계학' },
-};
+import { readJson } from '../lib/files.mjs';
 
-export function courseInfo(course) {
-  const info = courses[course];
-  if (!info) throw new Error(`Unknown course: ${course}`);
-  return info;
+const courses = new Map(readJson(new URL('../../content/courses.json', import.meta.url)).map(course => [course.id, course]));
+
+export const isCourse = id => courses.has(id);
+
+export function courseInfo(id) {
+  const course = courses.get(id);
+  if (!course) throw new Error(`등록되지 않은 과목입니다: ${id}`);
+  return course;
 }
 
 // Drive week folders are named "14" or "14-reporting".

@@ -10,9 +10,9 @@ export function templateDefaults(template) {
 export function fillTemplate(template, values = {}) {
   const merged = { ...templateDefaults(template), ...values };
   return template.code.replace(placeholder, (_, name) => {
-    if (!(name in merged)) throw new Error(`${template.id}: no value for ${name}`);
+    if (!(name in merged)) throw new Error(`${template.id}: ${name} 값이 없습니다.`);
     const value = String(merged[name]);
-    if (/[\r\n]/.test(value)) throw new Error(`${template.id}: ${name} must be one line`);
+    if (/[\r\n]/.test(value)) throw new Error(`${template.id}: ${name} 값은 한 줄이어야 합니다.`);
     return value;
   });
 }
@@ -20,27 +20,27 @@ export function fillTemplate(template, values = {}) {
 export function validateTemplate(template, fileName) {
   const errors = [];
   const where = template?.id ?? fileName;
-  if (!template || typeof template !== 'object') return [`${fileName}: not an object`];
-  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(template.id ?? '')) errors.push(`${where}: id must use lower-case words joined by -`);
-  if (fileName && fileName !== `${template.id}.json`) errors.push(`${where}: file name must be ${template.id}.json`);
+  if (!template || typeof template !== 'object') return [`${fileName}: 객체가 아닙니다.`];
+  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(template.id ?? '')) errors.push(`${where}: id는 소문자 단어를 -로 이어야 합니다.`);
+  if (fileName && fileName !== `${template.id}.json`) errors.push(`${where}: 파일 이름은 ${template.id}.json이어야 합니다.`);
   for (const key of ['title', 'description', 'code']) {
-    if (typeof template[key] !== 'string' || !template[key].trim()) errors.push(`${where}: ${key} is missing`);
+    if (typeof template[key] !== 'string' || !template[key].trim()) errors.push(`${where}: ${key}가 없습니다.`);
   }
   for (const key of ['tags', 'keywords', 'params']) {
-    if (!Array.isArray(template[key])) errors.push(`${where}: ${key} must be a list`);
+    if (!Array.isArray(template[key])) errors.push(`${where}: ${key}는 목록이어야 합니다.`);
   }
   if (errors.length) return errors;
   const names = new Set(template.params.map(param => param.name));
   for (const param of template.params) {
-    if (!/^\w+$/.test(param.name ?? '') || !param.label || param.default === undefined) errors.push(`${where}: each parameter needs name, label and default`);
+    if (!/^\w+$/.test(param.name ?? '') || !param.label || param.default === undefined) errors.push(`${where}: 값마다 name, label, default가 필요합니다.`);
   }
   for (const [, name] of template.code.matchAll(placeholder)) {
-    if (!names.has(name)) errors.push(`${where}: {{${name}}} has no parameter`);
+    if (!names.has(name)) errors.push(`${where}: {{${name}}}에 해당하는 값 정의가 없습니다.`);
   }
   for (const name of names) {
-    if (!template.code.includes(`{{${name}}}`)) errors.push(`${where}: parameter ${name} is not used`);
+    if (!template.code.includes(`{{${name}}}`)) errors.push(`${where}: ${name} 값이 코드에 쓰이지 않습니다.`);
   }
-  if (template.example && !Array.isArray(template.example.expect)) errors.push(`${where}: example.expect must be a list`);
+  if (template.example && !Array.isArray(template.example.expect)) errors.push(`${where}: example.expect는 목록이어야 합니다.`);
   return errors;
 }
 
@@ -48,7 +48,7 @@ function plainText(value) {
   return String(value ?? '').replace(/<[^>]+>/g, ' ').replace(/&[a-z]+;/g, ' ').normalize('NFKC').toLowerCase();
 }
 
-export function lessonText(lesson) {
+function lessonText(lesson) {
   return plainText([
     lesson.heading?.title,
     lesson.heading?.meta,
