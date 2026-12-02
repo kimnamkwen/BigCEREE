@@ -4,7 +4,7 @@ import { findCrossrefPublication, normalizedTitle } from './publication-sources.
 const driveEndpoint = 'https://www.googleapis.com/drive/v3/files';
 const maxPdfBytes = 25 * 1024 * 1024;
 
-async function driveRequest(path, params, accessToken) {
+export async function driveRequest(path, params, accessToken) {
   const url = new URL(driveEndpoint + path);
   url.search = new URLSearchParams(params);
   const response = await fetch(url, {
