@@ -1,0 +1,55 @@
+{
+  "id": "econ-overhead-allocation",
+  "title": "간접비 배분(직접·단계 배분)",
+  "description": "지원 부서 비용을 진료 부서에 직접 배분법과 단계 배분법으로 나눕니다.",
+  "courses": [
+    "economic-evaluation"
+  ],
+  "lessons": [
+    "economic-evaluation/04-cost-analysis"
+  ],
+  "tags": [
+    "costing"
+  ],
+  "keywords": [
+    "간접비",
+    "배분",
+    "단계 배분",
+    "직접 배분",
+    "overhead"
+  ],
+  "params": [
+    {
+      "name": "admin_cost",
+      "label": "지원 부서 A 비용",
+      "default": "1000"
+    },
+    {
+      "name": "laundry_cost",
+      "label": "지원 부서 B 비용",
+      "default": "600"
+    },
+    {
+      "name": "direct_cost",
+      "label": "진료 부서 직접비",
+      "default": "c(X = 3000, Y = 2000)"
+    },
+    {
+      "name": "staff",
+      "label": "인력(B, X, Y)",
+      "default": "c(B = 10, X = 40, Y = 50)"
+    },
+    {
+      "name": "laundry",
+      "label": "세탁량(X, Y)",
+      "default": "c(X = 60, Y = 40)"
+    }
+  ],
+  "code": "A <- {{admin_cost}}; B <- {{laundry_cost}}; direct_cost <- {{direct_cost}}\nstaff <- {{staff}}; laundry <- {{laundry}}\ndirect <- direct_cost + A * staff[c(\"X\", \"Y\")] / sum(staff[c(\"X\", \"Y\")]) + B * laundry / sum(laundry)\na_share <- A * staff / sum(staff)\nstep <- direct_cost + a_share[c(\"X\", \"Y\")] + (B + a_share[\"B\"]) * laundry / sum(laundry)\nround(rbind(direct_cost, direct, step), 2)\n",
+  "example": {
+    "expect": [
+      "3804.44",
+      "2795.56"
+    ]
+  }
+}

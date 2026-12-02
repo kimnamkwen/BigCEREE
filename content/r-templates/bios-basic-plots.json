@@ -1,0 +1,48 @@
+{
+  "id": "bios-basic-plots",
+  "title": "기본 그래프와 ggplot2",
+  "description": "히스토그램, 상자그림, 산점도를 기본 함수와 ggplot2로 그립니다.",
+  "courses": [
+    "biostatistics"
+  ],
+  "lessons": [
+    "biostatistics/02-r-intro",
+    "biostatistics/06-descriptive-2",
+    "biostatistics/08-hypothesis-testing"
+  ],
+  "pkgs": [
+    "ggplot2"
+  ],
+  "tags": [
+    "graphics"
+  ],
+  "keywords": [
+    "그래프",
+    "ggplot",
+    "hist",
+    "히스토그램",
+    "산점도",
+    "plot"
+  ],
+  "params": [
+    {
+      "name": "x",
+      "label": "가로축 변수",
+      "default": "age"
+    },
+    {
+      "name": "y",
+      "label": "세로축 변수",
+      "default": "cost"
+    },
+    {
+      "name": "group",
+      "label": "집단 변수",
+      "default": "treat"
+    }
+  ],
+  "code": "library(ggplot2)\nvas <- read.csv(\"vas.csv\")\nhist(vas${{y}}, main = \"{{y}}\", col = \"skyblue\")\nboxplot({{y}} ~ {{group}}, data = vas)\nggplot(vas, aes(x = {{x}}, y = {{y}}, colour = as.factor({{group}}))) + geom_point() + labs(colour = \"{{group}}\")\n",
+  "example": {
+    "expect": []
+  }
+}

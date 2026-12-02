@@ -1,0 +1,38 @@
+{
+  "id": "bios-cox-model",
+  "title": "Cox 비례위험모형",
+  "description": "백혈병 자료로 Cox 모형을 적합하고 비례위험 가정을 확인합니다.",
+  "courses": [
+    "biostatistics"
+  ],
+  "lessons": [
+    "biostatistics/13-survival"
+  ],
+  "pkgs": [
+    "survival"
+  ],
+  "tags": [
+    "survival"
+  ],
+  "keywords": [
+    "cox",
+    "비례위험",
+    "위험비",
+    "hazard ratio",
+    "생존"
+  ],
+  "params": [
+    {
+      "name": "covariates",
+      "label": "설명변수",
+      "default": "rx + sex + logwbc"
+    }
+  ],
+  "code": "library(survival)\nleukemia <- data.frame(\n  rx = rep(c(0, 1), each = 21),\n  survt = c(17, 22, 12, 11, 8, 1, 15, 2, 8, 1, 12, 5, 8, 5, 4, 8, 11, 4, 3, 2, 23,\n            7, 6, 10, 32, 6, 16, 13, 11, 34, 22, 6, 32, 6, 17, 20, 23, 25, 9, 19, 10, 35),\n  status = c(rep(1, 21), 1, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 1, 1, 0, 1, 1, 0, 0, 0, 0),\n  sex = c(0, 0, 0, 0, 0, 1, 0, 1, 1, 1, 0, 0, 0, 1, 1, 0, 0, 1, 1, 1, 1,\n          0, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0, 1, 1, 0, 1, 1, 0, 0, 1, 0, 1),\n  logwbc = c(2.95, 2.73, 3.06, 3.49, 3.05, 5, 2.3, 4.91, 3.26, 2.8, 1.5, 3.97, 3.52, 3.49, 2.42,\n             2.32, 2.12, 4.36, 4.01, 4.48, 1.97, 4.43, 2.31, 2.96, 2.53, 3.2, 3.6, 2.88, 2.6, 1.47,\n             2.32, 3.28, 2.2, 4.06, 2.16, 2.01, 2.57, 1.78, 2.8, 2.05, 2.7, 1.45))\nfit <- coxph(Surv(survt, status) ~ {{covariates}}, data = leukemia)\nsummary(fit)\ncox.zph(fit)                             # 비례위험 가정 확인\n",
+  "example": {
+    "expect": [
+      "-1.24215",
+      "0.28876"
+    ]
+  }
+}

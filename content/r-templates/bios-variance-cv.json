@@ -1,0 +1,39 @@
+{
+  "id": "bios-variance-cv",
+  "title": "분산·표준편차·변동계수",
+  "description": "모분산과 표본분산을 비교하고 변수의 변동계수를 계산합니다.",
+  "courses": [
+    "biostatistics"
+  ],
+  "lessons": [
+    "biostatistics/03-basic-statistics"
+  ],
+  "tags": [
+    "descriptive"
+  ],
+  "keywords": [
+    "분산",
+    "변동계수",
+    "표준편차",
+    "variance",
+    "cv"
+  ],
+  "params": [
+    {
+      "name": "values",
+      "label": "숫자 벡터",
+      "default": "c(2, 3, 4)"
+    },
+    {
+      "name": "var",
+      "label": "자료 변수",
+      "default": "cost"
+    }
+  ],
+  "code": "x <- {{values}}\npopvar <- function(x) mean((x - mean(x))^2)     # N으로 나눈 모분산\nc(mean = mean(x), popvar = popvar(x), var_n1 = var(x))   # var()는 n-1로 나눔\nvas <- read.csv(\"vas.csv\")\nc(mean = mean(vas${{var}}), sd = sd(vas${{var}}), cv_percent = sd(vas${{var}}) / mean(vas${{var}}) * 100)\n",
+  "example": {
+    "expect": [
+      "0.6666667"
+    ]
+  }
+}

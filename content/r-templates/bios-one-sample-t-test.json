@@ -1,0 +1,39 @@
+{
+  "id": "bios-one-sample-t-test",
+  "title": "단일집단 t 검정",
+  "description": "정규성을 확인하고 평균이 기준값과 다른지 검정합니다.",
+  "courses": [
+    "biostatistics"
+  ],
+  "lessons": [
+    "biostatistics/09-mean-comparison"
+  ],
+  "tags": [
+    "mean-comparison"
+  ],
+  "keywords": [
+    "단일집단",
+    "t 검정",
+    "t검정",
+    "평균비교",
+    "shapiro"
+  ],
+  "params": [
+    {
+      "name": "var",
+      "label": "변수",
+      "default": "age"
+    },
+    {
+      "name": "mu",
+      "label": "기준값",
+      "default": "30"
+    }
+  ],
+  "code": "vas <- read.csv(\"vas.csv\")\nshapiro.test(vas${{var}})\nt.test(vas${{var}}, mu = {{mu}})\n",
+  "example": {
+    "expect": [
+      "W = 0.94988"
+    ]
+  }
+}

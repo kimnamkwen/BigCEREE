@@ -9,6 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { syncMaterials } from './class-materials/drive.mjs';
 import { apply } from './class-materials/publish.mjs';
 import { check, openWeek, prepare, recommend } from './class-materials/workspace.mjs';
+import { recommendationReasons } from './lessons/r-templates.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const [command, ...args] = process.argv.slice(2);
@@ -32,7 +33,7 @@ const commands = {
   recommend() {
     const results = recommend(week());
     if (!results.length) console.log('맞는 템플릿이 없습니다.');
-    for (const item of results) console.log(`${item.id}\t${item.title}\t(${item.matched.join(', ')})`);
+    for (const item of results) console.log(`${item.id}\t${item.title}\t(${recommendationReasons(item).join(', ')})`);
   },
   status() {
     const { errors } = check(week());

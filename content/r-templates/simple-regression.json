@@ -29,6 +29,9 @@
     }
   ],
   "code": "vas <- read.csv(\"vas.csv\")\ncor.test(vas${{x}}, vas${{y}})\nfit <- lm({{y}} ~ {{x}}, data = vas)\nsummary(fit)\nplot({{y}} ~ {{x}}, data = vas); abline(fit)\n",
+  "lessons": [
+    "biostatistics/11-correlation-regression"
+  ],
   "example": {
     "expect": [
       "0.3355595",

@@ -1,0 +1,46 @@
+{
+  "id": "bios-baseline-characteristics",
+  "title": "군별 기저 특성표",
+  "description": "연속형 변수는 군별 평균·표준편차, 범주형 변수는 군별 빈도와 비율로 정리합니다.",
+  "courses": [
+    "biostatistics"
+  ],
+  "lessons": [
+    "biostatistics/04-medical-research",
+    "biostatistics/08-hypothesis-testing"
+  ],
+  "tags": [
+    "descriptive"
+  ],
+  "keywords": [
+    "기저 특성",
+    "baseline",
+    "군별",
+    "특성표",
+    "빈도"
+  ],
+  "params": [
+    {
+      "name": "continuous",
+      "label": "연속형 변수",
+      "default": "age"
+    },
+    {
+      "name": "categorical",
+      "label": "범주형 변수",
+      "default": "sex"
+    },
+    {
+      "name": "group",
+      "label": "집단 변수",
+      "default": "treat"
+    }
+  ],
+  "code": "vas <- read.csv(\"vas.csv\")\nround(rbind(mean = tapply(vas${{continuous}}, vas${{group}}, mean),\n            sd = tapply(vas${{continuous}}, vas${{group}}, sd)), 2)\ntab <- table({{categorical}} = vas${{categorical}}, {{group}} = vas${{group}})\ntab\nround(prop.table(tab, margin = 2) * 100, 1)\n",
+  "example": {
+    "expect": [
+      "42.00",
+      "41.57"
+    ]
+  }
+}

@@ -31,6 +31,9 @@
     }
   ],
   "code": "p_t <- {{p_t}}; t <- {{t}}\nr <- -log(1 - p_t) / t           # 연간 율\np1 <- 1 - exp(-r)                # 연간 확률\nround(c(rate = r, annual_prob = p1, naive = p_t / t), 4)\n",
+  "lessons": [
+    "economic-evaluation/12-markov-2"
+  ],
   "example": {
     "expect": [
       "0.0446",

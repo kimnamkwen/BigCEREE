@@ -29,6 +29,9 @@
     }
   ],
   "code": "or <- {{or}}; p0 <- {{p0}}\nrr <- or / ((1 - p0) + p0 * or)\nround(c(RR = rr, p_treatment = p0 * rr), 4)\n",
+  "lessons": [
+    "economic-evaluation/12-markov-2"
+  ],
   "example": {
     "expect": [
       "0.5556",

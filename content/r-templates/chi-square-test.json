@@ -28,6 +28,9 @@
     }
   ],
   "code": "vas <- read.csv(\"vas.csv\")\ntab <- table(vas${{row}}, vas${{col}})\ntab\nprop.table(tab, 1)\nchisq.test(tab, correct = FALSE)\n",
+  "lessons": [
+    "biostatistics/12-categorical-logistic"
+  ],
   "example": {
     "expect": [
       "X-squared = 4.8"

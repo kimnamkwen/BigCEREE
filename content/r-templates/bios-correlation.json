@@ -1,0 +1,40 @@
+{
+  "id": "bios-correlation",
+  "title": "상관계수 계산",
+  "description": "공분산으로 피어슨 상관계수를 직접 계산하고 스피어만·켄달 상관과 비교합니다.",
+  "courses": [
+    "biostatistics"
+  ],
+  "lessons": [
+    "biostatistics/11-correlation-regression"
+  ],
+  "tags": [
+    "correlation"
+  ],
+  "keywords": [
+    "상관",
+    "correlation",
+    "공분산",
+    "spearman",
+    "pearson"
+  ],
+  "params": [
+    {
+      "name": "x",
+      "label": "변수 1",
+      "default": "qol"
+    },
+    {
+      "name": "y",
+      "label": "변수 2",
+      "default": "cost"
+    }
+  ],
+  "code": "vas <- read.csv(\"vas.csv\")\nx <- vas${{x}}; y <- vas${{y}}; n <- length(x)\nr <- cov(x, y) / sqrt(var(x) * var(y))\nt <- r * sqrt((n - 2) / (1 - r^2))\nc(r = r, t = t, p = 2 * (1 - pt(abs(t), df = n - 2)))\nc(spearman = cor(x, y, method = \"spearman\"), kendall = cor(x, y, method = \"kendall\"))\n",
+  "example": {
+    "expect": [
+      "0.335559515",
+      "2.712838173"
+    ]
+  }
+}

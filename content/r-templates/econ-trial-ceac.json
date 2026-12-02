@@ -1,0 +1,66 @@
+{
+  "id": "econ-trial-ceac",
+  "title": "임상시험 병행 순편익과 CEAC",
+  "description": "증분 비용·효과의 평균과 표준편차로 비용효과적일 확률, 필요 표본 수, 비용효과수용곡선을 구합니다.",
+  "courses": [
+    "economic-evaluation"
+  ],
+  "lessons": [
+    "economic-evaluation/13-trial-based-ee"
+  ],
+  "tags": [
+    "trial-based",
+    "uncertainty"
+  ],
+  "keywords": [
+    "임상시험",
+    "trial",
+    "ceac",
+    "수용곡선",
+    "표본 수",
+    "순편익"
+  ],
+  "params": [
+    {
+      "name": "dC",
+      "label": "증분 비용",
+      "default": "50"
+    },
+    {
+      "name": "dE",
+      "label": "증분 효과",
+      "default": "0.05"
+    },
+    {
+      "name": "sd_cost",
+      "label": "비용 표준편차",
+      "default": "200"
+    },
+    {
+      "name": "sd_effect",
+      "label": "효과 표준편차",
+      "default": "0.2"
+    },
+    {
+      "name": "rho",
+      "label": "상관계수",
+      "default": "0.1"
+    },
+    {
+      "name": "n",
+      "label": "군별 표본 수",
+      "default": "300"
+    },
+    {
+      "name": "lambda",
+      "label": "지불의사 한계",
+      "default": "3000"
+    }
+  ],
+  "code": "dC <- {{dC}}; dE <- {{dE}}; sC <- {{sd_cost}}; sE <- {{sd_effect}}; rho <- {{rho}}; n <- {{n}}\nlambda <- {{lambda}}; power <- 0.8; alpha <- 0.05\nvar_nmb <- lambda^2 * sE^2 + sC^2 - 2 * lambda * rho * sC * sE\ndNMB <- lambda * dE - dC\np_ce <- pnorm(dNMB / sqrt(2 * var_nmb / n))\nn_req <- ceiling(2 * (qnorm(1 - alpha / 2) + qnorm(power))^2 * var_nmb / dNMB^2)\nc(dNMB = dNMB, sd_NMB = round(sqrt(var_nmb), 2), P_cost_effective = round(p_ce, 4), n_per_arm = n_req)\nlam <- seq(0, 2 * lambda, length.out = 61)\nceac <- pnorm((lam * dE - dC) / sqrt(2 * (lam^2 * sE^2 + sC^2 - 2 * lam * rho * sC * sE) / n))\nplot(lam, ceac, type = \"l\", ylim = c(0, 1), xlab = \"lambda\", ylab = \"P(cost-effective)\")\n",
+  "example": {
+    "expect": [
+      "613.19"
+    ]
+  }
+}

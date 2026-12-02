@@ -1,0 +1,39 @@
+{
+  "id": "bios-one-way-anova",
+  "title": "일원분산분석과 사후검정",
+  "description": "세 집단 이상의 평균을 분산분석으로 비교하고 Tukey 사후검정을 합니다.",
+  "courses": [
+    "biostatistics"
+  ],
+  "lessons": [
+    "biostatistics/10-anova"
+  ],
+  "tags": [
+    "anova"
+  ],
+  "keywords": [
+    "분산분석",
+    "anova",
+    "사후검정",
+    "tukey",
+    "bonferroni"
+  ],
+  "params": [
+    {
+      "name": "y",
+      "label": "종속변수",
+      "default": "vas_1"
+    },
+    {
+      "name": "group",
+      "label": "집단 변수",
+      "default": "ses"
+    }
+  ],
+  "code": "vas <- read.csv(\"vas.csv\")\nvas${{group}} <- as.factor(vas${{group}})\nbartlett.test({{y}} ~ {{group}}, data = vas)\nfit <- aov({{y}} ~ {{group}}, data = vas)\nsummary(fit)\nround(tapply(vas${{y}}, vas${{group}}, mean), 2)\nTukeyHSD(fit)\npairwise.t.test(vas${{y}}, vas${{group}}, p.adj = \"bonf\")\n",
+  "example": {
+    "expect": [
+      "1.1997"
+    ]
+  }
+}

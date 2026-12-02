@@ -1,0 +1,38 @@
+{
+  "id": "econ-evpi",
+  "title": "완전정보의 기대가치(EVPI)",
+  "description": "시뮬레이션별 순편익 표에서 현재 선택과 EVPI를 계산합니다.",
+  "courses": [
+    "economic-evaluation"
+  ],
+  "lessons": [
+    "economic-evaluation/10-decision-tree"
+  ],
+  "tags": [
+    "uncertainty"
+  ],
+  "keywords": [
+    "evpi",
+    "정보의 가치",
+    "불확실성",
+    "value of information"
+  ],
+  "params": [
+    {
+      "name": "net_benefit",
+      "label": "순편익 표(행: 시뮬레이션)",
+      "default": "rbind(c(9, 12, 14, 8), c(12, 10, 8, 7), c(14, 20, 15, 12), c(11, 10, 12, 9), c(14, 13, 11, 10))"
+    },
+    {
+      "name": "alternatives",
+      "label": "대안",
+      "default": "c(\"A\", \"B\", \"C\", \"D\")"
+    }
+  ],
+  "code": "nb <- {{net_benefit}}\ncolnames(nb) <- {{alternatives}}\nc(expected_NB = colMeans(nb), choice = which.max(colMeans(nb)))\nc(EV_perfect = mean(apply(nb, 1, max)), EV_current = max(colMeans(nb)),\n  EVPI = mean(apply(nb, 1, max)) - max(colMeans(nb)))\n",
+  "example": {
+    "expect": [
+      "EVPI"
+    ]
+  }
+}

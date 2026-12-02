@@ -1,0 +1,42 @@
+{
+  "id": "bios-crosstable",
+  "title": "교차표(CrossTable)",
+  "description": "gmodels::CrossTable로 행·열 비율이 있는 교차표를 만듭니다.",
+  "courses": [
+    "biostatistics"
+  ],
+  "lessons": [
+    "biostatistics/08-hypothesis-testing"
+  ],
+  "pkgs": [
+    "gmodels"
+  ],
+  "tags": [
+    "categorical"
+  ],
+  "keywords": [
+    "교차표",
+    "crosstable",
+    "gmodels",
+    "분할표"
+  ],
+  "params": [
+    {
+      "name": "row",
+      "label": "행 변수",
+      "default": "ses"
+    },
+    {
+      "name": "col",
+      "label": "열 변수",
+      "default": "treat"
+    }
+  ],
+  "code": "library(gmodels)\nvas <- read.csv(\"vas.csv\")\nCrossTable(vas${{row}}, vas${{col}}, prop.chisq = FALSE)\n",
+  "example": {
+    "expect": [
+      "0.300",
+      "0.700"
+    ]
+  }
+}

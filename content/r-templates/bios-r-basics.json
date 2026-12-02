@@ -1,0 +1,40 @@
+{
+  "id": "bios-r-basics",
+  "title": "R 기초: 벡터와 자료 구조",
+  "description": "벡터 연산, factor, matrix, data frame, list를 만들어 봅니다.",
+  "courses": [
+    "biostatistics"
+  ],
+  "lessons": [
+    "biostatistics/02-r-intro"
+  ],
+  "tags": [
+    "r-basics"
+  ],
+  "keywords": [
+    "벡터",
+    "factor",
+    "matrix",
+    "data frame",
+    "list",
+    "기초 명령어"
+  ],
+  "params": [
+    {
+      "name": "numbers",
+      "label": "숫자 벡터",
+      "default": "c(1, 2, 5, 7, 8)"
+    },
+    {
+      "name": "levels",
+      "label": "범주",
+      "default": "c(\"very low\", \"low\", \"middle\", \"high\", \"very high\")"
+    }
+  ],
+  "code": "x <- {{numbers}}\nc(mean = mean(x), max = max(x), min = min(x), sum = sum(x))\nx * 2\nreview <- factor({{levels}})\nlevels(review); as.numeric(review)\nm <- matrix(1:12, 3, 4, byrow = TRUE); m; m[2, 3]\nd <- data.frame(name = c(\"k\", \"l\", \"n\"), math = c(21, 31, 41)); d\nstr(list(title = \"List Example\", numbers = 1:3))\n",
+  "example": {
+    "expect": [
+      "4.6"
+    ]
+  }
+}

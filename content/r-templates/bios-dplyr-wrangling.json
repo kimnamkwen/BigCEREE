@@ -1,0 +1,43 @@
+{
+  "id": "bios-dplyr-wrangling",
+  "title": "dplyr로 자료 정리",
+  "description": "filter, arrange, select, mutate, summarise로 자료를 고르고 새 변수를 만듭니다.",
+  "courses": [
+    "biostatistics"
+  ],
+  "lessons": [
+    "biostatistics/03-basic-statistics"
+  ],
+  "pkgs": [
+    "dplyr"
+  ],
+  "tags": [
+    "data"
+  ],
+  "keywords": [
+    "dplyr",
+    "filter",
+    "mutate",
+    "select",
+    "summarise",
+    "자료 정리"
+  ],
+  "params": [
+    {
+      "name": "condition",
+      "label": "고를 조건",
+      "default": "ses == 1 | ses == 2"
+    },
+    {
+      "name": "cutoff",
+      "label": "나이 기준",
+      "default": "25"
+    }
+  ],
+  "code": "suppressPackageStartupMessages(library(dplyr))\nvas <- read.csv(\"vas.csv\")\ndf <- vas |>\n  filter({{condition}}) |>\n  arrange(age, desc(cost)) |>\n  select(id, treat, age, vas_1) |>\n  mutate(agegrp = ifelse(age > {{cutoff}}, 1, 0))\nhead(df)\ndf |> group_by(agegrp) |> summarise(n = n(), mean_vas = mean(vas_1))\n",
+  "example": {
+    "expect": [
+      "6.24"
+    ]
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "id": "econ-utility-elicitation",
+  "title": "효용 측정(VAS·TTO·SG)",
+  "description": "시각아날로그척도, 시간교환법, 표준도박법으로 건강상태 효용을 계산합니다.",
+  "courses": [
+    "economic-evaluation"
+  ],
+  "lessons": [
+    "economic-evaluation/02-types"
+  ],
+  "tags": [
+    "utility"
+  ],
+  "keywords": [
+    "효용",
+    "vas",
+    "tto",
+    "시간교환",
+    "표준도박",
+    "standard gamble"
+  ],
+  "params": [
+    {
+      "name": "vas_score",
+      "label": "VAS 점수",
+      "default": "70"
+    },
+    {
+      "name": "vas_dead",
+      "label": "사망의 VAS 점수",
+      "default": "10"
+    },
+    {
+      "name": "tto_years",
+      "label": "TTO 완전건강 연수",
+      "default": "7"
+    },
+    {
+      "name": "tto_total",
+      "label": "TTO 기간",
+      "default": "10"
+    },
+    {
+      "name": "sg_p",
+      "label": "SG 확률",
+      "default": "0.85"
+    }
+  ],
+  "code": "u_vas <- function(x, d, top = 100) (x - d) / (top - d)\nu_tto <- function(x, t) x / t\nu_sg  <- function(p) p\nround(c(VAS = u_vas({{vas_score}}, {{vas_dead}}), TTO = u_tto({{tto_years}}, {{tto_total}}), SG = u_sg({{sg_p}})), 4)\n",
+  "example": {
+    "expect": [
+      "0.6667",
+      "0.7000"
+    ]
+  }
+}

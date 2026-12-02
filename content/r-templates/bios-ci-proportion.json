@@ -1,0 +1,53 @@
+{
+  "id": "bios-ci-proportion",
+  "title": "비율의 신뢰구간",
+  "description": "한 비율과 두 비율 차이의 신뢰구간을 구합니다.",
+  "courses": [
+    "biostatistics"
+  ],
+  "lessons": [
+    "biostatistics/06-descriptive-2"
+  ],
+  "tags": [
+    "estimation"
+  ],
+  "keywords": [
+    "신뢰구간",
+    "비율",
+    "proportion",
+    "비율 차이"
+  ],
+  "params": [
+    {
+      "name": "x",
+      "label": "사건 수",
+      "default": "123"
+    },
+    {
+      "name": "n",
+      "label": "표본 수",
+      "default": "300"
+    },
+    {
+      "name": "x2",
+      "label": "비교군 사건 수",
+      "default": "78"
+    },
+    {
+      "name": "n2",
+      "label": "비교군 표본 수",
+      "default": "100"
+    },
+    {
+      "name": "level",
+      "label": "신뢰수준(%)",
+      "default": "95"
+    }
+  ],
+  "code": "z <- qnorm(1 - (1 - {{level}} / 100) / 2)\np <- {{x}} / {{n}}; se <- sqrt(p * (1 - p) / {{n}})\nc(p = p, lower = p - z * se, upper = p + z * se)\np2 <- {{x2}} / {{n2}}; se_d <- sqrt(p * (1 - p) / {{n}} + p2 * (1 - p2) / {{n2}})\nc(diff = p - p2, lower = p - p2 - z * se_d, upper = p - p2 + z * se_d)\n",
+  "example": {
+    "expect": [
+      "0.3543448"
+    ]
+  }
+}

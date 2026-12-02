@@ -1,0 +1,43 @@
+{
+  "id": "econ-value-of-life",
+  "title": "통계적 생명가치(VSL)",
+  "description": "위험 감소에 대한 지불의사로 통계적 생명가치를 계산합니다.",
+  "courses": [
+    "economic-evaluation"
+  ],
+  "lessons": [
+    "economic-evaluation/07-cost-benefit"
+  ],
+  "tags": [
+    "cost-benefit"
+  ],
+  "keywords": [
+    "생명가치",
+    "vsl",
+    "statistical life",
+    "위험 감소"
+  ],
+  "params": [
+    {
+      "name": "payment",
+      "label": "1인당 지불의사",
+      "default": "50"
+    },
+    {
+      "name": "deaths",
+      "label": "감소한 사망자 수",
+      "default": "5"
+    },
+    {
+      "name": "population",
+      "label": "대상 인구",
+      "default": "100000"
+    }
+  ],
+  "code": "vsl <- function(pay, deaths, per) pay / (deaths / per)\nnoquote(format(c(VSL = vsl({{payment}}, {{deaths}}, {{population}})), big.mark = \",\", scientific = FALSE))\n",
+  "example": {
+    "expect": [
+      "1,000,000"
+    ]
+  }
+}

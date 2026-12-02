@@ -1,0 +1,34 @@
+{
+  "id": "econ-budget-allocation",
+  "title": "예산 배분(Shopping spree)",
+  "description": "비용/생존년이 낮은 프로그램부터 예산을 배분해 얻는 생존년을 계산합니다.",
+  "courses": [
+    "economic-evaluation"
+  ],
+  "lessons": [
+    "economic-evaluation/01-introduction"
+  ],
+  "tags": [
+    "efficiency"
+  ],
+  "keywords": [
+    "예산",
+    "배분",
+    "shopping",
+    "생존년",
+    "life year"
+  ],
+  "params": [
+    {
+      "name": "budget",
+      "label": "예산(달러)",
+      "default": "1000000"
+    }
+  ],
+  "code": "iv <- data.frame(\n  name = c(\"Propranolol\", \"Pap smear 3y\", \"Bypass left main\", \"Lovastatin low-risk\",\n           \"Influenza vaccine 65+\", \"CCU low-risk\", \"Thyroid screening 5y\",\n           \"Hip arthroplasty 85\", \"Tetanus booster 10y\"),\n  cost_per_ly = c(19700, 27500, 10800, 1084000, 130, 435372, 10300, 6064, 275247),\n  max_spend   = c(300000, 400000, 500000, 200000, 200000, 300000, 250000, 300000, 200000))  # 예시 값\nspree <- function(budget) {\n  d <- iv[order(iv$cost_per_ly), ]\n  d$spend <- 0\n  for (i in seq_len(nrow(d))) { d$spend[i] <- min(d$max_spend[i], budget); budget <- budget - d$spend[i] }\n  d$life_years <- round(d$spend / d$cost_per_ly, 1)\n  d\n}\nres <- spree({{budget}})\nres[res$spend > 0, c(\"name\", \"cost_per_ly\", \"spend\", \"life_years\")]\nsum(res$life_years)\n",
+  "example": {
+    "expect": [
+      "Influenza vaccine 65+"
+    ]
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "id": "econ-cost-per-outcome",
+  "title": "생존년당·QALY당 비용",
+  "description": "두 대안의 비용, 생존년, 효용으로 평균·증분 비용효과를 비교합니다.",
+  "courses": [
+    "economic-evaluation"
+  ],
+  "lessons": [
+    "economic-evaluation/02-types"
+  ],
+  "tags": [
+    "cost-effectiveness",
+    "utility"
+  ],
+  "keywords": [
+    "qaly",
+    "생존년",
+    "life year",
+    "비용효용",
+    "비용효과"
+  ],
+  "params": [
+    {
+      "name": "arms",
+      "label": "대안",
+      "default": "c(\"BSC\", \"Chemo\")"
+    },
+    {
+      "name": "costs",
+      "label": "비용",
+      "default": "c(7133, 8204)"
+    },
+    {
+      "name": "life_years",
+      "label": "생존년",
+      "default": "c(0.37, 0.56)"
+    },
+    {
+      "name": "utilities",
+      "label": "효용",
+      "default": "c(0.61, 0.34)"
+    }
+  ],
+  "code": "d <- data.frame(arm = {{arms}}, cost = {{costs}}, life_years = {{life_years}}, utility = {{utilities}})\nd$qaly <- d$utility * d$life_years\nd$cost_per_ly   <- round(d$cost / d$life_years)\nd$cost_per_qaly <- round(d$cost / d$qaly)\nd\ndC <- diff(d$cost); dLY <- diff(d$life_years); dQ <- diff(d$qaly)\nc(ICER_per_LY = round(dC / dLY), delta_QALY = round(dQ, 4))   # ΔQALY < 0이고 ΔC > 0이면 열등\n",
+  "example": {
+    "expect": [
+      "7133"
+    ]
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "id": "bios-nonparametric-tests",
+  "title": "비모수 검정",
+  "description": "소표본에서 부호순위·순위합·Kruskal-Wallis 검정과 스피어만 상관을 봅니다.",
+  "courses": [
+    "biostatistics"
+  ],
+  "lessons": [
+    "biostatistics/14-nonparametric"
+  ],
+  "tags": [
+    "nonparametric"
+  ],
+  "keywords": [
+    "비모수",
+    "wilcoxon",
+    "kruskal",
+    "순위합",
+    "부호순위",
+    "mann-whitney"
+  ],
+  "params": [
+    {
+      "name": "size",
+      "label": "표본 수",
+      "default": "20"
+    },
+    {
+      "name": "seed",
+      "label": "난수 시드",
+      "default": "123"
+    },
+    {
+      "name": "group",
+      "label": "두 집단 변수",
+      "default": "treat"
+    },
+    {
+      "name": "groups3",
+      "label": "세 집단 이상 변수",
+      "default": "ses"
+    }
+  ],
+  "code": "vas <- read.csv(\"vas.csv\")\nset.seed({{seed}})\nd <- vas[sample(nrow(vas), {{size}}), ]\nd$diff <- d$vas_1 - d$vas_2                  # 통증 개선량\nwilcox.test(d$vas_1, d$vas_2, paired = TRUE, exact = FALSE)   # 부호순위\nwilcox.test(diff ~ {{group}}, data = d, exact = FALSE)        # 순위합\nkruskal.test(diff ~ {{groups3}}, data = d)\ncor.test(d$qol, d$vas_1, method = \"spearman\", exact = FALSE)\n",
+  "example": {
+    "expect": [
+      "V = 118"
+    ]
+  }
+}

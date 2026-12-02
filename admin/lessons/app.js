@@ -1,6 +1,6 @@
 // Administration demo (D5): choose R practice templates for a lesson, decide
 // removal proposals, and download the edited files. Nothing is saved to the repository.
-import { fillTemplate, recommendTemplates, templateDefaults } from '../../scripts/lessons/r-templates.mjs';
+import { fillTemplate, recommendTemplates, recommendationReasons, templateDefaults } from '../../scripts/lessons/r-templates.mjs';
 import { actions, kinds, validateReview } from '../../scripts/class-materials/review.mjs';
 
 const $ = id => document.getElementById(id);
@@ -172,7 +172,7 @@ function renderRecommendations() {
   const items = recommendTemplates(state.lesson, [...templates.values()]);
   $('recommendations').replaceChildren(...(items.length
     ? items.map(item => setting(item.title, h('button', { type: 'button', className: 'btn', onclick: () => addPractice(item.id) }, '추가'),
-      { help: h('span', {}, item.matched.map(word => h('span', { className: 'tag' }, word))) }))
+      { help: h('span', {}, recommendationReasons(item).map(word => h('span', { className: 'tag' }, word))) }))
     : [h('p', { className: 'empty' }, '추천 없음')]));
   return items.length;
 }

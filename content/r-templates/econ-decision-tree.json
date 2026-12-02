@@ -1,0 +1,39 @@
+{
+  "id": "econ-decision-tree",
+  "title": "의사결정나무와 임계값",
+  "description": "살포·검사·살포 안 함 세 전략의 사망 확률을 비교하고 전략이 바뀌는 임계 확률을 찾습니다.",
+  "courses": [
+    "economic-evaluation"
+  ],
+  "lessons": [
+    "economic-evaluation/10-decision-tree"
+  ],
+  "tags": [
+    "decision-analysis"
+  ],
+  "keywords": [
+    "의사결정나무",
+    "decision tree",
+    "임계값",
+    "threshold",
+    "전략"
+  ],
+  "params": [
+    {
+      "name": "p_spray",
+      "label": "살포로 인한 사망 확률",
+      "default": "0.001"
+    },
+    {
+      "name": "population",
+      "label": "인구",
+      "default": "100000"
+    }
+  ],
+  "code": "tree <- function(p_spray, N = {{population}}) {\n  spray <- 0.2 * (0.001 * 0.3 + 0.999 * p_spray) + 0.8 * p_spray\n  test  <- 0.2 * (0.01 * 0.3 + 0.99 * p_spray)\n  none  <- 0.2 * 0.02 * 0.3\n  ev <- c(spray = spray, test = test, no_spray = none)\n  rbind(prob_death = round(ev, 7), deaths = round(ev * N))\n}\ntree({{p_spray}})\nf <- function(p) tree(p)[\"prob_death\", ]\nc(spray_vs_test = uniroot(function(p) f(p)[1] - f(p)[2], c(0, 0.01))$root,\n  test_vs_none  = uniroot(function(p) f(p)[2] - f(p)[3], c(0, 0.01))$root)\n",
+  "example": {
+    "expect": [
+      "1.0598e-03"
+    ]
+  }
+}

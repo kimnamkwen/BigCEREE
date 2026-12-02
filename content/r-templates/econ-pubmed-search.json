@@ -1,0 +1,49 @@
+{
+  "id": "econ-pubmed-search",
+  "title": "PubMed 경제성평가 검색식",
+  "description": "경제성평가 필터와 질환·중재·비교 검색어를 묶어 PubMed 검색식을 만듭니다.",
+  "courses": [
+    "economic-evaluation"
+  ],
+  "lessons": [
+    "economic-evaluation/03-literature-search"
+  ],
+  "tags": [
+    "literature"
+  ],
+  "keywords": [
+    "검색",
+    "pubmed",
+    "mesh",
+    "문헌",
+    "검색식"
+  ],
+  "params": [
+    {
+      "name": "condition",
+      "label": "질환",
+      "default": "low back pain"
+    },
+    {
+      "name": "intervention",
+      "label": "중재",
+      "default": "acupuncture"
+    },
+    {
+      "name": "comparator",
+      "label": "비교",
+      "default": "usual care"
+    },
+    {
+      "name": "from_year",
+      "label": "시작 연도",
+      "default": "2010"
+    }
+  ],
+  "code": "econ_filter <- paste('\"Economics\"[Mesh:NoExp]', '\"Costs and Cost Analysis\"[Mesh]',\n                     'cost*[tiab]', 'economic*[tiab]', 'markov[tiab]', '\"decision model*\"[tiab]',\n                     sep = \" OR \")\ntiab <- function(x) paste0('\"', x, '\"[tiab]')\npico <- paste0(\"(\", tiab(\"{{condition}}\"), \" AND (\", tiab(\"{{intervention}}\"), \" OR \", tiab(\"{{comparator}}\"), \"))\")\nquery <- paste0(\"(\", econ_filter, \") AND \", pico, ' AND (\"{{from_year}}\"[dp] : \"3000\"[dp])')\ncat(query)\n",
+  "example": {
+    "expect": [
+      "\"low back pain\"[tiab]"
+    ]
+  }
+}

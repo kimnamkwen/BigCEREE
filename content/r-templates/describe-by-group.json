@@ -30,6 +30,10 @@
     }
   ],
   "code": "vas <- read.csv(\"vas.csv\")\nsummary(vas${{var}})\nsd(vas${{var}})\naggregate({{var}} ~ {{group}}, data = vas, FUN = function(x) c(mean = mean(x), sd = sd(x)))\nboxplot({{var}} ~ {{group}}, data = vas, main = \"{{var}} by {{group}}\")\n",
+  "lessons": [
+    "biostatistics/04-medical-research",
+    "biostatistics/08-hypothesis-testing"
+  ],
   "example": {
     "expect": [
       "286024.63",

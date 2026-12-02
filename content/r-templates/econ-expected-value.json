@@ -1,0 +1,49 @@
+{
+  "id": "econ-expected-value",
+  "title": "기대값 비교",
+  "description": "성공 확률과 결과별 효용으로 두 대안의 기대값을 비교합니다.",
+  "courses": [
+    "economic-evaluation"
+  ],
+  "lessons": [
+    "economic-evaluation/09-modelling-intro"
+  ],
+  "tags": [
+    "decision-analysis"
+  ],
+  "keywords": [
+    "기대값",
+    "expected value",
+    "의사결정",
+    "모델링"
+  ],
+  "params": [
+    {
+      "name": "p_a",
+      "label": "대안 A 성공 확률",
+      "default": "0.7"
+    },
+    {
+      "name": "p_b",
+      "label": "대안 B 성공 확률",
+      "default": "0.6"
+    },
+    {
+      "name": "u_success",
+      "label": "성공 효용",
+      "default": "1"
+    },
+    {
+      "name": "u_fail",
+      "label": "실패 효용",
+      "default": "0.4"
+    }
+  ],
+  "code": "ev <- function(p_success, u_success = {{u_success}}, u_fail = {{u_fail}}) p_success * u_success + (1 - p_success) * u_fail\nc(A = ev({{p_a}}), B = ev({{p_b}}))\n",
+  "example": {
+    "expect": [
+      "0.82",
+      "0.76"
+    ]
+  }
+}

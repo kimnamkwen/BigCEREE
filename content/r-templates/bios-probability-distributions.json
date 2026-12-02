@@ -1,0 +1,57 @@
+{
+  "id": "bios-probability-distributions",
+  "title": "이항·포아송·정규분포",
+  "description": "이항분포, 포아송분포, 정규분포의 확률을 계산합니다.",
+  "courses": [
+    "biostatistics"
+  ],
+  "lessons": [
+    "biostatistics/03-basic-statistics",
+    "biostatistics/06-descriptive-2"
+  ],
+  "tags": [
+    "probability"
+  ],
+  "keywords": [
+    "이항분포",
+    "포아송",
+    "정규분포",
+    "dbinom",
+    "pnorm",
+    "확률분포"
+  ],
+  "params": [
+    {
+      "name": "n",
+      "label": "시행 수",
+      "default": "5"
+    },
+    {
+      "name": "k",
+      "label": "성공 수",
+      "default": "3"
+    },
+    {
+      "name": "p",
+      "label": "성공 확률",
+      "default": "0.52"
+    },
+    {
+      "name": "rate",
+      "label": "포아송 평균",
+      "default": "3"
+    },
+    {
+      "name": "count",
+      "label": "포아송 사건 수",
+      "default": "2"
+    }
+  ],
+  "code": "c(binomial = dbinom({{k}}, size = {{n}}, prob = {{p}}),\n  poisson = dpois({{count}}, lambda = {{rate}}))\npnorm(c(1, 2, 3)) - pnorm(c(-1, -2, -3))    # 68-95-99.7 규칙\nqnorm(c(0.5, 0.95, 0.975))\n",
+  "example": {
+    "expect": [
+      "0.3239608",
+      "0.2240418"
+    ]
+  }
+}

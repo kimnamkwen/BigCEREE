@@ -1,0 +1,40 @@
+{
+  "id": "bios-regression-diagnostics",
+  "title": "회귀진단",
+  "description": "단순선형회귀의 분산분석표, RMSE, 진단 그래프를 봅니다.",
+  "courses": [
+    "biostatistics"
+  ],
+  "lessons": [
+    "biostatistics/11-correlation-regression"
+  ],
+  "tags": [
+    "regression"
+  ],
+  "keywords": [
+    "회귀진단",
+    "잔차",
+    "residual",
+    "rmse",
+    "회귀"
+  ],
+  "params": [
+    {
+      "name": "y",
+      "label": "종속변수",
+      "default": "cost"
+    },
+    {
+      "name": "x",
+      "label": "독립변수",
+      "default": "qol"
+    }
+  ],
+  "code": "vas <- read.csv(\"vas.csv\")\nfit <- lm({{y}} ~ {{x}}, data = vas)\nanova(fit)\nc(rmse = sqrt(mean(residuals(fit)^2)))\npar(mfrow = c(2, 2)); plot(fit, las = 1); par(mfrow = c(1, 1))\n",
+  "example": {
+    "expect": [
+      "8.8068",
+      "7.3595"
+    ]
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "bios-explore-data",
+  "title": "자료 처음 열어 보기",
+  "description": "실습 자료의 크기, 구조, 요약과 집단별 빈도를 확인합니다.",
+  "courses": [
+    "biostatistics"
+  ],
+  "lessons": [
+    "biostatistics/01-introduction",
+    "biostatistics/02-r-intro"
+  ],
+  "tags": [
+    "data"
+  ],
+  "keywords": [
+    "read.csv",
+    "구조",
+    "str",
+    "summary",
+    "불러오기"
+  ],
+  "params": [
+    {
+      "name": "group",
+      "label": "집단 변수",
+      "default": "treat"
+    }
+  ],
+  "code": "vas <- read.csv(\"vas.csv\")\ndim(vas)\nstr(vas)\nsummary(vas)\ntable(vas${{group}})\n",
+  "example": {
+    "expect": [
+      "60 obs. of  9 variables"
+    ]
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "id": "econ-markov-cost-qaly",
+  "title": "마코프 모형 비용·QALY",
+  "description": "상태별 비용과 효용으로 할인·반주기 보정을 적용한 생존년, 비용, QALY를 계산합니다.",
+  "courses": [
+    "economic-evaluation"
+  ],
+  "lessons": [
+    "economic-evaluation/11-markov-1"
+  ],
+  "tags": [
+    "markov"
+  ],
+  "keywords": [
+    "마코프",
+    "markov",
+    "반주기",
+    "half-cycle",
+    "할인",
+    "qaly"
+  ],
+  "params": [
+    {
+      "name": "transition",
+      "label": "전이확률(행 순서)",
+      "default": "c(0.6, 0.3, 0.1, 0, 0.8, 0.2, 0, 0, 1)"
+    },
+    {
+      "name": "costs",
+      "label": "상태별 비용",
+      "default": "c(0, 100000, 0)"
+    },
+    {
+      "name": "utilities",
+      "label": "상태별 효용",
+      "default": "c(1, 0.6, 0)"
+    },
+    {
+      "name": "cycles",
+      "label": "주기 수",
+      "default": "10"
+    },
+    {
+      "name": "rate",
+      "label": "할인율",
+      "default": "0"
+    },
+    {
+      "name": "half_cycle",
+      "label": "반주기 보정",
+      "default": "FALSE"
+    }
+  ],
+  "code": "P <- matrix({{transition}}, 3, byrow = TRUE)\ncost <- {{costs}}; util <- {{utilities}}\nmarkov <- function(cycles, r, hcc) {\n  s <- c(1000, 0, 0); tr <- matrix(NA, cycles + 1, 3); tr[1, ] <- s\n  for (t in 1:cycles) { s <- s %*% P; tr[t + 1, ] <- s }\n  w <- rep(1, cycles + 1); if (hcc) w[c(1, cycles + 1)] <- 0.5     # 반주기 보정\n  d <- 1 / (1 + r)^(0:cycles)\n  c_t <- tr %*% cost; c_t[1] <- 0                                  # 비용은 1주기부터\n  c(LY = sum(w * d * (tr[, 1] + tr[, 2])), Cost = sum(w * d * c_t), QALY = sum(w * d * (tr %*% util)))\n}\nres <- markov({{cycles}}, {{rate}}, {{half_cycle}})\nround(c(res, cost_per_LY = res[[\"Cost\"]] / res[[\"LY\"]], cost_per_QALY = res[[\"Cost\"]] / res[[\"QALY\"]]), 3)\n",
+  "example": {
+    "expect": [
+      "5.610290e+03"
+    ]
+  }
+}

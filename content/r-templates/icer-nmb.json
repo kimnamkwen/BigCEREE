@@ -46,6 +46,10 @@
     }
   ],
   "code": "dC <- {{cost_new}} - {{cost_old}}\ndE <- {{effect_new}} - {{effect_old}}\nwtp <- {{wtp}}\nresult <- c(dC = dC, dE = dE, ICER = dC / dE, NMB = wtp * dE - dC)\nnoquote(format(round(result, 4), big.mark = \",\", scientific = FALSE))\n",
+  "lessons": [
+    "economic-evaluation/05-cost-effectiveness",
+    "economic-evaluation/06-cost-utility"
+  ],
   "example": {
     "expect": [
       "20,000,000"

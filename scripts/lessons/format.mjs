@@ -119,11 +119,17 @@ ${escapeText(code)}</textarea>
 `;
 }
 
+// A practice that uses a template takes its code and packages from the template.
+function templateCell(block) {
+  const template = getRTemplate(block.template);
+  return { ...block, code: fillTemplate(template, block.values), pkgs: block.pkgs ?? template.pkgs };
+}
+
 function renderBlock(block) {
   switch (block.t) {
     case 'html': return block.html;
     case 'slides': return `    <details class="slides" data-from="${block.from}" data-to="${block.to}"><summary>원본 슬라이드 보기</summary></details>\n`;
-    case 'r': return renderRCell(block.template ? { ...block, code: fillTemplate(getRTemplate(block.template), block.values) } : block);
+    case 'r': return renderRCell(block.template ? templateCell(block) : block);
     default: throw new Error(`Unknown block type: ${block.t}`);
   }
 }

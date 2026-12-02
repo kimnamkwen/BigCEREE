@@ -3,6 +3,7 @@ import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync,
 import { join } from 'node:path';
 import { readText, writeJson, writeText } from '../lib/files.mjs';
 import { renderLesson } from '../lessons/format.mjs';
+import { recommendationReasons } from '../lessons/r-templates.mjs';
 import { imagesToPdf, maskImage, placeholderImage } from './pdf.mjs';
 import { pagePlan, reviewSummary } from './review.mjs';
 import { check, recommend } from './workspace.mjs';
@@ -79,7 +80,7 @@ function prDescription({ week, totalPages, publishedCount, excluded, listsChange
     '',
     '### 추천 R 실습',
     '',
-    recommendations.length ? recommendations.map(item => `- \`${item.id}\` ${item.title} (일치: ${item.matched.join(', ')})`).join('\n') : '추천 없음',
+    recommendations.length ? recommendations.map(item => `- \`${item.id}\` ${item.title} (${recommendationReasons(item).join(', ')})`).join('\n') : '추천 없음',
     '',
     '### 확인할 것',
     '',

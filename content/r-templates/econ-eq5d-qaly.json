@@ -1,0 +1,41 @@
+{
+  "id": "econ-eq5d-qaly",
+  "title": "EQ-5D-5L 효용과 QALY",
+  "description": "한국 EQ-5D-5L 가치세트로 건강상태를 효용으로 바꾸고 사다리꼴 공식으로 QALY를 계산합니다.",
+  "courses": [
+    "economic-evaluation"
+  ],
+  "lessons": [
+    "economic-evaluation/06-cost-utility"
+  ],
+  "tags": [
+    "utility"
+  ],
+  "keywords": [
+    "eq-5d",
+    "eq5d",
+    "가치세트",
+    "효용",
+    "qaly",
+    "비용효용"
+  ],
+  "params": [
+    {
+      "name": "profiles",
+      "label": "건강상태(시점별)",
+      "default": "c(\"33333\", \"32323\", \"22222\", \"11111\")"
+    },
+    {
+      "name": "months",
+      "label": "측정 시점(개월)",
+      "default": "c(0, 3, 6, 12)"
+    }
+  ],
+  "code": "# Korean EQ-5D-5L: Kim et al. (2016) — 차원 순서 MO, SC, UA, PD, AD\nweights <- rbind(MO = c(0, .046, .058, .133, .251), SC = c(0, .032, .050, .078, .122),\n                 UA = c(0, .021, .051, .100, .175), PD = c(0, .042, .053, .166, .207),\n                 AD = c(0, .033, .046, .102, .137))\neq5d_kr <- function(profile) vapply(as.character(profile), function(s) {\n  if (is.na(s) || !grepl(\"^[1-5]{5}$\", s)) stop(\"Profile must contain exactly five digits, each 1 to 5.\")\n  z <- as.integer(strsplit(s, \"\")[[1]])\n  if (all(z == 1)) return(1)\n  round(1 - .096 - sum(weights[cbind(1:5, z)]) - .078 * any(z >= 4), 3)\n}, numeric(1), USE.NAMES = FALSE)\ntime <- {{months}} / 12\nu <- eq5d_kr({{profiles}})\ndata.frame(month = time * 12, utility = u)\nc(QALY = sum((head(u, -1) + tail(u, -1)) / 2 * diff(time)))\n",
+  "example": {
+    "expect": [
+      "0.646",
+      "0.675"
+    ]
+  }
+}

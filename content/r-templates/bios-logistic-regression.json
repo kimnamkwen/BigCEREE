@@ -1,0 +1,41 @@
+{
+  "id": "bios-logistic-regression",
+  "title": "로지스틱 회귀와 오즈비",
+  "description": "이분형 결과를 만들고 로지스틱 회귀로 오즈비와 신뢰구간을 구합니다.",
+  "courses": [
+    "biostatistics"
+  ],
+  "lessons": [
+    "biostatistics/12-categorical-logistic"
+  ],
+  "tags": [
+    "regression",
+    "categorical"
+  ],
+  "keywords": [
+    "로지스틱",
+    "logistic",
+    "오즈비",
+    "odds ratio",
+    "로짓"
+  ],
+  "params": [
+    {
+      "name": "outcome",
+      "label": "결과(1인 조건)",
+      "default": "vas_1 - vas_2 > mean(vas_1 - vas_2)"
+    },
+    {
+      "name": "predictor",
+      "label": "설명변수",
+      "default": "treat"
+    }
+  ],
+  "code": "vas <- read.csv(\"vas.csv\")\nvas$outcome <- as.integer(with(vas, {{outcome}}))\ntable(outcome = vas$outcome, {{predictor}} = vas${{predictor}})\nfit <- glm(outcome ~ {{predictor}}, family = binomial(link = \"logit\"), data = vas)\nsummary(fit)$coefficients\nexp(cbind(OR = coef(fit), confint.default(fit)))[-1, , drop = FALSE]\n",
+  "example": {
+    "expect": [
+      "-0.6931472",
+      "0.3872983"
+    ]
+  }
+}

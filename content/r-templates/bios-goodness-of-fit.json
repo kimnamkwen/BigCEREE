@@ -1,0 +1,38 @@
+{
+  "id": "bios-goodness-of-fit",
+  "title": "적합도 검정",
+  "description": "관측도수가 기대 비율과 맞는지 카이제곱 적합도 검정을 합니다.",
+  "courses": [
+    "biostatistics"
+  ],
+  "lessons": [
+    "biostatistics/12-categorical-logistic"
+  ],
+  "tags": [
+    "categorical"
+  ],
+  "keywords": [
+    "적합도",
+    "goodness of fit",
+    "카이제곱",
+    "기대도수"
+  ],
+  "params": [
+    {
+      "name": "observed",
+      "label": "관측도수",
+      "default": "c(4, 10, 7, 12, 9, 18)"
+    },
+    {
+      "name": "expected",
+      "label": "기대 비율",
+      "default": "rep(1 / 6, 6)"
+    }
+  ],
+  "code": "observed <- {{observed}}\ntest <- chisq.test(observed, p = {{expected}}, rescale.p = TRUE)\ntest\nround(test$expected, 1)\n",
+  "example": {
+    "expect": [
+      "X-squared = 11.4"
+    ]
+  }
+}

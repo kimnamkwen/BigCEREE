@@ -1,0 +1,39 @@
+{
+  "id": "bios-paired-t-test",
+  "title": "짝비교 t 검정",
+  "description": "같은 대상의 전후 측정값 차이를 짝비교 t 검정으로 비교합니다.",
+  "courses": [
+    "biostatistics"
+  ],
+  "lessons": [
+    "biostatistics/09-mean-comparison"
+  ],
+  "tags": [
+    "mean-comparison"
+  ],
+  "keywords": [
+    "짝비교",
+    "paired",
+    "전후",
+    "t 검정",
+    "대응표본"
+  ],
+  "params": [
+    {
+      "name": "before",
+      "label": "전 측정",
+      "default": "vas_1"
+    },
+    {
+      "name": "after",
+      "label": "후 측정",
+      "default": "vas_2"
+    }
+  ],
+  "code": "vas <- read.csv(\"vas.csv\")\nshapiro.test(vas${{after}} - vas${{before}})\nt.test(vas${{before}}, vas${{after}}, paired = TRUE)\nboxplot(vas${{before}}, vas${{after}}, names = c(\"{{before}}\", \"{{after}}\"))\n",
+  "example": {
+    "expect": [
+      "W = 0.94778"
+    ]
+  }
+}

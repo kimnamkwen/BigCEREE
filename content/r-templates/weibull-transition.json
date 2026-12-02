@@ -40,6 +40,9 @@
     }
   ],
   "code": "lambda <- {{lambda}}; gamma <- {{gamma}}; daily <- {{daily}}\nyears <- 1:{{years}}; u <- 365; t <- years * u\ntp_exp <- 1 - exp(-daily * u)\ntp_wb  <- 1 - exp(lambda * (t - u)^gamma - lambda * t^gamma)\ndata.frame(year = years, exponential = round(100 * tp_exp, 2), weibull = round(100 * tp_wb, 2))   # %\n",
+  "lessons": [
+    "economic-evaluation/12-markov-2"
+  ],
   "example": {
     "expect": [
       "2.43",

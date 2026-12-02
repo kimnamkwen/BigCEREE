@@ -179,3 +179,15 @@ test('prepare and apply publish only approved materials into a copy of the site'
   await assert.rejects(apply(week), /--replace/);
   await apply(week, { replace: true });
 });
+
+test('templates written for a lesson are recommended first for that lesson', () => {
+  const lesson = JSON.parse(readFileSync(new URL('../content/lessons/biostatistics/13-survival.json', import.meta.url), 'utf8'));
+  const results = recommendTemplates(lesson, [...loadRTemplates().values()]);
+  assert.deepEqual(results.slice(0, 2).map(item => item.id).sort(), ['bios-cox-model', 'bios-kaplan-meier']);
+  assert.ok(results.slice(0, 2).every(item => item.forLesson));
+  for (const template of loadRTemplates().values()) {
+    for (const key of template.lessons ?? []) {
+      assert.ok(readdirSync(new URL(`../content/lessons/${key.split('/')[0]}/`, import.meta.url)).includes(`${key.split('/')[1]}.json`), `${template.id}: ${key}`);
+    }
+  }
+});

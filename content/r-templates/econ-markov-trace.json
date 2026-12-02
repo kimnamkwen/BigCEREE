@@ -1,0 +1,46 @@
+{
+  "id": "econ-markov-trace",
+  "title": "마코프 코호트 추적",
+  "description": "전이확률 행렬로 주기마다 상태별 분포를 계산합니다.",
+  "courses": [
+    "economic-evaluation"
+  ],
+  "lessons": [
+    "economic-evaluation/11-markov-1"
+  ],
+  "tags": [
+    "markov"
+  ],
+  "keywords": [
+    "마코프",
+    "markov",
+    "전이행렬",
+    "코호트",
+    "cohort",
+    "주기"
+  ],
+  "params": [
+    {
+      "name": "states",
+      "label": "상태",
+      "default": "c(\"Well\", \"Sick\", \"Dead\")"
+    },
+    {
+      "name": "transition",
+      "label": "전이확률(행 순서)",
+      "default": "c(0.3, 0.5, 0.2, 0.4, 0.2, 0.4, 0, 0, 1)"
+    },
+    {
+      "name": "cycles",
+      "label": "주기 수",
+      "default": "10"
+    }
+  ],
+  "code": "states <- {{states}}\nA <- matrix({{transition}}, nrow = length(states), byrow = TRUE, dimnames = list(states, states))\nstopifnot(all(abs(rowSums(A) - 1) < 1e-9))\np <- c(1, rep(0, length(states) - 1)); trace <- NULL\nfor (k in 1:{{cycles}}) { p <- p %*% A; trace <- rbind(trace, p) }\nrownames(trace) <- paste(\"cycle\", seq_len(nrow(trace))); round(trace, 3)\n",
+  "example": {
+    "expect": [
+      "0.300",
+      "0.500"
+    ]
+  }
+}

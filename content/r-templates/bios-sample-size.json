@@ -1,0 +1,65 @@
+{
+  "id": "bios-sample-size",
+  "title": "두 평균 비교 표본 수",
+  "description": "평균, 표준편차, 유의수준, 검정력으로 군별 표본 수와 탈락을 고려한 수를 계산합니다.",
+  "courses": [
+    "biostatistics"
+  ],
+  "lessons": [
+    "biostatistics/14-nonparametric"
+  ],
+  "tags": [
+    "sample-size"
+  ],
+  "keywords": [
+    "표본 수",
+    "표본수",
+    "sample size",
+    "검정력",
+    "power"
+  ],
+  "params": [
+    {
+      "name": "mean1",
+      "label": "평균 1",
+      "default": "7.1"
+    },
+    {
+      "name": "mean2",
+      "label": "평균 2",
+      "default": "13.93"
+    },
+    {
+      "name": "sd1",
+      "label": "표준편차 1",
+      "default": "11.24"
+    },
+    {
+      "name": "sd2",
+      "label": "표준편차 2",
+      "default": "11.6"
+    },
+    {
+      "name": "alpha",
+      "label": "유의수준",
+      "default": "0.05"
+    },
+    {
+      "name": "power",
+      "label": "검정력",
+      "default": "0.8"
+    },
+    {
+      "name": "dropout",
+      "label": "탈락률",
+      "default": "0.1"
+    }
+  ],
+  "code": "sdp <- sqrt(({{sd1}}^2 + {{sd2}}^2) / 2)\nn <- 2 * (qnorm(1 - {{alpha}} / 2) + qnorm({{power}}))^2 * sdp^2 / ({{mean1}} - {{mean2}})^2\nc(sd_pooled = sdp, n_per_group = ceiling(n), with_dropout = ceiling(ceiling(n) / (1 - {{dropout}})))\npower.t.test(delta = {{mean2}} - {{mean1}}, sd = sdp, sig.level = {{alpha}}, power = {{power}})\n",
+  "example": {
+    "expect": [
+      "11.42142",
+      "44"
+    ]
+  }
+}

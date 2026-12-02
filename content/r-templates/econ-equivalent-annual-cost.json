@@ -1,0 +1,50 @@
+{
+  "id": "econ-equivalent-annual-cost",
+  "title": "연간등가비용(자본비용)",
+  "description": "장비 구입비를 내용연수와 할인율로 연간등가비용으로 바꾸고 단순 감가상각과 비교합니다.",
+  "courses": [
+    "economic-evaluation"
+  ],
+  "lessons": [
+    "economic-evaluation/04-cost-analysis"
+  ],
+  "tags": [
+    "costing"
+  ],
+  "keywords": [
+    "연간등가",
+    "annuity",
+    "자본비용",
+    "감가상각",
+    "할인율"
+  ],
+  "params": [
+    {
+      "name": "purchase",
+      "label": "구입비",
+      "default": "5000"
+    },
+    {
+      "name": "resale",
+      "label": "잔존가치",
+      "default": "0"
+    },
+    {
+      "name": "years",
+      "label": "내용연수",
+      "default": "5"
+    },
+    {
+      "name": "rate",
+      "label": "할인율",
+      "default": "0.05"
+    }
+  ],
+  "code": "annuity <- function(n, r) (1 - (1 + r)^(-n)) / r\neac <- function(K, S, n, r) (K - S / (1 + r)^n) / annuity(n, r)\nc(annuity_factor = annuity({{years}}, {{rate}}), EAC = eac({{purchase}}, {{resale}}, {{years}}, {{rate}}))\nc(straight_line_depreciation = ({{purchase}} - {{resale}}) / {{years}})\n",
+  "example": {
+    "expect": [
+      "4.329477",
+      "1154.873991"
+    ]
+  }
+}

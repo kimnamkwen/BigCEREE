@@ -29,6 +29,14 @@ export function validateTemplate(template, fileName) {
   for (const key of ['tags', 'keywords', 'params']) {
     if (!Array.isArray(template[key])) errors.push(`${where}: ${key}는 목록이어야 합니다.`);
   }
+  for (const key of ['courses', 'lessons', 'pkgs']) {
+    if (template[key] !== undefined && !(Array.isArray(template[key]) && template[key].every(value => typeof value === 'string'))) {
+      errors.push(`${where}: ${key}는 글자 목록이어야 합니다.`);
+    }
+  }
+  for (const lesson of template.lessons ?? []) {
+    if (!/^[a-z-]+\/\d{2}-[a-z0-9-]+$/.test(lesson)) errors.push(`${where}: lessons는 과목/주차 형식이어야 합니다: ${lesson}`);
+  }
   if (errors.length) return errors;
   const names = new Set(template.params.map(param => param.name));
   for (const param of template.params) {
@@ -57,17 +65,23 @@ function lessonText(lesson) {
   ].join(' '));
 }
 
-// Ranks templates by keyword matches in the lesson. Templates already used are left out.
-export function recommendTemplates(lesson, templates, { limit = 3 } = {}) {
+// Ranks templates written for this lesson first, then by keyword matches in the
+// lesson. Templates already used are left out.
+export function recommendTemplates(lesson, templates, { limit = 5 } = {}) {
   const text = lessonText(lesson);
+  const key = `${lesson.course}/${lesson.slug}`;
   const used = new Set((lesson.blocks ?? []).filter(block => block.t === 'r' && block.template).map(block => block.template));
   return templates
     .filter(template => !used.has(template.id) && (!template.courses || template.courses.includes(lesson.course)))
     .map(template => {
+      const forLesson = template.lessons?.includes(key) ?? false;
       const matched = template.keywords.filter(keyword => text.includes(plainText(keyword)));
-      return { id: template.id, title: template.title, matched, score: matched.length };
+      return { id: template.id, title: template.title, forLesson, matched, score: matched.length + (forLesson ? 100 : 0) };
     })
     .filter(item => item.score > 0)
     .sort((a, b) => b.score - a.score || a.id.localeCompare(b.id))
     .slice(0, limit);
 }
+
+// Why a template was recommended: written for this lesson, then the matched words.
+export const recommendationReasons = item => [...(item.forLesson ? ['이 수업용'] : []), ...item.matched];

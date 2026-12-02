@@ -29,6 +29,9 @@
     }
   ],
   "code": "vas <- read.csv(\"vas.csv\")\nvar.test({{var}} ~ {{group}}, data = vas)\nt.test({{var}} ~ {{group}}, data = vas, var.equal = TRUE)\n",
+  "lessons": [
+    "biostatistics/09-mean-comparison"
+  ],
   "example": {
     "expect": [
       "t = -0.68382"

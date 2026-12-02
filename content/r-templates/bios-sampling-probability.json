@@ -1,0 +1,70 @@
+{
+  "id": "bios-sampling-probability",
+  "title": "표본평균·표본비율의 확률",
+  "description": "표본평균이 구간에 들 확률과 표본비율이 기준보다 클 확률을 계산합니다.",
+  "courses": [
+    "biostatistics"
+  ],
+  "lessons": [
+    "biostatistics/05-descriptive-1"
+  ],
+  "tags": [
+    "sampling"
+  ],
+  "keywords": [
+    "표본분포",
+    "확률 계산",
+    "표본비율",
+    "z",
+    "표준오차"
+  ],
+  "params": [
+    {
+      "name": "mu",
+      "label": "모평균",
+      "default": "120"
+    },
+    {
+      "name": "sigma",
+      "label": "모표준편차",
+      "default": "10"
+    },
+    {
+      "name": "n",
+      "label": "표본 수",
+      "default": "100"
+    },
+    {
+      "name": "lower",
+      "label": "구간 아래",
+      "default": "118"
+    },
+    {
+      "name": "upper",
+      "label": "구간 위",
+      "default": "122"
+    },
+    {
+      "name": "p0",
+      "label": "모비율",
+      "default": "0.08"
+    },
+    {
+      "name": "phat",
+      "label": "표본비율",
+      "default": "0.15"
+    },
+    {
+      "name": "n_prop",
+      "label": "비율 표본 수",
+      "default": "150"
+    }
+  ],
+  "code": "se <- {{sigma}} / sqrt({{n}})\nc(P_mean_in_range = pnorm({{upper}}, {{mu}}, se) - pnorm({{lower}}, {{mu}}, se))\nz <- ({{phat}} - {{p0}}) / sqrt({{p0}} * (1 - {{p0}}) / {{n_prop}})\nc(z = z, P_prop_above = 1 - pnorm(z))\n",
+  "example": {
+    "expect": [
+      "0.9544997",
+      "0.0007884975"
+    ]
+  }
+}

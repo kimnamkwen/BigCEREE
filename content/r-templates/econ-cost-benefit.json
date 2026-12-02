@@ -1,0 +1,45 @@
+{
+  "id": "econ-cost-benefit",
+  "title": "비용편익분석(현재가치·B/C·IRR)",
+  "description": "연도별 편익과 비용을 할인해 순편익, 편익비용비, 내부수익률을 구합니다.",
+  "courses": [
+    "economic-evaluation"
+  ],
+  "lessons": [
+    "economic-evaluation/07-cost-benefit"
+  ],
+  "tags": [
+    "cost-benefit"
+  ],
+  "keywords": [
+    "비용편익",
+    "편익",
+    "순현재가치",
+    "irr",
+    "내부수익률",
+    "b/c"
+  ],
+  "params": [
+    {
+      "name": "benefits",
+      "label": "편익(0년부터)",
+      "default": "c(0, 250, 250, 250, 250)"
+    },
+    {
+      "name": "costs",
+      "label": "비용(0년부터)",
+      "default": "c(500, 100, 100, 100, 100)"
+    },
+    {
+      "name": "rates",
+      "label": "할인율",
+      "default": "c(r0 = 0, r5 = 0.05, r10 = 0.10)"
+    }
+  ],
+  "code": "benefit <- {{benefits}}; cost <- {{costs}}; year <- seq_along(benefit) - 1\ncba <- function(r) {\n  d <- 1 / (1 + r)^year\n  c(PV_benefit = sum(benefit * d), PV_cost = sum(cost * d),\n    NSB = sum((benefit - cost) * d), BC_ratio = sum(benefit * d) / sum(cost * d))\n}\nround(sapply({{rates}}, cba), 3)\nround(uniroot(function(r) cba(r)[\"NSB\"], c(0, 1))$root, 4)    # 내부수익률\n",
+  "example": {
+    "expect": [
+      "886.488"
+    ]
+  }
+}

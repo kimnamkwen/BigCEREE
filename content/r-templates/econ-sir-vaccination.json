@@ -1,0 +1,60 @@
+{
+  "id": "econ-sir-vaccination",
+  "title": "감염병 동적 모형(SIR)과 백신",
+  "description": "SIR 모형으로 백신 접종률에 따른 누적 감염자를 정적 계산과 비교합니다.",
+  "courses": [
+    "economic-evaluation"
+  ],
+  "lessons": [
+    "economic-evaluation/09-modelling-intro"
+  ],
+  "tags": [
+    "dynamic-model"
+  ],
+  "keywords": [
+    "sir",
+    "동적",
+    "감염병",
+    "백신",
+    "집단면역",
+    "dynamic"
+  ],
+  "params": [
+    {
+      "name": "coverage",
+      "label": "접종률",
+      "default": "0.3"
+    },
+    {
+      "name": "population",
+      "label": "인구",
+      "default": "10000"
+    },
+    {
+      "name": "initial",
+      "label": "초기 감염자",
+      "default": "10"
+    },
+    {
+      "name": "beta",
+      "label": "전파율(β)",
+      "default": "0.3"
+    },
+    {
+      "name": "gamma",
+      "label": "회복률(γ)",
+      "default": "0.1"
+    },
+    {
+      "name": "days",
+      "label": "기간(일)",
+      "default": "300"
+    }
+  ],
+  "code": "sir <- function(v, N = {{population}}, I0 = {{initial}}, beta = {{beta}}, gamma = {{gamma}}, days = {{days}}) {\n  S <- (N - I0) * (1 - v); I <- I0; cum <- I0\n  for (t in 1:days) { new <- beta * S * I / N; S <- S - new; I <- I + new - gamma * I; cum <- cum + new }\n  cum\n}\nbase <- sir(0); dyn <- sir({{coverage}})\nc(no_vaccine = round(base), dynamic = round(dyn),\n  averted_dynamic = round(base - dyn), averted_static = round(base * {{coverage}}))\n",
+  "example": {
+    "expect": [
+      "9467"
+    ]
+  }
+}

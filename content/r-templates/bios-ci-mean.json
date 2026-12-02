@@ -1,0 +1,50 @@
+{
+  "id": "bios-ci-mean",
+  "title": "평균의 신뢰구간",
+  "description": "모표준편차를 알 때(z)와 모를 때(t) 평균의 신뢰구간을 구합니다.",
+  "courses": [
+    "biostatistics"
+  ],
+  "lessons": [
+    "biostatistics/06-descriptive-2"
+  ],
+  "tags": [
+    "estimation"
+  ],
+  "keywords": [
+    "신뢰구간",
+    "confidence interval",
+    "평균",
+    "t 분포",
+    "추정"
+  ],
+  "params": [
+    {
+      "name": "n",
+      "label": "표본 수",
+      "default": "15"
+    },
+    {
+      "name": "mean",
+      "label": "표본평균",
+      "default": "96"
+    },
+    {
+      "name": "sd",
+      "label": "표준편차",
+      "default": "35"
+    },
+    {
+      "name": "level",
+      "label": "신뢰수준(%)",
+      "default": "95"
+    }
+  ],
+  "code": "n <- {{n}}; m <- {{mean}}; s <- {{sd}}; a <- 1 - {{level}} / 100\nz <- qnorm(1 - a / 2); t <- qt(1 - a / 2, n - 1)\nrbind(z = c(crit = z, lower = m - z * s / sqrt(n), upper = m + z * s / sqrt(n)),\n      t = c(crit = t, lower = m - t * s / sqrt(n), upper = m + t * s / sqrt(n)))\n",
+  "example": {
+    "expect": [
+      "78.28788",
+      "76.61765"
+    ]
+  }
+}

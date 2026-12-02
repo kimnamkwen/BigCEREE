@@ -1,0 +1,46 @@
+{
+  "id": "bios-diagnostic-test",
+  "title": "진단검사 사후확률",
+  "description": "유병률, 민감도, 특이도로 검사 양성·음성일 때의 사후확률을 구합니다.",
+  "courses": [
+    "biostatistics"
+  ],
+  "lessons": [
+    "biostatistics/03-basic-statistics"
+  ],
+  "tags": [
+    "probability"
+  ],
+  "keywords": [
+    "진단",
+    "민감도",
+    "특이도",
+    "사후확률",
+    "베이즈",
+    "sensitivity"
+  ],
+  "params": [
+    {
+      "name": "prior",
+      "label": "사전확률(유병률)",
+      "default": "0.3"
+    },
+    {
+      "name": "sensitivity",
+      "label": "민감도",
+      "default": "0.74"
+    },
+    {
+      "name": "specificity",
+      "label": "특이도",
+      "default": "0.92"
+    }
+  ],
+  "code": "prior <- {{prior}}; sens <- {{sensitivity}}; spec <- {{specificity}}\nppv <- prior * sens / (prior * sens + (1 - prior) * (1 - spec))\npost_odds_neg <- prior / (1 - prior) * (1 - sens) / spec\nc(positive_LR = sens / (1 - spec), negative_LR = (1 - sens) / spec,\n  post_prob_positive = round(ppv, 4), post_prob_negative = round(post_odds_neg / (1 + post_odds_neg), 4))\n",
+  "example": {
+    "expect": [
+      "9.2500000",
+      "0.2826087"
+    ]
+  }
+}
