@@ -1,0 +1,34 @@
+name: Lessons
+
+on:
+  pull_request:
+    paths:
+      - content/lessons/**
+      - content/r-templates/**
+      - classes/**
+      - admin/lessons/**
+      - scripts/lessons*
+      - scripts/lessons/**
+      - scripts/class-materials*
+      - scripts/class-materials/**
+      - scripts/package.json
+      - scripts/package-lock.json
+      - .github/workflows/lessons.yml
+
+permissions:
+  contents: read
+
+jobs:
+  lessons:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - run: npm ci --prefix scripts --ignore-scripts --no-audit --no-fund
+      - name: Lesson data, templates and material conversion
+        run: node --test scripts/lessons.test.mjs scripts/class-materials.test.mjs

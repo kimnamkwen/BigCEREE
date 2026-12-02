@@ -51,7 +51,39 @@ node --test scripts/lessons.test.mjs
 
 - 공통 부분(머리, 상단 도구, 슬라이드 보기, webR 실행)은 `scripts/lessons/templates/`에 있습니다.
 - 공통 형식과 다른 부분은 데이터 파일의 `raw`에 원래 글 그대로 둡니다. 그래서 지금의 27개 페이지가 한 글자도 바뀌지 않고 다시 만들어집니다.
-- 당분간 수업 페이지 HTML을 고치는 방식은 그대로입니다. HTML을 고친 뒤 `import`로 데이터 파일을 맞춥니다.
+- 당분간 수업 페이지 HTML을 고치는 방식은 그대로입니다. HTML을 고친 뒤 `import`로 데이터 파일을 맞춥니다. 템플릿으로 넣은 R 실습은 코드가 템플릿과 같으면 `import` 뒤에도 템플릿 선택이 유지됩니다.
+
+## 수업 자료 변환 (Drive → 수업 페이지)
+
+Drive의 `수업자료/<과목 ID>/<주차>/` 폴더에 공개용으로 정리한 강의 PDF 한 개와 R·CSV 파일을 올리면, Claude Code가 수업 페이지 초안을 만들고 PR을 엽니다. 자세한 순서는 `.claude/skills/class-materials/SKILL.md`에 있습니다. 지금은 Claude Code에서 직접 실행하고(D2), 품질을 확인한 뒤 GitHub Actions로 옮깁니다.
+
+```sh
+npm ci --prefix scripts --ignore-scripts --no-audit --no-fund
+node scripts/class-materials.mjs sync economic-evaluation/14      # Drive에서 받기(.materials/, 커밋하지 않음)
+node scripts/class-materials.mjs prepare economic-evaluation/14   # 쪽 이미지·글자·삭제 제안·빈 초안
+node scripts/class-materials.mjs recommend economic-evaluation/14 # 추천 R 실습
+node scripts/class-materials.mjs status economic-evaluation/14    # 반영 전 검사
+node scripts/class-materials.mjs apply economic-evaluation/14     # 공개용 파일과 수업 페이지 생성
+node --test scripts/class-materials.test.mjs
+```
+
+- **폴더 이름:** 과목 폴더는 `economic-evaluation`, `biostatistics`처럼 수업 주소와 같습니다. 주차 폴더는 `14` 또는 새 주차라면 `14-reporting`처럼 페이지 주소를 붙입니다.
+- **Drive 연결:** 발표논문 수집(PR 3)과 같은 방식으로 읽기 전용 서비스 계정을 씁니다. 로컬 실행에는 `CLASS_MATERIALS_DRIVE_FOLDER_ID`와 단기 토큰 `CLASS_MATERIALS_DRIVE_ACCESS_TOKEN`이 필요합니다.
+- **삭제 제안(D6):** 자동 검사가 이메일·전화번호·주민등록번호·학번·저작권 표시·출처 표기를 찾고, Claude Code가 사진·교재 그림 등을 더합니다. 관리자가 제안마다 승인 또는 반려하기 전에는 반영되지 않습니다. 승인한 제안은 영역 가림, 쪽 비공개, 빈 화면 대체로 처리합니다.
+- **공개용 PDF:** 공개하는 쪽 이미지로 다시 만듭니다. 가린 글자가 PDF 글자 정보에 남지 않습니다.
+- **반영 범위(D4):** 결과는 PR까지입니다. 이미 있는 주차는 `--replace`를 붙여야 덮어씁니다. 수업 열기는 계속 `classes/access.json`에서 합니다.
+
+### R 실습 템플릿
+
+`content/r-templates/<id>.json`에 템플릿을 둡니다. 코드의 `{{이름}}` 자리를 `params`의 값으로 채우고, `keywords`가 수업 내용과 맞으면 추천합니다. `example.expect`는 기본값으로 실행했을 때 출력에 나와야 하는 글자입니다(지금은 브라우저 webR로 확인했고, 자동 검사는 아직 없습니다). 수업 데이터에서는 다음처럼 씁니다.
+
+```json
+{ "t": "r", "label": "R · 실습 1. ICER와 순편익", "template": "icer-nmb", "values": { "wtp": "25000000" } }
+```
+
+### 관리 화면 (시연)
+
+`admin/lessons/`는 기능만 있는 시연 화면입니다(D5). 수업을 골라 R 실습을 템플릿으로 바꾸거나 추가하고, 추천 실습을 보고, `review.json`의 삭제 제안을 결정할 수 있습니다. 저장은 하지 않고 고친 파일을 내려받습니다. 실제 운영에서는 `content/lessons/`의 파일을 GitHub에서 고쳐 PR로 올립니다.
 
 ## 링크 및 참고
 
