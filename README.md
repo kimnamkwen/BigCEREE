@@ -25,6 +25,21 @@ node scripts/publications.mjs collect > publication-candidates.json
 
 후보 보고서에는 Europe PMC의 PubMed 레코드와 Crossref에서 확인한 신규 논문, 서지 변경, 추가 검토가 필요한 항목이 들어갑니다. DOI·PMID·KCI ID가 일치하는 레코드를 대조하고, 식별자가 충돌하거나 제목만 일치하는 경우는 검토 대상으로 표시합니다. 출처별 조회 실패도 보고서에 남깁니다. 게시할 내용은 검토 후 `publications-data.js`에 반영하고 PR로 제출합니다.
 
+## 수업 페이지 데이터
+
+`content/lessons/<과목>/<주차>.json`은 수업 페이지(`classes/<과목>/<주차>/present/index.html`)를 데이터로 정리한 파일입니다. 목차, 슬라이드 범위, R 실습 코드를 따로 다룰 수 있어 이후 자료 변환과 R 실습 템플릿에 씁니다.
+
+```sh
+node scripts/lessons.mjs import   # 수업 페이지에서 데이터 파일을 다시 만듭니다
+node scripts/lessons.mjs build    # 데이터 파일에서 수업 페이지를 만듭니다
+node scripts/lessons.mjs check    # 데이터 파일과 수업 페이지가 같은지 확인합니다
+node --test scripts/lessons.test.mjs
+```
+
+- 공통 부분(머리, 상단 도구, 슬라이드 보기, webR 실행)은 `scripts/lessons/templates/`에 있습니다.
+- 공통 형식과 다른 부분은 데이터 파일의 `raw`에 원래 글 그대로 둡니다. 그래서 지금의 27개 페이지가 한 글자도 바뀌지 않고 다시 만들어집니다.
+- 당분간 수업 페이지 HTML을 고치는 방식은 그대로입니다. HTML을 고친 뒤 `import`로 데이터 파일을 맞춥니다.
+
 ## 링크 및 참고
 
 -   **교수 상세 프로필:**\
