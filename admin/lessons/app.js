@@ -2,6 +2,7 @@
 // removal proposals, and download the edited files. Nothing is saved to the repository.
 import { fillTemplate, recommendTemplates, recommendationReasons, templateDefaults } from '../../scripts/lessons/r-templates.mjs';
 import { actions, kinds, validateReview } from '../../scripts/class-materials/review.mjs';
+import { lessonEnvironment, runPractice } from './runner.js';
 
 const $ = id => document.getElementById(id);
 const root = new URL('../../', import.meta.url);
@@ -53,6 +54,41 @@ function download(name, value) {
 // ---------- lesson data ----------
 
 const practices = () => state.lesson.blocks.filter(block => block.t === 'r');
+
+// What a test run needs: the current code, its packages and the lesson's R setup.
+function practicePayload(block) {
+  const template = block.template ? templates.get(block.template) : undefined;
+  return {
+    title: `${state.lesson.heading?.title ?? state.lesson.slug} · ${block.label}`,
+    code: practiceCode(block),
+    packages: block.pkgs ?? template?.pkgs ?? [],
+    environment: lessonEnvironment(state.lesson),
+  };
+}
+
+function showResult(container, result) {
+  container.replaceChildren(
+    h('pre', { className: result.error ? 'run-output error' : 'run-output' }, result.error ? `오류: ${result.error}` : result.text),
+    ...result.images.map(src => h('img', { className: 'run-plot', src, alt: 'R 그래프' })),
+  );
+}
+
+// Runner windows wait for their practice; they ask with a "ready" message.
+const runnerWindows = new Map();
+window.addEventListener('message', event => {
+  if (event.origin !== location.origin || event.data?.type !== 'runner-ready') return;
+  const payload = runnerWindows.get(event.source);
+  if (payload) event.source.postMessage({ type: 'run-practice', payload }, location.origin);
+});
+
+function openRunner(block) {
+  const runner = window.open(new URL('run.html', import.meta.url), '_blank');
+  if (!runner) {
+    $('status').textContent = '새 창이 차단되었습니다';
+    return;
+  }
+  runnerWindows.set(runner, practicePayload(block));
+}
 
 function practiceCode(block) {
   return block.template ? fillTemplate(templates.get(block.template), block.values) : block.code;
@@ -154,6 +190,17 @@ function renderPractice(block, number) {
       } })))), { stack: true }));
   }
   rows.push(setting('코드', code, { stack: true }));
+  const output = h('div', { className: 'run-result', 'aria-live': 'polite' });
+  const run = h('button', { type: 'button', className: 'btn primary', onclick: async () => {
+    run.disabled = true;
+    const payload = practicePayload(block);
+    const result = await runPractice(payload, message => output.replaceChildren(h('p', { className: 'run-status' }, message)));
+    showResult(output, result);
+    run.disabled = false;
+  } }, '실행');
+  const popup = h('button', { type: 'button', className: 'btn', onclick: () => openRunner(block) }, '새 창에서 실행');
+  rows.push(setting('테스트', [run, popup]));
+  rows.push(h('div', { className: 'setting stack run-row' }, output));
   const remove = h('button', { type: 'button', className: 'btn danger', onclick: () => {
     state.lesson.blocks.splice(state.lesson.blocks.indexOf(block), 1);
     render();

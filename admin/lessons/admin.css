@@ -112,3 +112,14 @@ textarea[readonly] { background: var(--surface-soft); color: var(--text-muted); 
   .value { text-align: left; }
   .savebar { padding: 10px 16px; }
 }
+
+/* ---------- 실습 실행 ---------- */
+.run-row:not(:has(.run-result > *)) { display: none; }
+.run-result { display: grid; gap: 8px; }
+.run-output { margin: 0; max-height: 360px; overflow: auto; padding: 10px 12px; border-radius: 8px; background: #0f172a; color: #e2e8f0; font: 12.5px/1.5 ui-monospace, Consolas, monospace; white-space: pre-wrap; }
+.run-output.error { background: var(--danger-soft); color: var(--danger); }
+.run-status { margin: 0; color: var(--text-muted); }
+.run-plot { display: block; max-width: 100%; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+.runner { max-width: 960px; margin: 0 auto; padding: 24px 20px 48px; }
+.runner textarea { min-height: 220px; }
+.runner-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
