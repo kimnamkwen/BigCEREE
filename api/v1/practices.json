@@ -1,0 +1,667 @@
+[
+  {
+    "id": "econ-01-1",
+    "course": "economic-evaluation",
+    "chapters": [
+      "01-introduction"
+    ],
+    "title": "Shopping spree: 예산 안에서 중재 고르기",
+    "packages": [],
+    "href": "practices/econ-01-1.json"
+  },
+  {
+    "id": "econ-01-2",
+    "course": "economic-evaluation",
+    "chapters": [
+      "01-introduction"
+    ],
+    "title": "Competing choice: 우월·확장우월과 효율적 경계",
+    "packages": [],
+    "href": "practices/econ-01-2.json"
+  },
+  {
+    "id": "econ-02-1",
+    "course": "economic-evaluation",
+    "chapters": [
+      "02-types"
+    ],
+    "title": "효용 측정: VAS · TTO · SG",
+    "packages": [],
+    "href": "practices/econ-02-1.json"
+  },
+  {
+    "id": "econ-02-2",
+    "course": "economic-evaluation",
+    "chapters": [
+      "02-types"
+    ],
+    "title": "생명연수 기준 vs. QALY 기준",
+    "packages": [],
+    "href": "practices/econ-02-2.json"
+  },
+  {
+    "id": "econ-03-1",
+    "course": "economic-evaluation",
+    "chapters": [
+      "03-literature-search"
+    ],
+    "title": "PICO 검색식 만들기",
+    "packages": [],
+    "href": "practices/econ-03-1.json"
+  },
+  {
+    "id": "econ-04-1",
+    "course": "economic-evaluation",
+    "chapters": [
+      "04-cost-analysis"
+    ],
+    "title": "자본비용의 연간등가비용",
+    "packages": [],
+    "href": "practices/econ-04-1.json"
+  },
+  {
+    "id": "econ-04-2",
+    "course": "economic-evaluation",
+    "chapters": [
+      "04-cost-analysis"
+    ],
+    "title": "경상비 배분: 직접 배분 vs. 단계 배분",
+    "packages": [],
+    "href": "practices/econ-04-2.json"
+  },
+  {
+    "id": "econ-05-1",
+    "course": "economic-evaluation",
+    "chapters": [
+      "05-cost-effectiveness"
+    ],
+    "title": "ICER와 열등대안",
+    "packages": [],
+    "href": "practices/econ-05-1.json"
+  },
+  {
+    "id": "econ-05-2",
+    "course": "economic-evaluation",
+    "chapters": [
+      "05-cost-effectiveness"
+    ],
+    "title": "순편익(NMB · NHB)",
+    "packages": [],
+    "href": "practices/econ-05-2.json"
+  },
+  {
+    "id": "econ-06-1",
+    "course": "economic-evaluation",
+    "chapters": [
+      "06-cost-utility"
+    ],
+    "title": "EQ-5D 계산",
+    "packages": [],
+    "href": "practices/econ-06-1.json"
+  },
+  {
+    "id": "econ-06-2",
+    "course": "economic-evaluation",
+    "chapters": [
+      "06-cost-utility"
+    ],
+    "title": "QALY 계산",
+    "packages": [],
+    "href": "practices/econ-06-2.json"
+  },
+  {
+    "id": "econ-06-3",
+    "course": "economic-evaluation",
+    "chapters": [
+      "06-cost-utility"
+    ],
+    "title": "비용과 효과 비교",
+    "packages": [],
+    "href": "practices/econ-06-3.json"
+  },
+  {
+    "id": "econ-06-4",
+    "course": "economic-evaluation",
+    "chapters": [
+      "06-cost-utility"
+    ],
+    "title": "임계값 적용",
+    "packages": [],
+    "href": "practices/econ-06-4.json"
+  },
+  {
+    "id": "econ-07-1",
+    "course": "economic-evaluation",
+    "chapters": [
+      "07-cost-benefit"
+    ],
+    "title": "순사회편익(NSB)과 편익/비용 비",
+    "packages": [],
+    "href": "practices/econ-07-1.json"
+  },
+  {
+    "id": "econ-07-2",
+    "course": "economic-evaluation",
+    "chapters": [
+      "07-cost-benefit"
+    ],
+    "title": "통계적 생명가치(VSL)",
+    "packages": [],
+    "href": "practices/econ-07-2.json"
+  },
+  {
+    "id": "econ-07-3",
+    "course": "economic-evaluation",
+    "chapters": [
+      "07-cost-benefit"
+    ],
+    "title": "양분선택형 WTP 추정",
+    "packages": [],
+    "href": "practices/econ-07-3.json"
+  },
+  {
+    "id": "econ-09-1",
+    "course": "economic-evaluation",
+    "chapters": [
+      "09-modelling-intro"
+    ],
+    "title": "기댓값으로 고르기",
+    "packages": [],
+    "href": "practices/econ-09-1.json"
+  },
+  {
+    "id": "econ-09-2",
+    "course": "economic-evaluation",
+    "chapters": [
+      "09-modelling-intro"
+    ],
+    "title": "정적 모형 vs. 동적 모형: 집단면역",
+    "packages": [],
+    "href": "practices/econ-09-2.json"
+  },
+  {
+    "id": "econ-10-1",
+    "course": "economic-evaluation",
+    "chapters": [
+      "10-decision-tree"
+    ],
+    "title": "뇌염 의사결정나무와 임계값",
+    "packages": [],
+    "href": "practices/econ-10-1.json"
+  },
+  {
+    "id": "econ-10-2",
+    "course": "economic-evaluation",
+    "chapters": [
+      "10-decision-tree"
+    ],
+    "title": "완전정보의 기대가치(EVPI)",
+    "packages": [],
+    "href": "practices/econ-10-2.json"
+  },
+  {
+    "id": "econ-11-1",
+    "course": "economic-evaluation",
+    "chapters": [
+      "11-markov-1"
+    ],
+    "title": "전이행렬 곱하기",
+    "packages": [],
+    "href": "practices/econ-11-1.json"
+  },
+  {
+    "id": "econ-11-2",
+    "course": "economic-evaluation",
+    "chapters": [
+      "11-markov-1"
+    ],
+    "title": "마코프 코호트 분석 (Basic model)",
+    "packages": [],
+    "href": "practices/econ-11-2.json"
+  },
+  {
+    "id": "econ-12-1",
+    "course": "economic-evaluation",
+    "chapters": [
+      "12-markov-2"
+    ],
+    "title": "율·확률·주기 변환과 OR → RR",
+    "packages": [],
+    "href": "practices/econ-12-1.json"
+  },
+  {
+    "id": "econ-12-2",
+    "course": "economic-evaluation",
+    "chapters": [
+      "12-markov-2"
+    ],
+    "title": "지수 vs. Weibull 연간 전이확률",
+    "packages": [],
+    "href": "practices/econ-12-2.json"
+  },
+  {
+    "id": "econ-13-1",
+    "course": "economic-evaluation",
+    "chapters": [
+      "13-trial-based-ee"
+    ],
+    "title": "임상시험 병행 경제성평가의 표본수와 비용효과 수용곡선",
+    "packages": [],
+    "href": "practices/econ-13-1.json"
+  },
+  {
+    "id": "bios-01-1",
+    "course": "biostatistics",
+    "chapters": [
+      "01-introduction"
+    ],
+    "title": "실습 자료 처음 열어 보기",
+    "packages": [],
+    "href": "practices/bios-01-1.json"
+  },
+  {
+    "id": "bios-02-1",
+    "course": "biostatistics",
+    "chapters": [
+      "02-r-intro"
+    ],
+    "title": "기초 명령어와 벡터",
+    "packages": [],
+    "href": "practices/bios-02-1.json"
+  },
+  {
+    "id": "bios-02-2",
+    "course": "biostatistics",
+    "chapters": [
+      "02-r-intro"
+    ],
+    "title": "factor · matrix · data frame · list",
+    "packages": [],
+    "href": "practices/bios-02-2.json"
+  },
+  {
+    "id": "bios-02-3",
+    "course": "biostatistics",
+    "chapters": [
+      "02-r-intro"
+    ],
+    "title": "자료 불러오기와 구조 확인",
+    "packages": [],
+    "href": "practices/bios-02-3.json"
+  },
+  {
+    "id": "bios-02-4",
+    "course": "biostatistics",
+    "chapters": [
+      "02-r-intro"
+    ],
+    "title": "간단한 그래프",
+    "packages": [
+      "ggplot2"
+    ],
+    "href": "practices/bios-02-4.json"
+  },
+  {
+    "id": "bios-03-1",
+    "course": "biostatistics",
+    "chapters": [
+      "03-basic-statistics"
+    ],
+    "title": "dplyr로 자료 정리하기",
+    "packages": [
+      "dplyr"
+    ],
+    "href": "practices/bios-03-1.json"
+  },
+  {
+    "id": "bios-03-2",
+    "course": "biostatistics",
+    "chapters": [
+      "03-basic-statistics"
+    ],
+    "title": "평균·분산·변동계수",
+    "packages": [],
+    "href": "practices/bios-03-2.json"
+  },
+  {
+    "id": "bios-03-3",
+    "course": "biostatistics",
+    "chapters": [
+      "03-basic-statistics"
+    ],
+    "title": "진단검사 사후확률 함수",
+    "packages": [],
+    "href": "practices/bios-03-3.json"
+  },
+  {
+    "id": "bios-03-4",
+    "course": "biostatistics",
+    "chapters": [
+      "03-basic-statistics"
+    ],
+    "title": "확률분포 계산",
+    "packages": [],
+    "href": "practices/bios-03-4.json"
+  },
+  {
+    "id": "bios-04-1",
+    "course": "biostatistics",
+    "chapters": [
+      "04-medical-research"
+    ],
+    "title": "군별 기저 특성(연속형 변수)",
+    "packages": [],
+    "href": "practices/bios-04-1.json"
+  },
+  {
+    "id": "bios-04-2",
+    "course": "biostatistics",
+    "chapters": [
+      "04-medical-research"
+    ],
+    "title": "군별 기저 특성(범주형 변수)",
+    "packages": [],
+    "href": "practices/bios-04-2.json"
+  },
+  {
+    "id": "bios-05-1",
+    "course": "biostatistics",
+    "chapters": [
+      "05-descriptive-1"
+    ],
+    "title": "표본평균의 분포 만들기",
+    "packages": [],
+    "href": "practices/bios-05-1.json"
+  },
+  {
+    "id": "bios-05-2",
+    "course": "biostatistics",
+    "chapters": [
+      "05-descriptive-1"
+    ],
+    "title": "조건문과 반복문",
+    "packages": [],
+    "href": "practices/bios-05-2.json"
+  },
+  {
+    "id": "bios-05-3",
+    "course": "biostatistics",
+    "chapters": [
+      "05-descriptive-1"
+    ],
+    "title": "표본분포 확률 계산(stat5_1 ~ stat5_5)",
+    "packages": [],
+    "href": "practices/bios-05-3.json"
+  },
+  {
+    "id": "bios-06-1",
+    "course": "biostatistics",
+    "chapters": [
+      "06-descriptive-2"
+    ],
+    "title": "정규분포 함수",
+    "packages": [],
+    "href": "practices/bios-06-1.json"
+  },
+  {
+    "id": "bios-06-2",
+    "course": "biostatistics",
+    "chapters": [
+      "06-descriptive-2"
+    ],
+    "title": "평균의 신뢰구간(stat6_1 ~ stat6_3)",
+    "packages": [],
+    "href": "practices/bios-06-2.json"
+  },
+  {
+    "id": "bios-06-3",
+    "course": "biostatistics",
+    "chapters": [
+      "06-descriptive-2"
+    ],
+    "title": "비율의 신뢰구간",
+    "packages": [],
+    "href": "practices/bios-06-3.json"
+  },
+  {
+    "id": "bios-06-4",
+    "course": "biostatistics",
+    "chapters": [
+      "06-descriptive-2"
+    ],
+    "title": "기본 그래프(vas.csv)",
+    "packages": [],
+    "href": "practices/bios-06-4.json"
+  },
+  {
+    "id": "bios-08-1",
+    "course": "biostatistics",
+    "chapters": [
+      "08-hypothesis-testing"
+    ],
+    "title": "군별 기술통계",
+    "packages": [],
+    "href": "practices/bios-08-1.json"
+  },
+  {
+    "id": "bios-08-2",
+    "course": "biostatistics",
+    "chapters": [
+      "08-hypothesis-testing"
+    ],
+    "title": "교차표(gmodels::CrossTable)",
+    "packages": [
+      "gmodels"
+    ],
+    "href": "practices/bios-08-2.json"
+  },
+  {
+    "id": "bios-08-3",
+    "course": "biostatistics",
+    "chapters": [
+      "08-hypothesis-testing"
+    ],
+    "title": "ggplot2 그래프",
+    "packages": [
+      "ggplot2"
+    ],
+    "href": "practices/bios-08-3.json"
+  },
+  {
+    "id": "bios-09-1",
+    "course": "biostatistics",
+    "chapters": [
+      "09-mean-comparison"
+    ],
+    "title": "단일집단 t 검정",
+    "packages": [],
+    "href": "practices/bios-09-1.json"
+  },
+  {
+    "id": "bios-09-2",
+    "course": "biostatistics",
+    "chapters": [
+      "09-mean-comparison"
+    ],
+    "title": "두 독립집단 t 검정",
+    "packages": [],
+    "href": "practices/bios-09-2.json"
+  },
+  {
+    "id": "bios-09-3",
+    "course": "biostatistics",
+    "chapters": [
+      "09-mean-comparison"
+    ],
+    "title": "짝비교 t 검정",
+    "packages": [],
+    "href": "practices/bios-09-3.json"
+  },
+  {
+    "id": "bios-10-1",
+    "course": "biostatistics",
+    "chapters": [
+      "10-anova"
+    ],
+    "title": "일원분산분석 예제",
+    "packages": [],
+    "href": "practices/bios-10-1.json"
+  },
+  {
+    "id": "bios-10-2",
+    "course": "biostatistics",
+    "chapters": [
+      "10-anova"
+    ],
+    "title": "사후검정(Bonferroni, Tukey)",
+    "packages": [],
+    "href": "practices/bios-10-2.json"
+  },
+  {
+    "id": "bios-10-3",
+    "course": "biostatistics",
+    "chapters": [
+      "10-anova"
+    ],
+    "title": "ses에 따른 vas_1 평균 비교",
+    "packages": [],
+    "href": "practices/bios-10-3.json"
+  },
+  {
+    "id": "bios-11-1",
+    "course": "biostatistics",
+    "chapters": [
+      "11-correlation-regression"
+    ],
+    "title": "공분산으로 상관계수 직접 계산",
+    "packages": [],
+    "href": "practices/bios-11-1.json"
+  },
+  {
+    "id": "bios-11-2",
+    "course": "biostatistics",
+    "chapters": [
+      "11-correlation-regression"
+    ],
+    "title": "단순선형회귀",
+    "packages": [],
+    "href": "practices/bios-11-2.json"
+  },
+  {
+    "id": "bios-11-3",
+    "course": "biostatistics",
+    "chapters": [
+      "11-correlation-regression"
+    ],
+    "title": "회귀진단 그래프",
+    "packages": [],
+    "href": "practices/bios-11-3.json"
+  },
+  {
+    "id": "bios-12-1",
+    "course": "biostatistics",
+    "chapters": [
+      "12-categorical-logistic"
+    ],
+    "title": "적합도 검정",
+    "packages": [],
+    "href": "practices/bios-12-1.json"
+  },
+  {
+    "id": "bios-12-2",
+    "course": "biostatistics",
+    "chapters": [
+      "12-categorical-logistic"
+    ],
+    "title": "독립성 검정과 Fisher 정확검정",
+    "packages": [],
+    "href": "practices/bios-12-2.json"
+  },
+  {
+    "id": "bios-12-3",
+    "course": "biostatistics",
+    "chapters": [
+      "12-categorical-logistic"
+    ],
+    "title": "로지스틱 회귀",
+    "packages": [],
+    "href": "practices/bios-12-3.json"
+  },
+  {
+    "id": "bios-13-1",
+    "course": "biostatistics",
+    "chapters": [
+      "13-survival"
+    ],
+    "title": "백혈병 자료와 생명표",
+    "packages": [],
+    "href": "practices/bios-13-1.json"
+  },
+  {
+    "id": "bios-13-2",
+    "course": "biostatistics",
+    "chapters": [
+      "13-survival"
+    ],
+    "title": "Kaplan-Meier와 log-rank 검정",
+    "packages": [
+      "survival"
+    ],
+    "href": "practices/bios-13-2.json"
+  },
+  {
+    "id": "bios-13-3",
+    "course": "biostatistics",
+    "chapters": [
+      "13-survival"
+    ],
+    "title": "Cox 비례위험모형",
+    "packages": [
+      "survival"
+    ],
+    "href": "practices/bios-13-3.json"
+  },
+  {
+    "id": "bios-13-4",
+    "course": "biostatistics",
+    "chapters": [
+      "13-survival"
+    ],
+    "title": "survminer 그래프(선택)",
+    "packages": [
+      "survival",
+      "survminer"
+    ],
+    "href": "practices/bios-13-4.json"
+  },
+  {
+    "id": "bios-14-1",
+    "course": "biostatistics",
+    "chapters": [
+      "14-nonparametric"
+    ],
+    "title": "표본 수 계산",
+    "packages": [],
+    "href": "practices/bios-14-1.json"
+  },
+  {
+    "id": "bios-14-2",
+    "course": "biostatistics",
+    "chapters": [
+      "14-nonparametric"
+    ],
+    "title": "소표본(20명)의 비모수 검정",
+    "packages": [],
+    "href": "practices/bios-14-2.json"
+  },
+  {
+    "id": "bios-14-3",
+    "course": "biostatistics",
+    "chapters": [
+      "14-nonparametric"
+    ],
+    "title": "Kruskal-Wallis와 Spearman 상관",
+    "packages": [],
+    "href": "practices/bios-14-3.json"
+  }
+]

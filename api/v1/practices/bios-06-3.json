@@ -1,0 +1,45 @@
+{
+  "id": "bios-06-3",
+  "course": "biostatistics",
+  "chapters": [
+    "06-descriptive-2"
+  ],
+  "title": "비율의 신뢰구간",
+  "env": {
+    "setup": "",
+    "bind": {},
+    "files": [
+      {
+        "path": "vas.csv",
+        "src": "lessons/bios-data/vas.csv"
+      }
+    ]
+  },
+  "packages": [],
+  "starter": {
+    "code": "z <- qnorm(0.975)\np <- 123 / 300; se <- sqrt(p * (1 - p) / 300)\nc(p = p, se = se, lower = p - z * se, upper = p + z * se)\np1 <- 90 / 100; p2 <- 78 / 100\nse2 <- sqrt(p1 * (1 - p1) / 100 + p2 * (1 - p2) / 100)\nc(diff = p1 - p2, se = se2, lower = p1 - p2 - z * se2, upper = p1 - p2 + z * se2)\n"
+  },
+  "solutionVisible": true,
+  "script": "lessons/bios-06/bios-06.R",
+  "checks": [
+    {
+      "type": "no-error"
+    },
+    {
+      "type": "output-includes",
+      "value": "0.41000000 0.02839601 0.35434484 0.46565516"
+    },
+    {
+      "type": "output-includes",
+      "value": "0.12000000 0.05114685 0.01975402 0.22024598"
+    }
+  ],
+  "source": {
+    "lesson": "06-descriptive-2",
+    "cell": 3,
+    "heading": "prop-practice"
+  },
+  "example": {
+    "output": "         p         se      lower      upper \n0.41000000 0.02839601 0.35434484 0.46565516 \n      diff         se      lower      upper \n0.12000000 0.05114685 0.01975402 0.22024598 "
+  }
+}

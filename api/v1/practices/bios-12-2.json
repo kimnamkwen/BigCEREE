@@ -1,0 +1,50 @@
+{
+  "id": "bios-12-2",
+  "course": "biostatistics",
+  "chapters": [
+    "12-categorical-logistic"
+  ],
+  "title": "독립성 검정과 Fisher 정확검정",
+  "intro": "실습 자료 vas.csv는 수업용 합성(synthetic) 자료입니다(60명: 대조군 30, 치료군 30 · CSV 내려받기 · 변수 설명). RStudio에서는 작업 폴더에 두고 read.csv(\"vas.csv\")로 읽습니다.",
+  "env": {
+    "setup": "",
+    "bind": {},
+    "files": [
+      {
+        "path": "vas.csv",
+        "src": "lessons/bios-data/vas.csv"
+      }
+    ]
+  },
+  "packages": [],
+  "starter": {
+    "code": "vas <- read.csv(\"vas.csv\")\nctable <- table(treat = vas$treat, sex = vas$sex)\nctable\nchi1 <- chisq.test(ctable)\nchi1\nchi1$expected\nfisher.test(ctable)\n"
+  },
+  "solutionVisible": true,
+  "script": "lessons/bios-12/bios-12.R",
+  "checks": [
+    {
+      "type": "no-error"
+    },
+    {
+      "type": "output-includes",
+      "value": "alternative hypothesis: true odds ratio is not equal to 1"
+    },
+    {
+      "type": "output-includes",
+      "value": "95 percent confidence interval:"
+    },
+    {
+      "type": "output-includes",
+      "value": "0.3193095 3.1317574"
+    }
+  ],
+  "source": {
+    "lesson": "12-categorical-logistic",
+    "cell": 2,
+    "heading": "indep-practice"
+  },
+  "example": {
+    "output": "     sex\ntreat  0  1\n    0 13 17\n    1 13 17\n\n\tPearson's Chi-squared test\n\ndata:  ctable\nX-squared = 0, df = 1, p-value = 1\n\n     sex\ntreat  0  1\n    0 13 17\n    1 13 17\n\n\tFisher's Exact Test for Count Data\n\ndata:  ctable\np-value = 1\nalternative hypothesis: true odds ratio is not equal to 1\n95 percent confidence interval:\n 0.3193095 3.1317574\nsample estimates:\nodds ratio \n         1 \n"
+  }
+}

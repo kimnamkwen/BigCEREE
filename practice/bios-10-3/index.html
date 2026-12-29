@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>실습 3. ses에 따른 vas_1 평균 비교 · 수업 자료집 · BigCEREE</title>
+<link rel="stylesheet" href="../../kb/assets/kb.css">
+<script src="../../kb/assets/kb.js" defer></script>
+<script src="../../kb/assets/practice.js" type="module"></script>
+</head>
+<body class="kb kb-practice-page" data-gate="biostatistics/10">
+<a class="kb-skip" href="#kb-main">본문 바로가기</a>
+<header class="kb-top">
+<div class="kb-top-inner">
+<a class="kb-home" href="../../index.html" aria-label="BigCEREE 홈">BigCEREE</a>
+<a class="kb-shelf" href="../../kb/index.html">수업 자료집</a>
+<a class="kb-book-link" href="../../kb/biostatistics/index.html">보건의료통계학</a>
+<span class="kb-top-space"></span>
+<div class="kb-search" role="search">
+<label class="kb-visually-hidden" for="kb-search-input">자료집 검색</label>
+<input id="kb-search-input" type="search" placeholder="자료집 검색" autocomplete="off" data-root="../../">
+<div class="kb-search-results" id="kb-search-results" hidden></div>
+</div>
+<a class="kb-top-link" href="../../kb/biostatistics/10-anova/index.html#practice" data-week="10">10장 실습</a>
+
+</div>
+</header>
+<div class="kb-layout kb-layout-wide">
+
+<main class="kb-main" id="kb-main" tabindex="-1">
+<div class="kb-gated">
+<nav class="kb-crumb" aria-label="위치"><a href="../../practice/index.html">실습</a> › 보건의료통계학 › <a href="../../kb/biostatistics/10-anova/index.html#practice-bios-10-3">10. ANOVA</a></nav>
+<section class="kb-practice" id="practice-bios-10-3" data-practice="bios-10-3">
+<h1>실습 3. ses에 따른 vas_1 평균 비교</h1>
+<p>실습 자료 vas.csv는 수업용 합성(synthetic) 자료입니다(60명: 대조군 30, 치료군 30 · CSV 내려받기 · 변수 설명). RStudio에서는 작업 폴더에 두고 read.csv(&quot;vas.csv&quot;)로 읽습니다.</p>
+<textarea class="kb-practice-code" spellcheck="false" aria-label="실습 3 R 코드">vas &lt;- read.csv(&quot;vas.csv&quot;)
+vas$ses &lt;- as.factor(vas$ses)
+bartlett.test(vas_1 ~ ses, data = vas)
+aov2 &lt;- aov(vas_1 ~ ses, data = vas)
+summary(aov2)
+round(tapply(vas$vas_1, vas$ses, mean), 2)
+TukeyHSD(aov2)                         # 직접 해 보기: 사후검정
+summary(aov(vas_1 ~ ses + treat, data = vas))   # 이원분산분석
+</textarea>
+<div class="kb-practice-tools"><button class="kb-btn kb-btn-primary" type="button" data-action="run">실행</button><button class="kb-btn" type="button" data-action="check">예시 결과와 비교</button><button class="kb-btn" type="button" data-action="reset">처음으로</button><button class="kb-btn" type="button" data-action="download">.R 내려받기</button></div>
+<p class="kb-practice-status" aria-live="polite"></p>
+<pre class="kb-practice-out" hidden></pre>
+<details class="kb-example"><summary>예시 결과</summary><pre>
+	Bartlett test of homogeneity of variances
+
+data:  vas_1 by ses
+Bartlett's K-squared = 1.1997, df = 2, p-value = 0.5489
+
+            Df Sum Sq Mean Sq F value   Pr(&gt;F)    
+ses          2  21.96  10.980   8.761 0.000481 ***
+Residuals   57  71.44   1.253                     
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+   1    2    3 
+6.60 5.88 5.00 
+  Tukey multiple comparisons of means
+    95% family-wise confidence level
+
+Fit: aov(formula = vas_1 ~ ses, data = vas)
+
+$ses
+     diff       lwr           upr     p adj
+2-1 -0.72 -1.528213  0.0882126533 0.0900739
+3-1 -1.60 -2.520191 -0.6798094148 0.0002910
+3-2 -0.88 -1.759870 -0.0001295092 0.0499585
+
+            Df Sum Sq Mean Sq F value   Pr(&gt;F)    
+ses          2  21.96  10.980   8.613 0.000548 ***
+treat        1   0.05   0.046   0.036 0.849428    
+Residuals   56  71.39   1.275                     
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre></details>
+</section>
+
+</div>
+<script type="application/json" id="kb-practice-data">{"envs":{"10-anova":{"setup":"","bind":{},"files":[{"path":"vas.csv","url":"../../lessons/bios-data/vas.csv"}]}},"practices":{"bios-10-3":{"env":"10-anova","packages":[],"checks":[{"type":"no-error"},{"type":"output-includes","value":"ses          2  21.96  10.980   8.613 0.000548 ***"},{"type":"output-includes","value":"treat        1   0.05   0.046   0.036 0.849428"},{"type":"output-includes","value":"Residuals   56  71.39   1.275"}],"requires":[]}}}</script>
+</main>
+
+</div>
+</body>
+</html>

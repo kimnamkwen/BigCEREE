@@ -1,0 +1,653 @@
+{
+  "course": "economic-evaluation",
+  "slug": "12-markov-2",
+  "week": 12,
+  "title": "Markov model 2",
+  "status": "draft",
+  "mode": "verbatim",
+  "source": {
+    "dir": "econ-12",
+    "pdf": "econ-12-slides.pdf",
+    "pages": 26
+  },
+  "sections": [
+    {
+      "id": "transition-probabilities",
+      "title": "Transition Probabilities",
+      "pages": [
+        5
+      ],
+      "basis": "number",
+      "body": [
+        {
+          "t": "h3",
+          "text": "Transition Matrix",
+          "page": 5
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "Well to Well : 질병 예방 – 역학 연구",
+              "level": 0
+            },
+            {
+              "text": "Well to Disease : 질병 유병 – 코호트, 레지스트리, 임상시험",
+              "level": 0
+            },
+            {
+              "text": "Disease to Dead : 사망 – 임상시험, 코호트, 레지스트리, 사망통계",
+              "level": 0
+            }
+          ],
+          "page": 5
+        },
+        {
+          "t": "figure",
+          "page": 5
+        }
+      ]
+    },
+    {
+      "id": "rates-vs-probabilities",
+      "title": "Rates vs. Probabilities",
+      "pages": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "basis": "number",
+      "body": [
+        {
+          "t": "h3",
+          "text": "1. Rates",
+          "page": 6
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "시간 내에서 이벤트가 어느 지점이고 발생할 가능성",
+              "level": 0
+            },
+            {
+              "text": "단위 시간 당, 단위 환자들에서 발생하는 이벤트의 수",
+              "level": 0
+            },
+            {
+              "text": "0에서 무한대의 값, 순간 값",
+              "level": 0
+            },
+            {
+              "text": "주어진 시간 구간(time interval)에서 덧셈, 뺄셈이 가능하고 단위 환자나 단 위 시간으로 나눌 수도 있음.",
+              "level": 0
+            }
+          ],
+          "page": 6
+        },
+        {
+          "t": "h3",
+          "text": "2. Probabilities",
+          "page": 7
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "주어진 기간(time period)에서 이벤트가 발생할 Likelihood",
+              "level": 0
+            },
+            {
+              "text": "0에서 1 사이의 값",
+              "level": 0
+            },
+            {
+              "text": "기간의 변동에 따라 그 값을 단순히 곱하거나 나누어서 사용할 수 없음.",
+              "level": 0
+            },
+            {
+              "text": "경제성평가 전이확률 probability는 Cycle length에 따라 단순 계산하면 안됨",
+              "level": 0
+            },
+            {
+              "text": "예 : 100명의 환자를 추적했을 때 5년 동안의 사건 발생 건이 10건 발생했 다면 발생 확률(probability)은 0.1임. 이에 대한 1년 동안 발생한 전이확률 을 계산한다면? 0.02가 아님.",
+              "level": 0
+            }
+          ],
+          "page": 7
+        },
+        {
+          "t": "h3",
+          "text": "3. Rate probability calculation",
+          "page": 8
+        },
+        {
+          "t": "h4",
+          "text": "1. 개념",
+          "page": 8
+        },
+        {
+          "t": "figure",
+          "page": 8
+        },
+        {
+          "t": "p",
+          "text": "2. 계산식",
+          "page": 9
+        },
+        {
+          "t": "p",
+          "text": "p = 1 – exp(-rt) p = probability, r = rate, t = time",
+          "page": 9
+        },
+        {
+          "t": "p",
+          "text": "r = -[ln (1-p)]/t p = probability, r = rate, t = time",
+          "page": 9
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "100명의 환자를 추적했을 때 5년 동안의 사건 발생 확률은 20건이 발생했",
+              "level": 0
+            }
+          ],
+          "page": 9
+        },
+        {
+          "t": "p",
+          "text": "다고 하면 1년 동안 발생 건은?",
+          "page": 9
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "1년 간의 rate로 바꿈",
+              "level": 0
+            },
+            {
+              "text": "1년 간의 probability로 전환",
+              "level": 0
+            }
+          ],
+          "page": 9
+        },
+        {
+          "t": "figure",
+          "page": 9
+        }
+      ]
+    },
+    {
+      "id": "reduction-parameters",
+      "title": "Reduction parameters",
+      "pages": [
+        10,
+        11,
+        12,
+        13
+      ],
+      "basis": "number",
+      "body": [
+        {
+          "t": "h3",
+          "text": "1. Hazard ratio",
+          "page": 10
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "코호트 연구, 레지스트리 연구의 결과로 추정값을 도출",
+              "level": 0
+            },
+            {
+              "text": "생존분석 (Survivial analysis)을 통해 분석",
+              "level": 0
+            },
+            {
+              "text": "rate 값이므로 transition probability에 투입하기 위해서는 분석 결과에서 추정된 값을 직접 공식에 넣어서 각 시점의 값들을 테이블로 도출해서 사용,",
+              "level": 0
+            }
+          ],
+          "page": 10
+        },
+        {
+          "t": "figure",
+          "page": 10
+        },
+        {
+          "t": "h3",
+          "text": "2. Odds ratio",
+          "page": 11
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "환자 대조군 연구 결과로 추정값을 도출",
+              "level": 0
+            },
+            {
+              "text": "로짓회귀분석(Logistic regression)의 결과에 Exponential 해서 추정",
+              "level": 0
+            },
+            {
+              "text": "Odds ratio를 RR로 변환해서 사용",
+              "level": 0
+            }
+          ],
+          "page": 11
+        },
+        {
+          "t": "figure",
+          "page": 11
+        },
+        {
+          "t": "h3",
+          "text": "3. Relative risk",
+          "page": 12
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "단면조사, 레지스트리연구, 코호트 연구의 결과로 추정값을 도출,",
+              "level": 0
+            },
+            {
+              "text": "생존분석 회귀계수에 Exp(b) 해서 추정",
+              "level": 0
+            },
+            {
+              "text": "transition matrix의 개별 probability의 값에 곱해서 활용",
+              "level": 0
+            }
+          ],
+          "page": 12
+        },
+        {
+          "t": "figure",
+          "page": 12
+        },
+        {
+          "t": "h3",
+          "text": "4. OR vs. RR 공식",
+          "page": 13
+        },
+        {
+          "t": "figure",
+          "page": 13
+        }
+      ]
+    },
+    {
+      "id": "parametric-survival-function",
+      "title": "Parametric survival function",
+      "pages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "basis": "number",
+      "body": [
+        {
+          "t": "h3",
+          "text": "1. Survival function(생존함수) : S(t)",
+          "page": 14
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "time 0부터 생존하고 있는 개체가 특정 시점(t)를 넘어 생존할 확률",
+              "level": 0
+            }
+          ],
+          "page": 14
+        },
+        {
+          "t": "figure",
+          "page": 14
+        },
+        {
+          "t": "h3",
+          "text": "2. Hazard function(위험함수) : h(t)",
+          "page": 15
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "개체가 특정 시점 t까지 생존했다고 하는 가정하에서 이벤트가 발생할 순 간 가능성",
+              "level": 0
+            },
+            {
+              "text": "rate의 개념",
+              "level": 0
+            }
+          ],
+          "page": 15
+        },
+        {
+          "t": "figure",
+          "page": 15
+        },
+        {
+          "t": "h3",
+          "text": "3. Cumulative hazard function(누적위험함수) : H(t)",
+          "page": 16
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "특정 시점 t까지 위험함수의 누적 값",
+              "level": 0
+            },
+            {
+              "text": "시간의 함수로 되어 있는 위험함수를 적분해서 계산",
+              "level": 0
+            }
+          ],
+          "page": 16
+        },
+        {
+          "t": "figure",
+          "page": 16
+        },
+        {
+          "t": "h3",
+          "text": "4. 생존 분석 함수들 간의 연관성",
+          "page": 17
+        },
+        {
+          "t": "h4",
+          "text": "1. 함수 정리",
+          "page": 17
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "확률밀도함수 f(t) : 특정 시점 t에서 event가 발생할 확률",
+              "level": 0
+            },
+            {
+              "text": "누적확률함수 F(t) : 특정 시점 t까지 event가 발생할 누적 확률",
+              "level": 0
+            },
+            {
+              "text": "생존함수 S(t) : 특정 시점 t에 살아있을 확률 S(t) = 1-F(t)",
+              "level": 0
+            },
+            {
+              "text": "위험함수 h(t) : t까지 살았을 때, 직후에 바로 event가 일어날 조건부 확률 h(t) = f(t)/S(t)",
+              "level": 0
+            },
+            {
+              "text": "누적위험함수 H(t) : h(t)의 누적 확률(적분), 살아있는 사람들중에서 event 가 발생한 사람들의 숫자를 적분",
+              "level": 0
+            }
+          ],
+          "page": 17
+        },
+        {
+          "t": "figure",
+          "page": 17
+        },
+        {
+          "t": "h5",
+          "text": "1. 함수들 간 연관성",
+          "page": 18
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "한 함수만 알면 다른 함수들을 모두 구할 수 있음.",
+              "level": 0
+            },
+            {
+              "text": "Exponential model, Weibull model 등의 주로 사용됨",
+              "level": 0
+            },
+            {
+              "text": "f(t) = h(t) S(t)",
+              "level": 0
+            }
+          ],
+          "page": 18
+        },
+        {
+          "t": "figure",
+          "page": 18
+        }
+      ]
+    },
+    {
+      "id": "exponential",
+      "title": "Exponential 함수 모형",
+      "pages": [
+        19,
+        20
+      ],
+      "basis": "number",
+      "body": [
+        {
+          "t": "h3",
+          "text": "1. 개요",
+          "page": 19
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "Hazard function : 위혐(람다)이 항상 일정(=상수)하다는 모형",
+              "level": 0
+            },
+            {
+              "text": "Probability density function(PDF) :",
+              "level": 0
+            }
+          ],
+          "page": 19
+        },
+        {
+          "t": "figure",
+          "page": 19
+        },
+        {
+          "t": "h3",
+          "text": "2. Transition probability 계산",
+          "page": 20
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "일 간 위험(daily hazard)으로부터 연간 transition probability 계산",
+              "level": 0
+            },
+            {
+              "text": "급성 심근경색의 일간 위험 : γ = 4.9119 10^-5",
+              "level": 0
+            },
+            {
+              "text": "계산 결과 : 1.78%",
+              "level": 0
+            }
+          ],
+          "page": 20
+        },
+        {
+          "t": "figure",
+          "page": 20
+        }
+      ]
+    },
+    {
+      "id": "weibull",
+      "title": "Weibull 함수 모형",
+      "pages": [
+        21,
+        22,
+        23,
+        24,
+        25
+      ],
+      "basis": "number",
+      "body": [
+        {
+          "t": "h3",
+          "text": "1. 개요",
+          "page": 21
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "Hazard function : 다양한 위험 모형을 적용",
+              "level": 0
+            },
+            {
+              "text": "함수 모형 :",
+              "level": 0
+            },
+            {
+              "text": "- r (감마) : shape parameter",
+              "level": 0
+            },
+            {
+              "text": "- r (람다) : scale parameter",
+              "level": 0
+            }
+          ],
+          "page": 21
+        },
+        {
+          "t": "figure",
+          "page": 21
+        },
+        {
+          "t": "h3",
+          "text": "2. Transition probability 계산",
+          "page": 22
+        },
+        {
+          "t": "h4",
+          "text": "1. 자료 설명",
+          "page": 22
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "Weibull 모형을 통한 생존분석을 시행",
+              "level": 0
+            },
+            {
+              "text": "단위는 일 단위이며, 916명을 대상으로 시행, Failure(Event)는 52명 발생, 추적 시간은 일수단위(day)이며 Time at risk는 1058651 임",
+              "level": 0
+            }
+          ],
+          "page": 22
+        },
+        {
+          "t": "h4",
+          "text": "2. 분석 결과(Stata)",
+          "page": 22
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "국외 역학 논문의 결과를 활용한 전이확률 추정 결과",
+              "level": 0
+            }
+          ],
+          "page": 22
+        },
+        {
+          "t": "figure",
+          "page": 22
+        },
+        {
+          "t": "figure",
+          "page": 23
+        },
+        {
+          "t": "figure",
+          "page": 24
+        },
+        {
+          "t": "figure",
+          "page": 25
+        }
+      ]
+    },
+    {
+      "id": "markov-assumption",
+      "title": "Markov assumption 제약의 완화",
+      "pages": [
+        26
+      ],
+      "basis": "number",
+      "body": [
+        {
+          "t": "h3",
+          "text": "3. Micro-simulation",
+          "page": 26
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "Individual patient simulation(1st order Monte-Carlo simulation)을 시행하여",
+              "level": 0
+            }
+          ],
+          "page": 26
+        },
+        {
+          "t": "p",
+          "text": "Markov assumption을 완화",
+          "page": 26
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "환자가 코호트로 움직이는 것이 아니라 개별 단위로 model을 통과",
+              "level": 0
+            },
+            {
+              "text": "State 사이를 이동하면서 history를 축적함",
+              "level": 0
+            },
+            {
+              "text": "구축된 history는 future event(예 : remission)를 결정하는 데 부분적 역할",
+              "level": 0
+            },
+            {
+              "text": "많은 수의 개별 단위의 환자를 모델로 투입",
+              "level": 0
+            }
+          ],
+          "page": 26
+        }
+      ]
+    }
+  ],
+  "generated": {
+    "by": "converter",
+    "date": "2026-12-29",
+    "digest": "be75e90ad709594d"
+  },
+  "updated": "2026-12-29"
+}

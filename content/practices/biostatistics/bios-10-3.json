@@ -1,0 +1,41 @@
+{
+  "id": "bios-10-3",
+  "course": "biostatistics",
+  "chapters": [
+    "10-anova"
+  ],
+  "title": "ses에 따른 vas_1 평균 비교",
+  "intro": "실습 자료 vas.csv는 수업용 합성(synthetic) 자료입니다(60명: 대조군 30, 치료군 30 · CSV 내려받기 · 변수 설명). RStudio에서는 작업 폴더에 두고 read.csv(\"vas.csv\")로 읽습니다.",
+  "env": "10-anova",
+  "packages": [],
+  "starter": {
+    "code": "vas <- read.csv(\"vas.csv\")\nvas$ses <- as.factor(vas$ses)\nbartlett.test(vas_1 ~ ses, data = vas)\naov2 <- aov(vas_1 ~ ses, data = vas)\nsummary(aov2)\nround(tapply(vas$vas_1, vas$ses, mean), 2)\nTukeyHSD(aov2)                         # 직접 해 보기: 사후검정\nsummary(aov(vas_1 ~ ses + treat, data = vas))   # 이원분산분석\n"
+  },
+  "solutionVisible": true,
+  "script": "lessons/bios-10/bios-10.R",
+  "checks": [
+    {
+      "type": "no-error"
+    },
+    {
+      "type": "output-includes",
+      "value": "ses          2  21.96  10.980   8.613 0.000548 ***"
+    },
+    {
+      "type": "output-includes",
+      "value": "treat        1   0.05   0.046   0.036 0.849428"
+    },
+    {
+      "type": "output-includes",
+      "value": "Residuals   56  71.39   1.275"
+    }
+  ],
+  "source": {
+    "lesson": "10-anova",
+    "cell": 3,
+    "heading": "vas-practice"
+  },
+  "example": {
+    "output": "\n\tBartlett test of homogeneity of variances\n\ndata:  vas_1 by ses\nBartlett's K-squared = 1.1997, df = 2, p-value = 0.5489\n\n            Df Sum Sq Mean Sq F value   Pr(>F)    \nses          2  21.96  10.980   8.761 0.000481 ***\nResiduals   57  71.44   1.253                     \n---\nSignif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1\n   1    2    3 \n6.60 5.88 5.00 \n  Tukey multiple comparisons of means\n    95% family-wise confidence level\n\nFit: aov(formula = vas_1 ~ ses, data = vas)\n\n$ses\n     diff       lwr           upr     p adj\n2-1 -0.72 -1.528213  0.0882126533 0.0900739\n3-1 -1.60 -2.520191 -0.6798094148 0.0002910\n3-2 -0.88 -1.759870 -0.0001295092 0.0499585\n\n            Df Sum Sq Mean Sq F value   Pr(>F)    \nses          2  21.96  10.980   8.613 0.000548 ***\ntreat        1   0.05   0.046   0.036 0.849428    \nResiduals   56  71.39   1.275                     \n---\nSignif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1"
+  }
+}

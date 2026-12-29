@@ -1,0 +1,40 @@
+{
+  "id": "bios-09-3",
+  "course": "biostatistics",
+  "chapters": [
+    "09-mean-comparison"
+  ],
+  "title": "짝비교 t 검정",
+  "env": "09-mean-comparison",
+  "packages": [],
+  "starter": {
+    "code": "vas <- read.csv(\"vas.csv\")\nshapiro.test(vas$vas_2 - vas$vas_1)\nt.test(vas$vas_1, vas$vas_2, paired = TRUE)\nboxplot(vas$vas_1, vas$vas_2, names = c(\"vas_1 (전)\", \"vas_2 (후)\"))\n"
+  },
+  "solutionVisible": true,
+  "script": "lessons/bios-09/bios-09.R",
+  "checks": [
+    {
+      "type": "no-error"
+    },
+    {
+      "type": "output-includes",
+      "value": "95 percent confidence interval:"
+    },
+    {
+      "type": "output-includes",
+      "value": "1.039684 1.860316"
+    },
+    {
+      "type": "output-includes",
+      "value": "1.45"
+    }
+  ],
+  "source": {
+    "lesson": "09-mean-comparison",
+    "cell": 3,
+    "heading": "paired-practice"
+  },
+  "example": {
+    "output": "\n\tShapiro-Wilk normality test\n\ndata:  vas$vas_2 - vas$vas_1\nW = 0.94778, p-value = 0.01227\n\n\n\tPaired t-test\n\ndata:  vas$vas_1 and vas$vas_2\nt = 7.0712, df = 59, p-value = 2.049e-09\nalternative hypothesis: true mean difference is not equal to 0\n95 percent confidence interval:\n 1.039684 1.860316\nsample estimates:\nmean difference \n           1.45 \n"
+  }
+}

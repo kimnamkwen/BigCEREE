@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>실습 2. Competing choice: 우월·확장우월과 효율적 경계 · 수업 자료집 · BigCEREE</title>
+<link rel="stylesheet" href="../../kb/assets/kb.css">
+<script src="../../kb/assets/kb.js" defer></script>
+<script src="../../kb/assets/practice.js" type="module"></script>
+</head>
+<body class="kb kb-practice-page" data-gate="economic-evaluation/01">
+<a class="kb-skip" href="#kb-main">본문 바로가기</a>
+<header class="kb-top">
+<div class="kb-top-inner">
+<a class="kb-home" href="../../index.html" aria-label="BigCEREE 홈">BigCEREE</a>
+<a class="kb-shelf" href="../../kb/index.html">수업 자료집</a>
+<a class="kb-book-link" href="../../kb/economic-evaluation/index.html">경제성평가</a>
+<span class="kb-top-space"></span>
+<div class="kb-search" role="search">
+<label class="kb-visually-hidden" for="kb-search-input">자료집 검색</label>
+<input id="kb-search-input" type="search" placeholder="자료집 검색" autocomplete="off" data-root="../../">
+<div class="kb-search-results" id="kb-search-results" hidden></div>
+</div>
+<a class="kb-top-link" href="../../kb/economic-evaluation/01-introduction/index.html#practice" data-week="01">1장 실습</a>
+
+</div>
+</header>
+<div class="kb-layout kb-layout-wide">
+
+<main class="kb-main" id="kb-main" tabindex="-1">
+<div class="kb-gated">
+<nav class="kb-crumb" aria-label="위치"><a href="../../practice/index.html">실습</a> › 경제성평가 › <a href="../../kb/economic-evaluation/01-introduction/index.html#practice-econ-01-2">1. 경제성평가 연구 개요</a></nav>
+<section class="kb-practice" id="practice-econ-01-2" data-practice="econ-01-2">
+<h1>실습 2. Competing choice: 우월·확장우월과 효율적 경계</h1>
+<p>다섯 가지 전략 A–E의 1인당 비용(만 원)과 효과(QALY)를 예시 값으로 정했습니다. ① 우월 대안 제거 → ② 확장우월 대안 제거 → ③ 남은 대안의 ICER 계산 → ④ 임계값 이하에서 가장 효과가 큰 전략 선택 순서로 진행합니다.</p>
+<textarea class="kb-practice-code" spellcheck="false" aria-label="실습 2 R 코드">st &lt;- data.frame(strategy = c(&quot;A&quot;, &quot;B&quot;, &quot;C&quot;, &quot;D&quot;, &quot;E&quot;),
+                 cost = c(200, 350, 400, 500, 900),        # 만 원 (예시 값)
+                 qaly = c(1.00, 1.05, 1.04, 1.15, 1.25))
+frontier &lt;- function(st) {
+  st &lt;- st[order(st$cost, -st$qaly), ]
+  st$status &lt;- &quot;&quot;
+  for (i in seq_len(nrow(st)))                         # 1) 우월: 더 싸거나 같고 효과는 같거나 큰 대안이 있으면 제외
+    if (any(st$cost[-i] &lt;= st$cost[i] &amp; st$qaly[-i] &gt;= st$qaly[i] &amp;
+            (st$cost[-i] &lt; st$cost[i] | st$qaly[-i] &gt; st$qaly[i]))) st$status[i] &lt;- &quot;D&quot;
+  repeat {                                             # 2) 확장우월: ICER가 다음 대안보다 크면 제외
+    k &lt;- which(st$status == &quot;&quot;)
+    icer &lt;- c(NA, diff(st$cost[k]) / diff(st$qaly[k]))
+    bad &lt;- which(head(icer, -1) &gt; tail(icer, -1))
+    if (length(bad) == 0) break
+    st$status[k[bad[1]]] &lt;- &quot;ED&quot;
+  }
+  st$icer &lt;- NA
+  k &lt;- which(st$status == &quot;&quot;)
+  st$icer[k] &lt;- c(NA, diff(st$cost[k]) / diff(st$qaly[k]))
+  st
+}
+res &lt;- frontier(st); res
+lambda &lt;- 3000
+ok &lt;- res[res$status == &quot;&quot; &amp; (is.na(res$icer) | res$icer &lt;= lambda), ]
+ok$strategy[which.max(ok$qaly)]     # λ에서 선택할 전략
+</textarea>
+<div class="kb-practice-tools"><button class="kb-btn kb-btn-primary" type="button" data-action="run">실행</button><button class="kb-btn" type="button" data-action="check">예시 결과와 비교</button><button class="kb-btn" type="button" data-action="reset">처음으로</button><button class="kb-btn" type="button" data-action="download">.R 내려받기</button><a class="kb-btn" href="../../classes/economic-evaluation/01-introduction/present/index.html#choice-practice">계산기(발표 화면)</a></div>
+<p class="kb-practice-status" aria-live="polite"></p>
+<pre class="kb-practice-out" hidden></pre>
+<details class="kb-example"><summary>예시 결과</summary><pre>  strategy cost qaly status icer
+1        A  200 1.00          NA
+2        B  350 1.05     ED   NA
+3        C  400 1.04      D   NA
+4        D  500 1.15        2000
+5        E  900 1.25        4000
+[1] &quot;D&quot;</pre></details>
+</section>
+
+</div>
+<script type="application/json" id="kb-practice-data">{"envs":{"01-introduction":{"setup":"","bind":{},"files":[]}},"practices":{"econ-01-2":{"env":"01-introduction","packages":[],"checks":[{"type":"no-error"},{"type":"output-includes","value":"4        D  500 1.15        2000"},{"type":"output-includes","value":"5        E  900 1.25        4000"},{"type":"output-includes","value":"[1] \"D\""}],"requires":[]}}}</script>
+</main>
+
+</div>
+</body>
+</html>

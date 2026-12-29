@@ -1,0 +1,49 @@
+{
+  "id": "bios-12-1",
+  "course": "biostatistics",
+  "chapters": [
+    "12-categorical-logistic"
+  ],
+  "title": "적합도 검정",
+  "env": {
+    "setup": "",
+    "bind": {},
+    "files": [
+      {
+        "path": "vas.csv",
+        "src": "lessons/bios-data/vas.csv"
+      }
+    ]
+  },
+  "packages": [],
+  "starter": {
+    "code": "observed <- c(4, 10, 7, 12, 9, 18)\nchisq.test(observed, p = rep(1 / 6, 6))\nhospitals <- c(16, 18, 22, 81, 62, 55, 22, 4)\nmid <- c(19.5, 44.5, 54.5, 64.5, 74.5, 84.5, 94.5, 104.5)\nm <- sum(mid * hospitals) / sum(hospitals)\ns <- sqrt(sum((mid - m)^2 * hospitals) / sum(hospitals))\nc(mean = m, sd = s)\npr <- pnorm(c(39.5, 49.5, 59.5, 69.5, 79.5, 89.5, 99.5, 109.5), m, s) -\n      pnorm(c(-0.5, 39.5, 49.5, 59.5, 69.5, 79.5, 89.5, 99.5), m, s)\nround(sum(hospitals) * pr, 1)          # 기대도수\nchisq.test(hospitals, p = pr, rescale.p = TRUE)\n"
+  },
+  "solutionVisible": true,
+  "script": "lessons/bios-12/bios-12.R",
+  "checks": [
+    {
+      "type": "no-error"
+    },
+    {
+      "type": "output-includes",
+      "value": "68.92857 17.99887"
+    },
+    {
+      "type": "output-includes",
+      "value": "[1] 14.3 25.0 44.8 59.5 58.5 42.5 22.9  9.1"
+    },
+    {
+      "type": "output-includes",
+      "value": "X-squared = 27.925, df = 7, p-value = 0.0002269"
+    }
+  ],
+  "source": {
+    "lesson": "12-categorical-logistic",
+    "cell": 1,
+    "heading": "gof-practice"
+  },
+  "example": {
+    "output": "\n\tChi-squared test for given probabilities\n\ndata:  observed\nX-squared = 11.4, df = 5, p-value = 0.044\n\n    mean       sd \n68.92857 17.99887 \n[1] 14.3 25.0 44.8 59.5 58.5 42.5 22.9  9.1\n\n\tChi-squared test for given probabilities\n\ndata:  hospitals\nX-squared = 27.925, df = 7, p-value = 0.0002269\n"
+  }
+}

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>실습 2. 소표본(20명)의 비모수 검정 · 수업 자료집 · BigCEREE</title>
+<link rel="stylesheet" href="../../kb/assets/kb.css">
+<script src="../../kb/assets/kb.js" defer></script>
+<script src="../../kb/assets/practice.js" type="module"></script>
+</head>
+<body class="kb kb-practice-page" data-gate="biostatistics/14">
+<a class="kb-skip" href="#kb-main">본문 바로가기</a>
+<header class="kb-top">
+<div class="kb-top-inner">
+<a class="kb-home" href="../../index.html" aria-label="BigCEREE 홈">BigCEREE</a>
+<a class="kb-shelf" href="../../kb/index.html">수업 자료집</a>
+<a class="kb-book-link" href="../../kb/biostatistics/index.html">보건의료통계학</a>
+<span class="kb-top-space"></span>
+<div class="kb-search" role="search">
+<label class="kb-visually-hidden" for="kb-search-input">자료집 검색</label>
+<input id="kb-search-input" type="search" placeholder="자료집 검색" autocomplete="off" data-root="../../">
+<div class="kb-search-results" id="kb-search-results" hidden></div>
+</div>
+<a class="kb-top-link" href="../../kb/biostatistics/14-nonparametric/index.html#practice" data-week="14">14장 실습</a>
+
+</div>
+</header>
+<div class="kb-layout kb-layout-wide">
+
+<main class="kb-main" id="kb-main" tabindex="-1">
+<div class="kb-gated">
+<nav class="kb-crumb" aria-label="위치"><a href="../../practice/index.html">실습</a> › 보건의료통계학 › <a href="../../kb/biostatistics/14-nonparametric/index.html#practice-bios-14-2">14. 비모수검정·표본수 계산</a></nav>
+<section class="kb-practice" id="practice-bios-14-2" data-practice="bios-14-2">
+<h1>실습 2. 소표본(20명)의 비모수 검정</h1>
+<p>실습 자료 vas.csv는 수업용 합성(synthetic) 자료입니다(60명: 대조군 30, 치료군 30 · CSV 내려받기 · 변수 설명). RStudio에서는 작업 폴더에 두고 read.csv(&quot;vas.csv&quot;)로 읽습니다. set.seed(123)으로 20명을 뽑으므로 RStudio에서도 같은 표본이 뽑힙니다.</p>
+<textarea class="kb-practice-code" spellcheck="false" aria-label="실습 2 R 코드">vas &lt;- read.csv(&quot;vas.csv&quot;)
+set.seed(123)
+nparvas &lt;- vas[sample(nrow(vas), 20), ]
+nparvas$diff &lt;- nparvas$vas_1 - nparvas$vas_2    # 통증 개선량
+shapiro.test(nparvas$age)
+wilcox.test(nparvas$age, mu = 24, exact = FALSE)              # 단일집단(중위수)
+wilcox.test(nparvas$vas_1, nparvas$vas_2, paired = TRUE, exact = FALSE)  # 부호순위
+wilcox.test(diff ~ treat, data = nparvas, exact = FALSE)      # 순위합
+</textarea>
+<div class="kb-practice-tools"><button class="kb-btn kb-btn-primary" type="button" data-action="run">실행</button><button class="kb-btn" type="button" data-action="check">예시 결과와 비교</button><button class="kb-btn" type="button" data-action="reset">처음으로</button><button class="kb-btn" type="button" data-action="download">.R 내려받기</button></div>
+<p class="kb-practice-status" aria-live="polite"></p>
+<pre class="kb-practice-out" hidden></pre>
+<details class="kb-example"><summary>예시 결과</summary><pre>
+	Shapiro-Wilk normality test
+
+data:  nparvas$age
+W = 0.96341, p-value = 0.614
+
+
+	Wilcoxon signed rank test with continuity correction
+
+data:  nparvas$age
+V = 210, p-value = 9.516e-05
+alternative hypothesis: true location is not equal to 24
+
+
+	Wilcoxon signed rank test with continuity correction
+
+data:  nparvas$vas_1 and nparvas$vas_2
+V = 118, p-value = 0.009399
+alternative hypothesis: true location shift is not equal to 0
+
+
+	Wilcoxon rank sum test with continuity correction
+
+data:  diff by treat
+W = 45, p-value = 0.7566
+alternative hypothesis: true location shift is not equal to 0
+</pre></details>
+</section>
+
+</div>
+<script type="application/json" id="kb-practice-data">{"envs":{"14-nonparametric":{"setup":"","bind":{},"files":[{"path":"vas.csv","url":"../../lessons/bios-data/vas.csv"}]}},"practices":{"bios-14-2":{"env":"14-nonparametric","packages":[],"checks":[{"type":"no-error"},{"type":"output-includes","value":"V = 118, p-value = 0.009399"},{"type":"output-includes","value":"alternative hypothesis: true location shift is not equal to 0"},{"type":"output-includes","value":"W = 45, p-value = 0.7566"}],"requires":[]}}}</script>
+</main>
+
+</div>
+</body>
+</html>

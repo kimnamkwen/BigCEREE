@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>실습 2. 마코프 코호트 분석 (Basic model) · 수업 자료집 · BigCEREE</title>
+<link rel="stylesheet" href="../../kb/assets/kb.css">
+<script src="../../kb/assets/kb.js" defer></script>
+<script src="../../kb/assets/practice.js" type="module"></script>
+</head>
+<body class="kb kb-practice-page" data-gate="economic-evaluation/11">
+<a class="kb-skip" href="#kb-main">본문 바로가기</a>
+<header class="kb-top">
+<div class="kb-top-inner">
+<a class="kb-home" href="../../index.html" aria-label="BigCEREE 홈">BigCEREE</a>
+<a class="kb-shelf" href="../../kb/index.html">수업 자료집</a>
+<a class="kb-book-link" href="../../kb/economic-evaluation/index.html">경제성평가</a>
+<span class="kb-top-space"></span>
+<div class="kb-search" role="search">
+<label class="kb-visually-hidden" for="kb-search-input">자료집 검색</label>
+<input id="kb-search-input" type="search" placeholder="자료집 검색" autocomplete="off" data-root="../../">
+<div class="kb-search-results" id="kb-search-results" hidden></div>
+</div>
+<a class="kb-top-link" href="../../kb/economic-evaluation/11-markov-1/index.html#practice" data-week="11">11장 실습</a>
+
+</div>
+</header>
+<div class="kb-layout kb-layout-wide">
+
+<main class="kb-main" id="kb-main" tabindex="-1">
+<div class="kb-gated">
+<nav class="kb-crumb" aria-label="위치"><a href="../../practice/index.html">실습</a> › 경제성평가 › <a href="../../kb/economic-evaluation/11-markov-1/index.html#practice-econ-11-2">11. Markov model 1</a></nav>
+<section class="kb-practice" id="practice-econ-11-2" data-practice="econ-11-2">
+<h1>실습 2. 마코프 코호트 분석 (Basic model)</h1>
+<p>원본 슬라이드 35–37쪽의 예제입니다. 기본 설정(할인 0%, 반주기 보정 없음)이 슬라이드 계산과 같습니다. 할인율과 반주기 보정을 바꿔 결과가 어떻게 달라지는지 보세요.</p>
+<textarea class="kb-practice-code" spellcheck="false" aria-label="실습 2 R 코드">P &lt;- matrix(c(0.6, 0.3, 0.1,
+              0,   0.8, 0.2,
+              0,   0,   1), 3, byrow = TRUE)
+cost &lt;- c(0, 100000, 0); util &lt;- c(1, 0.6, 0)
+markov &lt;- function(cycles = 10, r = 0, hcc = FALSE) {
+  s &lt;- c(1000, 0, 0); tr &lt;- matrix(NA, cycles + 1, 3); tr[1, ] &lt;- s
+  for (t in 1:cycles) { s &lt;- s %*% P; tr[t + 1, ] &lt;- s }
+  w &lt;- rep(1, cycles + 1); if (hcc) w[c(1, cycles + 1)] &lt;- 0.5     # 반주기 보정
+  d &lt;- 1 / (1 + r)^(0:cycles)
+  c_t &lt;- tr %*% cost; c_t[1] &lt;- 0                                  # 비용은 1주기부터
+  c(LY = sum(w * d * (tr[, 1] + tr[, 2])), Cost = sum(w * d * c_t),
+    QALY = sum(w * d * (tr %*% util)))
+}
+res &lt;- markov()
+round(c(res, cost_per_LY = res[[&quot;Cost&quot;]] / res[[&quot;LY&quot;]], cost_per_QALY = res[[&quot;Cost&quot;]] / res[[&quot;QALY&quot;]]), 3)
+</textarea>
+<div class="kb-practice-tools"><button class="kb-btn kb-btn-primary" type="button" data-action="run">실행</button><button class="kb-btn" type="button" data-action="check">예시 결과와 비교</button><button class="kb-btn" type="button" data-action="reset">처음으로</button><button class="kb-btn" type="button" data-action="download">.R 내려받기</button><a class="kb-btn" href="../../classes/economic-evaluation/11-markov-1/present/index.html#cohort-practice">계산기(발표 화면)</a></div>
+<p class="kb-practice-status" aria-live="polite"></p>
+<pre class="kb-practice-out" hidden></pre>
+<details class="kb-example"><summary>예시 결과</summary><pre>           LY          Cost          QALY   cost_per_LY cost_per_QALY 
+ 5.610290e+03  3.119360e+08  4.362546e+03  5.560069e+04  7.150320e+04 </pre></details>
+</section>
+
+</div>
+<script type="application/json" id="kb-practice-data">{"envs":{"11-markov-1":{"setup":"","bind":{},"files":[]}},"practices":{"econ-11-2":{"env":"11-markov-1","packages":[],"checks":[{"type":"no-error"},{"type":"output-includes","value":"5.610290e+03  3.119360e+08  4.362546e+03  5.560069e+04  7.150320e+04"}],"requires":[]}}}</script>
+</main>
+
+</div>
+</body>
+</html>

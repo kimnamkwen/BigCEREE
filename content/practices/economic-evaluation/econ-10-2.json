@@ -1,0 +1,39 @@
+{
+  "id": "econ-10-2",
+  "course": "economic-evaluation",
+  "chapters": [
+    "10-decision-tree"
+  ],
+  "title": "완전정보의 기대가치(EVPI)",
+  "intro": "확률적 민감도 분석 5회 반복에서 대안 A–D의 순편익이 아래와 같을 때, 현재 정보로는 기대 순편익이 가장 큰 대안을 고르고, 완전정보가 있으면 반복마다 최선을 고릅니다.",
+  "env": "10-decision-tree",
+  "packages": [],
+  "starter": {
+    "code": "nb <- rbind(c(9, 12, 14, 8), c(12, 10, 8, 7), c(14, 20, 15, 12), c(11, 10, 12, 9), c(14, 13, 11, 10))\ncolnames(nb) <- c(\"A\", \"B\", \"C\", \"D\")\nbest_now <- which.max(colMeans(nb))            # 현재 정보로 고른 대안\nc(expected_NB = colMeans(nb), choice = best_now)\nc(EV_perfect = mean(apply(nb, 1, max)), EV_current = max(colMeans(nb)),\n  EVPI = mean(apply(nb, 1, max)) - max(colMeans(nb)))\n"
+  },
+  "solutionVisible": true,
+  "widget": {
+    "href": "classes/economic-evaluation/10-decision-tree/present/index.html#evpi-practice"
+  },
+  "checks": [
+    {
+      "type": "no-error"
+    },
+    {
+      "type": "output-includes",
+      "value": "12.0          13.0          12.0           9.2           2.0"
+    },
+    {
+      "type": "output-includes",
+      "value": "14.4       13.0        1.4"
+    }
+  ],
+  "source": {
+    "lesson": "10-decision-tree",
+    "cell": 2,
+    "heading": "evpi-practice"
+  },
+  "example": {
+    "output": "expected_NB.A expected_NB.B expected_NB.C expected_NB.D      choice.B \n         12.0          13.0          12.0           9.2           2.0 \nEV_perfect EV_current       EVPI \n      14.4       13.0        1.4 "
+  }
+}

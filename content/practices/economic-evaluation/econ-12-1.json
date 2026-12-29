@@ -1,0 +1,34 @@
+{
+  "id": "econ-12-1",
+  "course": "economic-evaluation",
+  "chapters": [
+    "12-markov-2"
+  ],
+  "title": "율·확률·주기 변환과 OR → RR",
+  "env": "12-markov-2",
+  "packages": [],
+  "starter": {
+    "code": "p_t <- 0.2; t <- 5\nr <- -log(1 - p_t) / t                       # 연간 율\np1 <- 1 - exp(-r)                            # 연간 확률 (= 1 - (1 - p_t)^(1/t))\nor_to_rr <- function(or, p0) or / ((1 - p0) + p0 * or)\nround(c(rate = r, annual_prob = p1, naive = p_t / t, RR = or_to_rr(0.5, 0.2)), 4)\n"
+  },
+  "solutionVisible": true,
+  "widget": {
+    "href": "classes/economic-evaluation/12-markov-2/present/index.html#conv-practice"
+  },
+  "checks": [
+    {
+      "type": "no-error"
+    },
+    {
+      "type": "output-includes",
+      "value": "0.0446      0.0436      0.0400      0.5556"
+    }
+  ],
+  "source": {
+    "lesson": "12-markov-2",
+    "cell": 1,
+    "heading": "conv-practice"
+  },
+  "example": {
+    "output": "       rate annual_prob       naive          RR \n     0.0446      0.0436      0.0400      0.5556 "
+  }
+}

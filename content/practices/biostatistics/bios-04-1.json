@@ -1,0 +1,41 @@
+{
+  "id": "bios-04-1",
+  "course": "biostatistics",
+  "chapters": [
+    "04-medical-research"
+  ],
+  "title": "군별 기저 특성(연속형 변수)",
+  "intro": "실습 자료 vas.csv는 수업용 합성(synthetic) 자료입니다(60명: 대조군 30, 치료군 30 · CSV 내려받기 · 변수 설명). RStudio에서는 작업 폴더에 두고 read.csv(\"vas.csv\")로 읽습니다.",
+  "env": "04-medical-research",
+  "packages": [],
+  "starter": {
+    "code": "vas <- read.csv(\"vas.csv\")\nvas$agegrp <- ifelse(vas$age > 25, 1, 0)\ntable(vas$agegrp)\nround(tapply(vas$age, vas$treat, mean), 2)\nround(tapply(vas$age, vas$treat, sd), 2)\nround(tapply(vas$qol, vas$treat, mean), 3)\n"
+  },
+  "solutionVisible": true,
+  "script": "lessons/bios-04/bios-04.R",
+  "checks": [
+    {
+      "type": "no-error"
+    },
+    {
+      "type": "output-includes",
+      "value": "42.00 41.57"
+    },
+    {
+      "type": "output-includes",
+      "value": "13.19 12.62"
+    },
+    {
+      "type": "output-includes",
+      "value": "0.761 0.776"
+    }
+  ],
+  "source": {
+    "lesson": "04-medical-research",
+    "cell": 1,
+    "heading": "baseline-practice"
+  },
+  "example": {
+    "output": "\n 0  1 \n 8 52 \n    0     1 \n42.00 41.57 \n    0     1 \n13.19 12.62 \n    0     1 \n0.761 0.776 "
+  }
+}

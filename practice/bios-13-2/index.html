@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>실습 2. Kaplan-Meier와 log-rank 검정 · 수업 자료집 · BigCEREE</title>
+<link rel="stylesheet" href="../../kb/assets/kb.css">
+<script src="../../kb/assets/kb.js" defer></script>
+<script src="../../kb/assets/practice.js" type="module"></script>
+</head>
+<body class="kb kb-practice-page" data-gate="biostatistics/13">
+<a class="kb-skip" href="#kb-main">본문 바로가기</a>
+<header class="kb-top">
+<div class="kb-top-inner">
+<a class="kb-home" href="../../index.html" aria-label="BigCEREE 홈">BigCEREE</a>
+<a class="kb-shelf" href="../../kb/index.html">수업 자료집</a>
+<a class="kb-book-link" href="../../kb/biostatistics/index.html">보건의료통계학</a>
+<span class="kb-top-space"></span>
+<div class="kb-search" role="search">
+<label class="kb-visually-hidden" for="kb-search-input">자료집 검색</label>
+<input id="kb-search-input" type="search" placeholder="자료집 검색" autocomplete="off" data-root="../../">
+<div class="kb-search-results" id="kb-search-results" hidden></div>
+</div>
+<a class="kb-top-link" href="../../kb/biostatistics/13-survival/index.html#practice" data-week="13">13장 실습</a>
+
+</div>
+</header>
+<div class="kb-layout kb-layout-wide">
+
+<main class="kb-main" id="kb-main" tabindex="-1">
+<div class="kb-gated">
+<nav class="kb-crumb" aria-label="위치"><a href="../../practice/index.html">실습</a> › 보건의료통계학 › <a href="../../kb/biostatistics/13-survival/index.html#practice-bios-13-2">13. 생존분석</a></nav>
+<section class="kb-practice" id="practice-bios-13-2" data-practice="bios-13-2">
+<h1>실습 2. Kaplan-Meier와 log-rank 검정</h1>
+<p>실습 1을 먼저 실행하세요.</p>
+<p class="kb-practice-meta">패키지: survival · 처음 실행할 때 내려받습니다</p><p class="kb-practice-meta">실습 1의 코드를 먼저 실행합니다(자동).</p><textarea class="kb-practice-code" spellcheck="false" aria-label="실습 2 R 코드">library(survival)
+leukemia &lt;- readRDS(&quot;leukemia.rds&quot;)
+km_fit &lt;- survfit(Surv(survt, status) ~ rx, data = leukemia)
+km_fit                                   # 군별 중앙 생존시간
+survdiff(Surv(survt, status) ~ rx, data = leukemia)
+plot(km_fit, col = c(&quot;blue&quot;, &quot;red&quot;), xlab = &quot;Time (weeks)&quot;, ylab = &quot;Survival probability&quot;)
+legend(&quot;topright&quot;, legend = c(&quot;Rx0&quot;, &quot;Rx1&quot;), col = c(&quot;blue&quot;, &quot;red&quot;), lty = 1)
+</textarea>
+<div class="kb-practice-tools"><button class="kb-btn kb-btn-primary" type="button" data-action="run">실행</button><button class="kb-btn" type="button" data-action="check">예시 결과와 비교</button><button class="kb-btn" type="button" data-action="reset">처음으로</button><button class="kb-btn" type="button" data-action="download">.R 내려받기</button></div>
+<p class="kb-practice-status" aria-live="polite"></p>
+<pre class="kb-practice-out" hidden></pre>
+<details class="kb-example"><summary>예시 결과</summary><pre>Call: survfit(formula = Surv(survt, status) ~ rx, data = leukemia)
+
+      n events median 0.95LCL 0.95UCL
+rx=0 21     21      8       4      12
+rx=1 21     11     22      16      NA
+Call:
+survdiff(formula = Surv(survt, status) ~ rx, data = leukemia)
+
+      N Observed Expected (O-E)^2/E (O-E)^2/V
+rx=0 21       21       11      9.14      15.7
+rx=1 21       11       21      4.78      15.7
+
+ Chisq= 15.7  on 1 degrees of freedom, p= 8e-05 </pre></details>
+</section>
+
+</div>
+<script type="application/json" id="kb-practice-data">{"envs":{"13-survival":{"setup":"","bind":{},"files":[{"path":"vas.csv","url":"../../lessons/bios-data/vas.csv"}]}},"practices":{"bios-13-2":{"env":"13-survival","packages":["survival"],"checks":[{"type":"no-error"},{"type":"output-includes","value":"rx=0 21       21       11      9.14      15.7"},{"type":"output-includes","value":"rx=1 21       11       21      4.78      15.7"},{"type":"output-includes","value":"Chisq= 15.7  on 1 degrees of freedom, p= 8e-05"}],"requires":["bios-13-1"]},"bios-13-1":{"env":"13-survival","packages":[],"code":"leukemia \u003c- data.frame(\n  rx = rep(c(0, 1), each = 21),\n  survt = c(17, 22, 12, 11, 8, 1, 15, 2, 8, 1, 12, 5, 8, 5, 4, 8, 11, 4, 3, 2, 23,\n            7, 6, 10, 32, 6, 16, 13, 11, 34, 22, 6, 32, 6, 17, 20, 23, 25, 9, 19, 10, 35),\n  status = c(rep(1, 21), 1, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 1, 1, 0, 1, 1, 0, 0, 0, 0),\n  sex = c(0, 0, 0, 0, 0, 1, 0, 1, 1, 1, 0, 0, 0, 1, 1, 0, 0, 1, 1, 1, 1,\n          0, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0, 1, 1, 0, 1, 1, 0, 0, 1, 0, 1),\n  logwbc = c(2.95, 2.73, 3.06, 3.49, 3.05, 5, 2.3, 4.91, 3.26, 2.8, 1.5, 3.97, 3.52, 3.49, 2.42,\n             2.32, 2.12, 4.36, 4.01, 4.48, 1.97, 4.43, 2.31, 2.96, 2.53, 3.2, 3.6, 2.88, 2.6, 1.47,\n             2.32, 3.28, 2.2, 4.06, 2.16, 2.01, 2.57, 1.78, 2.8, 2.05, 2.7, 1.45))\nsaveRDS(leukemia, \"leukemia.rds\")      # 다음 실습에서 다시 씀\nbreaks \u003c- seq(0, 40, by = 4)\nlife_table \u003c- function(df) {\n  d \u003c- hist(df$survt[df$status == 1], breaks = breaks, plot = FALSE)$counts\n  c \u003c- hist(df$survt[df$status == 0], breaks = breaks, plot = FALSE)$counts\n  n \u003c- nrow(df) - cumsum(c(0, head(d + c, -1)))\n  q \u003c- d / (n - c / 2); S \u003c- cumprod(1 - q)\n  data.frame(start = head(breaks, -1), n_risk = n, deaths = d, censored = c, survival = round(S, 4))\n}\nhead(life_table(subset(leukemia, rx == 0)), 4)\nhead(life_table(subset(leukemia, rx == 1)), 4)\n","checks":[],"requires":[],"hidden":true}}}</script>
+</main>
+
+</div>
+</body>
+</html>

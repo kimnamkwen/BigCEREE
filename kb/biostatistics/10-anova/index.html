@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>10. ANOVA · 수업 자료집 · BigCEREE</title>
+<link rel="stylesheet" href="../../../kb/assets/kb.css">
+<script src="../../../kb/assets/kb.js" defer></script>
+<script src="../../../kb/assets/practice.js" type="module"></script>
+</head>
+<body class="kb kb-chapter-page" data-gate="biostatistics/10">
+<a class="kb-skip" href="#kb-main">본문 바로가기</a>
+<header class="kb-top">
+<div class="kb-top-inner">
+<a class="kb-home" href="../../../index.html" aria-label="BigCEREE 홈">BigCEREE</a>
+<a class="kb-shelf" href="../../../kb/index.html">수업 자료집</a>
+<a class="kb-book-link" href="../../../kb/biostatistics/index.html">보건의료통계학</a>
+<span class="kb-top-space"></span>
+<div class="kb-search" role="search">
+<label class="kb-visually-hidden" for="kb-search-input">자료집 검색</label>
+<input id="kb-search-input" type="search" placeholder="자료집 검색" autocomplete="off" data-root="../../../">
+<div class="kb-search-results" id="kb-search-results" hidden></div>
+</div>
+<a class="kb-top-link" href="#practice">이 장의 실습 3개</a>
+<button class="kb-toc-toggle" type="button" aria-controls="kb-toc" aria-expanded="false">목차</button>
+</div>
+</header>
+<div class="kb-layout kb-has-aside">
+<nav class="kb-toc" id="kb-toc" aria-label="책 목차"><p class="kb-toc-title"><a href="../../../kb/biostatistics/index.html">보건의료통계학</a></p>
+<ol class="kb-toc-list" data-course="biostatistics">
+<li><a href="../../../kb/biostatistics/01-introduction/index.html" data-week="01">1. 강의개요</a></li>
+<li><a href="../../../kb/biostatistics/02-r-intro/index.html" data-week="02">2. 통계분석 프로그램 소개</a></li>
+<li><a href="../../../kb/biostatistics/03-basic-statistics/index.html" data-week="03">3. 기초통계학</a></li>
+<li><a href="../../../kb/biostatistics/04-medical-research/index.html" data-week="04">4. 통계학과 의학연구</a></li>
+<li><a href="../../../kb/biostatistics/05-descriptive-1/index.html" data-week="05">5. 기술통계 1</a></li>
+<li><a href="../../../kb/biostatistics/06-descriptive-2/index.html" data-week="06">6. 기술통계 2</a></li>
+<li><a href="../../../kb/biostatistics/08-hypothesis-testing/index.html" data-week="08">8. 가설검정 개요</a></li>
+<li><a href="../../../kb/biostatistics/09-mean-comparison/index.html" data-week="09">9. 평균비교</a></li>
+<li class="is-current"><a href="../../../kb/biostatistics/10-anova/index.html" data-week="10" aria-current="page">10. ANOVA</a><ol><li><a href="#anova">1. ANOVA</a></li><li><a href="#anova-post-hoc">2. ANOVA post hoc(사후검정)</a></li><li><a href="#r-program">3. R program</a></li><li><a href="#practice">실습</a></li></ol></li>
+<li><a href="../../../kb/biostatistics/11-correlation-regression/index.html" data-week="11">11. 상관분석·회귀분석</a></li>
+<li><a href="../../../kb/biostatistics/12-categorical-logistic/index.html" data-week="12">12. 범주형자료분석·로짓회귀분석</a></li>
+<li><a href="../../../kb/biostatistics/13-survival/index.html" data-week="13">13. 생존분석</a></li>
+<li><a href="../../../kb/biostatistics/14-nonparametric/index.html" data-week="14">14. 비모수검정·표본수 계산</a></li>
+</ol></nav>
+<main class="kb-main" id="kb-main" tabindex="-1">
+<div class="kb-gated">
+<nav class="kb-crumb" aria-label="위치"><a href="../../../kb/index.html">수업 자료집</a> › <a href="../index.html">보건의료통계학</a> › 10장</nav>
+<h1>10. ANOVA</h1>
+<p class="kb-status">검토 전 초안입니다. 변환기가 원본 PDF의 글을 그대로 옮겼습니다. 내용은 원본 쪽과 함께 확인해 주세요.</p>
+<section class="kb-section" aria-labelledby="anova">
+<h2 id="anova">1. ANOVA</h2>
+<p class="kb-source"><a href="../../../lessons/bios-10/bios-10-slides.pdf#page=5" target="_blank" rel="noopener">원본 5–15쪽</a></p>
+<h3 id="anova-1" data-page="5">1. 개요</h3>
+<ul data-page="5"><li>세 그룹 이상 연속 변수의 평균을 비교</li><li>자료 집단에 존재하는 전체의 변동을 몇 개의 성분으로 분할하는 기법</li><li>분할된 각각의 성분들은 변동의 각 특정한 요인들과 관련</li><li>결국, 총 변동에 대해 분할된 각각의 변동 내용에 대한 요인들이 기여하 는 규모를 표준화 하여 분산 비로 비교 검정</li></ul>
+<figure class="kb-figure" data-page="5"><img src="../../../lessons/bios-10/original-p05.webp" alt="원본 5쪽" loading="lazy" width="1100" height="825"><figcaption>원본 5쪽</figcaption></figure>
+<h3 id="anova-2" data-page="6">2. 공식</h3>
+<ul data-page="6"><li>오차 (error) : 어느 특정 수치와 그 집단 평균의 차이<ul><li>평균 + 오차 = 관찰 값, 오차 = 평균 – 관찰 값</li></ul></li><li>분산분석의 분산들<ul><li>총 제곱 합 (Sum of square total, SST) : 총 평균에서 개별 관측치 까지의 오차의 제곱 합</li><li>집단 간 제곱 합 (Sum of square between, SSB) : 총 평균에서 각 그룹평균까지의 차이 의 제곱 합</li><li>집단 내 제곱 합 (Sum of square within, SSW) : 각 그룹평균에서 개별 관측치까지의 차 이 값의 제곱합</li></ul></li><li>분산분석의 분산들<ul><li>총 제곱 합(SST) = SSB +SSW</li><li>총 평균 제곱 합(MST) = SST/df (총 관측 수-1)</li><li>집단 간 평균 제곱 합(MSB) = SSB / MSB의 df (그룹 수 -1)</li><li>집단 내 평균 제곱 합(MSW) = SSW/MSW의 df (개별 수 –그룹 수)</li><li>분산 비(Variance Ratio) = MSB/MSW, 두 추정치가 거의 같다면 분산 비 는 1</li><li>두 표본 분산 비의 분포는 F – distribution 을 함</li></ul></li></ul>
+<figure class="kb-figure" data-page="8"><img src="../../../lessons/bios-10/original-p08.webp" alt="원본 8쪽" loading="lazy" width="1100" height="825"><figcaption>원본 8쪽</figcaption></figure>
+<ul data-page="9"><li>분산분석 예제</li><li>4 치료 그룹의 체중(g)의 변화 (그룹 수 = 4, 개체 수 = 10)</li></ul>
+<p data-page="9">Treatment weight Treatment 1 2 3 4</p>
+<p data-page="9">1 117.5 117.5 48.9 70.4 87.7 1 113.8 113.8 50.4 86.9 67.3 1 104.4</p>
+<p data-page="9">104.4 58.9</p>
+<p data-page="9">2 48.9 2 50.4 sum 335.7 158.2 157.3 155 2 58.9 mean 111.9 52.73333 78.65 77.5</p>
+<div class="kb-table" data-page="9"><table>
+<thead><tr><th>3</th><th>70.4</th></tr></thead>
+<tbody><tr><td>3</td><td>86.9</td></tr>
+<tr><td>4</td><td>87.7</td></tr>
+<tr><td>4</td><td>67.3</td></tr></tbody>
+</table></div>
+<figure class="kb-figure" data-page="9"><img src="../../../lessons/bios-10/original-p09.webp" alt="원본 9쪽" loading="lazy" width="1100" height="825"><figcaption>원본 9쪽</figcaption></figure>
+<ul data-page="10"><li>분산분석 예제</li><li>4 치료 그룹의 체중(g)의 변화 (그룹 수 = 4, 개체 수 = 10)</li></ul>
+<p data-page="10">Treatment weight Treatment 1 2 3 4</p>
+<p data-page="10">1 117.5 117.5 48.9 70.4 87.7 1 113.8 113.8 50.4 86.9 67.3 1 104.4</p>
+<p data-page="10">104.4 58.9</p>
+<p data-page="10">2 48.9 2 50.4 sum 335.7 158.2 157.3 155 2 58.9 mean 111.9 52.73333 78.65 77.5</p>
+<div class="kb-table" data-page="10"><table>
+<thead><tr><th>3</th><th>70.4</th></tr></thead>
+<tbody><tr><td>3</td><td>86.9</td></tr>
+<tr><td>4</td><td>87.7</td></tr>
+<tr><td>4</td><td>67.3</td></tr></tbody>
+</table></div>
+<figure class="kb-figure" data-page="10"><img src="../../../lessons/bios-10/original-p10.webp" alt="원본 10쪽" loading="lazy" width="1100" height="825"><figcaption>원본 10쪽</figcaption></figure>
+<ul data-page="11"><li>분산분석 예제</li><li>4 치료 그룹의 체중(g)의 변화 (그룹 수 = 4, 개체 수 = 10)</li></ul>
+<p data-page="11">Treatment weight Treatment 1 2 3 4</p>
+<p data-page="11">1 117.5 117.5 48.9 70.4 87.7 1 113.8 113.8 50.4 86.9 67.3 1 104.4</p>
+<p data-page="11">104.4 58.9</p>
+<p data-page="11">2 48.9 2 50.4 sum 335.7 158.2 157.3 155 2 58.9 mean 111.9 52.73333 78.65 77.5</p>
+<div class="kb-table" data-page="11"><table>
+<thead><tr><th>3</th><th>70.4</th></tr></thead>
+<tbody><tr><td>3</td><td>86.9</td></tr>
+<tr><td>4</td><td>87.7</td></tr>
+<tr><td>4</td><td>67.3</td></tr></tbody>
+</table></div>
+<figure class="kb-figure" data-page="11"><img src="../../../lessons/bios-10/original-p11.webp" alt="원본 11쪽" loading="lazy" width="1100" height="825"><figcaption>원본 11쪽</figcaption></figure>
+<ul data-page="12"><li>ANOVA table</li></ul>
+<figure class="kb-figure" data-page="12"><img src="../../../lessons/bios-10/original-p12.webp" alt="원본 12쪽" loading="lazy" width="1100" height="825"><figcaption>원본 12쪽</figcaption></figure>
+<h3 id="anova-3" data-page="13">검정</h3>
+<h4 id="anova-4" data-page="13">1. 자료 (Data) : mmpi data의 mmpi1 변수의 SES에 따른 차이</h4>
+<h4 id="anova-5" data-page="13">2. 가정(Assumption) : 정규성, 공분산, 독립</h4>
+<p data-page="13">3. 가설(Hypothesis)</p>
+<p class="kb-formula" data-page="13">• 귀무가설 (H0) : μ1 = μ2 = μ3</p>
+<ul data-page="13"><li>대립가설 (HA) : 모든 μ가 같은 것은 아님</li></ul>
+<h4 id="anova-6" data-page="13">4. 검정 통계량 : 분산 비(V.R)</h4>
+<h4 id="anova-7" data-page="13">5. 검정통계량의 분포 : F 분포(분자 df, 분모 df)</h4>
+<h4 id="anova-8" data-page="13">6. 결정 원칙 : a=0.05에서 F의 한계치를 넘어가면 귀무 가설을 기각 13</h4>
+<h3 id="anova-9" data-page="14">7. 검정통계량의 산출 :</h3>
+<pre class="kb-code" data-page="14"><code>. oneway mmpi1 ses, tabulate bonferroni scheffe
+Summary of mmpi1
+ses Mean Std. Dev. Freq.
+low 64.142857 8.3203709 21
+middle 64.842105 8.4080858 19
+high 62.7 8.9389744 20
+Total 63.883333 8.459458 60
+Analysis of Variance
+Source SS df MS F Prob &gt; F
+Between groups 46.885589 2 23.4427945 0.32 0.7274
+Within groups 4175.29774 57 73.2508376
+Total 4222.18333 59 71.5624294
+Bartlett's test for equal variances: chi2(2) = 0.1138 Prob&gt;chi2 = 0.945</code></pre>
+<h3 id="anova-10" data-page="15">검정</h3>
+<h4 id="anova-11" data-page="15">8. 통계적 결정 : 귀무 가설을 수용</h4>
+<h4 id="anova-12" data-page="15">9. 결론 : 세 군의 mmpi1 평균은 같음.</h4>
+</section>
+<section class="kb-section" aria-labelledby="anova-post-hoc">
+<h2 id="anova-post-hoc">2. ANOVA post hoc(사후검정)</h2>
+<p class="kb-source"><a href="../../../lessons/bios-10/bios-10-slides.pdf#page=16" target="_blank" rel="noopener">원본 16쪽</a></p>
+<h3 id="anova-post-hoc-1" data-page="16">개요</h3>
+<ul data-page="16"><li>ANOVA 결과 귀무 가설이 기각되면 각 그룹 별 평균을 비교하는 사후 검 정을 시행</li><li>다중 검정의 오류 = 1-(1-0.05)^k (k=그룹 간 비교 횟수) -&gt; 보정 필요</li><li>다중 검정 방법</li></ul>
+<p data-page="16">검정 방법 군 간 표본수 특성 Bonferroni 동일 p 값 만으로 보정 가능 a = 0.05/비교 횟수 Scheffe 비동일 보수적인 방법, 가장 많이 사용 Tukey 동일 각 군의 표본수가 동일하면 Scheffe보다 powerful</p>
+</section>
+<section class="kb-section" aria-labelledby="r-program">
+<h2 id="r-program">3. R program</h2>
+<p class="kb-source"><a href="../../../lessons/bios-10/bios-10-slides.pdf#page=17" target="_blank" rel="noopener">원본 17쪽</a></p>
+<ul data-page="17"><li>ANOVA</li></ul>
+</section>
+<section class="kb-section kb-practices" aria-labelledby="practice">
+<h2 id="practice">실습</h2>
+<p class="kb-practice-help">실행을 누르면 브라우저 안의 R(webR)이 코드를 돌립니다. 처음에는 R을 내려받느라 10~30초 걸립니다. 코드를 고쳐 다시 돌려 보고, 예시 결과와 비교할 수 있습니다. RStudio용 전체 스크립트: <a href="../../../lessons/bios-10/bios-10.R" download>bios-10.R</a></p>
+<section class="kb-practice" id="practice-bios-10-1" data-practice="bios-10-1">
+<h3>실습 1. 일원분산분석 예제</h3>
+<textarea class="kb-practice-code" spellcheck="false" aria-label="실습 1 R 코드">aov_df &lt;- data.frame(treatment = factor(c(1, 1, 1, 2, 2, 2, 3, 3, 4, 4)),
+                     weight = c(117.5, 113.8, 104.4, 48.9, 50.4, 58.9, 70.4, 86.9, 87.7, 67.3))
+aov1 &lt;- aov(weight ~ treatment, data = aov_df)
+summary(aov1)
+tapply(aov_df$weight, aov_df$treatment, mean)
+boxplot(weight ~ treatment, data = aov_df)
+</textarea>
+<div class="kb-practice-tools"><button class="kb-btn kb-btn-primary" type="button" data-action="run">실행</button><button class="kb-btn" type="button" data-action="check">예시 결과와 비교</button><button class="kb-btn" type="button" data-action="reset">처음으로</button><button class="kb-btn" type="button" data-action="download">.R 내려받기</button><a class="kb-btn" href="../../../practice/bios-10-1/index.html" target="_blank" rel="noopener">새 창</a></div>
+<p class="kb-practice-status" aria-live="polite"></p>
+<pre class="kb-practice-out" hidden></pre>
+<details class="kb-example"><summary>예시 결과</summary><pre>            Df Sum Sq Mean Sq F value  Pr(&gt;F)   
+treatment    3   5296  1765.2   21.46 0.00131 **
+Residuals    6    494    82.3                   
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+        1         2         3         4 
+111.90000  52.73333  78.65000  77.50000 </pre></details>
+</section>
+<section class="kb-practice" id="practice-bios-10-2" data-practice="bios-10-2">
+<h3>실습 2. 사후검정(Bonferroni, Tukey)</h3>
+<textarea class="kb-practice-code" spellcheck="false" aria-label="실습 2 R 코드">aov_df &lt;- data.frame(treatment = factor(c(1, 1, 1, 2, 2, 2, 3, 3, 4, 4)),
+                     weight = c(117.5, 113.8, 104.4, 48.9, 50.4, 58.9, 70.4, 86.9, 87.7, 67.3))
+pairwise.t.test(aov_df$weight, aov_df$treatment, p.adj = &quot;bonf&quot;)
+TukeyHSD(aov(weight ~ treatment, data = aov_df))
+</textarea>
+<div class="kb-practice-tools"><button class="kb-btn kb-btn-primary" type="button" data-action="run">실행</button><button class="kb-btn" type="button" data-action="check">예시 결과와 비교</button><button class="kb-btn" type="button" data-action="reset">처음으로</button><button class="kb-btn" type="button" data-action="download">.R 내려받기</button><a class="kb-btn" href="../../../practice/bios-10-2/index.html" target="_blank" rel="noopener">새 창</a></div>
+<p class="kb-practice-status" aria-live="polite"></p>
+<pre class="kb-practice-out" hidden></pre>
+<details class="kb-example"><summary>예시 결과</summary><pre>
+	Pairwise comparisons using t tests with pooled SD 
+
+data:  aov_df$weight and aov_df$treatment 
+
+  1      2      3     
+2 0.0012 -      -     
+3 0.0420 0.1219 -     
+4 0.0359 0.1457 1.0000
+
+P value adjustment method: bonferroni 
+  Tukey multiple comparisons of means
+    95% family-wise confidence level
+
+Fit: aov(formula = weight ~ treatment, data = aov_df)
+
+$treatment
+         diff        lwr        upr     p adj
+2-1 -59.16667 -84.802858 -33.530475 0.0008486
+3-1 -33.25000 -61.912134  -4.587866 0.0268406
+4-1 -34.40000 -63.062134  -5.737866 0.0230968
+3-2  25.91667  -2.745467  54.578800 0.0736977
+4-2  24.76667  -3.895467  53.428800 0.0869430
+4-3  -1.15000 -32.547794  30.247794 0.9991879
+</pre></details>
+</section>
+<section class="kb-practice" id="practice-bios-10-3" data-practice="bios-10-3">
+<h3>실습 3. ses에 따른 vas_1 평균 비교</h3>
+<p>실습 자료 vas.csv는 수업용 합성(synthetic) 자료입니다(60명: 대조군 30, 치료군 30 · CSV 내려받기 · 변수 설명). RStudio에서는 작업 폴더에 두고 read.csv(&quot;vas.csv&quot;)로 읽습니다.</p>
+<textarea class="kb-practice-code" spellcheck="false" aria-label="실습 3 R 코드">vas &lt;- read.csv(&quot;vas.csv&quot;)
+vas$ses &lt;- as.factor(vas$ses)
+bartlett.test(vas_1 ~ ses, data = vas)
+aov2 &lt;- aov(vas_1 ~ ses, data = vas)
+summary(aov2)
+round(tapply(vas$vas_1, vas$ses, mean), 2)
+TukeyHSD(aov2)                         # 직접 해 보기: 사후검정
+summary(aov(vas_1 ~ ses + treat, data = vas))   # 이원분산분석
+</textarea>
+<div class="kb-practice-tools"><button class="kb-btn kb-btn-primary" type="button" data-action="run">실행</button><button class="kb-btn" type="button" data-action="check">예시 결과와 비교</button><button class="kb-btn" type="button" data-action="reset">처음으로</button><button class="kb-btn" type="button" data-action="download">.R 내려받기</button><a class="kb-btn" href="../../../practice/bios-10-3/index.html" target="_blank" rel="noopener">새 창</a></div>
+<p class="kb-practice-status" aria-live="polite"></p>
+<pre class="kb-practice-out" hidden></pre>
+<details class="kb-example"><summary>예시 결과</summary><pre>
+	Bartlett test of homogeneity of variances
+
+data:  vas_1 by ses
+Bartlett's K-squared = 1.1997, df = 2, p-value = 0.5489
+
+            Df Sum Sq Mean Sq F value   Pr(&gt;F)    
+ses          2  21.96  10.980   8.761 0.000481 ***
+Residuals   57  71.44   1.253                     
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+   1    2    3 
+6.60 5.88 5.00 
+  Tukey multiple comparisons of means
+    95% family-wise confidence level
+
+Fit: aov(formula = vas_1 ~ ses, data = vas)
+
+$ses
+     diff       lwr           upr     p adj
+2-1 -0.72 -1.528213  0.0882126533 0.0900739
+3-1 -1.60 -2.520191 -0.6798094148 0.0002910
+3-2 -0.88 -1.759870 -0.0001295092 0.0499585
+
+            Df Sum Sq Mean Sq F value   Pr(&gt;F)    
+ses          2  21.96  10.980   8.613 0.000548 ***
+treat        1   0.05   0.046   0.036 0.849428    
+Residuals   56  71.39   1.275                     
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre></details>
+</section>
+</section>
+<footer class="kb-chapter-foot">
+<p>출처: <a href="../../../lessons/bios-10/bios-10-slides.pdf" target="_blank" rel="noopener">bios-10-slides.pdf</a> (전체 17쪽) · 발표 화면: <a href="../../../classes/biostatistics/10-anova/present/index.html">10주차 수업</a> · 고친 날: 2026-12-29</p>
+<nav class="kb-pager" aria-label="이전 장, 다음 장"><a class="kb-prev" href="../09-mean-comparison/index.html" data-week="09"><small>이전 장</small>9. 평균비교</a><a class="kb-next" href="../11-correlation-regression/index.html" data-week="11"><small>다음 장</small>11. 상관분석·회귀분석</a></nav>
+</footer>
+</div>
+<script type="application/json" id="kb-practice-data">{"envs":{"10-anova":{"setup":"","bind":{},"files":[{"path":"vas.csv","url":"../../../lessons/bios-data/vas.csv"}]}},"practices":{"bios-10-1":{"env":"10-anova","packages":[],"checks":[{"type":"no-error"},{"type":"output-includes","value":"Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1"},{"type":"output-includes","value":"1         2         3         4"},{"type":"output-includes","value":"111.90000  52.73333  78.65000  77.50000"}],"requires":[]},"bios-10-2":{"env":"10-anova","packages":[],"checks":[{"type":"no-error"},{"type":"output-includes","value":"3-2  25.91667  -2.745467  54.578800 0.0736977"},{"type":"output-includes","value":"4-2  24.76667  -3.895467  53.428800 0.0869430"},{"type":"output-includes","value":"4-3  -1.15000 -32.547794  30.247794 0.9991879"}],"requires":[]},"bios-10-3":{"env":"10-anova","packages":[],"checks":[{"type":"no-error"},{"type":"output-includes","value":"ses          2  21.96  10.980   8.613 0.000548 ***"},{"type":"output-includes","value":"treat        1   0.05   0.046   0.036 0.849428"},{"type":"output-includes","value":"Residuals   56  71.39   1.275"}],"requires":[]}}}</script>
+</main>
+<aside class="kb-aside" aria-label="이 페이지"><p class="kb-aside-title">이 페이지</p>
+<ol><li><a href="#anova">1. ANOVA</a><ol><li><a href="#anova-1">1. 개요</a></li><li><a href="#anova-2">2. 공식</a></li><li><a href="#anova-3">검정</a></li><li><a href="#anova-9">7. 검정통계량의 산출 :</a></li><li><a href="#anova-10">검정</a></li></ol></li><li><a href="#anova-post-hoc">2. ANOVA post hoc(사후검정)</a><ol><li><a href="#anova-post-hoc-1">개요</a></li></ol></li><li><a href="#r-program">3. R program</a></li><li><a href="#practice">실습</a><ol><li><a href="#practice-bios-10-1">실습 1. 일원분산분석 예제</a></li><li><a href="#practice-bios-10-2">실습 2. 사후검정(Bonferroni, Tukey)</a></li><li><a href="#practice-bios-10-3">실습 3. ses에 따른 vas_1 평균 비교</a></li></ol></li></ol></aside>
+</div>
+</body>
+</html>

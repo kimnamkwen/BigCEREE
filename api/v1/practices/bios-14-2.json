@@ -1,0 +1,50 @@
+{
+  "id": "bios-14-2",
+  "course": "biostatistics",
+  "chapters": [
+    "14-nonparametric"
+  ],
+  "title": "소표본(20명)의 비모수 검정",
+  "intro": "실습 자료 vas.csv는 수업용 합성(synthetic) 자료입니다(60명: 대조군 30, 치료군 30 · CSV 내려받기 · 변수 설명). RStudio에서는 작업 폴더에 두고 read.csv(\"vas.csv\")로 읽습니다. set.seed(123)으로 20명을 뽑으므로 RStudio에서도 같은 표본이 뽑힙니다.",
+  "env": {
+    "setup": "",
+    "bind": {},
+    "files": [
+      {
+        "path": "vas.csv",
+        "src": "lessons/bios-data/vas.csv"
+      }
+    ]
+  },
+  "packages": [],
+  "starter": {
+    "code": "vas <- read.csv(\"vas.csv\")\nset.seed(123)\nnparvas <- vas[sample(nrow(vas), 20), ]\nnparvas$diff <- nparvas$vas_1 - nparvas$vas_2    # 통증 개선량\nshapiro.test(nparvas$age)\nwilcox.test(nparvas$age, mu = 24, exact = FALSE)              # 단일집단(중위수)\nwilcox.test(nparvas$vas_1, nparvas$vas_2, paired = TRUE, exact = FALSE)  # 부호순위\nwilcox.test(diff ~ treat, data = nparvas, exact = FALSE)      # 순위합\n"
+  },
+  "solutionVisible": true,
+  "script": "lessons/bios-14/bios-14.R",
+  "checks": [
+    {
+      "type": "no-error"
+    },
+    {
+      "type": "output-includes",
+      "value": "V = 118, p-value = 0.009399"
+    },
+    {
+      "type": "output-includes",
+      "value": "alternative hypothesis: true location shift is not equal to 0"
+    },
+    {
+      "type": "output-includes",
+      "value": "W = 45, p-value = 0.7566"
+    }
+  ],
+  "source": {
+    "lesson": "14-nonparametric",
+    "cell": 2,
+    "heading": "np-practice"
+  },
+  "example": {
+    "output": "\n\tShapiro-Wilk normality test\n\ndata:  nparvas$age\nW = 0.96341, p-value = 0.614\n\n\n\tWilcoxon signed rank test with continuity correction\n\ndata:  nparvas$age\nV = 210, p-value = 9.516e-05\nalternative hypothesis: true location is not equal to 24\n\n\n\tWilcoxon signed rank test with continuity correction\n\ndata:  nparvas$vas_1 and nparvas$vas_2\nV = 118, p-value = 0.009399\nalternative hypothesis: true location shift is not equal to 0\n\n\n\tWilcoxon rank sum test with continuity correction\n\ndata:  diff by treat\nW = 45, p-value = 0.7566\nalternative hypothesis: true location shift is not equal to 0\n"
+  }
+}

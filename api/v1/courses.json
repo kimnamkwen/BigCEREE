@@ -1,0 +1,16 @@
+[
+  {
+    "id": "economic-evaluation",
+    "name": "경제성평가",
+    "chapters": 13,
+    "practices": 25,
+    "href": "courses/economic-evaluation.json"
+  },
+  {
+    "id": "biostatistics",
+    "name": "보건의료통계학",
+    "chapters": 13,
+    "practices": 40,
+    "href": "courses/biostatistics.json"
+  }
+]

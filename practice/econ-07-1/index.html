@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>실습 1. 순사회편익(NSB)과 편익/비용 비 · 수업 자료집 · BigCEREE</title>
+<link rel="stylesheet" href="../../kb/assets/kb.css">
+<script src="../../kb/assets/kb.js" defer></script>
+<script src="../../kb/assets/practice.js" type="module"></script>
+</head>
+<body class="kb kb-practice-page" data-gate="economic-evaluation/07">
+<a class="kb-skip" href="#kb-main">본문 바로가기</a>
+<header class="kb-top">
+<div class="kb-top-inner">
+<a class="kb-home" href="../../index.html" aria-label="BigCEREE 홈">BigCEREE</a>
+<a class="kb-shelf" href="../../kb/index.html">수업 자료집</a>
+<a class="kb-book-link" href="../../kb/economic-evaluation/index.html">경제성평가</a>
+<span class="kb-top-space"></span>
+<div class="kb-search" role="search">
+<label class="kb-visually-hidden" for="kb-search-input">자료집 검색</label>
+<input id="kb-search-input" type="search" placeholder="자료집 검색" autocomplete="off" data-root="../../">
+<div class="kb-search-results" id="kb-search-results" hidden></div>
+</div>
+<a class="kb-top-link" href="../../kb/economic-evaluation/07-cost-benefit/index.html#practice" data-week="07">7장 실습</a>
+
+</div>
+</header>
+<div class="kb-layout kb-layout-wide">
+
+<main class="kb-main" id="kb-main" tabindex="-1">
+<div class="kb-gated">
+<nav class="kb-crumb" aria-label="위치"><a href="../../practice/index.html">실습</a> › 경제성평가 › <a href="../../kb/economic-evaluation/07-cost-benefit/index.html#practice-econ-07-1">7. 비용편익분석</a></nav>
+<section class="kb-practice" id="practice-econ-07-1" data-practice="econ-07-1">
+<h1>실습 1. 순사회편익(NSB)과 편익/비용 비</h1>
+<p>예시 사업: 0년에 5억 원을 투자하고 1–4년에 매년 운영비 1억 원이 들며, 1–4년에 매년 2.5억 원의 편익이 생깁니다(단위: 백만 원). 할인율을 바꿔 가며 NSB와 B/C가 어떻게 변하는지 봅니다.</p>
+<textarea class="kb-practice-code" spellcheck="false" aria-label="실습 1 R 코드">year    &lt;- 0:4
+benefit &lt;- c(0, 250, 250, 250, 250)    # 백만 원 (예시 값)
+cost    &lt;- c(500, 100, 100, 100, 100)
+cba &lt;- function(r) {
+  d &lt;- 1 / (1 + r)^year
+  c(PV_benefit = sum(benefit * d), PV_cost = sum(cost * d),
+    NSB = sum((benefit - cost) * d), BC_ratio = sum(benefit * d) / sum(cost * d))
+}
+round(sapply(c(r0 = 0, r5 = 0.05, r10 = 0.10), cba), 3)
+irr &lt;- uniroot(function(r) cba(r)[&quot;NSB&quot;], c(0, 1))$root
+round(irr, 4)    # 내부수익률
+</textarea>
+<div class="kb-practice-tools"><button class="kb-btn kb-btn-primary" type="button" data-action="run">실행</button><button class="kb-btn" type="button" data-action="check">예시 결과와 비교</button><button class="kb-btn" type="button" data-action="reset">처음으로</button><button class="kb-btn" type="button" data-action="download">.R 내려받기</button><a class="kb-btn" href="../../classes/economic-evaluation/07-cost-benefit/present/index.html#nsb-practice">계산기(발표 화면)</a></div>
+<p class="kb-practice-status" aria-live="polite"></p>
+<pre class="kb-practice-out" hidden></pre>
+<details class="kb-example"><summary>예시 결과</summary><pre>                 r0      r5     r10
+PV_benefit 1000.000 886.488 792.466
+PV_cost     900.000 854.595 816.987
+NSB         100.000  31.893 -24.520
+BC_ratio      1.111   1.037   0.970
+[1] 0.0771</pre></details>
+</section>
+
+</div>
+<script type="application/json" id="kb-practice-data">{"envs":{"07-cost-benefit":{"setup":"","bind":{"wtp_csv":"../../content/practices/economic-evaluation/data/07-cost-benefit-wtp_csv.csv"},"files":[]}},"practices":{"econ-07-1":{"env":"07-cost-benefit","packages":[],"checks":[{"type":"no-error"},{"type":"output-includes","value":"NSB         100.000  31.893 -24.520"},{"type":"output-includes","value":"BC_ratio      1.111   1.037   0.970"},{"type":"output-includes","value":"[1] 0.0771"}],"requires":[]}}}</script>
+</main>
+
+</div>
+</body>
+</html>

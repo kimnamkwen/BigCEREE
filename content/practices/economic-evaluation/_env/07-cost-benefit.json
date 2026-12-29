@@ -1,0 +1,7 @@
+{
+  "setup": "",
+  "bind": {
+    "wtp_csv": "content/practices/economic-evaluation/data/07-cost-benefit-wtp_csv.csv"
+  },
+  "files": []
+}

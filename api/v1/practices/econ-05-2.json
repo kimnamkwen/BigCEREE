@@ -1,0 +1,47 @@
+{
+  "id": "econ-05-2",
+  "course": "economic-evaluation",
+  "chapters": [
+    "05-cost-effectiveness"
+  ],
+  "title": "순편익(NMB · NHB)",
+  "intro": "임계값을 바꾸면 순화폐편익(NMB = λ·E − C)이 가장 큰 대안이 바뀝니다. 이 선택은 실습 1의 ICER 규칙(ICER ≤ λ인 효율적 대안 중 가장 효과가 큰 것)과 항상 같습니다.",
+  "env": {
+    "setup": "",
+    "bind": {},
+    "files": []
+  },
+  "packages": [],
+  "starter": {
+    "code": "alt <- c(\"O\", \"A\", \"B\", \"C\", \"D\", \"E\"); cost <- c(0, 1000, 1500, 2000, 2500, 2800); qaly <- c(0, 0.5, 0.7, 0.7, 0.9, 1.0)\nlambda <- 3000\nnmb <- lambda * qaly - cost; nhb <- qaly - cost / lambda\ndata.frame(alt, NMB = nmb, NHB = round(nhb, 4))\nalt[which.max(nmb)]       # λ에서 선택할 대안\n"
+  },
+  "solutionVisible": true,
+  "widget": {
+    "href": "classes/economic-evaluation/05-cost-effectiveness/present/index.html#nmb-practice"
+  },
+  "checks": [
+    {
+      "type": "no-error"
+    },
+    {
+      "type": "output-includes",
+      "value": "5   D 200 0.0667"
+    },
+    {
+      "type": "output-includes",
+      "value": "6   E 200 0.0667"
+    },
+    {
+      "type": "output-includes",
+      "value": "[1] \"B\""
+    }
+  ],
+  "source": {
+    "lesson": "05-cost-effectiveness",
+    "cell": 2,
+    "heading": "nmb-practice"
+  },
+  "example": {
+    "output": "  alt NMB    NHB\n1   O   0 0.0000\n2   A 500 0.1667\n3   B 600 0.2000\n4   C 100 0.0333\n5   D 200 0.0667\n6   E 200 0.0667\n[1] \"B\""
+  }
+}

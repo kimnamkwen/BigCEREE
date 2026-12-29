@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>실습 1. 실습 자료 처음 열어 보기 · 수업 자료집 · BigCEREE</title>
+<link rel="stylesheet" href="../../kb/assets/kb.css">
+<script src="../../kb/assets/kb.js" defer></script>
+<script src="../../kb/assets/practice.js" type="module"></script>
+</head>
+<body class="kb kb-practice-page" data-gate="biostatistics/01">
+<a class="kb-skip" href="#kb-main">본문 바로가기</a>
+<header class="kb-top">
+<div class="kb-top-inner">
+<a class="kb-home" href="../../index.html" aria-label="BigCEREE 홈">BigCEREE</a>
+<a class="kb-shelf" href="../../kb/index.html">수업 자료집</a>
+<a class="kb-book-link" href="../../kb/biostatistics/index.html">보건의료통계학</a>
+<span class="kb-top-space"></span>
+<div class="kb-search" role="search">
+<label class="kb-visually-hidden" for="kb-search-input">자료집 검색</label>
+<input id="kb-search-input" type="search" placeholder="자료집 검색" autocomplete="off" data-root="../../">
+<div class="kb-search-results" id="kb-search-results" hidden></div>
+</div>
+<a class="kb-top-link" href="../../kb/biostatistics/01-introduction/index.html#practice" data-week="01">1장 실습</a>
+
+</div>
+</header>
+<div class="kb-layout kb-layout-wide">
+
+<main class="kb-main" id="kb-main" tabindex="-1">
+<div class="kb-gated">
+<nav class="kb-crumb" aria-label="위치"><a href="../../practice/index.html">실습</a> › 보건의료통계학 › <a href="../../kb/biostatistics/01-introduction/index.html#practice-bios-01-1">1. 강의개요</a></nav>
+<section class="kb-practice" id="practice-bios-01-1" data-practice="bios-01-1">
+<h1>실습 1. 실습 자료 처음 열어 보기</h1>
+<p>실습 자료 vas.csv는 수업용 합성(synthetic) 자료입니다(60명: 대조군 30, 치료군 30 · CSV 내려받기 · 변수 설명). RStudio에서는 작업 폴더에 두고 read.csv(&quot;vas.csv&quot;)로 읽습니다.</p>
+<textarea class="kb-practice-code" spellcheck="false" aria-label="실습 1 R 코드">vas &lt;- read.csv(&quot;vas.csv&quot;)
+dim(vas)
+head(vas)
+table(vas$treat)
+</textarea>
+<div class="kb-practice-tools"><button class="kb-btn kb-btn-primary" type="button" data-action="run">실행</button><button class="kb-btn" type="button" data-action="check">예시 결과와 비교</button><button class="kb-btn" type="button" data-action="reset">처음으로</button><button class="kb-btn" type="button" data-action="download">.R 내려받기</button></div>
+<p class="kb-practice-status" aria-live="polite"></p>
+<pre class="kb-practice-out" hidden></pre>
+<details class="kb-example"><summary>예시 결과</summary><pre>[1] 60  9
+  id treat sex age ses   cost       qol vas_1 vas_2
+1  1     0   1  31   3 170106 0.8260117     3     3
+2  2     0   1  61   3 493286 0.8410034     6     4
+3  3     0   0  51   1 273414 0.7124478     8     5
+4  4     0   0  48   3 191630 0.7306422     7     8
+5  5     0   1  25   2 487047 0.8451878     6     3
+6  6     0   1  47   3 229993 0.7927738     4     3
+
+ 0  1 
+30 30 </pre></details>
+</section>
+
+</div>
+<script type="application/json" id="kb-practice-data">{"envs":{"01-introduction":{"setup":"","bind":{},"files":[{"path":"vas.csv","url":"../../lessons/bios-data/vas.csv"}]}},"practices":{"bios-01-1":{"env":"01-introduction","packages":[],"checks":[{"type":"no-error"},{"type":"output-includes","value":"6  6     0   1  47   3 229993 0.7927738     4     3"},{"type":"output-includes","value":"0  1"},{"type":"output-includes","value":"30 30"}],"requires":[]}}}</script>
+</main>
+
+</div>
+</body>
+</html>

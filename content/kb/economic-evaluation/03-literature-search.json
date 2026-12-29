@@ -1,0 +1,934 @@
+{
+  "course": "economic-evaluation",
+  "slug": "03-literature-search",
+  "week": 3,
+  "title": "경제성평가 논문 검색",
+  "status": "draft",
+  "mode": "verbatim",
+  "source": {
+    "dir": "econ-03",
+    "pdf": "econ-03-slides.pdf",
+    "pages": 35
+  },
+  "sections": [
+    {
+      "id": "section-1",
+      "title": "경제성평가 연구의 평가",
+      "pages": [
+        5
+      ],
+      "basis": "number",
+      "body": [
+        {
+          "t": "h3",
+          "text": "1. 개요",
+          "page": 5
+        },
+        {
+          "t": "h4",
+          "text": "1. 전반적 연구 결과에 대한 관점",
+          "page": 5
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "연구 결과가 나의 상황에 유용한가?",
+              "level": 0
+            }
+          ],
+          "page": 5
+        },
+        {
+          "t": "h4",
+          "text": "2. 연구에 대한 구체적 관점",
+          "page": 5
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "연구방법론의 적절성과 결과의 타당성",
+              "level": 0
+            },
+            {
+              "text": "연구 결과의 타당성과 나의 상황에 적용 가능성",
+              "level": 0
+            }
+          ],
+          "page": 5
+        }
+      ]
+    },
+    {
+      "id": "section-2",
+      "title": "경제성평가 연구 평가 체크리스트",
+      "pages": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "basis": "number",
+      "body": [
+        {
+          "t": "h3",
+          "text": "1. Drummond Checklist",
+          "page": 6
+        },
+        {
+          "t": "h4",
+          "text": "1. 연구 질문이 답변 가능하도록 잘 정리되어 있는가?",
+          "page": 6
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "프로그램 혹은 의료서비스의 비용과 결과를 모두 연구 하였는가?",
+              "level": 0
+            },
+            {
+              "text": "비교 대안들이 있는가?",
+              "level": 0
+            },
+            {
+              "text": "분석 관점이 언급되어 있으며, 의사결정의 맥락에 대해서 설명하고 있는 가?",
+              "level": 0
+            }
+          ],
+          "page": 6
+        },
+        {
+          "t": "p",
+          "text": "2. 경쟁 대안들에 대해서 포괄적으로 설명하고 있는가?(누가, 누구에게, 어",
+          "page": 6
+        },
+        {
+          "t": "p",
+          "text": "디서, 얼마나?)",
+          "page": 6
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "빠진 치료 대안이 있는가?",
+              "level": 0
+            },
+            {
+              "text": "Do nothing 대안이 고려되어 있는가?",
+              "level": 0
+            }
+          ],
+          "page": 6
+        },
+        {
+          "t": "h4",
+          "text": "3. 프로그램이나 서비스의 효과(Effectiveness)가 수립(발표)되었는가?",
+          "page": 7
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "RCT를 통해 시행되었는가? 연구 프로토콜에 현실 의료 상황을 반영하고 있는가?",
+              "level": 0
+            },
+            {
+              "text": "효과 데이터의 수립이 임상연구 대상 SR을 통해 시행되었는가? 검색 전략 과 선정 제외기준의 규칙이 있는가?",
+              "level": 0
+            },
+            {
+              "text": "관찰연구를 통해 시행되었는가? 연구 결과에 잠재적 bias는 없는가?",
+              "level": 0
+            }
+          ],
+          "page": 7
+        },
+        {
+          "t": "h4",
+          "text": "4. 각 대안들의 중요한 연관비용과 결과들이 확인(identify)되었는가?",
+          "page": 7
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "현재의 연구 질문에 충분한 범위인가?",
+              "level": 0
+            },
+            {
+              "text": "모든 분석관점을 커버하는가?(사회적 관점, 환자, 지불자 관점 등)",
+              "level": 0
+            },
+            {
+              "text": "고정비용과 운영비용이 모두 포함되어 있는가?",
+              "level": 0
+            }
+          ],
+          "page": 7
+        },
+        {
+          "t": "p",
+          "text": "5. 비용과 결과가 적절한 단위로 정확히 측정(measure)되어 있는가? (예, 간",
+          "page": 8
+        },
+        {
+          "t": "p",
+          "text": "병 시간, 방문 의사 수, 근무 못한 날 수, 기대 여명 연장 등)",
+          "page": 8
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "자원 사용의 근거가 기술되어 있고 적절한가?",
+              "level": 0
+            },
+            {
+              "text": "측정에서 빠진 아이템은 없는가?(있다면 이후 분석단계에서 가중치도 없 는가?)",
+              "level": 0
+            },
+            {
+              "text": "측정이 곤란한 특별히 고려해야 할 환경은 없는가?(자원의 공동 사용 등) 이런 환경들이 적절히 처리되었는가?",
+              "level": 0
+            }
+          ],
+          "page": 8
+        },
+        {
+          "t": "h4",
+          "text": "6. 비용과 결과의 가치화(value)가 신뢰할 만한가?",
+          "page": 9
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "모든 가치화(수가)의 소스가 명확한가?(가능한 소스는 시장가치, 환자 선 호나 관점, 정책 결정자 관점, 전문가 판단 등)",
+              "level": 0
+            },
+            {
+              "text": "자원 확보나 고갈과 관련된 변화를 대비한 시장 가치(가격)을 사용하고 있 는가?",
+              "level": 0
+            },
+            {
+              "text": "시장가격이 없거나(예, 자원봉사) 시장가격이 실제 가치를 반영하지 못한 다면?(의료 공간 기부에 의한 할인율)",
+              "level": 0
+            },
+            {
+              "text": "치료 결과를 가치화하는 것이 연구 질문에 부합하는가?(분석 방법의 적절 성 CEA, CUA, CBA)",
+              "level": 0
+            }
+          ],
+          "page": 9
+        },
+        {
+          "t": "h4",
+          "text": "7. 비용과 결과에 대해 시간 선호에 대한 보정을 하였는가?",
+          "page": 10
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "미래 발생하는 비용과 결과에 대해 할인을 적용하였는가?",
+              "level": 0
+            },
+            {
+              "text": "할인율은 적절한가?",
+              "level": 0
+            }
+          ],
+          "page": 10
+        },
+        {
+          "t": "p",
+          "text": "8. 비교 대안들의 비용과 효과의 점증분석(Incremental analysis)을 시행하였",
+          "page": 10
+        },
+        {
+          "t": "p",
+          "text": "는가?",
+          "page": 10
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "비교 대안에서 추가 발생하는 효과, 효용, 편익에 대해 추가 비용 (incremental cost)를 비교하였는가?",
+              "level": 0
+            }
+          ],
+          "page": 10
+        },
+        {
+          "t": "h4",
+          "text": "9. 비용과 결과의 추정에서 불확실성을 제시했는가?",
+          "page": 11
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "비용과 결과에 대한 환자 데이터를 사용했다면 통계 분석은 적절했는가?",
+              "level": 0
+            },
+            {
+              "text": "민감도 분석을 시행했다면 한계값이나 분포 추정 모수들과 민감도 분석 형식이 적절한가?",
+              "level": 0
+            },
+            {
+              "text": "불확실성에 대한 연구 결과의 민감도가, 통계 분석과 민감도 분석에 의해 해소되었는가?",
+              "level": 0
+            }
+          ],
+          "page": 11
+        },
+        {
+          "t": "p",
+          "text": "10. 연구 결과 제시와 고찰이 의료 이용자들의 우려 사항들을 모두 포함하",
+          "page": 12
+        },
+        {
+          "t": "p",
+          "text": "는가?",
+          "page": 12
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "분석 결과가 전반적 지표나 비용과 결과의 비로 나타내는가?",
+              "level": 0
+            },
+            {
+              "text": "같은 주제로 다른 연구자가 한 연구 결과와 비교하였는가? 방법론상의 잠 재적 차이가 있었는가?",
+              "level": 0
+            },
+            {
+              "text": "연구 결과의 일반화에 대해 다른 세팅이나 환자/인구 그룹에서의 일반화 에 대해 고찰하였는가?",
+              "level": 0
+            }
+          ],
+          "page": 12
+        },
+        {
+          "t": "p",
+          "text": "10. 연구 결과 제시와 고찰이 의료 이용자들의 우려 사항들을 모두 포함하",
+          "page": 13
+        },
+        {
+          "t": "p",
+          "text": "는가?",
+          "page": 13
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "연구는 비용과 결과의 분포나 윤리적 이슈 같은 대안 선택의 고려사항들 에 대해서도 언급하였는가?",
+              "level": 0
+            },
+            {
+              "text": "현재의 재정이나 다른 제약 하에서 선호되는 프로그램의 채택에 대한 가 능성(feasibility)과 도입에 대한 이슈들과 절약된 자원이 다른 가치 있는 프로그램으로 재 배치되는지의 여부 등에 대해 고찰하였는가?",
+              "level": 0
+            }
+          ],
+          "page": 13
+        },
+        {
+          "t": "figure",
+          "page": 14
+        },
+        {
+          "t": "h3",
+          "text": "2. CHEERS Checklist",
+          "page": 15
+        },
+        {
+          "t": "h4",
+          "text": "1. Title and abstract",
+          "page": 15
+        },
+        {
+          "t": "h5",
+          "text": "1. Title",
+          "page": 15
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "Economic evaluation이나 cost-effectiveness analysis같은 좀 더 자세한 용어 로 제목이 기술되어 있음.",
+              "level": 0
+            }
+          ],
+          "page": 15
+        },
+        {
+          "t": "h5",
+          "text": "2. Abstract",
+          "page": 15
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "목적, 관점, 세팅, 방법(연구 디자인, 입력 항목들), 결과(기저분석, 민감도 분석), 결론에 대한 구조화된 요약이 있음.",
+              "level": 0
+            }
+          ],
+          "page": 15
+        },
+        {
+          "t": "h4",
+          "text": "2. Introduction(Background and objectives)",
+          "page": 16
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "연구에 대한 광범위한 맥락을 명확히 기술하고 있음.",
+              "level": 0
+            },
+            {
+              "text": "연구 질문과 연구 질문의 보건의료정책이나 임상적 결정을 위한 연관성을 기술하고 있음.",
+              "level": 0
+            }
+          ],
+          "page": 16
+        },
+        {
+          "t": "h4",
+          "text": "3. Methods",
+          "page": 17
+        },
+        {
+          "t": "h5",
+          "text": "1. Target population and subgroups",
+          "page": 17
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "기저 인구 집단 및 층화그룹 대상 분석과 대상 집단 선택 이유",
+              "level": 0
+            }
+          ],
+          "page": 17
+        },
+        {
+          "t": "h5",
+          "text": "2. Setting and location",
+          "page": 17
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "결정되어야 할 체계(의료체계)의 연관된 국면을 기술",
+              "level": 0
+            }
+          ],
+          "page": 17
+        },
+        {
+          "t": "h5",
+          "text": "3. Study perspective",
+          "page": 17
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "분석 관점과 관련된 평가 대상 비용의 기술",
+              "level": 0
+            }
+          ],
+          "page": 17
+        },
+        {
+          "t": "h5",
+          "text": "4. Comparators",
+          "page": 17
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "비교 중재 또는 전략을 기술하고 선택한 이유를 설명",
+              "level": 0
+            }
+          ],
+          "page": 17
+        },
+        {
+          "t": "h5",
+          "text": "5. Time horizon",
+          "page": 18
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "비용과 건강 결과가 평가되는 기간을 기술하고, 적절한 이유를 설명",
+              "level": 0
+            }
+          ],
+          "page": 18
+        },
+        {
+          "t": "h5",
+          "text": "6. Discount rate",
+          "page": 18
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "비용과 건강결과에 사용되는 할인율을 기술하고 적절한 이유를 설명",
+              "level": 0
+            }
+          ],
+          "page": 18
+        },
+        {
+          "t": "h5",
+          "text": "7. Choice of health outcomes",
+          "page": 18
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "평가에서 효과의 측정치로 사용된 결과를 기술하고 분석 유형의 절절성을 설명",
+              "level": 0
+            }
+          ],
+          "page": 18
+        },
+        {
+          "t": "h5",
+          "text": "8. Measurement of effectiveness",
+          "page": 19
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "Single study-based estimates : 단일 연구의 설계 특징과 해당 연구가 임상적 효과 자료 원으로 충분한 이유를 설명",
+              "level": 0
+            },
+            {
+              "text": "Synthesis-based estimates : 자료합성에 포함된 연구식별과 임상적 효과 자 료를 합성한 방법을 설명",
+              "level": 0
+            }
+          ],
+          "page": 19
+        },
+        {
+          "t": "h5",
+          "text": "9. Measurement of valuation of preference-based outcomes",
+          "page": 19
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "가능하면 outcome에 대한 선호를 측정한 방법과 인구집단을 기술",
+              "level": 0
+            }
+          ],
+          "page": 19
+        },
+        {
+          "t": "h5",
+          "text": "10. Estimating resources and costs",
+          "page": 20
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "Single study-based economic evaluation : 중재와 관련된 자원소모량을 추정 하는데 사용한 접근법을 기술한다. 단위비용 측면에서 각 항목별 가치평 가를 위한 1,2차 방법을 기술한다. 기회비용 근사치 추정을 위한 보정방 법을 기술",
+              "level": 0
+            },
+            {
+              "text": "Model based economic evaluation : 모형 기반 경제성 평가: 모형의 건강상태 와 관련한 자원소모량을 추정하는데 사용된 접근법과 자료원을 기술한",
+              "level": 0
+            },
+            {
+              "text": "단위비용측면에서 각 항목별 가치평가를 위한 1,2차 방법을 기술한",
+              "level": 1
+            },
+            {
+              "text": "기회비용 근사치 추정을 위한 보정방법을 기술",
+              "level": 1
+            }
+          ],
+          "page": 20
+        },
+        {
+          "t": "h5",
+          "text": "11. Currency, price, date, and conversion",
+          "page": 21
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "자원 량과 단위비용의 분석시점을 기술. 필요한 경우 예상 단가를 분석시 점에 맞게 조정하는 방법을 기술한다. 비용을 공통통화기준으로 변환하 는 방법과 환율을 기술",
+              "level": 0
+            }
+          ],
+          "page": 21
+        },
+        {
+          "t": "h5",
+          "text": "12. Choice of model",
+          "page": 21
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "사용된 특정유형의 분석모형에 대한 선택이유를 설명하다. 모형구조를 보 여주는 그림을 제공하는 것이 강력히 추천된다.",
+              "level": 0
+            }
+          ],
+          "page": 21
+        },
+        {
+          "t": "h5",
+          "text": "13. Assumptions",
+          "page": 22
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "의사결정모형을 뒷받침하는 모든 구조적 혹은 다른 가정들을 기술",
+              "level": 0
+            }
+          ],
+          "page": 22
+        },
+        {
+          "t": "h5",
+          "text": "14. Analytic methods",
+          "page": 22
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "평가에 적용된 모든 분석방법을 기술한다. 치우친(skewed) 분포, 결측치, 중도절단된 자료 처리; 외삽법; 자료합성방법(methods for pooling data); 모형검증 또는 보정방법(반주기보정); 인구집단의 이질성과 불확실성을 다루는 방법을 포함할 수 있다.",
+              "level": 0
+            }
+          ],
+          "page": 22
+        },
+        {
+          "t": "h4",
+          "text": "4. Results",
+          "page": 23
+        },
+        {
+          "t": "h5",
+          "text": "1. Study parameters",
+          "page": 23
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "모든 투입 값에 대한 값, 범위, 참고문헌, 해당하는 경우 확률분포를 모두 보고한다. 적절한 경우 불확실성을 나타내는데 사용된 분포의 이유와 출 처를 보고한다. 입력값을 표시하는 표를 제공하는 것을 강력히 추천",
+              "level": 0
+            }
+          ],
+          "page": 23
+        },
+        {
+          "t": "h5",
+          "text": "2. Incremental costs and outcomes",
+          "page": 23
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "각 중재별 기대비용과 효과의 평균값을 보고하고 비교군간의 평균차이를 보고한다. 해당되는 경우 점증적 비용-효과비를 보고",
+              "level": 0
+            }
+          ],
+          "page": 23
+        },
+        {
+          "t": "h5",
+          "text": "3. Characterizing uncertainty",
+          "page": 24
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "Single study-based economic evaluation : 방법론적 가정(예: 할인율, 분석관 점)의 영향과 함께 추정된 점증적 비용, 점증적 효과, 점증적 비용-효과 비에 대한 표본 불확실성의 영향을 파악",
+              "level": 0
+            },
+            {
+              "text": "Model based economic evaluation : 모든 입력값에 대한 불확실성의 영향과 모형구조 및 가정과 관련된 불확실성을 파악",
+              "level": 0
+            }
+          ],
+          "page": 24
+        },
+        {
+          "t": "h5",
+          "text": "4. Characterizing heterogeneity",
+          "page": 24
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "해당되는 경우, 다른 기준의 특성을 가진 환자 하위군 간의 차이 또는 더 많은 정보로 줄일 수 없는 효과의 관찰된 다른 변이성으로 설명할 수 있 는 비용, 결과. 비용-효과비의 차이를 기술",
+              "level": 0
+            }
+          ],
+          "page": 24
+        },
+        {
+          "t": "p",
+          "text": "5. Discussion",
+          "page": 25
+        },
+        {
+          "t": "p",
+          "text": "1. Study findings, limitations, generalizability, and current knowledge",
+          "page": 25
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "주요연구결과를 요약하고 도출된 결론을 어떻게 뒷받침하는지 설명한다. 연구결과의 한계점, 일반화 가능성, 결과가 지금까지의 지식과 어떻게 일치하는지에 대해 고찰",
+              "level": 0
+            }
+          ],
+          "page": 25
+        },
+        {
+          "t": "h4",
+          "text": "6. Others",
+          "page": 26
+        },
+        {
+          "t": "h5",
+          "text": "1. Source of funding",
+          "page": 26
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "연구비 지원 방법과 연구설계, 수행, 보고 단계에서 연구비 지원자의 역할 을 기술한다. 기타 비금전적 지원출처를 기술",
+              "level": 0
+            }
+          ],
+          "page": 26
+        },
+        {
+          "t": "h5",
+          "text": "2. Conflicts of interest",
+          "page": 26
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "저널정책에 따라 연구자 간의 이행상충 가능성을 기술한다. 저널정책이 없는 경우 저자가 국제의학저널 편집자 위원회 권장사항을 준수하는 것 을 추천",
+              "level": 0
+            }
+          ],
+          "page": 26
+        },
+        {
+          "t": "figure",
+          "page": 27
+        }
+      ]
+    },
+    {
+      "id": "section-3",
+      "title": "경제성평가 연구 검색 전략",
+      "pages": [
+        28,
+        29,
+        30,
+        31,
+        32,
+        33
+      ],
+      "basis": "number",
+      "body": [
+        {
+          "t": "h3",
+          "text": "1. 검색 전략 계획(Pubmed)",
+          "page": 28
+        },
+        {
+          "t": "h4",
+          "text": "1. 검색필터 검색",
+          "page": 28
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "Economic Evaluations & Models - PubMed - Search Filters Database - Canada's Drug Agency",
+              "level": 0
+            }
+          ],
+          "page": 28
+        },
+        {
+          "t": "h4",
+          "text": "2. Patient(Disease)",
+          "page": 28
+        },
+        {
+          "t": "h4",
+          "text": "3. Intervention",
+          "page": 28
+        },
+        {
+          "t": "h4",
+          "text": "4. Comparator",
+          "page": 28
+        },
+        {
+          "t": "h4",
+          "text": "5. #2 and (#3 or #4)",
+          "page": 28
+        },
+        {
+          "t": "h4",
+          "text": "6. #1 and #5",
+          "page": 28
+        },
+        {
+          "t": "h4",
+          "text": "7. 연도 제한 : 적절한 숫자로",
+          "page": 28
+        },
+        {
+          "t": "h4",
+          "text": "8. 결과 추출 : Endnote",
+          "page": 28
+        },
+        {
+          "t": "h3",
+          "text": "3. 검색 사이트",
+          "page": 29
+        },
+        {
+          "t": "h4",
+          "text": "1. Pubmed",
+          "page": 29
+        },
+        {
+          "t": "figure",
+          "page": 29
+        },
+        {
+          "t": "figure",
+          "page": 30
+        },
+        {
+          "t": "figure",
+          "page": 31
+        },
+        {
+          "t": "figure",
+          "page": 32
+        },
+        {
+          "t": "h4",
+          "text": "4. Chat GPT",
+          "page": 33
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "다음 논문 초록에서 경제성평가 관련 다음 순서에 따라 First Author (Year) Region Population Alternatives Model Perspective Time horizon Markov cycle length Results 순서로 정리해 줘",
+              "level": 0
+            }
+          ],
+          "page": 33
+        },
+        {
+          "t": "figure",
+          "page": 33
+        }
+      ]
+    },
+    {
+      "id": "section-4",
+      "title": "논문검색 결과의 활용",
+      "pages": [
+        34,
+        35
+      ],
+      "basis": "number",
+      "body": [
+        {
+          "t": "h3",
+          "text": "1. 프로토콜 개발",
+          "page": 34
+        },
+        {
+          "t": "figure",
+          "page": 34
+        },
+        {
+          "t": "h3",
+          "text": "2. Decision modelling analysis",
+          "page": 35
+        },
+        {
+          "t": "figure",
+          "page": 35
+        }
+      ]
+    }
+  ],
+  "generated": {
+    "by": "converter",
+    "date": "2026-12-29",
+    "digest": "f9078181a450789b"
+  },
+  "updated": "2026-12-29"
+}

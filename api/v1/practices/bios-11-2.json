@@ -1,0 +1,49 @@
+{
+  "id": "bios-11-2",
+  "course": "biostatistics",
+  "chapters": [
+    "11-correlation-regression"
+  ],
+  "title": "단순선형회귀",
+  "env": {
+    "setup": "",
+    "bind": {},
+    "files": [
+      {
+        "path": "vas.csv",
+        "src": "lessons/bios-data/vas.csv"
+      }
+    ]
+  },
+  "packages": [],
+  "starter": {
+    "code": "vas <- read.csv(\"vas.csv\")\nfit <- lm(cost ~ qol, data = vas)\nsummary(fit)\nanova(fit)\nplot(cost ~ qol, data = vas); abline(fit, col = \"blue\")\n"
+  },
+  "solutionVisible": true,
+  "script": "lessons/bios-11/bios-11.R",
+  "checks": [
+    {
+      "type": "no-error"
+    },
+    {
+      "type": "output-includes",
+      "value": "F-statistic: 7.359 on 1 and 58 DF,  p-value: 0.008767"
+    },
+    {
+      "type": "output-includes",
+      "value": "qol        1 8.8068e+10 8.8068e+10  7.3595 0.008767 **"
+    },
+    {
+      "type": "output-includes",
+      "value": "Residuals 58 6.9406e+11 1.1967e+10"
+    }
+  ],
+  "source": {
+    "lesson": "11-correlation-regression",
+    "cell": 2,
+    "heading": "reg-practice"
+  },
+  "example": {
+    "output": "\nCall:\nlm(formula = cost ~ qol, data = vas)\n\nResiduals:\n    Min      1Q  Median      3Q     Max \n-191377  -77332  -29157   68128  301349 \n\nCoefficients:\n            Estimate Std. Error t value Pr(>|t|)   \n(Intercept)   -13972     126156  -0.111  0.91219   \nqol           442415     163082   2.713  0.00877 **\n---\nSignif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1\n\nResidual standard error: 109400 on 58 degrees of freedom\nMultiple R-squared:  0.1126,\tAdjusted R-squared:  0.0973 \nF-statistic: 7.359 on 1 and 58 DF,  p-value: 0.008767\n\nAnalysis of Variance Table\n\nResponse: cost\n          Df     Sum Sq    Mean Sq F value   Pr(>F)   \nqol        1 8.8068e+10 8.8068e+10  7.3595 0.008767 **\nResiduals 58 6.9406e+11 1.1967e+10                    \n---\nSignif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1"
+  }
+}

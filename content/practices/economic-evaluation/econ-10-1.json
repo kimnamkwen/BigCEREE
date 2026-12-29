@@ -1,0 +1,42 @@
+{
+  "id": "econ-10-1",
+  "course": "economic-evaluation",
+  "chapters": [
+    "10-decision-tree"
+  ],
+  "title": "뇌염 의사결정나무와 임계값",
+  "env": "10-decision-tree",
+  "packages": [],
+  "starter": {
+    "code": "tree <- function(p_spray, N = 1e5) {\n  spray <- 0.2 * (0.001 * 0.3 + 0.999 * p_spray) + 0.8 * p_spray\n  test  <- 0.2 * (0.01 * 0.3 + 0.99 * p_spray)\n  none  <- 0.2 * 0.02 * 0.3\n  ev <- c(spray = spray, test = test, no_spray = none)\n  rbind(prob_death = round(ev, 7), deaths = round(ev * N))\n}\ntree(0.001)\n# 임계값: 살포 = 검사, 검사 = 살포 안 함, 살포 = 살포 안 함\nf <- function(p) tree(p)[\"prob_death\", ]\nc(spray_vs_test = uniroot(function(p) f(p)[1] - f(p)[2], c(0, 0.01))$root,\n  test_vs_none  = uniroot(function(p) f(p)[2] - f(p)[3], c(0, 0.01))$root,\n  spray_vs_none = uniroot(function(p) f(p)[1] - f(p)[3], c(0, 0.01))$root)\n"
+  },
+  "solutionVisible": true,
+  "widget": {
+    "href": "classes/economic-evaluation/10-decision-tree/present/index.html#tree-practice"
+  },
+  "checks": [
+    {
+      "type": "no-error"
+    },
+    {
+      "type": "output-includes",
+      "value": "prob_death 1.0598e-03 7.98e-04  1.2e-03"
+    },
+    {
+      "type": "output-includes",
+      "value": "deaths     1.0600e+02 8.00e+01  1.2e+02"
+    },
+    {
+      "type": "output-includes",
+      "value": "0.0006734847  0.0030303030  0.0011402280"
+    }
+  ],
+  "source": {
+    "lesson": "10-decision-tree",
+    "cell": 1,
+    "heading": "tree-practice"
+  },
+  "example": {
+    "output": "                spray     test no_spray\nprob_death 1.0598e-03 7.98e-04  1.2e-03\ndeaths     1.0600e+02 8.00e+01  1.2e+02\nspray_vs_test  test_vs_none spray_vs_none \n 0.0006734847  0.0030303030  0.0011402280 "
+  }
+}

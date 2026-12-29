@@ -1,0 +1,980 @@
+{
+  "course": "economic-evaluation",
+  "slug": "09-modelling-intro",
+  "week": 9,
+  "title": "경제성평가 모델링 개요 및 프로그램 소개",
+  "status": "draft",
+  "mode": "verbatim",
+  "source": {
+    "dir": "econ-09",
+    "pdf": "econ-09-slides.pdf",
+    "pages": 32
+  },
+  "sections": [
+    {
+      "id": "decision-analysis",
+      "title": "Decision analysis",
+      "pages": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "basis": "number",
+      "body": [
+        {
+          "t": "h3",
+          "text": "1. 자원 할당(allocation)과 의사결정(Decision)",
+          "page": 5
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "알츠하이머 신약 치료를 위한 펀딩",
+              "level": 0
+            },
+            {
+              "text": "암환자 스크리닝을 위한 다양한 전략",
+              "level": 0
+            },
+            {
+              "text": "새로운 치료기술에 대한 경제성 평가 수행 여부",
+              "level": 0
+            }
+          ],
+          "page": 5
+        },
+        {
+          "t": "figure",
+          "page": 5
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "불확실성 상황에서 의사결정을 위한 체계적 접근방식",
+              "level": 0
+            },
+            {
+              "text": "1960년 초 비즈니스에서 사용되기 시작",
+              "level": 0
+            },
+            {
+              "text": "1970년대 공공분야에 응용 시작 : 멕시코시티의 신공항 건설, 민간 초음",
+              "level": 0
+            }
+          ],
+          "page": 6
+        },
+        {
+          "t": "p",
+          "text": "속 비행기",
+          "page": 6
+        },
+        {
+          "t": "figure",
+          "page": 6
+        },
+        {
+          "t": "h3",
+          "text": "3. Key building blocks",
+          "page": 7
+        },
+        {
+          "t": "h4",
+          "text": "1. Probability",
+          "page": 7
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "미래 사건이 발생할 가능성(likelihood)의 수치",
+              "level": 0
+            },
+            {
+              "text": "Joint probability : A와 B의 결합 확률 = P(A and B)",
+              "level": 0
+            },
+            {
+              "text": "조건부 확률 : P(A/B), P(A and B) = P(A/B) * P(B)",
+              "level": 0
+            },
+            {
+              "text": "독립 조건 : P(A and B) = P(A) * P(B) 이고, P(A/B) = P(A)",
+              "level": 0
+            }
+          ],
+          "page": 7
+        },
+        {
+          "t": "h4",
+          "text": "2. Payoffs",
+          "page": 7
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "각각의 선택에 따른 확률과 결합할 결과들",
+              "level": 0
+            },
+            {
+              "text": "Cost or outcome",
+              "level": 0
+            }
+          ],
+          "page": 7
+        },
+        {
+          "t": "h4",
+          "text": "3. Expected values",
+          "page": 7
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "불확실 상황에서 비교 대안들 중 선호 옵션을 확인하기 위한 decision analytic approach",
+              "level": 0
+            },
+            {
+              "text": "각 예후에 대한 예상되는 발생 확률과 비용을 곱하여 전체를 합친 기댓 값 7",
+              "level": 0
+            }
+          ],
+          "page": 7
+        },
+        {
+          "t": "figure",
+          "page": 7
+        },
+        {
+          "t": "h3",
+          "text": "4. Expected value에 의한 의사결정",
+          "page": 8
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "가장 높은 기댓값에 따른 치료 대안을 결정하는 것이, 반드시 개별 환자",
+              "level": 0
+            }
+          ],
+          "page": 8
+        },
+        {
+          "t": "p",
+          "text": "들에서 다른 치료 대안을 선택한 환자들보다 치료 효과가 더 좋을 것이라 는 것은 아님",
+          "page": 8
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "기대 가치는 A 치료를 받은 환자가 B 치료를 받은 환자보다 높게 추정되",
+              "level": 0
+            }
+          ],
+          "page": 8
+        },
+        {
+          "t": "p",
+          "text": "었더라도 실제 A 치료를 받고 먼저 죽을 수 있음.",
+          "page": 8
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "다만 expected value가 가장 높은 치료 대안이 선택된다면, 다수의 환자",
+              "level": 0
+            }
+          ],
+          "page": 8
+        },
+        {
+          "t": "p",
+          "text": "들에 대한 평균 성과는 가장 좋게 나올 것임.",
+          "page": 8
+        },
+        {
+          "t": "figure",
+          "page": 8
+        },
+        {
+          "t": "h3",
+          "text": "5. Cohort model",
+          "page": 9
+        },
+        {
+          "t": "h4",
+          "text": "1. Decision modeling에 대한 다른 접근 방법",
+          "page": 9
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "average patient vs. individual patient(다양성의 허용)",
+              "level": 0
+            },
+            {
+              "text": "대부분의 decision model은 환자의 평균 경험에 초점",
+              "level": 0
+            }
+          ],
+          "page": 9
+        },
+        {
+          "t": "h4",
+          "text": "2. 경제성평가를 위한 Decision analysis에 사용되는 Cohort model",
+          "page": 9
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "Decision tree",
+              "level": 0
+            },
+            {
+              "text": "Markov model",
+              "level": 0
+            }
+          ],
+          "page": 9
+        },
+        {
+          "t": "figure",
+          "page": 9
+        }
+      ]
+    },
+    {
+      "id": "section-2",
+      "title": "경제성평가 모델의 종류",
+      "pages": [
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "basis": "number",
+      "body": [
+        {
+          "t": "h3",
+          "text": "1. 모델의 정의",
+          "page": 10
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "복잡한 Real-world의 상황들을 단순화 한 것",
+              "level": 0
+            },
+            {
+              "text": "Static vs. Dynamic",
+              "level": 0
+            },
+            {
+              "text": "Aggregate level vs. Individual level",
+              "level": 0
+            },
+            {
+              "text": "Discrete vs. Continuous",
+              "level": 0
+            },
+            {
+              "text": "Closed vs. Open",
+              "level": 0
+            },
+            {
+              "text": "Linear vs. Non linear",
+              "level": 0
+            }
+          ],
+          "page": 10
+        },
+        {
+          "t": "figure",
+          "page": 10
+        },
+        {
+          "t": "h3",
+          "text": "2. 모델의 광의적 구분",
+          "page": 11
+        },
+        {
+          "t": "h4",
+          "text": "1. Empirical model : EE alongside clinical trial",
+          "page": 11
+        },
+        {
+          "t": "h4",
+          "text": "2. Theoretical model",
+          "page": 11
+        },
+        {
+          "t": "h5",
+          "text": "1. Non simulation model",
+          "page": 11
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "Simple calculation of incidence",
+              "level": 0
+            },
+            {
+              "text": "Regression model",
+              "level": 0
+            }
+          ],
+          "page": 11
+        },
+        {
+          "t": "h5",
+          "text": "2. Simulation(주로 사용)",
+          "page": 11
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "Deterministic, aggregation level, Static model",
+              "level": 0
+            },
+            {
+              "text": "Deterministic, aggregation level, Dynamic model",
+              "level": 0
+            },
+            {
+              "text": "Stochastic Individual level, Static model",
+              "level": 0
+            },
+            {
+              "text": "Stochastic Individual level, Dynamic model",
+              "level": 0
+            }
+          ],
+          "page": 11
+        },
+        {
+          "t": "figure",
+          "page": 11
+        },
+        {
+          "t": "figure",
+          "page": 12
+        },
+        {
+          "t": "h3",
+          "text": "3. Simulation Model의 주요 속성(Attribute)",
+          "page": 13
+        },
+        {
+          "t": "h4",
+          "text": "1. Static vs. Dynamic",
+          "page": 13
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "비 전염성 질환 vs. 전염성 질환",
+              "level": 0
+            }
+          ],
+          "page": 13
+        },
+        {
+          "t": "h4",
+          "text": "2. Deterministic vs. Stochastic(Probabilistic)",
+          "page": 13
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "상태 전이가 고정되어 있는가 vs. 확률적으로 나타나는가",
+              "level": 0
+            }
+          ],
+          "page": 13
+        },
+        {
+          "t": "h4",
+          "text": "3. Aggregate-level vs. Individual level",
+          "page": 13
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "집단수준 simulation인가 vs. 개인수준 simulation인가",
+              "level": 0
+            },
+            {
+              "text": "Decision tree, Markov vs. 1st order Monte Carlo simulation",
+              "level": 0
+            }
+          ],
+          "page": 13
+        },
+        {
+          "t": "figure",
+          "page": 13
+        },
+        {
+          "t": "h4",
+          "text": "4. Continuous vs. Discrete",
+          "page": 14
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "시뮬레이션 시간을 연속적으로 할 것인가? 1분 1분 따로따로 볼 것인가?",
+              "level": 0
+            }
+          ],
+          "page": 14
+        },
+        {
+          "t": "h4",
+          "text": "5. Closed vs. Open",
+          "page": 14
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "모집단이 닫혀있는가?(단기간, 1년, 고정 상수) vs. 열려있는가?(장기간)",
+              "level": 0
+            }
+          ],
+          "page": 14
+        },
+        {
+          "t": "h4",
+          "text": "6. Linear vs. Non-linear",
+          "page": 14
+        },
+        {
+          "t": "figure",
+          "page": 14
+        },
+        {
+          "t": "h3",
+          "text": "4. Simulation Model의 분류",
+          "page": 15
+        },
+        {
+          "t": "figure",
+          "page": 15
+        }
+      ]
+    },
+    {
+      "id": "dynamic-models",
+      "title": "Dynamic Models",
+      "pages": [
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22
+      ],
+      "basis": "number",
+      "body": [
+        {
+          "t": "h3",
+          "text": "1. 모델 개요",
+          "page": 16
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "Interaction이 중요(전염성에 대한 모델링)",
+              "level": 0
+            },
+            {
+              "text": "감염성질환(전염병)의 경제성평가는 감염성질환의 간접 효과를 포함시킬 수 있어야 함",
+              "level": 0
+            },
+            {
+              "text": "보건의료체계에서 interaction을 고려한 상황에서 포괄적으로 사용",
+              "level": 0
+            }
+          ],
+          "page": 16
+        },
+        {
+          "t": "figure",
+          "page": 16
+        },
+        {
+          "t": "h3",
+          "text": "2. 주요 Sub-types",
+          "page": 17
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "Dynamic Transmission Model (System dynamic model, 산업공학) : 역학분야",
+              "level": 0
+            },
+            {
+              "text": "Discrete event simulation (DES)",
+              "level": 0
+            },
+            {
+              "text": "Agent-based Modelling (ABM)",
+              "level": 0
+            }
+          ],
+          "page": 17
+        },
+        {
+          "t": "figure",
+          "page": 17
+        },
+        {
+          "t": "h3",
+          "text": "3. Dynamic Transmission Models",
+          "page": 18
+        },
+        {
+          "t": "h4",
+          "text": "1. 이명",
+          "page": 18
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "Transmission dynamic models",
+              "level": 0
+            },
+            {
+              "text": "Compartmental models",
+              "level": 0
+            },
+            {
+              "text": "SI, SIR, SEIR, SIRS models : 병인(pathogen)의 자연사에 따른 모델 사용",
+              "level": 0
+            },
+            {
+              "text": "수리 모델 Mathematical models (ODE : Ordinary differential equation, PDE : Partial)",
+              "level": 0
+            }
+          ],
+          "page": 18
+        },
+        {
+          "t": "figure",
+          "page": 18
+        },
+        {
+          "t": "h4",
+          "text": "2. 특성",
+          "page": 19
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "개인 간의 상호작용(interaction, 감염 등에 의한 상호작용)을 허용",
+              "level": 0
+            },
+            {
+              "text": "감염성질환에 대한 건강 중재술(vaccine, 격리 등)의 간접 집단면역 효과 (indirect herd immunity effect)를 포괄",
+              "level": 0
+            },
+            {
+              "text": "전염성 질환에서 중재술의 비용-효과 등을 좀 더 명확하게 평균 환자 모 형에 사용",
+              "level": 0
+            }
+          ],
+          "page": 19
+        },
+        {
+          "t": "figure",
+          "page": 19
+        },
+        {
+          "t": "h4",
+          "text": "3. State transmission model과의 차이점",
+          "page": 20
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "백신의 직접 효과와 간접 효과(집단면역에 의한) 등을 모형에 포함시켜 분석",
+              "level": 0
+            },
+            {
+              "text": "Markov model에서는 간접 효과를 잡아낼 수 없음",
+              "level": 0
+            },
+            {
+              "text": "집단면역에 의해 간접효과가 높으면 1-2명이 백신을 안 맞더라도 발병 이 안 생김",
+              "level": 0
+            }
+          ],
+          "page": 20
+        },
+        {
+          "t": "figure",
+          "page": 20
+        },
+        {
+          "t": "h3",
+          "text": "4. Discrete Event Simulation(DES) Models",
+          "page": 21
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "개인, 인구집단, 환경 내에서와 각각의 사이에서의 복잡한 상호작용을 표 현할 수 있는 유연한 모델",
+              "level": 0
+            },
+            {
+              "text": "Discrete 용어는 DES이 discrete interval에서 전진 이동하고 사건들이 이산 적으로 발생한다는 것을 말함(상호 배타적으로 발생).",
+              "level": 0
+            },
+            {
+              "text": "보건의료체계에서 매우 광범위하게 사용됨 : process redesign, 최적화, 자 원의 지리적 할당, 정책 평가",
+              "level": 0
+            }
+          ],
+          "page": 21
+        },
+        {
+          "t": "figure",
+          "page": 21
+        },
+        {
+          "t": "h3",
+          "text": "5. Agent-based Models(ABM)",
+          "page": 22
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "특정 환경에서 agent(행위자) 들의 상호작용을 실험하는 것으로서 컴퓨터 프로그램을 통하여 생성, 분석하는 연구 방법론",
+              "level": 0
+            },
+            {
+              "text": "ABM 내에서 이산적인 주체들로 구성된 행위자들이 각각의 목적과 행위 들이 있으며, 행위자들이 각각 상호작용하고 자율성을 갖고 가상 세계에 서 전진 행동하도록 프로그램됨.",
+              "level": 0
+            },
+            {
+              "text": "보건의료, 마케팅 등에서 복잡계를 시뮬레이션하기 위한 사회과학적 방법 론으로, 거의 모든 분야에 사용",
+              "level": 0
+            },
+            {
+              "text": "조직 수준에서 행위자들이 조직을 형성, 수용, 학습하는 것이 중요한 경우 에 활용",
+              "level": 0
+            },
+            {
+              "text": "조류 인플루엔자 바이러스 -> 감염 -> 가축(번호 라벨링) -> 접촉했을 때 각 agent 마다 얼마나 확률적으로 발병하는지 시뮬레이션",
+              "level": 0
+            }
+          ],
+          "page": 22
+        },
+        {
+          "t": "figure",
+          "page": 22
+        }
+      ]
+    },
+    {
+      "id": "model-selection",
+      "title": "Model Selection",
+      "pages": [
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "basis": "number",
+      "body": [
+        {
+          "t": "h3",
+          "text": "1. Trade-offs in Model Selection",
+          "page": 24
+        },
+        {
+          "t": "figure",
+          "page": 24
+        },
+        {
+          "t": "h3",
+          "text": "2. 모델 타입과 구조 결정 요인",
+          "page": 25
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "Decision problem의 특성과 연구 질문",
+              "level": 0
+            },
+            {
+              "text": "관심 질환의 특성과 자연사",
+              "level": 0
+            },
+            {
+              "text": "모수화 나 모델 검증을 위한 데이터 사용 가능성 여부",
+              "level": 0
+            },
+            {
+              "text": "다른 모델링 테크닉을 가진 분석 연구자 여부",
+              "level": 0
+            },
+            {
+              "text": "모델 개발을 위해 필요한 시간",
+              "level": 0
+            },
+            {
+              "text": "시뮬레이션의 용이성과 속도(하드웨어)",
+              "level": 0
+            }
+          ],
+          "page": 25
+        },
+        {
+          "t": "figure",
+          "page": 25
+        },
+        {
+          "t": "figure",
+          "page": 26
+        },
+        {
+          "t": "h3",
+          "text": "3. 모델의 선택",
+          "page": 27
+        },
+        {
+          "t": "figure",
+          "page": 27
+        }
+      ]
+    },
+    {
+      "id": "decision-tree",
+      "title": "Decision Tree 개요",
+      "pages": [
+        28,
+        29,
+        30,
+        31,
+        32
+      ],
+      "basis": "number",
+      "body": [
+        {
+          "t": "h3",
+          "text": "1. Decision tree의 주요 특징",
+          "page": 28
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "Decision node",
+              "level": 0
+            },
+            {
+              "text": "Chance node",
+              "level": 0
+            },
+            {
+              "text": "Terminal node",
+              "level": 0
+            },
+            {
+              "text": "Mutually exclusive pathways(branches)",
+              "level": 0
+            },
+            {
+              "text": "Pathway probability estimated by multiplying probabilities along",
+              "level": 0
+            }
+          ],
+          "page": 28
+        },
+        {
+          "t": "p",
+          "text": "pathway",
+          "page": 28
+        },
+        {
+          "t": "figure",
+          "page": 28
+        },
+        {
+          "t": "figure",
+          "page": 29
+        },
+        {
+          "t": "h3",
+          "text": "2. Decision tree의 사례",
+          "page": 30
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "Treeage program",
+              "level": 0
+            }
+          ],
+          "page": 30
+        },
+        {
+          "t": "figure",
+          "page": 30
+        },
+        {
+          "t": "h3",
+          "text": "3. Decision Tree Modeling analysis process",
+          "page": 31
+        },
+        {
+          "t": "h4",
+          "text": "1. Structure the problem",
+          "page": 31
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "Describe the decision problem and starting point",
+              "level": 0
+            },
+            {
+              "text": "Choose a time horizon",
+              "level": 0
+            },
+            {
+              "text": "Identify the decision alternatives",
+              "level": 0
+            },
+            {
+              "text": "Identify the probabilities",
+              "level": 0
+            },
+            {
+              "text": "Specify the valued outcomes",
+              "level": 0
+            }
+          ],
+          "page": 31
+        },
+        {
+          "t": "h4",
+          "text": "2. Build the tree",
+          "page": 31
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "Represent the sequence of events leading to outcomes",
+              "level": 0
+            },
+            {
+              "text": "Estimate probability of each event at each chance node",
+              "level": 0
+            },
+            {
+              "text": "Assign a value to each outcome",
+              "level": 0
+            }
+          ],
+          "page": 31
+        },
+        {
+          "t": "figure",
+          "page": 31
+        },
+        {
+          "t": "h4",
+          "text": "3. Conduct the base case analysis",
+          "page": 32
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "Calculate the expected value of each alternative",
+              "level": 0
+            },
+            {
+              "text": "Assess the value of information (gross and net)",
+              "level": 0
+            }
+          ],
+          "page": 32
+        },
+        {
+          "t": "h4",
+          "text": "4. Conduct the sensitivity analysis",
+          "page": 32
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "One-way sensitivity analysis",
+              "level": 0
+            },
+            {
+              "text": "Two-way sensitivity analysis",
+              "level": 0
+            },
+            {
+              "text": "Threshold analysis",
+              "level": 0
+            }
+          ],
+          "page": 32
+        },
+        {
+          "t": "figure",
+          "page": 32
+        }
+      ]
+    }
+  ],
+  "generated": {
+    "by": "converter",
+    "date": "2026-12-29",
+    "digest": "ed36ee690d7684ea"
+  },
+  "updated": "2026-12-29",
+  "practices": [
+    "econ-09-1",
+    "econ-09-2"
+  ]
+}

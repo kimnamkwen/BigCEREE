@@ -1,0 +1,402 @@
+// Lesson book pages, practice pages and the static API, from content/kb,
+// content/practices and content/courses.json.
+//   kb/index.html                         books
+//   kb/<course>/index.html                a book: its chapters and sections
+//   kb/<course>/<slug>/index.html         a chapter, with its practices at the end
+//   practice/index.html                   every practice
+//   practice/<id>/index.html              one practice on its own (class screen, new window)
+//   api/v1/...                            the same data as JSON (docs/specs/api/openapi.yaml)
+// buildSite returns every file with `same` telling whether it is unchanged.
+import { existsSync, readdirSync } from 'node:fs';
+import { join } from 'node:path';
+import { readJson, readText, writeText } from '../lib/files.mjs';
+import { loadRTemplates } from '../lessons/r-template-store.mjs';
+import { fillTemplate } from '../lessons/r-templates.mjs';
+
+const esc = value => String(value ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const byNumber = (a, b) => a.localeCompare(b, 'en', { numeric: true });
+const pad = n => String(n).padStart(2, '0');
+const pageImage = (dir, n) => `lessons/${dir}/original-p${pad(n)}.webp`;
+const pageSpan = pages => (pages.length ? (pages[0] === pages.at(-1) ? `${pages[0]}쪽` : `${pages[0]}–${pages.at(-1)}쪽`) : '');
+
+// ---------- data ----------
+
+export function loadContent(root) {
+  const courses = readJson(join(root, 'content/courses.json'));
+  const books = courses.map((course) => {
+    const folder = join(root, 'content/kb', course.id);
+    const chapters = existsSync(folder)
+      ? readdirSync(folder).filter(name => name.endsWith('.json')).sort(byNumber).map(name => readJson(join(folder, name)))
+      : [];
+    const practiceFolder = join(root, 'content/practices', course.id);
+    const practices = existsSync(practiceFolder)
+      ? readdirSync(practiceFolder).filter(name => name.endsWith('.json')).sort(byNumber).map(name => readJson(join(practiceFolder, name)))
+      : [];
+    const envs = {};
+    for (const practice of practices) {
+      envs[practice.env] ??= readJson(join(practiceFolder, '_env', `${practice.env}.json`));
+    }
+    return { course, chapters, practices, envs };
+  });
+  return { books };
+}
+
+const chapterPractices = (book, chapter) => book.practices.filter(practice => practice.chapters.includes(chapter.slug));
+
+// ---------- chapter body ----------
+
+function listHtml(items) {
+  let html = '';
+  let depth = -1;
+  for (const item of items) {
+    const level = Math.min(item.level ?? 0, depth + 1);
+    if (level > depth) html += '<ul>'.repeat(level - depth);
+    else {
+      html += '</li>';
+      for (let d = depth; d > level; d--) html += '</ul></li>';
+    }
+    html += `<li>${esc(item.text)}`;
+    depth = level;
+  }
+  html += '</li>';
+  for (let d = depth; d > 0; d--) html += '</ul></li>';
+  return `${html}</ul>\n`;
+}
+
+function nodeHtml(node, chapter, rootPath, ids) {
+  const src = node.page ? ` data-page="${node.page}"` : '';
+  switch (node.t) {
+    case 'h3': case 'h4': case 'h5': {
+      const id = ids.next(node.t);
+      return `<${node.t} id="${id}"${src}>${esc(node.text)}</${node.t}>\n`;
+    }
+    case 'list': return listHtml(node.items).replace(/^<ul>/, `<ul${src}>`);
+    case 'table': {
+      const [head, ...rows] = node.rows;
+      return `<div class="kb-table"${src}><table>\n<thead><tr>${head.map(cell => `<th>${esc(cell)}</th>`).join('')}</tr></thead>\n<tbody>${rows.map(row => `<tr>${row.map(cell => `<td>${esc(cell)}</td>`).join('')}</tr>`).join('\n')}</tbody>\n</table></div>\n`;
+    }
+    case 'code': return `<pre class="kb-code"${src}><code>${esc(node.text)}</code></pre>\n`;
+    case 'formula': return `<p class="kb-formula"${src}>${esc(node.text)}</p>\n`;
+    case 'note': return `<p class="kb-note"${src}>${esc(node.text)}</p>\n`;
+    case 'figure': return `<figure class="kb-figure"${src}><img src="${rootPath}${pageImage(chapter.source.dir, node.page)}" alt="원본 ${node.page}쪽" loading="lazy" width="1100" height="825"><figcaption>원본 ${node.page}쪽</figcaption></figure>\n`;
+    default: return node.strong ? `<p${src}><strong>${esc(node.text)}</strong></p>\n` : `<p${src}>${esc(node.text)}</p>\n`;
+  }
+}
+
+function sectionsHtml(chapter, rootPath) {
+  const toc = [];
+  const body = chapter.sections.map((section, index) => {
+    let count = 0;
+    const subs = [];
+    const ids = { next: () => `${section.id}-${++count}` };
+    let html = `<section class="kb-section" aria-labelledby="${section.id}">\n<h2 id="${section.id}">${index + 1}. ${esc(section.title)}</h2>\n`;
+    html += `<p class="kb-source"><a href="${rootPath}lessons/${chapter.source.dir}/${chapter.source.pdf}#page=${section.pages[0]}" target="_blank" rel="noopener">원본 ${pageSpan(section.pages)}</a></p>\n`;
+    for (const node of section.body) {
+      const part = nodeHtml(node, chapter, rootPath, ids);
+      if (node.t === 'h3') subs.push({ id: `${section.id}-${count}`, label: node.text });
+      html += part;
+    }
+    toc.push({ id: section.id, label: `${index + 1}. ${section.title}`, children: subs });
+    return `${html}</section>\n`;
+  }).join('');
+  return { body, toc };
+}
+
+// ---------- practice card ----------
+
+function practiceCard(practice, number, rootPath, { standalone = false } = {}) {
+  const tools = [
+    `<button class="kb-btn kb-btn-primary" type="button" data-action="run">실행</button>`,
+    practice.checks.length ? `<button class="kb-btn" type="button" data-action="check">예시 결과와 비교</button>` : '',
+    `<button class="kb-btn" type="button" data-action="reset">처음으로</button>`,
+    `<button class="kb-btn" type="button" data-action="download">.R 내려받기</button>`,
+    standalone ? '' : `<a class="kb-btn" href="${rootPath}practice/${practice.id}/index.html" target="_blank" rel="noopener">새 창</a>`,
+    practice.widget ? `<a class="kb-btn" href="${rootPath}${practice.widget.href}">계산기(발표 화면)</a>` : '',
+  ].filter(Boolean).join('');
+  const packages = practice.packages.length ? `<p class="kb-practice-meta">패키지: ${practice.packages.map(esc).join(', ')} · 처음 실행할 때 내려받습니다</p>` : '';
+  const requires = practice.requires?.length ? `<p class="kb-practice-meta">${practice.requires.map(id => `실습 ${id.split('-').at(-1)}`).join(', ')}의 코드를 먼저 실행합니다(자동).</p>` : '';
+  const example = practice.example?.output
+    ? `<details class="kb-example"><summary>예시 결과${practice.example.varies ? ' (난수 때문에 실행마다 조금 다릅니다)' : ''}</summary><pre>${esc(practice.example.output)}</pre></details>`
+    : '';
+  return `<section class="kb-practice" id="practice-${practice.id}" data-practice="${practice.id}">
+<h3>실습 ${number}. ${esc(practice.title)}</h3>
+${practice.intro ? `<p>${esc(practice.intro)}</p>\n` : ''}${packages}${requires}<textarea class="kb-practice-code" spellcheck="false" aria-label="실습 ${number} R 코드">${esc(practice.starter.code)}</textarea>
+<div class="kb-practice-tools">${tools}</div>
+<p class="kb-practice-status" aria-live="polite"></p>
+<pre class="kb-practice-out" hidden></pre>
+${example}
+</section>
+`;
+}
+
+// Data practice.js needs: the lesson setup and, per practice, checks and order.
+function practiceData(book, practices, rootPath) {
+  const envs = {};
+  for (const practice of practices) {
+    const env = book.envs[practice.env];
+    envs[practice.env] = {
+      setup: env.setup,
+      bind: Object.fromEntries(Object.entries(env.bind).map(([name, file]) => [name, rootPath + file])),
+      files: env.files.map(file => ({ path: file.path, url: rootPath + file.src })),
+    };
+  }
+  const all = book.practices;
+  const items = {};
+  for (const practice of practices) {
+    items[practice.id] = { env: practice.env, packages: practice.packages, checks: practice.checks, requires: practice.requires ?? [] };
+    for (const id of practice.requires ?? []) {
+      const needed = all.find(other => other.id === id);
+      if (needed && !items[id]) items[id] = { env: needed.env, packages: needed.packages, code: needed.starter.code, checks: [], requires: [], hidden: true };
+    }
+  }
+  return JSON.stringify({ envs, practices: items }).replace(/</g, '\\u003c');
+}
+
+// ---------- page frame ----------
+
+function frame({ rootPath, title, book, bodyClass, gate, toc, main, aside, scripts = [], practiceLink }) {
+  const bookLink = book ? `<a class="kb-book-link" href="${rootPath}kb/${book.course.id}/index.html">${esc(book.course.name)}</a>` : '';
+  return `<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>${esc(title)} · 수업 자료집 · BigCEREE</title>
+<link rel="stylesheet" href="${rootPath}kb/assets/kb.css">
+<script src="${rootPath}kb/assets/kb.js" defer></script>
+${scripts.map(src => `<script src="${src}" type="module"></script>`).join('\n')}
+</head>
+<body class="kb ${bodyClass}"${gate ? ` data-gate="${gate}"` : ''}>
+<a class="kb-skip" href="#kb-main">본문 바로가기</a>
+<header class="kb-top">
+<div class="kb-top-inner">
+<a class="kb-home" href="${rootPath}index.html" aria-label="BigCEREE 홈">BigCEREE</a>
+<a class="kb-shelf" href="${rootPath}kb/index.html">수업 자료집</a>
+${bookLink}
+<span class="kb-top-space"></span>
+<div class="kb-search" role="search">
+<label class="kb-visually-hidden" for="kb-search-input">자료집 검색</label>
+<input id="kb-search-input" type="search" placeholder="자료집 검색" autocomplete="off" data-root="${rootPath}">
+<div class="kb-search-results" id="kb-search-results" hidden></div>
+</div>
+${practiceLink ?? `<a class="kb-top-link" href="${rootPath}practice/index.html">실습</a>`}
+${toc ? '<button class="kb-toc-toggle" type="button" aria-controls="kb-toc" aria-expanded="false">목차</button>' : ''}
+</div>
+</header>
+<div class="kb-layout${toc ? '' : ' kb-layout-wide'}${aside ? ' kb-has-aside' : ''}">
+${toc ? `<nav class="kb-toc" id="kb-toc" aria-label="책 목차">${toc}</nav>` : ''}
+<main class="kb-main" id="kb-main" tabindex="-1">
+${main}
+</main>
+${aside ? `<aside class="kb-aside" aria-label="이 페이지">${aside}</aside>` : ''}
+</div>
+</body>
+</html>
+`;
+}
+
+function bookToc(book, rootPath, current, sections) {
+  const items = book.chapters.map((chapter) => {
+    const here = chapter === current;
+    const link = `<a href="${rootPath}kb/${book.course.id}/${chapter.slug}/index.html" data-week="${pad(chapter.week)}"${here ? ' aria-current="page"' : ''}>${chapter.week}. ${esc(chapter.title)}</a>`;
+    const inner = here && sections.length
+      ? `<ol>${sections.map(section => `<li><a href="#${section.id}">${esc(section.label)}</a></li>`).join('')}</ol>`
+      : '';
+    return `<li${here ? ' class="is-current"' : ''}>${link}${inner}</li>`;
+  }).join('\n');
+  return `<p class="kb-toc-title"><a href="${rootPath}kb/${book.course.id}/index.html">${esc(book.course.name)}</a></p>\n<ol class="kb-toc-list" data-course="${book.course.id}">\n${items}\n</ol>`;
+}
+
+function pageToc(toc) {
+  return `<p class="kb-aside-title">이 페이지</p>\n<ol>${toc.map(item => `<li><a href="#${item.id}">${esc(item.label)}</a>${item.children.length ? `<ol>${item.children.map(child => `<li><a href="#${child.id}">${esc(child.label)}</a></li>`).join('')}</ol>` : ''}</li>`).join('')}</ol>`;
+}
+
+// ---------- pages ----------
+
+function shelfPage(content) {
+  const rootPath = '../';
+  const books = content.books.map(book => `<li class="kb-book">
+<h2><a href="${book.course.id}/index.html">${esc(book.course.name)}</a></h2>
+<p>${book.chapters.length}개 장 · 실습 ${book.practices.length}개</p>
+</li>`).join('\n');
+  const main = `<h1>수업 자료집</h1>
+<p class="kb-lead">강의 PDF를 장과 절로 정리하고, 장마다 브라우저에서 바로 돌려 볼 수 있는 R 실습을 붙였습니다. 주차가 열린 장만 읽을 수 있습니다.</p>
+<ul class="kb-books">\n${books}\n</ul>`;
+  return frame({ rootPath, title: '수업 자료집', bodyClass: 'kb-shelf-page', main });
+}
+
+function bookPage(book) {
+  const rootPath = '../../';
+  const chapters = book.chapters.map((chapter) => {
+    const practices = chapterPractices(book, chapter);
+    return `<li class="kb-chapter-item" data-week="${pad(chapter.week)}">
+<h2><a href="${chapter.slug}/index.html" data-week="${pad(chapter.week)}">${chapter.week}. ${esc(chapter.title)}</a></h2>
+<ol class="kb-chapter-sections">${chapter.sections.map(section => `<li><a href="${chapter.slug}/index.html#${section.id}" data-week="${pad(chapter.week)}">${esc(section.title)}</a></li>`).join('')}${practices.length ? `<li><a href="${chapter.slug}/index.html#practice" data-week="${pad(chapter.week)}">실습 ${practices.length}개</a></li>` : ''}</ol>
+</li>`;
+  }).join('\n');
+  const main = `<nav class="kb-crumb" aria-label="위치"><a href="${rootPath}kb/index.html">수업 자료집</a> › ${esc(book.course.name)}</nav>
+<h1>${esc(book.course.name)}</h1>
+<p class="kb-lead">${book.chapters.length}개 장 · 실습 ${book.practices.length}개. 주차가 열린 장만 읽을 수 있습니다.</p>
+<ol class="kb-chapters" data-course="${book.course.id}">\n${chapters}\n</ol>`;
+  return frame({ rootPath, title: book.course.name, book, bodyClass: 'kb-book-page', toc: bookToc(book, rootPath, null, []), main });
+}
+
+function chapterPage(book, chapter, index) {
+  const rootPath = '../../../';
+  const { body, toc } = sectionsHtml(chapter, rootPath);
+  const practices = chapterPractices(book, chapter);
+  if (practices.length) toc.push({ id: 'practice', label: '실습', children: practices.map((practice, i) => ({ id: `practice-${practice.id}`, label: `실습 ${i + 1}. ${practice.title}` })) });
+  const practiceHtml = practices.length
+    ? `<section class="kb-section kb-practices" aria-labelledby="practice">\n<h2 id="practice">실습</h2>\n<p class="kb-practice-help">실행을 누르면 브라우저 안의 R(webR)이 코드를 돌립니다. 처음에는 R을 내려받느라 10~30초 걸립니다. 코드를 고쳐 다시 돌려 보고, 예시 결과와 비교할 수 있습니다.${practices.some(practice => practice.script) ? ` RStudio용 전체 스크립트: <a href="${rootPath}${practices.find(practice => practice.script).script}" download>${practices.find(practice => practice.script).script.split('/').at(-1)}</a>` : ''}</p>\n${practices.map((practice, i) => practiceCard(practice, i + 1, rootPath)).join('')}</section>\n`
+    : '';
+  const previous = book.chapters[index - 1];
+  const next = book.chapters[index + 1];
+  const pager = `<nav class="kb-pager" aria-label="이전 장, 다음 장">${previous ? `<a class="kb-prev" href="../${previous.slug}/index.html" data-week="${pad(previous.week)}"><small>이전 장</small>${previous.week}. ${esc(previous.title)}</a>` : '<span></span>'}${next ? `<a class="kb-next" href="../${next.slug}/index.html" data-week="${pad(next.week)}"><small>다음 장</small>${next.week}. ${esc(next.title)}</a>` : '<span></span>'}</nav>`;
+  const status = chapter.status === 'draft'
+    ? `<p class="kb-status">검토 전 초안입니다. ${chapter.edited ? '변환기 결과를 사람이 정리했습니다.' : '변환기가 원본 PDF의 글을 그대로 옮겼습니다.'} 내용은 원본 쪽과 함께 확인해 주세요.</p>`
+    : '';
+  const main = `<div class="kb-gated">
+<nav class="kb-crumb" aria-label="위치"><a href="${rootPath}kb/index.html">수업 자료집</a> › <a href="../index.html">${esc(book.course.name)}</a> › ${chapter.week}장</nav>
+<h1>${chapter.week}. ${esc(chapter.title)}</h1>
+${status}
+${body}${practiceHtml}<footer class="kb-chapter-foot">
+<p>출처: <a href="${rootPath}lessons/${chapter.source.dir}/${chapter.source.pdf}" target="_blank" rel="noopener">${esc(chapter.source.pdf)}</a> (전체 ${chapter.source.pages}쪽) · 발표 화면: <a href="${rootPath}classes/${book.course.id}/${chapter.slug}/present/index.html">${chapter.week}주차 수업</a> · 고친 날: ${esc(chapter.updated)}</p>
+${pager}
+</footer>
+</div>
+${practices.length ? `<script type="application/json" id="kb-practice-data">${practiceData(book, practices, rootPath)}</script>` : ''}`;
+  return frame({
+    rootPath,
+    title: `${chapter.week}. ${chapter.title}`,
+    book,
+    bodyClass: 'kb-chapter-page',
+    gate: `${book.course.id}/${pad(chapter.week)}`,
+    toc: bookToc(book, rootPath, chapter, toc),
+    main,
+    aside: pageToc(toc),
+    scripts: practices.length ? [`${rootPath}kb/assets/practice.js`] : [],
+    // This lecture's practices, not the list of all of them.
+    practiceLink: practices.length ? `<a class="kb-top-link" href="#practice">이 장의 실습 ${practices.length}개</a>` : `<a class="kb-top-link" href="${rootPath}practice/index.html">실습</a>`,
+  });
+}
+
+function practiceListPage(content) {
+  const rootPath = '../';
+  const groups = content.books.map((book) => {
+    const rows = book.chapters.map((chapter) => {
+      const practices = chapterPractices(book, chapter);
+      if (!practices.length) return '';
+      return `<li class="kb-practice-group" data-week="${pad(chapter.week)}" data-course="${book.course.id}">
+<h3><a href="${rootPath}kb/${book.course.id}/${chapter.slug}/index.html#practice" data-week="${pad(chapter.week)}">${chapter.week}. ${esc(chapter.title)}</a></h3>
+<ol>${practices.map((practice, i) => `<li data-search="${esc(`${practice.title} ${practice.packages.join(' ')} ${practice.intro ?? ''}`.toLowerCase())}"><a href="${practice.id}/index.html" data-week="${pad(chapter.week)}">실습 ${i + 1}. ${esc(practice.title)}</a>${practice.packages.length ? ` <small>${practice.packages.map(esc).join(', ')}</small>` : ''}</li>`).join('')}</ol>
+</li>`;
+    }).join('\n');
+    return `<section class="kb-practice-book"><h2>${esc(book.course.name)}</h2>\n<ol class="kb-practice-groups" data-course="${book.course.id}">\n${rows}\n</ol></section>`;
+  }).join('\n');
+  const total = content.books.reduce((sum, book) => sum + book.practices.length, 0);
+  const main = `<nav class="kb-crumb" aria-label="위치"><a href="${rootPath}kb/index.html">수업 자료집</a> › 실습</nav>
+<h1>실습</h1>
+<p class="kb-lead">모든 실습 ${total}개. 브라우저에서 R(webR)로 실행합니다. 주차가 열린 장의 실습만 열 수 있습니다.</p>
+<p><label class="kb-visually-hidden" for="kb-practice-filter">실습 거르기</label><input id="kb-practice-filter" class="kb-filter" type="search" placeholder="제목, 패키지로 거르기 (예: t 검정, ggplot2)"></p>
+${groups}`;
+  return frame({ rootPath, title: '실습', bodyClass: 'kb-practice-list', main });
+}
+
+function practicePage(book, practice) {
+  const rootPath = '../../';
+  const chapter = book.chapters.find(item => practice.chapters.includes(item.slug));
+  const number = Number(practice.id.split('-').at(-1));
+  const week = chapter ? chapter.week : Number(practice.id.split('-')[1]);
+  const main = `<div class="kb-gated">
+<nav class="kb-crumb" aria-label="위치"><a href="${rootPath}practice/index.html">실습</a> › ${esc(book.course.name)} › ${chapter ? `<a href="${rootPath}kb/${book.course.id}/${chapter.slug}/index.html#practice-${practice.id}">${chapter.week}. ${esc(chapter.title)}</a>` : `${week}주차`}</nav>
+${practiceCard(practice, number, rootPath, { standalone: true }).replace('<h3>', '<h1>').replace('</h3>', '</h1>')}
+</div>
+<script type="application/json" id="kb-practice-data">${practiceData(book, [practice], rootPath)}</script>`;
+  return frame({
+    rootPath,
+    title: `실습 ${number}. ${practice.title}`,
+    book,
+    bodyClass: 'kb-practice-page',
+    gate: `${book.course.id}/${pad(week)}`,
+    main,
+    scripts: [`${rootPath}kb/assets/practice.js`],
+    practiceLink: chapter ? `<a class="kb-top-link" href="${rootPath}kb/${book.course.id}/${chapter.slug}/index.html#practice" data-week="${pad(week)}">${week}장 실습</a>` : undefined,
+  });
+}
+
+// ---------- static API ----------
+
+const plainNodes = nodes => nodes.map(node => (node.t === 'list' ? node.items.map(item => item.text).join(' ') : node.t === 'table' ? node.rows.flat().join(' ') : node.text ?? '')).join(' ').replace(/\s+/g, ' ').trim();
+
+function apiFiles(content, root) {
+  const files = [];
+  const add = (path, value) => files.push({ path: `api/v1/${path}`, text: `${JSON.stringify(value, null, 2)}\n` });
+  const updated = content.books.flatMap(book => book.chapters.map(chapter => chapter.updated)).sort().at(-1) ?? '';
+  add('index.json', {
+    version: 1,
+    updated,
+    links: { courses: 'courses.json', practices: 'practices.json', rTemplates: 'r-templates.json', search: 'search-index.json' },
+  });
+  add('courses.json', content.books.map(book => ({ id: book.course.id, name: book.course.name, chapters: book.chapters.length, practices: book.practices.length, href: `courses/${book.course.id}.json` })));
+  for (const book of content.books) {
+    add(`courses/${book.course.id}.json`, {
+      id: book.course.id,
+      name: book.course.name,
+      chapters: book.chapters.map(chapter => ({
+        slug: chapter.slug, week: chapter.week, title: chapter.title, status: chapter.status,
+        sections: chapter.sections.map(section => ({ id: section.id, title: section.title, pages: section.pages })),
+        practices: chapterPractices(book, chapter).map(practice => practice.id),
+        href: `${book.course.id}/chapters/${chapter.slug}.json`,
+      })),
+    });
+    for (const chapter of book.chapters) {
+      add(`courses/${book.course.id}/chapters/${chapter.slug}.json`, { ...chapter, practices: chapterPractices(book, chapter).map(practice => practice.id) });
+    }
+  }
+  const practices = content.books.flatMap(book => book.practices);
+  add('practices.json', practices.map(practice => ({ id: practice.id, course: practice.course, chapters: practice.chapters, title: practice.title, packages: practice.packages, href: `practices/${practice.id}.json` })));
+  for (const book of content.books) {
+    for (const practice of book.practices) add(`practices/${practice.id}.json`, { ...practice, env: book.envs[practice.env] });
+  }
+  const templates = [...loadRTemplates().values()];
+  add('r-templates.json', templates.map(template => ({ id: template.id, title: template.title, courses: template.courses, href: `r-templates/${template.id}.json` })));
+  for (const template of templates) add(`r-templates/${template.id}.json`, { ...template, code: fillTemplate(template) });
+  // Search: one entry per section and per practice. The page matches pairs of letters.
+  const entries = [];
+  for (const book of content.books) {
+    for (const chapter of book.chapters) {
+      for (const section of chapter.sections) {
+        entries.push({ c: book.course.id, w: pad(chapter.week), u: `kb/${book.course.id}/${chapter.slug}/index.html#${section.id}`, t: section.title, p: `${book.course.name} › ${chapter.week}. ${chapter.title}`, x: plainNodes(section.body) });
+      }
+    }
+    for (const practice of book.practices) {
+      const chapter = book.chapters.find(item => practice.chapters.includes(item.slug));
+      entries.push({ c: book.course.id, w: practice.id.split('-')[1], u: `practice/${practice.id}/index.html`, t: `실습: ${practice.title}`, p: `${book.course.name} › ${chapter ? `${chapter.week}. ${chapter.title}` : practice.chapters[0]}`, x: [practice.intro, practice.packages.join(' '), practice.starter.code].filter(Boolean).join(' ') });
+    }
+  }
+  files.push({ path: 'api/v1/search-index.json', text: `${JSON.stringify(entries)}\n` });
+  return files;
+}
+
+// ---------- build ----------
+
+export function buildSite(root, { write = false } = {}) {
+  const content = loadContent(root);
+  const files = [];
+  const add = (path, text) => files.push({ path, text });
+  add('kb/index.html', shelfPage(content));
+  for (const book of content.books) {
+    add(`kb/${book.course.id}/index.html`, bookPage(book));
+    book.chapters.forEach((chapter, index) => add(`kb/${book.course.id}/${chapter.slug}/index.html`, chapterPage(book, chapter, index)));
+    for (const practice of book.practices) add(`practice/${practice.id}/index.html`, practicePage(book, practice));
+  }
+  add('practice/index.html', practiceListPage(content));
+  files.push(...apiFiles(content, root));
+  return files.map((file) => {
+    const path = join(root, file.path);
+    const same = existsSync(path) && readText(path) === file.text;
+    if (write && !same) writeText(path, file.text);
+    return { path: file.path, same };
+  });
+}

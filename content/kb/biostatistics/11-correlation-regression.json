@@ -1,0 +1,455 @@
+{
+  "course": "biostatistics",
+  "slug": "11-correlation-regression",
+  "week": 11,
+  "title": "상관분석·회귀분석",
+  "status": "draft",
+  "mode": "verbatim",
+  "source": {
+    "dir": "bios-11",
+    "pdf": "bios-11-slides.pdf",
+    "pages": 17
+  },
+  "sections": [
+    {
+      "id": "section-1",
+      "title": "통계학과 의학연구 11. 상관분석 회귀분석",
+      "pages": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "basis": "agenda",
+      "body": [
+        {
+          "t": "h3",
+          "text": "상관분석",
+          "page": 5
+        },
+        {
+          "t": "h4",
+          "text": "개요",
+          "page": 5
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "두 연속 변수 사이의 선형의 상관관계 정도를 규명, 유의성 검정",
+              "level": 1
+            },
+            {
+              "text": "상관계수(Correlation Coefficient)를 이용함",
+              "level": 1
+            },
+            {
+              "text": "모집단 상관계수 ρ(rho), 표본 상관계수 r",
+              "level": 2
+            },
+            {
+              "text": "-1 ≤ ρ ≤ 1",
+              "level": 2
+            },
+            {
+              "text": "부호 : 선형 상관 관계의 방향(정, 역)",
+              "level": 2
+            },
+            {
+              "text": "크기 : 선형 상관 관계의 강도",
+              "level": 2
+            },
+            {
+              "text": "상관계수 공식",
+              "level": 1
+            },
+            {
+              "text": "상관계수의 분포 : t 분포 (자유도 = n-2)",
+              "level": 1
+            },
+            {
+              "text": "상관계수의 검정 통계량",
+              "level": 1
+            }
+          ],
+          "page": 5
+        },
+        {
+          "t": "figure",
+          "page": 5
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "Scatter plot",
+              "level": 0
+            }
+          ],
+          "page": 6
+        },
+        {
+          "t": "figure",
+          "page": 6
+        },
+        {
+          "t": "h4",
+          "text": "가설 검정",
+          "page": 7
+        },
+        {
+          "t": "p",
+          "text": "1. 자료 (Data) : mmpi data의 cost와 qol 의 상관",
+          "strong": true,
+          "page": 7
+        },
+        {
+          "t": "p",
+          "text": "2. 가정(Assumption) : 정규성, 이변량 정규성(cost, qol 결합 분포), 등분산",
+          "strong": true,
+          "page": 7
+        },
+        {
+          "t": "p",
+          "text": "3. 가설(Hypothesis)",
+          "strong": true,
+          "page": 7
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "귀무가설 (H0) : ρ = 0",
+              "level": 0
+            },
+            {
+              "text": "대립가설 (HA) : ρ ≠ 0",
+              "level": 0
+            }
+          ],
+          "page": 7
+        },
+        {
+          "t": "p",
+          "text": "4. 검정 통계량 :",
+          "strong": true,
+          "page": 7
+        },
+        {
+          "t": "p",
+          "text": "5. 검정통계량의 분포 : t – 분포(df = n-2)",
+          "strong": true,
+          "page": 7
+        },
+        {
+          "t": "p",
+          "text": "6. 결정 원칙 : a=0.05에서 t의 양측 검정",
+          "strong": true,
+          "page": 7
+        },
+        {
+          "t": "p",
+          "text": "7. 결정통계량의 산출 r = 0.286, t = 2.274, p-value = 0.0267",
+          "strong": true,
+          "page": 7
+        },
+        {
+          "t": "p",
+          "text": "8. 통계적 결정 : 귀무가설 기각, 9. 결론 : 상관계수는 0이 아님",
+          "strong": true,
+          "page": 7
+        },
+        {
+          "t": "figure",
+          "page": 7
+        },
+        {
+          "t": "code",
+          "text": ". pwcorr cost qol, sig\ncost qol\ncost 1.0000\nqol 0.2861 1.0000\n0.0267",
+          "page": 8
+        },
+        {
+          "t": "figure",
+          "page": 8
+        }
+      ]
+    },
+    {
+      "id": "section-2",
+      "title": "기술통계1 12. 범주형자료분석 로짓회귀분석",
+      "pages": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "basis": "agenda",
+      "body": [
+        {
+          "t": "h3",
+          "text": "회귀분석",
+          "page": 9
+        },
+        {
+          "t": "h4",
+          "text": "개요",
+          "page": 9
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "하나의 종속변수(반응 변수)와 하나 이상의 독립변수들(설명변수, 예측 변수) 사이의 연관성을 회귀 계수로 추정하고, 회귀방정식 모형의 유의성 과, 회귀계수의 유의성을 통계적으로 검정",
+              "level": 0
+            },
+            {
+              "text": "종속변수 : Dependent variable, Outcome variable",
+              "level": 1
+            },
+            {
+              "text": "독립변수 : Predictor variable",
+              "level": 1
+            },
+            {
+              "text": "단순선형회귀분석 : Simple regression, 독립변수가 하나이고 선형의 연관성을 검정",
+              "level": 1
+            },
+            {
+              "text": "단순선형회귀방정식 ∶ 𝑌 = 𝛽0 + 𝛽1 𝑋 (cf.중회귀방정식 𝑌 = 𝛽0 + 𝛽1 𝑋1 + 𝛽2 𝑋2 + …)",
+              "level": 1
+            },
+            {
+              "text": "회귀계수 : 𝛽1",
+              "level": 1
+            }
+          ],
+          "page": 9
+        },
+        {
+          "t": "h4",
+          "text": "회귀분석 순서",
+          "page": 10
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "선형회귀분석 가정의 부합성 확인",
+              "level": 0
+            },
+            {
+              "text": "표본 자료에 적합한 직선의 방정식을 구함 : 최소자승직선(Least squares line)",
+              "level": 0
+            },
+            {
+              "text": "방정식 전체의 설명력과 유의성 검정 : R square, F 검정",
+              "level": 0
+            },
+            {
+              "text": "방정식 내 회귀계수의 유의성 검정 : Wald test",
+              "level": 0
+            }
+          ],
+          "page": 10
+        },
+        {
+          "t": "h4",
+          "text": "단순선형회귀분석의 가정",
+          "page": 11
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "선형성 : X에 따른 Y의 하부 모집단들 평균들이 동일한 일직선상에 위치",
+              "level": 0
+            },
+            {
+              "text": "정규성 : X에 따른 Y의 하부 모집단들의 분포가 정규성",
+              "level": 0
+            },
+            {
+              "text": "등분산 : X에 따른 Y의 하부 모집단들의 분산이 동일",
+              "level": 0
+            },
+            {
+              "text": "독립성 : Y값 들은 통계적으로 독립 임. 표본 추출 시 X의 어떤 값에 대해 뽑힌 Y의 값들은 다른 X값에 대해 뽑힌 Y값과는 절대 무관하다는 가정",
+              "level": 0
+            }
+          ],
+          "page": 11
+        },
+        {
+          "t": "figure",
+          "page": 11
+        },
+        {
+          "t": "h4",
+          "text": "회귀방정식 추정",
+          "page": 12
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "최소자승직선 (Least squares line)",
+              "level": 0
+            },
+            {
+              "text": "𝑌෡ = 𝛽 + 𝛽 𝑋𝑖 𝑖 0 1",
+              "level": 1
+            },
+            {
+              "text": "𝑌𝑖 = 𝛽0 + 𝛽1𝑋𝑖 + ε",
+              "level": 1
+            },
+            {
+              "text": "σ𝑛 ( 𝑌 − 𝑌)෠2 𝑖=1 𝑖",
+              "level": 1
+            },
+            {
+              "text": "데이터에서 최소자승직선을 구하는 연립 방정식",
+              "level": 0
+            },
+            {
+              "text": "혹은, b = 𝐶𝑜𝑣(𝑋,𝑌) , 𝑉𝑎𝑟(𝑋)",
+              "level": 1
+            }
+          ],
+          "page": 12
+        },
+        {
+          "t": "figure",
+          "page": 12
+        },
+        {
+          "t": "p",
+          "text": "방정식 전체의 설명력과 유의성 검정 : R square, F 검정",
+          "page": 13
+        },
+        {
+          "t": "p",
+          "text": "SSE",
+          "page": 13
+        },
+        {
+          "t": "p",
+          "text": "SSE SST",
+          "page": 13
+        },
+        {
+          "t": "p",
+          "text": "SSR",
+          "page": 13
+        },
+        {
+          "t": "p",
+          "text": "SSR",
+          "page": 13
+        },
+        {
+          "t": "p",
+          "text": "F-검정",
+          "page": 13
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "설명력 (R square) = SSM/SST",
+              "level": 0
+            },
+            {
+              "text": "F 검정 : H0 : 모델의 모든 회귀계수는 0, HA : 적어도 1 이상은 0이 아님13",
+              "level": 0
+            }
+          ],
+          "page": 13
+        },
+        {
+          "t": "figure",
+          "page": 13
+        },
+        {
+          "t": "h4",
+          "text": "회귀계수의 유의성 검정",
+          "page": 14
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "Wald test",
+              "level": 0
+            },
+            {
+              "text": "회귀방정식 𝑌෡ = 𝛽 + 𝛽 𝑋𝑖 에서 회귀계수 𝛽 (기울기)에 대한 검증 𝑖 0 1 1",
+              "level": 0
+            },
+            {
+              "text": "H0 : 𝛽1 = 0",
+              "level": 1
+            },
+            {
+              "text": "HA : 𝛽1 ≠ 0",
+              "level": 1
+            },
+            {
+              "text": "t 검정 = 𝛽1 / SE(𝛽1), 자유도 = n - 2",
+              "level": 1
+            },
+            {
+              "text": "SE(𝛽1) =",
+              "level": 1
+            }
+          ],
+          "page": 14
+        },
+        {
+          "t": "figure",
+          "page": 14
+        },
+        {
+          "t": "h4",
+          "text": "단순선형회귀분석 결과",
+          "page": 15
+        },
+        {
+          "t": "code",
+          "text": ". reg cost qol\nSource SS df MS Number of obs = 60\nF(1, 58) = 5.17\nModel 10665224.6 1 10665224.6 Prob > F = 0.0267\nResidual 119607836 58 2062204.07 R-squared = 0.0819\nAdj R-squared = 0.0660\nTotal 130273061 59 2208017.98 Root MSE = 1436\ncost Coef. Std. Err. t P>|t| [95% Conf. Interval]\nqol 1587.317 697.9824 2.27 0.027 190.1534 2984.481\n_cons 2446.465 439.7938 5.56 0.000 1566.122 3326.808",
+          "page": 15
+        },
+        {
+          "t": "h3",
+          "text": "R program",
+          "page": 16
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "상관분석",
+              "level": 0
+            },
+            {
+              "text": "상관분석",
+              "level": 0
+            }
+          ],
+          "page": 16
+        }
+      ]
+    }
+  ],
+  "generated": {
+    "by": "converter",
+    "date": "2026-12-29",
+    "digest": "8c76d90e7cfa4377"
+  },
+  "updated": "2026-12-29"
+}

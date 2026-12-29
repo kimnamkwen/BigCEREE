@@ -1,0 +1,40 @@
+{
+  "id": "bios-05-1",
+  "course": "biostatistics",
+  "chapters": [
+    "05-descriptive-1"
+  ],
+  "title": "표본평균의 분포 만들기",
+  "env": "05-descriptive-1",
+  "packages": [],
+  "starter": {
+    "code": "alldata <- c(2, 4, 6, 8, 10)\nm <- outer(alldata, alldata, \"+\") / 2     # 크기 2인 표본 25개(복원추출)의 평균\ntable(m)\npopvar <- function(x) mean((x - mean(x))^2)\nc(mean_of_means = mean(m), var_of_means = popvar(m), popvar_over_n = popvar(alldata) / 2)\nhist(m, breaks = seq(1, 11, 1), main = \"표본평균의 분포\")\n"
+  },
+  "solutionVisible": true,
+  "script": "lessons/bios-05/bios-05.R",
+  "checks": [
+    {
+      "type": "no-error"
+    },
+    {
+      "type": "output-includes",
+      "value": "2  3  4  5  6  7  8  9 10"
+    },
+    {
+      "type": "output-includes",
+      "value": "1  2  3  4  5  4  3  2  1"
+    },
+    {
+      "type": "output-includes",
+      "value": "6             4             4"
+    }
+  ],
+  "source": {
+    "lesson": "05-descriptive-1",
+    "cell": 1,
+    "heading": "sampling-practice"
+  },
+  "example": {
+    "output": "m\n 2  3  4  5  6  7  8  9 10 \n 1  2  3  4  5  4  3  2  1 \nmean_of_means  var_of_means popvar_over_n \n            6             4             4 "
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "id": "econ-06-4",
+  "course": "economic-evaluation",
+  "chapters": [
+    "06-cost-utility"
+  ],
+  "title": "임계값 적용",
+  "intro": "임계값(λ)은 QALY 한 단위를 더 얻는 데 지불할 수 있는 비용의 기준입니다. 효용 환산에 쓰는 가치세트(national tariff)와는 다른 개념입니다. 이 자료처럼 비용과 효과가 모두 늘면 ICER와 λ를 비교하며, ICER ≤ λ이면 그 λ에서 비용효과적입니다.",
+  "env": {
+    "setup": "weights <- rbind(\n  MO = c(0, .046, .058, .133, .251), SC = c(0, .032, .050, .078, .122),\n  UA = c(0, .021, .051, .100, .175), PD = c(0, .042, .053, .166, .207),\n  AD = c(0, .033, .046, .102, .137))\neq5d_kr <- function(profile) {\n  vapply(as.character(profile), function(s) {\n    if (is.na(s) || !grepl(\"^[1-5]{5}$\", s)) stop(\"Profile must contain exactly five digits, each 1 to 5.\")\n    z <- as.integer(strsplit(s, \"\")[[1]])\n    if (all(z == 1)) return(1)\n    round(1 - .096 - sum(weights[cbind(1:5, z)]) - .078 * any(z >= 4), 3)\n  }, numeric(1), USE.NAMES = FALSE)\n}\nqaly <- function(u, time = c(0, 3, 6, 12)/12) {\n  stopifnot(length(u) == length(time), all(diff(time) > 0))\n  sum((head(u, -1) + tail(u, -1))/2 * diff(time))\n}\ndat <- read.csv(text = csv_text, colClasses = c(\"character\", \"character\", rep(\"character\", 4), \"numeric\"))\nU <- sapply(dat[c(\"p0\", \"p3\", \"p6\", \"p12\")], eq5d_kr)\ndat$qaly <- apply(U, 1, qaly)\nctrl <- subset(dat, group == \"Control\"); trt <- subset(dat, group == \"Treatment\")\ndE <- mean(trt$qaly) - mean(ctrl$qaly)\ndC <- mean(trt$cost) - mean(ctrl$cost)",
+    "bind": {
+      "csv_text": "content/practices/economic-evaluation/data/06-cost-utility-csv_text.csv"
+    },
+    "files": []
+  },
+  "packages": [],
+  "starter": {
+    "code": "ICER <- dC / dE\nlambda <- c(25000000, 50000000)\ndata.frame(lambda, ICER, cost_effective = ICER <= lambda)\n"
+  },
+  "solutionVisible": true,
+  "widget": {
+    "href": "classes/economic-evaluation/06-cost-utility/present/index.html#threshold"
+  },
+  "checks": [
+    {
+      "type": "no-error"
+    },
+    {
+      "type": "output-includes",
+      "value": "1 2.5e+07 33588356          FALSE"
+    },
+    {
+      "type": "output-includes",
+      "value": "2 5.0e+07 33588356           TRUE"
+    }
+  ],
+  "source": {
+    "lesson": "06-cost-utility",
+    "cell": 4,
+    "heading": "threshold"
+  },
+  "example": {
+    "output": "   lambda     ICER cost_effective\n1 2.5e+07 33588356          FALSE\n2 5.0e+07 33588356           TRUE"
+  }
+}

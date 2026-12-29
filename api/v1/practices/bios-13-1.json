@@ -1,0 +1,50 @@
+{
+  "id": "bios-13-1",
+  "course": "biostatistics",
+  "chapters": [
+    "13-survival"
+  ],
+  "title": "백혈병 자료와 생명표",
+  "intro": "교과서에 널리 쓰이는 공개 예제 자료(급성 백혈병 재발, 42명)를 코드 안에서 직접 만듭니다.",
+  "env": {
+    "setup": "",
+    "bind": {},
+    "files": [
+      {
+        "path": "vas.csv",
+        "src": "lessons/bios-data/vas.csv"
+      }
+    ]
+  },
+  "packages": [],
+  "starter": {
+    "code": "leukemia <- data.frame(\n  rx = rep(c(0, 1), each = 21),\n  survt = c(17, 22, 12, 11, 8, 1, 15, 2, 8, 1, 12, 5, 8, 5, 4, 8, 11, 4, 3, 2, 23,\n            7, 6, 10, 32, 6, 16, 13, 11, 34, 22, 6, 32, 6, 17, 20, 23, 25, 9, 19, 10, 35),\n  status = c(rep(1, 21), 1, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 1, 1, 0, 1, 1, 0, 0, 0, 0),\n  sex = c(0, 0, 0, 0, 0, 1, 0, 1, 1, 1, 0, 0, 0, 1, 1, 0, 0, 1, 1, 1, 1,\n          0, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0, 1, 1, 0, 1, 1, 0, 0, 1, 0, 1),\n  logwbc = c(2.95, 2.73, 3.06, 3.49, 3.05, 5, 2.3, 4.91, 3.26, 2.8, 1.5, 3.97, 3.52, 3.49, 2.42,\n             2.32, 2.12, 4.36, 4.01, 4.48, 1.97, 4.43, 2.31, 2.96, 2.53, 3.2, 3.6, 2.88, 2.6, 1.47,\n             2.32, 3.28, 2.2, 4.06, 2.16, 2.01, 2.57, 1.78, 2.8, 2.05, 2.7, 1.45))\nsaveRDS(leukemia, \"leukemia.rds\")      # 다음 실습에서 다시 씀\nbreaks <- seq(0, 40, by = 4)\nlife_table <- function(df) {\n  d <- hist(df$survt[df$status == 1], breaks = breaks, plot = FALSE)$counts\n  c <- hist(df$survt[df$status == 0], breaks = breaks, plot = FALSE)$counts\n  n <- nrow(df) - cumsum(c(0, head(d + c, -1)))\n  q <- d / (n - c / 2); S <- cumprod(1 - q)\n  data.frame(start = head(breaks, -1), n_risk = n, deaths = d, censored = c, survival = round(S, 4))\n}\nhead(life_table(subset(leukemia, rx == 0)), 4)\nhead(life_table(subset(leukemia, rx == 1)), 4)\n"
+  },
+  "solutionVisible": true,
+  "script": "lessons/bios-13/bios-13.R",
+  "checks": [
+    {
+      "type": "no-error"
+    },
+    {
+      "type": "output-includes",
+      "value": "2     4     21      4        1   0.8049"
+    },
+    {
+      "type": "output-includes",
+      "value": "3     8     16      1        3   0.7494"
+    },
+    {
+      "type": "output-includes",
+      "value": "4    12     12      2        0   0.6245"
+    }
+  ],
+  "source": {
+    "lesson": "13-survival",
+    "cell": 1,
+    "heading": "lt-practice"
+  },
+  "example": {
+    "output": "  start n_risk deaths censored survival\n1     0     21      7        0   0.6667\n2     4     14      6        0   0.3810\n3     8      8      4        0   0.1905\n4    12      4      1        0   0.1429\n  start n_risk deaths censored survival\n1     0     21      0        0   1.0000\n2     4     21      4        1   0.8049\n3     8     16      1        3   0.7494\n4    12     12      2        0   0.6245"
+  }
+}

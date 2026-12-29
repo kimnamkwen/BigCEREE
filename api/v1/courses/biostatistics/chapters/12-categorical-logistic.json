@@ -1,0 +1,257 @@
+{
+  "course": "biostatistics",
+  "slug": "12-categorical-logistic",
+  "week": 12,
+  "title": "범주형자료분석·로짓회귀분석",
+  "status": "draft",
+  "mode": "verbatim",
+  "source": {
+    "dir": "bios-12",
+    "pdf": "bios-12-slides.pdf",
+    "pages": 25
+  },
+  "sections": [
+    {
+      "id": "section-1",
+      "title": "범주형 자료분석",
+      "pages": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "basis": "number",
+      "body": [
+        {
+          "t": "h3",
+          "text": "1. 카이제곱 분포",
+          "page": 5
+        },
+        {
+          "t": "figure",
+          "page": 5
+        },
+        {
+          "t": "figure",
+          "page": 6
+        },
+        {
+          "t": "h3",
+          "text": "2. 적합도 검정",
+          "page": 7
+        },
+        {
+          "t": "figure",
+          "page": 7
+        },
+        {
+          "t": "figure",
+          "page": 8
+        },
+        {
+          "t": "figure",
+          "page": 9
+        },
+        {
+          "t": "h3",
+          "text": "3. 독립성 검정",
+          "page": 10
+        },
+        {
+          "t": "figure",
+          "page": 10
+        },
+        {
+          "t": "figure",
+          "page": 11
+        },
+        {
+          "t": "figure",
+          "page": 12
+        },
+        {
+          "t": "h3",
+          "text": "4. McNemar 검정",
+          "page": 13
+        },
+        {
+          "t": "figure",
+          "page": 13
+        },
+        {
+          "t": "figure",
+          "page": 14
+        },
+        {
+          "t": "h3",
+          "text": "5. Kappa Statistics",
+          "page": 15
+        },
+        {
+          "t": "figure",
+          "page": 15
+        }
+      ]
+    },
+    {
+      "id": "section-2",
+      "title": "로짓회귀분석",
+      "pages": [
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "basis": "number",
+      "body": [
+        {
+          "t": "h3",
+          "text": "1. 개요",
+          "page": 16
+        },
+        {
+          "t": "figure",
+          "page": 16
+        },
+        {
+          "t": "figure",
+          "page": 17
+        },
+        {
+          "t": "h3",
+          "text": "2. 선형확률모형 vs. 비선형확률모형",
+          "page": 18
+        },
+        {
+          "t": "figure",
+          "page": 18
+        },
+        {
+          "t": "figure",
+          "page": 19
+        },
+        {
+          "t": "figure",
+          "page": 20
+        },
+        {
+          "t": "figure",
+          "page": 21
+        },
+        {
+          "t": "h3",
+          "text": "3. 비선형확률모형",
+          "page": 22
+        },
+        {
+          "t": "figure",
+          "page": 22
+        },
+        {
+          "t": "h4",
+          "text": "1. 모형",
+          "page": 23
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "ln(p/1-p) = b0 + b1*x1",
+              "level": 0
+            }
+          ],
+          "page": 23
+        },
+        {
+          "t": "h4",
+          "text": "2. 결과의 해석",
+          "page": 23
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "b1을 exp 하여 x1이 한 단위 증가할 때 종속변수의 승산이 몇 배 증가한다",
+              "level": 0
+            }
+          ],
+          "page": 23
+        },
+        {
+          "t": "p",
+          "text": "고 해석",
+          "page": 23
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "승산의 확률 변환 = p = odd/(1+odd)",
+              "level": 0
+            },
+            {
+              "text": "Ex) b1 = 0.2 -> exp(0.2) = 1.22 (승산 비)",
+              "level": 0
+            },
+            {
+              "text": "b1 이 한 단위 증가하면 종속변수의 승산비는 1.22배 증가 = 종속변수의 승산이 22% 증가",
+              "level": 0
+            },
+            {
+              "text": "확률로 변환하면 p =1.22/2.22 종속변수의 발생 확률은 0.55 (55%)",
+              "level": 0
+            }
+          ],
+          "page": 23
+        }
+      ]
+    },
+    {
+      "id": "r-program",
+      "title": "R program",
+      "pages": [
+        24,
+        25
+      ],
+      "basis": "number",
+      "body": [
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "범주형 자료분석",
+              "level": 0
+            },
+            {
+              "text": "로짓회귀분석",
+              "level": 0
+            }
+          ],
+          "page": 24
+        }
+      ]
+    }
+  ],
+  "generated": {
+    "by": "converter",
+    "date": "2026-12-29",
+    "digest": "8f205291687b4b1e"
+  },
+  "updated": "2026-12-29",
+  "practices": [
+    "bios-12-1",
+    "bios-12-2",
+    "bios-12-3"
+  ]
+}

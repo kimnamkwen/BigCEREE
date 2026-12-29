@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>실습 1. 공분산으로 상관계수 직접 계산 · 수업 자료집 · BigCEREE</title>
+<link rel="stylesheet" href="../../kb/assets/kb.css">
+<script src="../../kb/assets/kb.js" defer></script>
+<script src="../../kb/assets/practice.js" type="module"></script>
+</head>
+<body class="kb kb-practice-page" data-gate="biostatistics/11">
+<a class="kb-skip" href="#kb-main">본문 바로가기</a>
+<header class="kb-top">
+<div class="kb-top-inner">
+<a class="kb-home" href="../../index.html" aria-label="BigCEREE 홈">BigCEREE</a>
+<a class="kb-shelf" href="../../kb/index.html">수업 자료집</a>
+<a class="kb-book-link" href="../../kb/biostatistics/index.html">보건의료통계학</a>
+<span class="kb-top-space"></span>
+<div class="kb-search" role="search">
+<label class="kb-visually-hidden" for="kb-search-input">자료집 검색</label>
+<input id="kb-search-input" type="search" placeholder="자료집 검색" autocomplete="off" data-root="../../">
+<div class="kb-search-results" id="kb-search-results" hidden></div>
+</div>
+<a class="kb-top-link" href="../../kb/biostatistics/11-correlation-regression/index.html#practice" data-week="11">11장 실습</a>
+
+</div>
+</header>
+<div class="kb-layout kb-layout-wide">
+
+<main class="kb-main" id="kb-main" tabindex="-1">
+<div class="kb-gated">
+<nav class="kb-crumb" aria-label="위치"><a href="../../practice/index.html">실습</a> › 보건의료통계학 › <a href="../../kb/biostatistics/11-correlation-regression/index.html#practice-bios-11-1">11. 상관분석·회귀분석</a></nav>
+<section class="kb-practice" id="practice-bios-11-1" data-practice="bios-11-1">
+<h1>실습 1. 공분산으로 상관계수 직접 계산</h1>
+<p>실습 자료 vas.csv는 수업용 합성(synthetic) 자료입니다(60명: 대조군 30, 치료군 30 · CSV 내려받기 · 변수 설명). RStudio에서는 작업 폴더에 두고 read.csv(&quot;vas.csv&quot;)로 읽습니다.</p>
+<textarea class="kb-practice-code" spellcheck="false" aria-label="실습 1 R 코드">vas &lt;- read.csv(&quot;vas.csv&quot;)
+r &lt;- cov(vas$qol, vas$cost) / sqrt(var(vas$qol) * var(vas$cost))
+n &lt;- nrow(vas)
+t &lt;- r * sqrt((n - 2) / (1 - r^2))
+c(r = r, t = t, p = 2 * (1 - pt(abs(t), df = n - 2)))
+cor.test(vas$qol, vas$cost)
+c(spearman = cor(vas$qol, vas$cost, method = &quot;spearman&quot;), kendall = cor(vas$qol, vas$cost, method = &quot;kendall&quot;))
+</textarea>
+<div class="kb-practice-tools"><button class="kb-btn kb-btn-primary" type="button" data-action="run">실행</button><button class="kb-btn" type="button" data-action="check">예시 결과와 비교</button><button class="kb-btn" type="button" data-action="reset">처음으로</button><button class="kb-btn" type="button" data-action="download">.R 내려받기</button></div>
+<p class="kb-practice-status" aria-live="polite"></p>
+<pre class="kb-practice-out" hidden></pre>
+<details class="kb-example"><summary>예시 결과</summary><pre>          r           t           p 
+0.335559515 2.712838173 0.008766525 
+
+	Pearson's product-moment correlation
+
+data:  vas$qol and vas$cost
+t = 2.7128, df = 58, p-value = 0.008767
+alternative hypothesis: true correlation is not equal to 0
+95 percent confidence interval:
+ 0.08923855 0.54319987
+sample estimates:
+      cor 
+0.3355595 
+
+ spearman   kendall 
+0.3449847 0.2564972 </pre></details>
+</section>
+
+</div>
+<script type="application/json" id="kb-practice-data">{"envs":{"11-correlation-regression":{"setup":"","bind":{},"files":[{"path":"vas.csv","url":"../../lessons/bios-data/vas.csv"}]}},"practices":{"bios-11-1":{"env":"11-correlation-regression","packages":[],"checks":[{"type":"no-error"},{"type":"output-includes","value":"0.08923855 0.54319987"},{"type":"output-includes","value":"0.3355595"},{"type":"output-includes","value":"0.3449847 0.2564972"}],"requires":[]}}}</script>
+</main>
+
+</div>
+</body>
+</html>

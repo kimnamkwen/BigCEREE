@@ -1,0 +1,40 @@
+{
+  "id": "bios-03-2",
+  "course": "biostatistics",
+  "chapters": [
+    "03-basic-statistics"
+  ],
+  "title": "평균·분산·변동계수",
+  "env": "03-basic-statistics",
+  "packages": [],
+  "starter": {
+    "code": "A <- c(2, 3, 4); B <- c(1, 3, 5)\npopvar <- function(x) mean((x - mean(x))^2)     # N으로 나눈 모분산\nrbind(mean = c(A = mean(A), B = mean(B)),\n      popvar = c(popvar(A), popvar(B)),\n      var_n1 = c(var(A), var(B)))               # R의 var()는 n-1로 나눔\nvas <- read.csv(\"vas.csv\")\nc(cv_cost = sd(vas$cost) / mean(vas$cost) * 100)\nhist(vas$vas_1 - vas$vas_2, main = \"통증 개선량(vas_1 - vas_2)\", border = \"blue\")\n"
+  },
+  "solutionVisible": true,
+  "script": "lessons/bios-03/bios-03.R",
+  "checks": [
+    {
+      "type": "no-error"
+    },
+    {
+      "type": "output-includes",
+      "value": "popvar 0.6666667 2.666667"
+    },
+    {
+      "type": "output-includes",
+      "value": "var_n1 1.0000000 4.000000"
+    },
+    {
+      "type": "output-includes",
+      "value": "35.30537"
+    }
+  ],
+  "source": {
+    "lesson": "03-basic-statistics",
+    "cell": 2,
+    "heading": "spread-practice"
+  },
+  "example": {
+    "output": "               A        B\nmean   3.0000000 3.000000\npopvar 0.6666667 2.666667\nvar_n1 1.0000000 4.000000\n cv_cost \n35.30537 "
+  }
+}

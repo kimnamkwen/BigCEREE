@@ -1,0 +1,50 @@
+{
+  "id": "bios-08-1",
+  "course": "biostatistics",
+  "chapters": [
+    "08-hypothesis-testing"
+  ],
+  "title": "군별 기술통계",
+  "intro": "실습 자료 vas.csv는 수업용 합성(synthetic) 자료입니다(60명: 대조군 30, 치료군 30 · CSV 내려받기 · 변수 설명). RStudio에서는 작업 폴더에 두고 read.csv(\"vas.csv\")로 읽습니다.",
+  "env": {
+    "setup": "",
+    "bind": {},
+    "files": [
+      {
+        "path": "vas.csv",
+        "src": "lessons/bios-data/vas.csv"
+      }
+    ]
+  },
+  "packages": [],
+  "starter": {
+    "code": "vas <- read.csv(\"vas.csv\")\nc(mean = mean(vas$age), sd = sd(vas$age))\nround(tapply(vas$age, vas$treat, mean), 2)\nround(tapply(vas$age, vas$treat, sd), 2)\nround(tapply(vas$vas_1, vas$treat, mean), 2)\ntable(sex = vas$sex, treat = vas$treat)\n"
+  },
+  "solutionVisible": true,
+  "script": "lessons/bios-08/bios-08.R",
+  "checks": [
+    {
+      "type": "no-error"
+    },
+    {
+      "type": "output-includes",
+      "value": "sex  0  1"
+    },
+    {
+      "type": "output-includes",
+      "value": "0 13 13"
+    },
+    {
+      "type": "output-includes",
+      "value": "1 17 17"
+    }
+  ],
+  "source": {
+    "lesson": "08-hypothesis-testing",
+    "cell": 1,
+    "heading": "desc-practice"
+  },
+  "example": {
+    "output": "    mean       sd \n41.78333 12.79843 \n    0     1 \n42.00 41.57 \n    0     1 \n13.19 12.62 \n   0    1 \n5.73 6.07 \n   treat\nsex  0  1\n  0 13 13\n  1 17 17"
+  }
+}

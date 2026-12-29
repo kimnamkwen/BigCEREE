@@ -1,0 +1,53 @@
+{
+  "id": "bios-03-1",
+  "course": "biostatistics",
+  "chapters": [
+    "03-basic-statistics"
+  ],
+  "title": "dplyr로 자료 정리하기",
+  "intro": "RStudio 스크립트는 library(tidyverse)와 lessR의 details()를 씁니다. 브라우저에서는 가벼운 dplyr만 불러옵니다.",
+  "env": {
+    "setup": "",
+    "bind": {},
+    "files": [
+      {
+        "path": "vas.csv",
+        "src": "lessons/bios-data/vas.csv"
+      }
+    ]
+  },
+  "packages": [
+    "dplyr"
+  ],
+  "starter": {
+    "code": "library(dplyr)\nvas <- read.csv(\"vas.csv\")\ndf <- filter(vas, ses == 1 | ses == 2)      # 사회경제적 수준 1, 2만\ndf <- slice(df, 1:30)\ndf <- arrange(df, age, desc(cost))\ndf <- select(df, id, treat, age, vas_1)\ndf <- rename(df, age2 = age)\ndf <- mutate(df, agegrp = ifelse(age2 > 25, 1, 0))\ndf <- relocate(df, treat, .before = 1)\nhead(df)\nsummarise(df, meanage = mean(age2, na.rm = TRUE))\n"
+  },
+  "solutionVisible": true,
+  "script": "lessons/bios-03/bios-03.R",
+  "checks": [
+    {
+      "type": "no-error"
+    },
+    {
+      "type": "output-includes",
+      "value": "5     0  5   25     6      0"
+    },
+    {
+      "type": "output-includes",
+      "value": "6     1 32   25     6      0"
+    },
+    {
+      "type": "output-includes",
+      "value": "1 39.93333"
+    }
+  ],
+  "source": {
+    "lesson": "03-basic-statistics",
+    "cell": 1,
+    "heading": "dplyr-practice"
+  },
+  "example": {
+    "output": "\nAttaching package: ‘dplyr’\n\nThe following object is masked from ‘package:ggplot2’:\n\n    vars\n\nThe following objects are masked from ‘package:stats’:\n\n    filter, lag\n\nThe following objects are masked from ‘package:base’:\n\n    intersect, setdiff, setequal, union\n\n  treat id age2 vas_1 agegrp\n1     0 19   22     6      0\n2     0 16   23     6      0\n3     0 22   24     5      0\n4     0 10   24     5      0\n5     0  5   25     6      0\n6     1 32   25     6      0\n   meanage\n1 39.93333",
+    "varies": true
+  }
+}

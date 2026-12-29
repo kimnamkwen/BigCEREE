@@ -1,0 +1,49 @@
+{
+  "id": "econ-06-2",
+  "course": "economic-evaluation",
+  "chapters": [
+    "06-cost-utility"
+  ],
+  "title": "QALY 계산",
+  "intro": "측정 시점 사이의 효용이 직선으로 변한다고 가정하고 사다리꼴 면적을 더합니다. 시간 단위는 년입니다.",
+  "env": {
+    "setup": "weights <- rbind(\n  MO = c(0, .046, .058, .133, .251), SC = c(0, .032, .050, .078, .122),\n  UA = c(0, .021, .051, .100, .175), PD = c(0, .042, .053, .166, .207),\n  AD = c(0, .033, .046, .102, .137))\neq5d_kr <- function(profile) {\n  vapply(as.character(profile), function(s) {\n    if (is.na(s) || !grepl(\"^[1-5]{5}$\", s)) stop(\"Profile must contain exactly five digits, each 1 to 5.\")\n    z <- as.integer(strsplit(s, \"\")[[1]])\n    if (all(z == 1)) return(1)\n    round(1 - .096 - sum(weights[cbind(1:5, z)]) - .078 * any(z >= 4), 3)\n  }, numeric(1), USE.NAMES = FALSE)\n}\nqaly <- function(u, time = c(0, 3, 6, 12)/12) {\n  stopifnot(length(u) == length(time), all(diff(time) > 0))\n  sum((head(u, -1) + tail(u, -1))/2 * diff(time))\n}\ndat <- read.csv(text = csv_text, colClasses = c(\"character\", \"character\", rep(\"character\", 4), \"numeric\"))\nU <- sapply(dat[c(\"p0\", \"p3\", \"p6\", \"p12\")], eq5d_kr)\ndat$qaly <- apply(U, 1, qaly)\nctrl <- subset(dat, group == \"Control\"); trt <- subset(dat, group == \"Treatment\")\ndE <- mean(trt$qaly) - mean(ctrl$qaly)\ndC <- mean(trt$cost) - mean(ctrl$cost)",
+    "bind": {
+      "csv_text": "content/practices/economic-evaluation/data/06-cost-utility-csv_text.csv"
+    },
+    "files": []
+  },
+  "packages": [],
+  "starter": {
+    "code": "time <- c(0, 3, 6, 12)/12\nu <- eq5d_kr(c(\"33333\", \"32323\", \"22222\", \"11111\"))   # T01\ndata.frame(month = time * 12, utility = u)\nqaly(u, time)\n"
+  },
+  "solutionVisible": true,
+  "widget": {
+    "href": "classes/economic-evaluation/06-cost-utility/present/index.html#qaly-practice"
+  },
+  "checks": [
+    {
+      "type": "no-error"
+    },
+    {
+      "type": "output-includes",
+      "value": "3     6   0.730"
+    },
+    {
+      "type": "output-includes",
+      "value": "4    12   1.000"
+    },
+    {
+      "type": "output-includes",
+      "value": "[1] 0.77325"
+    }
+  ],
+  "source": {
+    "lesson": "06-cost-utility",
+    "cell": 2,
+    "heading": "qaly-practice"
+  },
+  "example": {
+    "output": "  month utility\n1     0   0.646\n2     3   0.675\n3     6   0.730\n4    12   1.000\n[1] 0.77325"
+  }
+}

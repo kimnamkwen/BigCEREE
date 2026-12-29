@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>7. 비용편익분석 · 수업 자료집 · BigCEREE</title>
+<link rel="stylesheet" href="../../../kb/assets/kb.css">
+<script src="../../../kb/assets/kb.js" defer></script>
+<script src="../../../kb/assets/practice.js" type="module"></script>
+</head>
+<body class="kb kb-chapter-page" data-gate="economic-evaluation/07">
+<a class="kb-skip" href="#kb-main">본문 바로가기</a>
+<header class="kb-top">
+<div class="kb-top-inner">
+<a class="kb-home" href="../../../index.html" aria-label="BigCEREE 홈">BigCEREE</a>
+<a class="kb-shelf" href="../../../kb/index.html">수업 자료집</a>
+<a class="kb-book-link" href="../../../kb/economic-evaluation/index.html">경제성평가</a>
+<span class="kb-top-space"></span>
+<div class="kb-search" role="search">
+<label class="kb-visually-hidden" for="kb-search-input">자료집 검색</label>
+<input id="kb-search-input" type="search" placeholder="자료집 검색" autocomplete="off" data-root="../../../">
+<div class="kb-search-results" id="kb-search-results" hidden></div>
+</div>
+<a class="kb-top-link" href="#practice">이 장의 실습 3개</a>
+<button class="kb-toc-toggle" type="button" aria-controls="kb-toc" aria-expanded="false">목차</button>
+</div>
+</header>
+<div class="kb-layout kb-has-aside">
+<nav class="kb-toc" id="kb-toc" aria-label="책 목차"><p class="kb-toc-title"><a href="../../../kb/economic-evaluation/index.html">경제성평가</a></p>
+<ol class="kb-toc-list" data-course="economic-evaluation">
+<li><a href="../../../kb/economic-evaluation/01-introduction/index.html" data-week="01">1. 경제성평가 연구 개요</a></li>
+<li><a href="../../../kb/economic-evaluation/02-types/index.html" data-week="02">2. 경제성평가 연구 종류</a></li>
+<li><a href="../../../kb/economic-evaluation/03-literature-search/index.html" data-week="03">3. 경제성평가 논문 검색</a></li>
+<li><a href="../../../kb/economic-evaluation/04-cost-analysis/index.html" data-week="04">4. 비용분석연구</a></li>
+<li><a href="../../../kb/economic-evaluation/05-cost-effectiveness/index.html" data-week="05">5. 비용효과분석</a></li>
+<li><a href="../../../kb/economic-evaluation/06-cost-utility/index.html" data-week="06">6. 비용효용분석</a></li>
+<li class="is-current"><a href="../../../kb/economic-evaluation/07-cost-benefit/index.html" data-week="07" aria-current="page">7. 비용편익분석</a><ol><li><a href="#section-1">1. 개요</a></li><li><a href="#section-2">2. 건강에 대한 화폐 가치 측정</a></li><li><a href="#willingness-to-pay">3. Willingness to pay</a></li><li><a href="#conjoint-analysis-and-discrete-choice">4. Conjoint analysis and Discrete choice</a></li><li><a href="#practice">실습</a></li></ol></li>
+<li><a href="../../../kb/economic-evaluation/08-paper-review/index.html" data-week="08">8. 논문리뷰 및 토론</a></li>
+<li><a href="../../../kb/economic-evaluation/09-modelling-intro/index.html" data-week="09">9. 경제성평가 모델링 개요 및 프로그램 소개</a></li>
+<li><a href="../../../kb/economic-evaluation/10-decision-tree/index.html" data-week="10">10. Decision tree model</a></li>
+<li><a href="../../../kb/economic-evaluation/11-markov-1/index.html" data-week="11">11. Markov model 1</a></li>
+<li><a href="../../../kb/economic-evaluation/12-markov-2/index.html" data-week="12">12. Markov model 2</a></li>
+<li><a href="../../../kb/economic-evaluation/13-trial-based-ee/index.html" data-week="13">13. 임상연구 병행 경제성평가</a></li>
+</ol></nav>
+<main class="kb-main" id="kb-main" tabindex="-1">
+<div class="kb-gated">
+<nav class="kb-crumb" aria-label="위치"><a href="../../../kb/index.html">수업 자료집</a> › <a href="../index.html">경제성평가</a> › 7장</nav>
+<h1>7. 비용편익분석</h1>
+<p class="kb-status">검토 전 초안입니다. 변환기가 원본 PDF의 글을 그대로 옮겼습니다. 내용은 원본 쪽과 함께 확인해 주세요.</p>
+<section class="kb-section" aria-labelledby="section-1">
+<h2 id="section-1">1. 개요</h2>
+<p class="kb-source"><a href="../../../lessons/econ-07/econ-07-slides.pdf#page=6" target="_blank" rel="noopener">원본 6–17쪽</a></p>
+<h3 id="section-1-1" data-page="6">1. CBA 개념</h3>
+<ul data-page="6"><li>다른 경제성 평가와의 방법의 차이점은 프로그램의 결과를 화폐단위로 측 정</li><li>비용 증가와 편익 증가에 대해서 dollars, pounds, yen 등으로 측정</li><li>Measurement issue: 어떻게 프로그램의 결과를 화폐단위로 가치화하는가</li><li>화폐화에 대한 역사적 고찰, 장단점, 개념적 실제적 차이점</li></ul>
+<h3 id="section-1-2" data-page="7">2. CBA : an approach or an analysis?</h3>
+<h4 id="section-1-3" data-page="7">1. 용어의 사용</h4>
+<ul data-page="7"><li>Cost benefit approach : 포괄적 개념으로 사용</li><li>Cost benefit analysis : 정확한 개념적 사용</li><li>Net social benefit : program benefit의 증가 분과 program cost 증가 분에 대 한 각각의 미래 할인율의 차이</li><li>분석의 목적 : NSB&gt;0</li><li>Decision rule : 평가 맥락, 예산고정상태에서의 자원 할당여부</li><li>An alternative form : ratio of benefit/cost &gt;1</li></ul>
+<figure class="kb-figure" data-page="8"><img src="../../../lessons/econ-07/original-p08.webp" alt="원본 8쪽" loading="lazy" width="1100" height="825"><figcaption>원본 8쪽</figcaption></figure>
+<h4 id="section-1-4" data-page="9">2. Cost comparison analysis</h4>
+<ul data-page="9"><li>프로그램의 cost만 비교하고 CBA의 용어를 잘못 사용함.</li><li>Zarnkeet al(1997) 60%가 benefit을 현금화하지 않음</li><li>Cost saving만 가치를 부여하므로 자원 할당을 잘못 하는 결과를 초래할 수있음.</li></ul>
+<figure class="kb-figure" data-page="10"><img src="../../../lessons/econ-07/original-p10.webp" alt="원본 10쪽" loading="lazy" width="1100" height="825"><figcaption>원본 10쪽</figcaption></figure>
+<h3 id="section-1-5" data-page="11">3. CBA question : Is the programme worthwhile?</h3>
+<h4 id="section-1-6" data-page="11">1. CEA/CUA 개념</h4>
+<ul data-page="11"><li>고정자원에서 경쟁 프로그램들 중 QALY, HYE 등의 효과 판정 변수들을 극대화 하는 것을 선택할 때 사용</li><li>모든 대안들의 완전한 비교 가능 데이터 필요</li><li>동시에 평가 시행</li><li>보건의료 프로그램에서는 거의 드묾</li><li>One-at-a –time decision-making : CBA 우수</li></ul>
+<h4 id="section-1-7" data-page="12">2. CEA/CUA와 CBA의 차이점</h4>
+<ul data-page="12"><li>Price vs worth : CEA/CUA는 특정 목표를 이루는데 드는 비용만 산출, 이런 목표가 가치가 있는가는 나타내지 않음</li><li>Decision making : CEA/CUA는 의사결정시 가치에 대한 외부 기준을 사용 해야 함.</li><li>cost per QALY, league table</li><li>의사 결정 시에는 output, benefit 에 현금화를 해야함.</li><li>Social opportunity cost를 알아야 함.</li><li>CEA/CUA, CBA 모두 화폐 가치화가 요구됨(비슷함)</li><li>차이점은 Philosophy</li></ul>
+<h4 id="section-1-8" data-page="13">3. Philosophy</h4>
+<ul data-page="13"><li>CEA/CUA : decision-making philosophy</li><li>주체가 의사결정자</li><li>자원할당을 목적</li><li>CBA : welfare economics philosophy</li><li>주체가 개인 소비자</li><li>사회적 후생의 증가</li></ul>
+<h3 id="section-1-9" data-page="14">4. CBA has broader scope than CEA/CUA</h3>
+<h4 id="section-1-10" data-page="14">1. Scope</h4>
+<ul data-page="14"><li>CEA/CUA : 보건의료 내의 자원 할당에 제한됨</li><li>CBA : 분야를 뛰어 넘어 자원 할당의 정보 제공</li><li>보건 프로그램과 다른 분야 프로그램의 WTP 비교 시도</li><li>교통, 환경의 경제성 평가 비교 등</li></ul>
+<h4 id="section-1-11" data-page="14">2. Production Efficiency, Allocation Efficiency</h4>
+<ul data-page="14"><li>Production Efficiency : CEA/CUA</li><li>Allocation Efficiency : CBA</li></ul>
+<h4 id="section-1-12" data-page="15">3. Process Utility – Donaldson and Shackley(1997)</h4>
+<ul data-page="15"><li>검사 과정 중에 발생하는 reassurance value</li><li>Donaldson and Shackley(1997) : 재확신과정보에 대한 화폐가치를 정량화함</li><li>임신여성의 추가 초음파 검사</li><li>진료 과정에 대한 재확신 부재 -&gt; 분노 표출</li><li>분노는 정신적 건강의 감소로 측정(QOL)</li></ul>
+<h4 id="section-1-13" data-page="16">4. Externality in economics – Labelle and Hurley</h4>
+<ul data-page="16"><li>CEA/CUA는 externality 드물게 포함됨</li><li>산전 HIV screening : 엄마 아이의 효용</li><li>알츠하이머 환자 와 간병인의 health state preference value</li><li>WTP technique를 사용한 CBA는 광범위한 효과를 정량화 함.</li><li>새로운 AIDS 약에 대한 Total social WTP : 환자 + 현재 비환자의 효용</li></ul>
+<h4 id="section-1-14" data-page="17">5. CBA 선행 연구들에 대한 고찰 : Olsen and Smith</h4>
+<ul data-page="17"><li>많은 연구들이 광범위한 효과의 정량화를 못함</li><li>71개 중 17연구 만이 하나 이상의 건강 측면을 고려함.</li><li>가치화 과정 이전에 독립된 시나리오에 대한 기술이 있어야 함.</li><li>선호도는 대면 인터뷰에 의해 도출되어야 함</li></ul>
+</section>
+<section class="kb-section" aria-labelledby="section-2">
+<h2 id="section-2">2. 건강에 대한 화폐 가치 측정</h2>
+<p class="kb-source"><a href="../../../lessons/econ-07/econ-07-slides.pdf#page=18" target="_blank" rel="noopener">원본 18–41쪽</a></p>
+<h3 id="section-2-1" data-page="18">1. The human capital approach</h3>
+<h4 id="section-2-2" data-page="18">1. 건강 결과에 대한 화폐가치화 방법</h4>
+<ul data-page="18"><li>Human capital approach</li><li>Revealed preferences approach</li><li>Stated preferences of WTP(known as contingent valuation)</li><li>각 접근들에 대한 이론적 실제적 장단점이 있음.</li><li>CBA에서 건강 결과를 화폐 가치화 하는 것은 논란의 여지가 있음.</li><li>그러나 사회적으로 매일 발생하고 있음.</li></ul>
+<figure class="kb-figure" data-page="19"><img src="../../../lessons/econ-07/original-p19.webp" alt="원본 19쪽" loading="lazy" width="1100" height="825"><figcaption>원본 19쪽</figcaption></figure>
+<h4 id="section-2-3" data-page="20">2. HCA 방법</h4>
+<ul data-page="20"><li>보건의료 프로그램에 대한 투자는 개인의 human capital에 투자하는 것으 로 볼 수 있음.</li><li>생산된 healthy time은 시장에서 개인의 재생된 혹은 증가된 생산성으로 정 량화</li><li>HCA는 시장 임금률을 사용한 healthy time에 화폐 가치를 두고, 프로그램 의 가치는 미래 수입에 대한 현재가치로 평가함.</li><li>HCA concept의 2가지 사용상 차이점</li><li>Sole : 모든 건강 증진의 측면을 HCA만으로 측정</li><li>Part : 보건의료 중재로 인한 이익의 일부분 만을 HCA로 측정 (생산성 변</li></ul>
+<figure class="kb-figure" data-page="21"><img src="../../../lessons/econ-07/original-p21.webp" alt="원본 21쪽" loading="lazy" width="1100" height="825"><figcaption>원본 21쪽</figcaption></figure>
+<h4 id="section-2-4" data-page="22">3. HCA 제한점</h4>
+<ul data-page="22"><li>Imperfection of labor market : 이론적으로 임금율이 노동의 한계 생산성을 반영한다 하더라도 노동시장의 불완전성 존재하고, 임금율은 인종과 성 에 따른 불형평성을 반영</li><li>Shadow price on non-marketed resources : 임금을 받지 않은 노동시장 이외 의 자원에 대한 잠재가격(shadow price)을 설정해야 함.</li><li>주부가 치료를 받을 때 육아 노동의 경우 등</li><li>이 경우 shadow price를 매기는 방법</li><li>Opportunity cost of time approach : 주부의 기회비용</li><li>Replacement cost approach : 세탁, 육아 등의 비용</li></ul>
+<h3 id="section-2-5" data-page="23">2. Human capital and welfare economics</h3>
+<h4 id="section-2-6" data-page="23">1. Welfare economics의 정의</h4>
+<ul data-page="23"><li>경제정책의 목표가 사회 전체의 경제적 후생의 극대화에 있다는 전제 아 래 경제적 후생의 개념이나 극대화의 조건을 연구하는 경제학 분야를 의 미</li><li>가치 판단을 구체화하므로 규범적 문제들을 풀 수 있는 경제학의 분야</li><li>대부분의 경제학 분야들은 가치 판단이 없는 실증적 문제를 다룸</li></ul>
+<h4 id="section-2-7" data-page="24">2. Pareto value judgment 의 조건</h4>
+<ul data-page="24"><li>사회적 후생은 개인의 후생으로 이루어짐</li><li>개인은 자신의 후생에 대한 최선의 정보를 가짐</li><li>자원 할당이 완전경쟁시장의 힘에 의해 이루어짐</li><li>프로그램 시행 전 수입 분포가 적절함</li><li>Nicholas Kaldor, Sir John Hicks : CBA를 수행할 수 있게 재해석하고 기초를 만듦. Compensation test와 principles of WTP를 이용하여 프로그램의 편익 을 계산</li></ul>
+<h4 id="section-2-8" data-page="25">3. HCA 접근법에 대한 비판(1970년대)</h4>
+<ul data-page="25"><li>HCA법에 의한 실질적 측정의 어려운 점</li><li>후생경제학에서 유래한 CBA의 이론적 토대와 일치하지 않는다는 점 (Mishan1971)</li><li>프로그램의 결과가 노동 생산성에 미치는 영향만 제한하여 협소하다는 관 점이다.</li></ul>
+<h4 id="section-2-9" data-page="26">4. 후생경제학에서 구체화 된 가치의 개념</h4>
+<ul data-page="26"><li>Willingness to sacrifice</li><li>손실이 생기고 보상이 필요하다는 인식</li><li>Mishan: 논쟁 초점과 실제 측정을 건강 손실에 대한 개인의 금전적 보상 요 구, 건강 증진에 대한 지불 용의 정도로 전환 시킴</li></ul>
+<h4 id="section-2-10" data-page="27">5. Compensation test 시의 권고 사항</h4>
+<ul data-page="27"><li>Uncertainty condition에서 시행할 것 권고</li><li>확실한 상황에서는 무한한 금전적 보상을 요구함</li><li>실측이 불가능해짐</li><li>시나리오 하에서는 이성적으로 판단하게 됨</li><li>Statistical life 하에서 2가지 연구 형태의 출현</li><li>2가지 연구 형태</li><li>Revealed preference studies : Wage risk trade off</li><li>Stated preference studies(Contingent valuation) : Hypothetical scenario and WTP</li></ul>
+<figure class="kb-figure" data-page="28"><img src="../../../lessons/econ-07/original-p28.webp" alt="원본 28쪽" loading="lazy" width="1100" height="825"><figcaption>원본 28쪽</figcaption></figure>
+<h3 id="section-2-11" data-page="29">3. Revealed preference studies</h3>
+<h4 id="section-2-12" data-page="29">1. Wage-risk studies</h4>
+<ul data-page="29"><li>위험한 직업과 관련하여 건강 위험과 일을 받아들이면서 요구하는 임금 사이의 관계 연구</li><li>손상에 따른 건강 위험과 상품 서비스의 소비할 때 드는 소득 증가에 대한 개인 선호도</li><li>장점 : 건강 대비 돈과 관련된 소비자의 실제 선택에 기반</li><li>단점 : 평가된 가치의 변이가 넓으며, 평가에 대한 맥락을 이해해야 하고 직업 특이적임</li></ul>
+<figure class="kb-figure" data-page="30"><img src="../../../lessons/econ-07/original-p30.webp" alt="원본 30쪽" loading="lazy" width="1100" height="825"><figcaption>원본 30쪽</figcaption></figure>
+<h4 id="section-2-13" data-page="31">2. Wage-risk studies에 대한 비판</h4>
+<ul data-page="31"><li>건강 위험과 임금 사이 상관관계에서의 다른 confounding</li><li>직업 선택의 관찰 필요 : 보상 지불에 초점이 있는가</li><li>노동시장의 imperfection</li><li>직업 위험에 대한 개인 정보의 한계</li></ul>
+<h4 id="section-2-14" data-page="31">3. Another valuation principle</h4>
+<ul data-page="31"><li>Past decision : 손상 보상에 대한 법원 판결, 이런 사례는 대부분 HCA에 의함</li><li>Previous government healthcare funding decision</li><li>순환성의 문제</li></ul>
+<h3 id="section-2-15" data-page="32">4. Contingent valuation studies</h3>
+<h4 id="section-2-16" data-page="32">1. 개념</h4>
+<ul data-page="32"><li>Survey method</li><li>응답자들에게 가설 시나리오를 주고 설문조사 시행</li><li>Contingent : 실제 시장에 존재하는 프로그램이나 건강 편익에 대한 조건</li><li>Maximum : contingent에 대한 최대한의 WTP</li><li>왜 Maximum WTP인가 : 초콜릿을 사려고 하는 사람이 초콜릿에 매기는 가 치의 정도는 이를 사기 위한 최대한의 WTP임</li><li>Consumer surplus : 소비자가 시장에서 지불하는 가격(cost)과 소비자가 느 끼는 가치(WTP)의 차이</li></ul>
+<figure class="kb-figure" data-page="33"><img src="../../../lessons/econ-07/original-p33.webp" alt="원본 33쪽" loading="lazy" width="1100" height="825"><figcaption>원본 33쪽</figcaption></figure>
+<h4 id="section-2-17" data-page="34">2. Health program benefit의 정의</h4>
+<ul data-page="34"><li>건강 상태의 증진, 건강 상태에 대한 정보, 치료 과정과 관련된 가치.</li><li>개인 소비자 잉여의 총합 : 비용 편익 계산에 기초함.</li><li>large small positive negative할 수 있음</li><li>손실된 시장에 대한 대처화로 여겨질 수 도 있음</li><li>교통 환경 분야의 가치화 연구 사례 : 교통 안전성의 맥락에서 생명 손실에 대한 가치화, 현실적임. 실제 데이터가 있으므로 Revealed preference, Contingent valuation 비교 가능</li></ul>
+<figure class="kb-figure" data-page="35"><img src="../../../lessons/econ-07/original-p35.webp" alt="원본 35쪽" loading="lazy" width="1100" height="825"><figcaption>원본 35쪽</figcaption></figure>
+<h4 id="section-2-18" data-page="36">3. Compensation variation(보상변화), Equivalent variation(동등변화)</h4>
+<ul data-page="36"><li>프로그램의 도입되는가 사라지는가에 따름</li><li>WTP(보상변화) : 지불의사</li><li>프로그램 도입</li><li>도입 시 잠재적 수혜자가 지불할 수 있는 최대의 지불금액</li><li>WTA(동등변화) : 수용의사</li><li>프로그램 사라짐</li><li>잠재적 수혜자가 변화 이후 수혜가 없어진다면 이를 받아들일 최소한의 지불금액</li></ul>
+<figure class="kb-figure" data-page="37"><img src="../../../lessons/econ-07/original-p37.webp" alt="원본 37쪽" loading="lazy" width="1100" height="825"><figcaption>원본 37쪽</figcaption></figure>
+<ul data-page="38"><li>대부분의 연구에서 A1측정</li><li>이론적으로는 A1=A3, A1=B1(소득효과가 거의 없어 무시할 수 있다는 전 제)</li><li>그러나 실증적 증거는 WTA가 WTP 보다 (매우) 높음.</li><li>심지어 10배까지 차이가 나는 경우도 있음 -&gt; 소득효과만으로는 설명할 수없음</li><li>O’Brien and Gafni, 1996 : 평가대상 프로그램과 다른 상품 간의 대체 가능<ul><li>프로그램의 손실을 다른 걸로 대체하기가 어려울수록, 요구하는 보</li></ul></li></ul>
+<p data-page="39">상의 정도는 높아질 것임.</p>
+<ul data-page="39"><li>Hanemann등, 1991 : 개인은 변화를 변화 전의 기준점(reference point)에서 바라본다. 그리고 손실을 (동등한 양의) 혜택보다 더 크게 평가</li><li>Kahnemanand Tversky, 1979 : 질문자와 응답자 간의 반응을 일종의 전략적 게임으로 생각해볼 수 있다. 응답자는 보상의 경우(WTA) 지불 능력에 구속되지 않기 때문에 더 높은 값을 부르는 경향이 있다</li><li>Gafniand Ravid,1989 : 대부분 사람들은 파는 것보다 사는 것에 익숙함.</li></ul>
+<h3 id="section-2-19" data-page="40">5. Contingent valuation studies in health care</h3>
+<ul data-page="40"><li>최근 보건의료에서 CVS 연구 발표율의 빠른 증가</li><li>관절염, 우울증, 시험관 수정 등</li><li>완전한 평가라기보다는 측정이 용이한 이슈에 대해서만 조사함</li><li>태생적인 어려움 : 누구에게 무엇을 질문할 것인가라는 지속적인 개념적 논쟁</li></ul>
+<figure class="kb-figure" data-page="41"><img src="../../../lessons/econ-07/original-p41.webp" alt="원본 41쪽" loading="lazy" width="1100" height="825"><figcaption>원본 41쪽</figcaption></figure>
+</section>
+<section class="kb-section" aria-labelledby="willingness-to-pay">
+<h2 id="willingness-to-pay">3. Willingness to pay</h2>
+<p class="kb-source"><a href="../../../lessons/econ-07/econ-07-slides.pdf#page=42" target="_blank" rel="noopener">원본 42–57쪽</a></p>
+<h3 id="willingness-to-pay-1" data-page="42">1. Global vs. restricted WTP</h3>
+<h4 id="willingness-to-pay-2" data-page="42">1. 개요</h4>
+<ul data-page="42"><li>건강 증진 그 자체로부터 발생하는 편익(restricted WTP)</li><li>미래 건강 비용 절감</li><li>건강 수준 향상으로 인한 생산성 증가</li></ul>
+<h4 id="willingness-to-pay-3" data-page="43">2. 방법</h4>
+<ul data-page="43"><li>Global WTP를 직접 질문</li><li>Restricted WTP를 질문하고, 미래 건강 비용 절감분이나 생산성 증가분은 시장가격을 이용하여 별도 산출</li><li>어떻게 질문하는 가가 매우 중요</li><li>double counting 문제 발생할 수도</li></ul>
+<h4 id="willingness-to-pay-4" data-page="44">3. 가치 평가의 목적</h4>
+<ul data-page="44"><li>W : 확실한 결과(outcome)</li><li>W* : 치료 결과가 불확실</li><li>W** : 치료 결과뿐만 아니라 미래 의료 이용 자체가 불확실한 상황에서 치 료 프로그램에 대한 접근 보장(건강보험, 보장성 등의 개념 포함)</li></ul>
+<figure class="kb-figure" data-page="45"><img src="../../../lessons/econ-07/original-p45.webp" alt="원본 45쪽" loading="lazy" width="1100" height="825"><figcaption>원본 45쪽</figcaption></figure>
+<figure class="kb-figure" data-page="46"><img src="../../../lessons/econ-07/original-p46.webp" alt="원본 46쪽" loading="lazy" width="1100" height="825"><figcaption>원본 46쪽</figcaption></figure>
+<figure class="kb-figure" data-page="47"><img src="../../../lessons/econ-07/original-p47.webp" alt="원본 47쪽" loading="lazy" width="1100" height="825"><figcaption>원본 47쪽</figcaption></figure>
+<h3 id="willingness-to-pay-5" data-page="48">2. 가치 평가 대상(재화, 서비스)</h3>
+<h4 id="willingness-to-pay-6" data-page="48">1. 가치 평가 대상의 차이</h4>
+<ul data-page="48"><li>불확실성</li><li>W : 확실한 건강 성과, 공급자 측면</li><li>W* : 불확실한 치료 가치, 공급자 측면</li><li>W** : 치료 프로그램 접근성에 대한 가치(현재, 미래), 공급자 + 수요자 측 면</li></ul>
+<h3 id="willingness-to-pay-7" data-page="49">3. 질문 방식</h3>
+<h4 id="willingness-to-pay-8" data-page="49">1. 개방형 질문</h4>
+<ul data-page="49"><li>프로그램을 도입하기 위하여 당신은 최대 얼마나 지불할 용의가 있습니까 ?</li><li>인지적 부담</li><li>낮은 응답율</li><li>지나치게 높거나 낮은 금액을 응답할 가능성</li></ul>
+<h5 id="willingness-to-pay-9" data-page="50">1. 지불카드를 이용한 개방형 질문</h5>
+<ul data-page="50"><li>개방형 질문이 지닌 단점 완화</li><li>몇 가지 금액을 적은 지불카드를 동시에 제시하고 이중 자신의 지불 의사 에 근접한 값을 선택하게 하는 방법</li><li>지불카드에 제시된 상‧하한 금액에 의해 응답자의 지불의사금액이 영향을 받게 되는 범위편향(range bias)의 가능성</li></ul>
+<h4 id="willingness-to-pay-10" data-page="51">3. 입찰형 질문(Bidding)</h4>
+<ul data-page="51"><li>처음 어떤 금액을 제시한 후 이에 대해 소비자의 지불의사를 바탕으로 다음 제시 금액을 상향 혹은 하향 조정하여 수렴값을 찾아가는 방식</li><li>개방형 질문에 비해 응답자의 부담이 크지 않고, 지나치게 높은 금액이나 낮은 금액이 제시될 확률이 낮다는 장점</li><li>응답자가 처음 제시한 금액을 일종의 reference point로 받아들이는 ‘정박효 과’(anchoring effect)가 나타날 가능성(출발 편향)</li></ul>
+<figure class="kb-figure" data-page="52"><img src="../../../lessons/econ-07/original-p52.webp" alt="원본 52쪽" loading="lazy" width="1100" height="825"><figcaption>원본 52쪽</figcaption></figure>
+<h4 id="willingness-to-pay-11" data-page="53">4. 양분선택형 질문(Take it or leave it)</h4>
+<ul data-page="53"><li>미국 해양기상청(NOAA)의 환경영향평가</li><li>조사 대상자를 몇 개의 그룹으로 나누어 각각에 서로 다른 값을 제시한 후 해당 값에 대한 지불 의사를 ‘예 / 아니오’ 로 대답</li><li>통계적 기법으로 WTP의 평균값과 중간 값을 찾아가는 방식</li><li>많은 연구에서 양분선택형방식 채택</li><li>단점: 조사규모가 커야 함. 무조건 긍정 또는 부정 편향. 출발 편향의 심리 학적 근거가 되는 정박 효과 발생 가능성</li><li>예 : 당신은 이 프로그램을 위해 세금을 추가로 50달러 더 내겠습니까? 에 / 아니오</li></ul>
+<h4 id="willingness-to-pay-12" data-page="54">5. Calibration</h4>
+<ul data-page="54"><li>CV에 의해 평가한 WTP는 실제 시장의 현시선호보다 큰 것으로 알려져 있 음(hypothetical bias)</li><li>조정(calibrate) 필요성 대두</li><li>예 : NOAA, 조사를 통해 도출한 WTP의 1/2을 실제 WTP로 감안.</li><li>Johannesson등(1998) : WTP와 관련한 조사 대상자의 응답을 확실성의 정도 를 반영하여 조정, 자가 평가한 확실성(0-10 척도)의 정도에 기초하여 조 정함수를 추정하고 이를 조정 WTP를 구하는데 반영</li><li>Cummings and Taylor(1999) : “Cheap-talk script&quot; 디자인. 가상 편향의 문제 를 CV 문항에서 공개적으로 논함으로써 응답자 스스로 그들의 응답에 서 가상 편향을 없애도록 유도</li><li>Blumenschein 등(2001), 양분선택형질문을 통해 해당 값을 선택하겠는 지 를 물은 후, 그 응답이 “definitely sure&quot; 인지, ”probably sure&quot;인지를 질문 하여 “definitely sure&quot;라고 응답한 경우만을 확실한 긍정이라고 보아 분 석에 포함. 짧은 후속 질문만으로 조정을 가능하게 하고, 분석 과정에 반 영하기가 쉽다는 장점</li></ul>
+<h3 id="willingness-to-pay-13" data-page="56">4. 기타 이슈</h3>
+<h4 id="willingness-to-pay-14" data-page="56">1. 지불 수단</h4>
+<ul data-page="56"><li>보험료 인상이나 세금 인상과 같은 간접적인 수단 질문 vs. 해당 편익에 대 한 직접 지불의사를 질문</li><li>구매가 이루어지는 조건 고려. 일반적으로 보험료 변화를 통해 구한 값 (insurance-based value)이 이용자 요금 변화를 통해 구한값(user-based value)보다 큼</li><li>응답자들의 위험기피도가 높기 때문</li></ul>
+<h4 id="willingness-to-pay-15" data-page="57">2. 구조적 타당성 평가</h4>
+<ul data-page="57"><li>범위 테스트(scope test): 더 많은 편익에 대해 더 큰 지불의사를 밝히는 지 를 점검</li></ul>
+<h4 id="willingness-to-pay-16" data-page="57">3. WTP vs. WTA</h4>
+<ul data-page="57"><li>WTP를 주로 측정</li><li>대부분 사람들이 파는 것보다 사는 것에 더 익숙하기 때문</li><li>실증적으로 볼 때 WTA가 WTP보다 그 값이 더 큰 것으로 알려져 있음</li></ul>
+</section>
+<section class="kb-section" aria-labelledby="conjoint-analysis-and-discrete-choice">
+<h2 id="conjoint-analysis-and-discrete-choice">4. Conjoint analysis and Discrete choice</h2>
+<p class="kb-source"><a href="../../../lessons/econ-07/econ-07-slides.pdf#page=58" target="_blank" rel="noopener">원본 58–68쪽</a></p>
+<h3 id="conjoint-analysis-and-discrete-choice-1" data-page="58">1. Conjoint analysis</h3>
+<h4 id="conjoint-analysis-and-discrete-choice-2" data-page="58">1. 개요</h4>
+<ul data-page="58"><li>Mathematical psychology와 marketing 분야에서 발전</li><li>어느 재화나 서비스도 그 특성(혹은 속성 attributes)으로 설명될 수 있으며, 사람들이 그 재화나 서비스에 부여하는 가치는 그 특성들의 수준(level) 에 의존한다는 전제에 기초</li></ul>
+<h4 id="conjoint-analysis-and-discrete-choice-3" data-page="59">2. 종류</h4>
+<ul data-page="59"><li>Ranking and rating conjoint analysis</li><li>discrete choice experiments(DCEs) :</li><li>기본적으로 CV와 많은 공통점을 갖고 있음</li><li>그러나 CV에 의한 WTP는 전체 특성의 덩어리에 대해 가치 평가.</li><li>DCEs는 다양한 속성 간의 trade-offs, 혹은 상대적 가치를 이해할 수 있도록 도움</li></ul>
+<h3 id="conjoint-analysis-and-discrete-choice-4" data-page="60">2. Conjoint analysis의 주요 단계 방법</h3>
+<p data-page="60">1. The characteristics of the treatment or service must be identified</p>
+<ul data-page="60"><li>문헌 고찰, focus group discussion</li><li>치료방법에 대한 평가라면 주요 효과와 부작용 등이 characteristics 이 될 수 있음</li><li>4-6개 attributes가 적절</li></ul>
+<h4 id="conjoint-analysis-and-discrete-choice-5" data-page="60">2. Levels need to be assigned to the characteristics</h4>
+<ul data-page="60"><li>Cardinal, ordinal or categorical</li></ul>
+<h4 id="conjoint-analysis-and-discrete-choice-6" data-page="61">3. Scenarios need to be drawn up</h4>
+<ul data-page="61"><li>describe all possible configurations of the characteristics and levels chosen</li></ul>
+<p data-page="61">모든 attribute level의 조합.</p>
+<p data-page="61">현실적으로 응답자의 인지적, 시간적 제약 때문에 모든 조합에 대해 질문하</p>
+<p data-page="61">는 것은 힘듬</p>
+<p data-page="61">짝 비교의 수를 줄이기 위해 orthogonal design 이용</p>
+<ul data-page="62"><li>- Huber and Zwerina, 효율적 설계의 세 가지 특성 제시</li><li>Level balance (levels of an attribute occur with equal frequency)</li><li>Orthogonality (the occurrences of any two levels of different attributes are uncorrelated)</li><li>Minimal overlap(cases where attribute levels do not vary within a choice set should be minimized)</li><li>그러나 실제 디자인 구축과정에서는 이러한 기준들 사이에서 어느 정도 의 trade-off를 하게 됨</li></ul>
+<figure class="kb-figure" data-page="63"><img src="../../../lessons/econ-07/original-p63.webp" alt="원본 63쪽" loading="lazy" width="1100" height="825"><figcaption>원본 63쪽</figcaption></figure>
+<figure class="kb-figure" data-page="64"><img src="../../../lessons/econ-07/original-p64.webp" alt="원본 64쪽" loading="lazy" width="1100" height="825"><figcaption>원본 64쪽</figcaption></figure>
+<h3 id="conjoint-analysis-and-discrete-choice-7" data-page="65">3. Conjoint analysis(DCEs)의 장단점</h3>
+<h4 id="conjoint-analysis-and-discrete-choice-8" data-page="65">1. 장점</h4>
+<ul data-page="65"><li>CV의 장점 공유</li><li>추가적 장점 : WTP는 전체 characteristics 묶음에 대한 가치 평가,</li><li>DCEs는 다양한 attributes 간의 상대적 가치에 대한 평가도 가능</li></ul>
+<h4 id="conjoint-analysis-and-discrete-choice-9" data-page="66">2. 단점</h4>
+<ul data-page="66"><li>가상적 선택에 의존</li><li>외적 타당도를 테스트 할 직접적 수단이 없음</li><li>비용편익분석에서 WTP를 책정하기 위해 cost attributes 포함</li><li>비용 속성의 수준이 다른 속성에 대한 WTP 추정치와 전체 WTP에 영향을 미칠 수 있음.</li><li>Participation decision을 modeling 하는 것의 중요성</li></ul>
+<figure class="kb-figure" data-page="67"><img src="../../../lessons/econ-07/original-p67.webp" alt="원본 67쪽" loading="lazy" width="1100" height="825"><figcaption>원본 67쪽</figcaption></figure>
+<figure class="kb-figure" data-page="68"><img src="../../../lessons/econ-07/original-p68.webp" alt="원본 68쪽" loading="lazy" width="1100" height="825"><figcaption>원본 68쪽</figcaption></figure>
+</section>
+<section class="kb-section kb-practices" aria-labelledby="practice">
+<h2 id="practice">실습</h2>
+<p class="kb-practice-help">실행을 누르면 브라우저 안의 R(webR)이 코드를 돌립니다. 처음에는 R을 내려받느라 10~30초 걸립니다. 코드를 고쳐 다시 돌려 보고, 예시 결과와 비교할 수 있습니다.</p>
+<section class="kb-practice" id="practice-econ-07-1" data-practice="econ-07-1">
+<h3>실습 1. 순사회편익(NSB)과 편익/비용 비</h3>
+<p>예시 사업: 0년에 5억 원을 투자하고 1–4년에 매년 운영비 1억 원이 들며, 1–4년에 매년 2.5억 원의 편익이 생깁니다(단위: 백만 원). 할인율을 바꿔 가며 NSB와 B/C가 어떻게 변하는지 봅니다.</p>
+<textarea class="kb-practice-code" spellcheck="false" aria-label="실습 1 R 코드">year    &lt;- 0:4
+benefit &lt;- c(0, 250, 250, 250, 250)    # 백만 원 (예시 값)
+cost    &lt;- c(500, 100, 100, 100, 100)
+cba &lt;- function(r) {
+  d &lt;- 1 / (1 + r)^year
+  c(PV_benefit = sum(benefit * d), PV_cost = sum(cost * d),
+    NSB = sum((benefit - cost) * d), BC_ratio = sum(benefit * d) / sum(cost * d))
+}
+round(sapply(c(r0 = 0, r5 = 0.05, r10 = 0.10), cba), 3)
+irr &lt;- uniroot(function(r) cba(r)[&quot;NSB&quot;], c(0, 1))$root
+round(irr, 4)    # 내부수익률
+</textarea>
+<div class="kb-practice-tools"><button class="kb-btn kb-btn-primary" type="button" data-action="run">실행</button><button class="kb-btn" type="button" data-action="check">예시 결과와 비교</button><button class="kb-btn" type="button" data-action="reset">처음으로</button><button class="kb-btn" type="button" data-action="download">.R 내려받기</button><a class="kb-btn" href="../../../practice/econ-07-1/index.html" target="_blank" rel="noopener">새 창</a><a class="kb-btn" href="../../../classes/economic-evaluation/07-cost-benefit/present/index.html#nsb-practice">계산기(발표 화면)</a></div>
+<p class="kb-practice-status" aria-live="polite"></p>
+<pre class="kb-practice-out" hidden></pre>
+<details class="kb-example"><summary>예시 결과</summary><pre>                 r0      r5     r10
+PV_benefit 1000.000 886.488 792.466
+PV_cost     900.000 854.595 816.987
+NSB         100.000  31.893 -24.520
+BC_ratio      1.111   1.037   0.970
+[1] 0.0771</pre></details>
+</section>
+<section class="kb-practice" id="practice-econ-07-2" data-practice="econ-07-2">
+<h3>실습 2. 통계적 생명가치(VSL)</h3>
+<p>작은 사망위험 감소에 대한 지불의사(또는 위험 증가에 대한 보상 요구액)를 위험 변화량으로 나누면 통계적 생명 1명의 가치가 됩니다.</p>
+<textarea class="kb-practice-code" spellcheck="false" aria-label="실습 2 R 코드">vsl &lt;- function(pay, deaths, per) pay / (deaths / per)
+v &lt;- c(road_safety_GBP = vsl(50, 5, 1e5),     # 원본 슬라이드 35쪽 예제
+       wage_risk_USD   = vsl(500, 1, 1e4))    # 원본 슬라이드 30쪽 예제
+format(v, big.mark = &quot;,&quot;, scientific = FALSE)
+</textarea>
+<div class="kb-practice-tools"><button class="kb-btn kb-btn-primary" type="button" data-action="run">실행</button><button class="kb-btn" type="button" data-action="check">예시 결과와 비교</button><button class="kb-btn" type="button" data-action="reset">처음으로</button><button class="kb-btn" type="button" data-action="download">.R 내려받기</button><a class="kb-btn" href="../../../practice/econ-07-2/index.html" target="_blank" rel="noopener">새 창</a><a class="kb-btn" href="../../../classes/economic-evaluation/07-cost-benefit/present/index.html#vsl-practice">계산기(발표 화면)</a></div>
+<p class="kb-practice-status" aria-live="polite"></p>
+<pre class="kb-practice-out" hidden></pre>
+<details class="kb-example"><summary>예시 결과</summary><pre>road_safety_GBP   wage_risk_USD 
+    &quot;1,000,000&quot;     &quot;5,000,000&quot; </pre></details>
+</section>
+<section class="kb-practice" id="practice-econ-07-3" data-practice="econ-07-3">
+<h3>실습 3. 양분선택형 WTP 추정</h3>
+<p>응답자 200명을 40명씩 다섯 집단으로 나누고, 집단마다 다른 금액(1·3·5·10·20만 원)을 제시해 “이 프로그램에 이 금액을 내시겠습니까?”에 예/아니오로 답하게 했다고 가정합니다(합성 자료, CSV 내려받기). 로지스틱 회귀 P(예) = 1 / (1 + e−(α + β·금액))를 적합하면 평균(=중앙) WTP는 −α/β입니다.</p>
+<textarea class="kb-practice-code" spellcheck="false" aria-label="실습 3 R 코드">dc  &lt;- read.csv(text = wtp_csv)          # bid(만 원), n, yes
+fit &lt;- glm(cbind(yes, n - yes) ~ bid, family = binomial, data = dc)
+round(summary(fit)$coefficients, 4)
+a &lt;- coef(fit)[1]; b &lt;- coef(fit)[2]
+c(mean_WTP = unname(-a / b))             # 만 원
+plot(dc$bid, dc$yes / dc$n, pch = 19, ylim = c(0, 1),
+     xlab = &quot;Bid (10,000 KRW)&quot;, ylab = &quot;P(yes)&quot;)
+curve(plogis(a + b * x), add = TRUE, lwd = 2)
+abline(v = -a / b, lty = 2)
+</textarea>
+<div class="kb-practice-tools"><button class="kb-btn kb-btn-primary" type="button" data-action="run">실행</button><button class="kb-btn" type="button" data-action="check">예시 결과와 비교</button><button class="kb-btn" type="button" data-action="reset">처음으로</button><button class="kb-btn" type="button" data-action="download">.R 내려받기</button><a class="kb-btn" href="../../../practice/econ-07-3/index.html" target="_blank" rel="noopener">새 창</a><a class="kb-btn" href="../../../classes/economic-evaluation/07-cost-benefit/present/index.html#dc-practice">계산기(발표 화면)</a></div>
+<p class="kb-practice-status" aria-live="polite"></p>
+<pre class="kb-practice-out" hidden></pre>
+<details class="kb-example"><summary>예시 결과</summary><pre>            Estimate Std. Error z value Pr(&gt;|z|)
+(Intercept)   1.9722     0.2933  6.7234        0
+bid          -0.2472     0.0375 -6.5950        0
+mean_WTP 
+7.977119 </pre></details>
+</section>
+</section>
+<footer class="kb-chapter-foot">
+<p>출처: <a href="../../../lessons/econ-07/econ-07-slides.pdf" target="_blank" rel="noopener">econ-07-slides.pdf</a> (전체 68쪽) · 발표 화면: <a href="../../../classes/economic-evaluation/07-cost-benefit/present/index.html">7주차 수업</a> · 고친 날: 2026-12-29</p>
+<nav class="kb-pager" aria-label="이전 장, 다음 장"><a class="kb-prev" href="../06-cost-utility/index.html" data-week="06"><small>이전 장</small>6. 비용효용분석</a><a class="kb-next" href="../08-paper-review/index.html" data-week="08"><small>다음 장</small>8. 논문리뷰 및 토론</a></nav>
+</footer>
+</div>
+<script type="application/json" id="kb-practice-data">{"envs":{"07-cost-benefit":{"setup":"","bind":{"wtp_csv":"../../../content/practices/economic-evaluation/data/07-cost-benefit-wtp_csv.csv"},"files":[]}},"practices":{"econ-07-1":{"env":"07-cost-benefit","packages":[],"checks":[{"type":"no-error"},{"type":"output-includes","value":"NSB         100.000  31.893 -24.520"},{"type":"output-includes","value":"BC_ratio      1.111   1.037   0.970"},{"type":"output-includes","value":"[1] 0.0771"}],"requires":[]},"econ-07-2":{"env":"07-cost-benefit","packages":[],"checks":[{"type":"no-error"},{"type":"output-includes","value":"\"1,000,000\"     \"5,000,000\""}],"requires":[]},"econ-07-3":{"env":"07-cost-benefit","packages":[],"checks":[{"type":"no-error"},{"type":"output-includes","value":"(Intercept)   1.9722     0.2933  6.7234        0"},{"type":"output-includes","value":"bid          -0.2472     0.0375 -6.5950        0"},{"type":"output-includes","value":"7.977119"}],"requires":[]}}}</script>
+</main>
+<aside class="kb-aside" aria-label="이 페이지"><p class="kb-aside-title">이 페이지</p>
+<ol><li><a href="#section-1">1. 개요</a><ol><li><a href="#section-1-1">1. CBA 개념</a></li><li><a href="#section-1-2">2. CBA : an approach or an analysis?</a></li><li><a href="#section-1-5">3. CBA question : Is the programme worthwhile?</a></li><li><a href="#section-1-9">4. CBA has broader scope than CEA/CUA</a></li></ol></li><li><a href="#section-2">2. 건강에 대한 화폐 가치 측정</a><ol><li><a href="#section-2-1">1. The human capital approach</a></li><li><a href="#section-2-5">2. Human capital and welfare economics</a></li><li><a href="#section-2-11">3. Revealed preference studies</a></li><li><a href="#section-2-15">4. Contingent valuation studies</a></li><li><a href="#section-2-19">5. Contingent valuation studies in health care</a></li></ol></li><li><a href="#willingness-to-pay">3. Willingness to pay</a><ol><li><a href="#willingness-to-pay-1">1. Global vs. restricted WTP</a></li><li><a href="#willingness-to-pay-5">2. 가치 평가 대상(재화, 서비스)</a></li><li><a href="#willingness-to-pay-7">3. 질문 방식</a></li><li><a href="#willingness-to-pay-13">4. 기타 이슈</a></li></ol></li><li><a href="#conjoint-analysis-and-discrete-choice">4. Conjoint analysis and Discrete choice</a><ol><li><a href="#conjoint-analysis-and-discrete-choice-1">1. Conjoint analysis</a></li><li><a href="#conjoint-analysis-and-discrete-choice-4">2. Conjoint analysis의 주요 단계 방법</a></li><li><a href="#conjoint-analysis-and-discrete-choice-7">3. Conjoint analysis(DCEs)의 장단점</a></li></ol></li><li><a href="#practice">실습</a><ol><li><a href="#practice-econ-07-1">실습 1. 순사회편익(NSB)과 편익/비용 비</a></li><li><a href="#practice-econ-07-2">실습 2. 통계적 생명가치(VSL)</a></li><li><a href="#practice-econ-07-3">실습 3. 양분선택형 WTP 추정</a></li></ol></li></ol></aside>
+</div>
+</body>
+</html>

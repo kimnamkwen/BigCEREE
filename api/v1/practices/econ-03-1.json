@@ -1,0 +1,39 @@
+{
+  "id": "econ-03-1",
+  "course": "economic-evaluation",
+  "chapters": [
+    "03-literature-search"
+  ],
+  "title": "PICO 검색식 만들기",
+  "intro": "질환·중재·비교 검색어를 넣으면 슬라이드 28쪽의 순서대로 PubMed 검색식을 조립합니다. 경제성 필터는 수업용으로 줄인 예시 필터이며, 실제 검색에는 CDA의 전체 필터를 씁니다.",
+  "env": {
+    "setup": "",
+    "bind": {},
+    "files": []
+  },
+  "packages": [],
+  "starter": {
+    "code": "econ_filter <- paste('\"Economics\"[Mesh:NoExp]', '\"Costs and Cost Analysis\"[Mesh]',\n                     'cost*[tiab]', 'economic*[tiab]', 'markov[tiab]', '\"decision model*\"[tiab]',\n                     sep = \" OR \")                      # 수업용 예시 필터\ntiab <- function(x) paste0('\"', x, '\"[tiab]')\nq1 <- paste0(\"(\", econ_filter, \")\")\nq5 <- paste0(\"(\", tiab(\"low back pain\"), \" AND (\", tiab(\"acupuncture\"), \" OR \", tiab(\"usual care\"), \"))\")\nq6 <- paste(q1, \"AND\", q5, 'AND (\"2010\"[dp] : \"3000\"[dp])')\ncat(q6)\n"
+  },
+  "solutionVisible": true,
+  "widget": {
+    "href": "classes/economic-evaluation/03-literature-search/present/index.html#query-practice"
+  },
+  "checks": [
+    {
+      "type": "no-error"
+    },
+    {
+      "type": "output-includes",
+      "value": "(\"Economics\"[Mesh:NoExp] OR \"Costs and Cost Analysis\"[Mesh] OR cost*[tiab] OR economic*[tiab] OR markov[tiab] OR \"decision model*\"[tiab]) AND (\"low back pain\"[tiab] AND (\"acupuncture\"[tiab] OR \"usual care\"[tiab])) AND (\"2010\"[dp] : \"3000\"[dp])"
+    }
+  ],
+  "source": {
+    "lesson": "03-literature-search",
+    "cell": 1,
+    "heading": "query-practice"
+  },
+  "example": {
+    "output": "(\"Economics\"[Mesh:NoExp] OR \"Costs and Cost Analysis\"[Mesh] OR cost*[tiab] OR economic*[tiab] OR markov[tiab] OR \"decision model*\"[tiab]) AND (\"low back pain\"[tiab] AND (\"acupuncture\"[tiab] OR \"usual care\"[tiab])) AND (\"2010\"[dp] : \"3000\"[dp])"
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "course": "economic-evaluation",
+  "slug": "08-paper-review",
+  "week": 8,
+  "title": "논문리뷰 및 토론",
+  "status": "draft",
+  "mode": "verbatim",
+  "source": {
+    "dir": "econ-08",
+    "pdf": "econ-08-slides.pdf",
+    "pages": 9
+  },
+  "sections": [
+    {
+      "id": "section-1",
+      "title": "논문 주제 발표",
+      "pages": [
+        6
+      ],
+      "basis": "agenda",
+      "body": [
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "논문 연구 주제",
+              "level": 0
+            }
+          ],
+          "page": 6
+        }
+      ]
+    },
+    {
+      "id": "picot-sd",
+      "title": "PICOT-SD",
+      "pages": [
+        7
+      ],
+      "basis": "agenda",
+      "body": [
+        {
+          "t": "h3",
+          "text": "연구 주제 관련 연구 질문",
+          "page": 7
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "Patient",
+              "level": 0
+            },
+            {
+              "text": "Intervention",
+              "level": 0
+            },
+            {
+              "text": "Comparator",
+              "level": 0
+            },
+            {
+              "text": "Outcome",
+              "level": 0
+            },
+            {
+              "text": "Timeline",
+              "level": 0
+            },
+            {
+              "text": "Study setting",
+              "level": 0
+            },
+            {
+              "text": "Design(Modelling, EE with CT)",
+              "level": 0
+            }
+          ],
+          "page": 7
+        }
+      ]
+    },
+    {
+      "id": "sketching-the-model",
+      "title": "Sketching the model",
+      "pages": [
+        8,
+        9
+      ],
+      "basis": "agenda",
+      "body": [
+        {
+          "t": "h3",
+          "text": "Designing the model",
+          "page": 8
+        },
+        {
+          "t": "h3",
+          "text": "발표 논문 토론",
+          "page": 9
+        }
+      ]
+    }
+  ],
+  "generated": {
+    "by": "converter",
+    "date": "2026-12-29",
+    "digest": "b08b5743d8998504"
+  },
+  "updated": "2026-12-29",
+  "practices": []
+}

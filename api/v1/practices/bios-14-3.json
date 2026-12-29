@@ -1,0 +1,49 @@
+{
+  "id": "bios-14-3",
+  "course": "biostatistics",
+  "chapters": [
+    "14-nonparametric"
+  ],
+  "title": "Kruskal-Wallis와 Spearman 상관",
+  "env": {
+    "setup": "",
+    "bind": {},
+    "files": [
+      {
+        "path": "vas.csv",
+        "src": "lessons/bios-data/vas.csv"
+      }
+    ]
+  },
+  "packages": [],
+  "starter": {
+    "code": "vas <- read.csv(\"vas.csv\")\nset.seed(123)\nnparvas <- vas[sample(nrow(vas), 20), ]\nnparvas$diff <- nparvas$vas_1 - nparvas$vas_2\ntable(nparvas$ses)\nkruskal.test(diff ~ ses, data = nparvas)\ncor.test(nparvas$qol, nparvas$vas_1)                              # Pearson\ncor.test(nparvas$qol, nparvas$vas_1, method = \"spearman\", exact = FALSE)\n"
+  },
+  "solutionVisible": true,
+  "script": "lessons/bios-14/bios-14.R",
+  "checks": [
+    {
+      "type": "no-error"
+    },
+    {
+      "type": "output-includes",
+      "value": "S = 1868, p-value = 0.07689"
+    },
+    {
+      "type": "output-includes",
+      "value": "alternative hypothesis: true rho is not equal to 0"
+    },
+    {
+      "type": "output-includes",
+      "value": "-0.4045036"
+    }
+  ],
+  "source": {
+    "lesson": "14-nonparametric",
+    "cell": 3,
+    "heading": "kw-practice"
+  },
+  "example": {
+    "output": "\n 1  2  3 \n 5 12  3 \n\n\tKruskal-Wallis rank sum test\n\ndata:  diff by ses\nKruskal-Wallis chi-squared = 2.479, df = 2, p-value = 0.2895\n\n\n\tPearson's product-moment correlation\n\ndata:  nparvas$qol and nparvas$vas_1\nt = -2.2853, df = 18, p-value = 0.03465\nalternative hypothesis: true correlation is not equal to 0\n95 percent confidence interval:\n -0.75773060 -0.04012052\nsample estimates:\n       cor \n-0.4742219 \n\n\n\tSpearman's rank correlation rho\n\ndata:  nparvas$qol and nparvas$vas_1\nS = 1868, p-value = 0.07689\nalternative hypothesis: true rho is not equal to 0\nsample estimates:\n       rho \n-0.4045036 \n"
+  }
+}

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>실습 2. 군별 기저 특성(범주형 변수) · 수업 자료집 · BigCEREE</title>
+<link rel="stylesheet" href="../../kb/assets/kb.css">
+<script src="../../kb/assets/kb.js" defer></script>
+<script src="../../kb/assets/practice.js" type="module"></script>
+</head>
+<body class="kb kb-practice-page" data-gate="biostatistics/04">
+<a class="kb-skip" href="#kb-main">본문 바로가기</a>
+<header class="kb-top">
+<div class="kb-top-inner">
+<a class="kb-home" href="../../index.html" aria-label="BigCEREE 홈">BigCEREE</a>
+<a class="kb-shelf" href="../../kb/index.html">수업 자료집</a>
+<a class="kb-book-link" href="../../kb/biostatistics/index.html">보건의료통계학</a>
+<span class="kb-top-space"></span>
+<div class="kb-search" role="search">
+<label class="kb-visually-hidden" for="kb-search-input">자료집 검색</label>
+<input id="kb-search-input" type="search" placeholder="자료집 검색" autocomplete="off" data-root="../../">
+<div class="kb-search-results" id="kb-search-results" hidden></div>
+</div>
+<a class="kb-top-link" href="../../kb/biostatistics/04-medical-research/index.html#practice" data-week="04">4장 실습</a>
+
+</div>
+</header>
+<div class="kb-layout kb-layout-wide">
+
+<main class="kb-main" id="kb-main" tabindex="-1">
+<div class="kb-gated">
+<nav class="kb-crumb" aria-label="위치"><a href="../../practice/index.html">실습</a> › 보건의료통계학 › <a href="../../kb/biostatistics/04-medical-research/index.html#practice-bios-04-2">4. 통계학과 의학연구</a></nav>
+<section class="kb-practice" id="practice-bios-04-2" data-practice="bios-04-2">
+<h1>실습 2. 군별 기저 특성(범주형 변수)</h1>
+<p>각 치료군의 비율 합이 100%가 되도록 margin = 2를 씁니다.</p>
+<textarea class="kb-practice-code" spellcheck="false" aria-label="실습 2 R 코드">vas &lt;- read.csv(&quot;vas.csv&quot;)
+t_sex &lt;- table(sex = vas$sex, treat = vas$treat)
+t_sex
+round(prop.table(t_sex, margin = 2) * 100, 1)
+t_ses &lt;- table(ses = vas$ses, treat = vas$treat)
+round(prop.table(t_ses, margin = 2) * 100, 1)
+</textarea>
+<div class="kb-practice-tools"><button class="kb-btn kb-btn-primary" type="button" data-action="run">실행</button><button class="kb-btn" type="button" data-action="check">예시 결과와 비교</button><button class="kb-btn" type="button" data-action="reset">처음으로</button><button class="kb-btn" type="button" data-action="download">.R 내려받기</button></div>
+<p class="kb-practice-status" aria-live="polite"></p>
+<pre class="kb-practice-out" hidden></pre>
+<details class="kb-example"><summary>예시 결과</summary><pre>   treat
+sex  0  1
+  0 13 13
+  1 17 17
+   treat
+sex    0    1
+  0 43.3 43.3
+  1 56.7 56.7
+   treat
+ses    0    1
+  1 20.0 46.7
+  2 50.0 33.3
+  3 30.0 20.0</pre></details>
+</section>
+
+</div>
+<script type="application/json" id="kb-practice-data">{"envs":{"04-medical-research":{"setup":"","bind":{},"files":[{"path":"vas.csv","url":"../../lessons/bios-data/vas.csv"}]}},"practices":{"bios-04-2":{"env":"04-medical-research","packages":[],"checks":[{"type":"no-error"},{"type":"output-includes","value":"1 20.0 46.7"},{"type":"output-includes","value":"2 50.0 33.3"},{"type":"output-includes","value":"3 30.0 20.0"}],"requires":[]}}}</script>
+</main>
+
+</div>
+</body>
+</html>

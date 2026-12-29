@@ -1,0 +1,49 @@
+{
+  "id": "bios-12-3",
+  "course": "biostatistics",
+  "chapters": [
+    "12-categorical-logistic"
+  ],
+  "title": "로지스틱 회귀",
+  "env": {
+    "setup": "",
+    "bind": {},
+    "files": [
+      {
+        "path": "vas.csv",
+        "src": "lessons/bios-data/vas.csv"
+      }
+    ]
+  },
+  "packages": [],
+  "starter": {
+    "code": "vas <- read.csv(\"vas.csv\")\nvasdiff <- vas$vas_1 - vas$vas_2           # 통증 개선량\nvas$recovery <- ifelse(vasdiff > mean(vasdiff), 1, 0)\ntable(recovery = vas$recovery, treat = vas$treat)\nlogitfit <- glm(recovery ~ treat, family = binomial(link = \"logit\"), data = vas)\nsummary(logitfit)$coefficients\nexp(coef(logitfit)[\"treat\"])                # 오즈비\nexp(confint(logitfit)[2, ])                 # 오즈비 95% 신뢰구간(프로파일)\n"
+  },
+  "solutionVisible": true,
+  "script": "lessons/bios-12/bios-12.R",
+  "checks": [
+    {
+      "type": "no-error"
+    },
+    {
+      "type": "output-includes",
+      "value": "treat        1.3862944  0.5477225  2.531016 0.01137326"
+    },
+    {
+      "type": "output-includes",
+      "value": "2.5 %    97.5 %"
+    },
+    {
+      "type": "output-includes",
+      "value": "1.402619 12.167674"
+    }
+  ],
+  "source": {
+    "lesson": "12-categorical-logistic",
+    "cell": 3,
+    "heading": "logit-practice"
+  },
+  "example": {
+    "output": "        treat\nrecovery  0  1\n       0 20 10\n       1 10 20\n              Estimate Std. Error   z value   Pr(>|z|)\n(Intercept) -0.6931472  0.3872983 -1.789699 0.07350237\ntreat        1.3862944  0.5477225  2.531016 0.01137326\ntreat \n    4 \nWaiting for profiling to be done...\n    2.5 %    97.5 % \n 1.402619 12.167674 "
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "id": "bios-09-1",
+  "course": "biostatistics",
+  "chapters": [
+    "09-mean-comparison"
+  ],
+  "title": "단일집단 t 검정",
+  "intro": "실습 자료 vas.csv는 수업용 합성(synthetic) 자료입니다(60명: 대조군 30, 치료군 30 · CSV 내려받기 · 변수 설명). RStudio에서는 작업 폴더에 두고 read.csv(\"vas.csv\")로 읽습니다.",
+  "env": "09-mean-comparison",
+  "packages": [],
+  "starter": {
+    "code": "vas <- read.csv(\"vas.csv\")\nshapiro.test(vas$age)\nt.test(vas$age, mu = 30)\n"
+  },
+  "solutionVisible": true,
+  "script": "lessons/bios-09/bios-09.R",
+  "checks": [
+    {
+      "type": "no-error"
+    },
+    {
+      "type": "output-includes",
+      "value": "95 percent confidence interval:"
+    },
+    {
+      "type": "output-includes",
+      "value": "38.47715 45.08952"
+    },
+    {
+      "type": "output-includes",
+      "value": "41.78333"
+    }
+  ],
+  "source": {
+    "lesson": "09-mean-comparison",
+    "cell": 1,
+    "heading": "one-practice"
+  },
+  "example": {
+    "output": "\n\tShapiro-Wilk normality test\n\ndata:  vas$age\nW = 0.94988, p-value = 0.01538\n\n\n\tOne Sample t-test\n\ndata:  vas$age\nt = 7.1316, df = 59, p-value = 1.62e-09\nalternative hypothesis: true mean is not equal to 30\n95 percent confidence interval:\n 38.47715 45.08952\nsample estimates:\nmean of x \n 41.78333 \n"
+  }
+}

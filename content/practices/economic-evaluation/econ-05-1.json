@@ -1,0 +1,42 @@
+{
+  "id": "econ-05-1",
+  "course": "economic-evaluation",
+  "chapters": [
+    "05-cost-effectiveness"
+  ],
+  "title": "ICER와 열등대안",
+  "env": "05-cost-effectiveness",
+  "packages": [],
+  "starter": {
+    "code": "st <- data.frame(alt = c(\"O\", \"A\", \"B\", \"C\", \"D\", \"E\"),           # O: 무처치\n                 cost = c(0, 1000, 1500, 2000, 2500, 2800),\n                 qaly = c(0, 0.5, 0.7, 0.7, 0.9, 1.0))           # 원본 슬라이드 31쪽 예제\nst <- st[order(st$cost, -st$qaly), ]; st$status <- \"\"\nfor (i in seq_len(nrow(st)))                                     # 강한 열등\n  if (any(st$cost[-i] <= st$cost[i] & st$qaly[-i] >= st$qaly[i] &\n          (st$cost[-i] < st$cost[i] | st$qaly[-i] > st$qaly[i]))) st$status[i] <- \"D\"\nrepeat {                                                         # 약한 열등(확장우월)\n  k <- which(st$status == \"\"); icer <- c(NA, diff(st$cost[k]) / diff(st$qaly[k]))\n  bad <- which(head(icer, -1) > tail(icer, -1)); if (!length(bad)) break\n  st$status[k[bad[1]]] <- \"ED\"\n}\nk <- which(st$status == \"\"); st$icer <- NA\nst$icer[k] <- c(NA, diff(st$cost[k]) / diff(st$qaly[k]))\nst$icer <- round(st$icer); st\n"
+  },
+  "solutionVisible": true,
+  "widget": {
+    "href": "classes/economic-evaluation/05-cost-effectiveness/present/index.html#icer-practice"
+  },
+  "checks": [
+    {
+      "type": "no-error"
+    },
+    {
+      "type": "output-includes",
+      "value": "4   C 2000  0.7      D   NA"
+    },
+    {
+      "type": "output-includes",
+      "value": "5   D 2500  0.9     ED   NA"
+    },
+    {
+      "type": "output-includes",
+      "value": "6   E 2800  1.0        4333"
+    }
+  ],
+  "source": {
+    "lesson": "05-cost-effectiveness",
+    "cell": 1,
+    "heading": "icer-practice"
+  },
+  "example": {
+    "output": "  alt cost qaly status icer\n1   O    0  0.0          NA\n2   A 1000  0.5        2000\n3   B 1500  0.7        2500\n4   C 2000  0.7      D   NA\n5   D 2500  0.9     ED   NA\n6   E 2800  1.0        4333"
+  }
+}

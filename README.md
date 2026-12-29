@@ -75,7 +75,7 @@ node --test scripts/class-materials.test.mjs scripts/converter.test.mjs
 - **Drive 연결:** 발표논문 수집(PR 3)과 같은 방식으로 읽기 전용 서비스 계정을 씁니다. 로컬 실행에는 `CLASS_MATERIALS_DRIVE_FOLDER_ID`와 단기 토큰 `CLASS_MATERIALS_DRIVE_ACCESS_TOKEN`이 필요합니다.
 - **변환기:** PDF의 글 위치·글자 크기로 머리글·바닥글을 지우고, 쪽 종류(표지·목차·본문·끝)를 가르고, 목차 쪽·번호 붙은 제목·구분 쪽으로 절을 나눕니다. 글머리 수준, 표, R 코드, 수식 줄을 옮기고 절마다 근거 쪽을 남깁니다. 원본 글만 옮기며 요약·해설은 쓰지 않습니다(`kb.mode: verbatim`). 이미 고친 `draft.json`은 덮어쓰지 않고 새 초안을 `draft.next.json`에 둡니다. 글자 정보가 없는 쪽은 OCR(RapidOCR) 단계가 붙을 때까지 `convert-report.json`의 '먼저 볼 곳'에 올립니다.
 - **학기 매칭:** 학기를 모를 때는 `economic-evaluation/14`처럼 학기 없이 받아 변환하고, 학기가 정해지면 `semester`로 따로 붙입니다. 작업 폴더를 `.materials/<학기>/<과목>/<주차>/`로 옮기고 `manifest.json`과 초안의 출처(`kb.sources`)에 학기를 적습니다. 다른 학기로 옮길 수도 있고, 옮길 자리에 이미 폴더가 있으면 멈춥니다. `status`는 학기가 없는 주차에 안내를 띄웁니다.
-- **변환기 평가:** `convert --evaluate`가 저장소의 공개 PDF 26개를 변환해 사람이 만든 수업 데이터와 비교합니다. 2026-12-25 기준 절 경계 84/101(83%), 근거 쪽 60/63(95%), 26주차 모두 형식 검사 통과입니다.
+- **변환기 평가:** `convert --evaluate`가 저장소의 공개 PDF 26개를 변환해 사람이 만든 수업 데이터와 비교합니다. 2026-12-29 기준 절 경계 85/101(84%), 근거 쪽 60/63(95%), 26주차 모두 형식 검사 통과입니다.
 - **삭제 제안(D6):** 자동 검사가 이메일·전화번호·주민등록번호·학번·저작권 표시·출처 표기를 찾고, 관리자가 사진·교재 그림 등을 더합니다. 관리자가 제안마다 승인 또는 반려하기 전에는 반영되지 않습니다. 승인한 제안은 영역 가림, 쪽 비공개, 빈 화면 대체로 처리합니다.
 - **공개용 PDF:** 공개하는 쪽 이미지로 다시 만듭니다. 가린 글자가 PDF 글자 정보에 남지 않습니다.
 - **반영 범위(D4):** 결과는 PR까지입니다. 이미 있는 주차는 `--replace`를 붙여야 덮어씁니다. 수업 열기는 계속 `classes/access.json`에서 합니다.
@@ -110,6 +110,25 @@ node scripts/lessons/check-r-templates.mjs icer-nmb   # 일부
 ### 관리 화면 (시연)
 
 `admin/lessons/`는 기능만 있는 시연 화면입니다(D5). 수업을 골라 R 실습을 템플릿으로 바꾸거나 추가하고, 추천 실습을 보고, `review.json`의 삭제 제안을 결정할 수 있습니다. 저장은 하지 않고 고친 파일을 내려받습니다. 실제 운영에서는 `content/lessons/`의 파일을 GitHub에서 고쳐 PR로 올립니다.
+
+## 수업 자료집 (`/kb/`)과 실습 (`/practice/`)
+
+강의 PDF를 장·절로 정리한 읽기용 자료집입니다. 장마다 그 주차의 R 실습을 붙였고, 브라우저 안의 R(webR 0.6.1)로 실행하고 예시 결과와 비교할 수 있습니다. 입장은 수업 페이지와 같은 `classes/access.json`을 따르며 `?preview=1`이면 모두 열립니다. 기존 수업 페이지와 발표 화면은 바뀌지 않습니다.
+
+```powershell
+node scripts/kb.mjs convert                       # 공개 PDF → content/kb/<과목>/<장>.json (변환기, 사람이 고친 장은 건너뜀)
+node scripts/kb.mjs practices                     # 수업 페이지의 R 칸 → content/practices/<과목>/<id>.json
+node scripts/kb/check-practices.mjs --write       # webR로 실행해 확인 조건과 예시 결과를 씀(5분 남짓)
+node scripts/kb.mjs build                         # kb/, practice/, api/v1/ 생성
+node scripts/kb.mjs check                         # 데이터 검사, 생성 파일 일치
+node scripts/kb/check-practices.mjs               # 모든 실습이 확인 조건을 통과하는지
+node --test scripts/kb.test.mjs
+```
+
+- **장 데이터:** 절마다 제목·소제목·목록·표·코드·수식·그림(쪽 이미지) 블록이 있고, 블록마다 원본 쪽 번호가 붙습니다. 슬라이드마다 반복되는 제목은 한 번만 쓰고, 그림이 있는 쪽은 쪽 이미지로 넣습니다. 원본 글만 옮깁니다(`mode: verbatim`).
+- **고친 장:** 변환 때 기록한 `generated.digest`와 절 내용이 다르면 사람이 고친 장으로 보고 `convert`가 덮어쓰지 않습니다. `--force`로만 바꿉니다.
+- **실습:** 수업 페이지의 R 코드를 그대로 옮기고, 수업의 준비 코드·자료(`_env/`)를 같이 둡니다. 앞 실습이 필요한 실습은 `requires`로 먼저 실행합니다. 확인 조건은 두 번 실행해 같게 나온 출력 줄만 씁니다.
+- **API:** `api/v1/`의 JSON은 `docs/specs/api/openapi.yaml`의 1단계 주소와 같습니다. 용어집(`concepts.json`)은 아직 없습니다.
 
 ## 링크 및 참고
 

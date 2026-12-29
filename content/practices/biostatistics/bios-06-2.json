@@ -1,0 +1,40 @@
+{
+  "id": "bios-06-2",
+  "course": "biostatistics",
+  "chapters": [
+    "06-descriptive-2"
+  ],
+  "title": "평균의 신뢰구간(stat6_1 ~ stat6_3)",
+  "env": "06-descriptive-2",
+  "packages": [],
+  "starter": {
+    "code": "stat6_1 <- function(n, mean, sigma, cipct) {\n  z <- qnorm(cipct / 100 + (100 - cipct) / 200)\n  c(z = z, lower = mean - z * sigma / sqrt(n), upper = mean + z * sigma / sqrt(n)) }\nstat6_2 <- function(n, mean, s, cipct) {\n  t <- qt(cipct / 100 + (100 - cipct) / 200, n - 1)\n  c(t = t, lower = mean - t * s / sqrt(n), upper = mean + t * s / sqrt(n)) }\nstat6_3 <- function(x1, n1, v1, x2, n2, v2, cipct = 95) {\n  z <- qnorm(cipct / 100 + (100 - cipct) / 200); se <- sqrt(v1 / n1 + v2 / n2)\n  c(lower = (x1 - x2) - z * se, upper = (x1 - x2) + z * se) }\nstat6_1(35, 17.2, 8, 90)     # 예약 지체 시간 90% CI\nstat6_2(15, 96, 35, 95)      # 혈청 아밀라아제 95% CI\nstat6_3(4.5, 12, 1, 3.4, 15, 1)  # 혈청 요산 차이 95% CI\n"
+  },
+  "solutionVisible": true,
+  "script": "lessons/bios-06/bios-06.R",
+  "checks": [
+    {
+      "type": "no-error"
+    },
+    {
+      "type": "output-includes",
+      "value": "1.644854 14.975752 19.424248"
+    },
+    {
+      "type": "output-includes",
+      "value": "2.144787  76.617646 115.382354"
+    },
+    {
+      "type": "output-includes",
+      "value": "0.3409092 1.8590908"
+    }
+  ],
+  "source": {
+    "lesson": "06-descriptive-2",
+    "cell": 2,
+    "heading": "ci-practice"
+  },
+  "example": {
+    "output": "        z     lower     upper \n 1.644854 14.975752 19.424248 \n         t      lower      upper \n  2.144787  76.617646 115.382354 \n    lower     upper \n0.3409092 1.8590908 "
+  }
+}

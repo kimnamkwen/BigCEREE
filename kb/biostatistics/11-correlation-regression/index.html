@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>11. 상관분석·회귀분석 · 수업 자료집 · BigCEREE</title>
+<link rel="stylesheet" href="../../../kb/assets/kb.css">
+<script src="../../../kb/assets/kb.js" defer></script>
+<script src="../../../kb/assets/practice.js" type="module"></script>
+</head>
+<body class="kb kb-chapter-page" data-gate="biostatistics/11">
+<a class="kb-skip" href="#kb-main">본문 바로가기</a>
+<header class="kb-top">
+<div class="kb-top-inner">
+<a class="kb-home" href="../../../index.html" aria-label="BigCEREE 홈">BigCEREE</a>
+<a class="kb-shelf" href="../../../kb/index.html">수업 자료집</a>
+<a class="kb-book-link" href="../../../kb/biostatistics/index.html">보건의료통계학</a>
+<span class="kb-top-space"></span>
+<div class="kb-search" role="search">
+<label class="kb-visually-hidden" for="kb-search-input">자료집 검색</label>
+<input id="kb-search-input" type="search" placeholder="자료집 검색" autocomplete="off" data-root="../../../">
+<div class="kb-search-results" id="kb-search-results" hidden></div>
+</div>
+<a class="kb-top-link" href="#practice">이 장의 실습 3개</a>
+<button class="kb-toc-toggle" type="button" aria-controls="kb-toc" aria-expanded="false">목차</button>
+</div>
+</header>
+<div class="kb-layout kb-has-aside">
+<nav class="kb-toc" id="kb-toc" aria-label="책 목차"><p class="kb-toc-title"><a href="../../../kb/biostatistics/index.html">보건의료통계학</a></p>
+<ol class="kb-toc-list" data-course="biostatistics">
+<li><a href="../../../kb/biostatistics/01-introduction/index.html" data-week="01">1. 강의개요</a></li>
+<li><a href="../../../kb/biostatistics/02-r-intro/index.html" data-week="02">2. 통계분석 프로그램 소개</a></li>
+<li><a href="../../../kb/biostatistics/03-basic-statistics/index.html" data-week="03">3. 기초통계학</a></li>
+<li><a href="../../../kb/biostatistics/04-medical-research/index.html" data-week="04">4. 통계학과 의학연구</a></li>
+<li><a href="../../../kb/biostatistics/05-descriptive-1/index.html" data-week="05">5. 기술통계 1</a></li>
+<li><a href="../../../kb/biostatistics/06-descriptive-2/index.html" data-week="06">6. 기술통계 2</a></li>
+<li><a href="../../../kb/biostatistics/08-hypothesis-testing/index.html" data-week="08">8. 가설검정 개요</a></li>
+<li><a href="../../../kb/biostatistics/09-mean-comparison/index.html" data-week="09">9. 평균비교</a></li>
+<li><a href="../../../kb/biostatistics/10-anova/index.html" data-week="10">10. ANOVA</a></li>
+<li class="is-current"><a href="../../../kb/biostatistics/11-correlation-regression/index.html" data-week="11" aria-current="page">11. 상관분석·회귀분석</a><ol><li><a href="#section-1">1. 통계학과 의학연구 11. 상관분석 회귀분석</a></li><li><a href="#section-2">2. 기술통계1 12. 범주형자료분석 로짓회귀분석</a></li><li><a href="#practice">실습</a></li></ol></li>
+<li><a href="../../../kb/biostatistics/12-categorical-logistic/index.html" data-week="12">12. 범주형자료분석·로짓회귀분석</a></li>
+<li><a href="../../../kb/biostatistics/13-survival/index.html" data-week="13">13. 생존분석</a></li>
+<li><a href="../../../kb/biostatistics/14-nonparametric/index.html" data-week="14">14. 비모수검정·표본수 계산</a></li>
+</ol></nav>
+<main class="kb-main" id="kb-main" tabindex="-1">
+<div class="kb-gated">
+<nav class="kb-crumb" aria-label="위치"><a href="../../../kb/index.html">수업 자료집</a> › <a href="../index.html">보건의료통계학</a> › 11장</nav>
+<h1>11. 상관분석·회귀분석</h1>
+<p class="kb-status">검토 전 초안입니다. 변환기가 원본 PDF의 글을 그대로 옮겼습니다. 내용은 원본 쪽과 함께 확인해 주세요.</p>
+<section class="kb-section" aria-labelledby="section-1">
+<h2 id="section-1">1. 통계학과 의학연구 11. 상관분석 회귀분석</h2>
+<p class="kb-source"><a href="../../../lessons/bios-11/bios-11-slides.pdf#page=5" target="_blank" rel="noopener">원본 5–8쪽</a></p>
+<h3 id="section-1-1" data-page="5">상관분석</h3>
+<h4 id="section-1-2" data-page="5">개요</h4>
+<ul data-page="5"><li>두 연속 변수 사이의 선형의 상관관계 정도를 규명, 유의성 검정<ul><li>상관계수(Correlation Coefficient)를 이용함<ul><li>모집단 상관계수 ρ(rho), 표본 상관계수 r</li><li>-1 ≤ ρ ≤ 1</li><li>부호 : 선형 상관 관계의 방향(정, 역)</li><li>크기 : 선형 상관 관계의 강도</li></ul></li><li>상관계수 공식</li><li>상관계수의 분포 : t 분포 (자유도 = n-2)</li><li>상관계수의 검정 통계량</li></ul></li></ul>
+<figure class="kb-figure" data-page="5"><img src="../../../lessons/bios-11/original-p05.webp" alt="원본 5쪽" loading="lazy" width="1100" height="825"><figcaption>원본 5쪽</figcaption></figure>
+<ul data-page="6"><li>Scatter plot</li></ul>
+<figure class="kb-figure" data-page="6"><img src="../../../lessons/bios-11/original-p06.webp" alt="원본 6쪽" loading="lazy" width="1100" height="825"><figcaption>원본 6쪽</figcaption></figure>
+<h4 id="section-1-3" data-page="7">가설 검정</h4>
+<p data-page="7"><strong>1. 자료 (Data) : mmpi data의 cost와 qol 의 상관</strong></p>
+<p data-page="7"><strong>2. 가정(Assumption) : 정규성, 이변량 정규성(cost, qol 결합 분포), 등분산</strong></p>
+<p data-page="7"><strong>3. 가설(Hypothesis)</strong></p>
+<ul data-page="7"><li>귀무가설 (H0) : ρ = 0</li><li>대립가설 (HA) : ρ ≠ 0</li></ul>
+<p data-page="7"><strong>4. 검정 통계량 :</strong></p>
+<p data-page="7"><strong>5. 검정통계량의 분포 : t – 분포(df = n-2)</strong></p>
+<p data-page="7"><strong>6. 결정 원칙 : a=0.05에서 t의 양측 검정</strong></p>
+<p data-page="7"><strong>7. 결정통계량의 산출 r = 0.286, t = 2.274, p-value = 0.0267</strong></p>
+<p data-page="7"><strong>8. 통계적 결정 : 귀무가설 기각, 9. 결론 : 상관계수는 0이 아님</strong></p>
+<figure class="kb-figure" data-page="7"><img src="../../../lessons/bios-11/original-p07.webp" alt="원본 7쪽" loading="lazy" width="1100" height="825"><figcaption>원본 7쪽</figcaption></figure>
+<pre class="kb-code" data-page="8"><code>. pwcorr cost qol, sig
+cost qol
+cost 1.0000
+qol 0.2861 1.0000
+0.0267</code></pre>
+<figure class="kb-figure" data-page="8"><img src="../../../lessons/bios-11/original-p08.webp" alt="원본 8쪽" loading="lazy" width="1100" height="825"><figcaption>원본 8쪽</figcaption></figure>
+</section>
+<section class="kb-section" aria-labelledby="section-2">
+<h2 id="section-2">2. 기술통계1 12. 범주형자료분석 로짓회귀분석</h2>
+<p class="kb-source"><a href="../../../lessons/bios-11/bios-11-slides.pdf#page=9" target="_blank" rel="noopener">원본 9–17쪽</a></p>
+<h3 id="section-2-1" data-page="9">회귀분석</h3>
+<h4 id="section-2-2" data-page="9">개요</h4>
+<ul data-page="9"><li>하나의 종속변수(반응 변수)와 하나 이상의 독립변수들(설명변수, 예측 변수) 사이의 연관성을 회귀 계수로 추정하고, 회귀방정식 모형의 유의성 과, 회귀계수의 유의성을 통계적으로 검정<ul><li>종속변수 : Dependent variable, Outcome variable</li><li>독립변수 : Predictor variable</li><li>단순선형회귀분석 : Simple regression, 독립변수가 하나이고 선형의 연관성을 검정</li><li>단순선형회귀방정식 ∶ 𝑌 = 𝛽0 + 𝛽1 𝑋 (cf.중회귀방정식 𝑌 = 𝛽0 + 𝛽1 𝑋1 + 𝛽2 𝑋2 + …)</li><li>회귀계수 : 𝛽1</li></ul></li></ul>
+<h4 id="section-2-3" data-page="10">회귀분석 순서</h4>
+<ul data-page="10"><li>선형회귀분석 가정의 부합성 확인</li><li>표본 자료에 적합한 직선의 방정식을 구함 : 최소자승직선(Least squares line)</li><li>방정식 전체의 설명력과 유의성 검정 : R square, F 검정</li><li>방정식 내 회귀계수의 유의성 검정 : Wald test</li></ul>
+<h4 id="section-2-4" data-page="11">단순선형회귀분석의 가정</h4>
+<ul data-page="11"><li>선형성 : X에 따른 Y의 하부 모집단들 평균들이 동일한 일직선상에 위치</li><li>정규성 : X에 따른 Y의 하부 모집단들의 분포가 정규성</li><li>등분산 : X에 따른 Y의 하부 모집단들의 분산이 동일</li><li>독립성 : Y값 들은 통계적으로 독립 임. 표본 추출 시 X의 어떤 값에 대해 뽑힌 Y의 값들은 다른 X값에 대해 뽑힌 Y값과는 절대 무관하다는 가정</li></ul>
+<figure class="kb-figure" data-page="11"><img src="../../../lessons/bios-11/original-p11.webp" alt="원본 11쪽" loading="lazy" width="1100" height="825"><figcaption>원본 11쪽</figcaption></figure>
+<h4 id="section-2-5" data-page="12">회귀방정식 추정</h4>
+<ul data-page="12"><li>최소자승직선 (Least squares line)<ul><li>𝑌෡ = 𝛽 + 𝛽 𝑋𝑖 𝑖 0 1</li><li>𝑌𝑖 = 𝛽0 + 𝛽1𝑋𝑖 + ε</li><li>σ𝑛 ( 𝑌 − 𝑌)෠2 𝑖=1 𝑖</li></ul></li><li>데이터에서 최소자승직선을 구하는 연립 방정식<ul><li>혹은, b = 𝐶𝑜𝑣(𝑋,𝑌) , 𝑉𝑎𝑟(𝑋)</li></ul></li></ul>
+<figure class="kb-figure" data-page="12"><img src="../../../lessons/bios-11/original-p12.webp" alt="원본 12쪽" loading="lazy" width="1100" height="825"><figcaption>원본 12쪽</figcaption></figure>
+<p data-page="13">방정식 전체의 설명력과 유의성 검정 : R square, F 검정</p>
+<p data-page="13">SSE</p>
+<p data-page="13">SSE SST</p>
+<p data-page="13">SSR</p>
+<p data-page="13">SSR</p>
+<p data-page="13">F-검정</p>
+<ul data-page="13"><li>설명력 (R square) = SSM/SST</li><li>F 검정 : H0 : 모델의 모든 회귀계수는 0, HA : 적어도 1 이상은 0이 아님13</li></ul>
+<figure class="kb-figure" data-page="13"><img src="../../../lessons/bios-11/original-p13.webp" alt="원본 13쪽" loading="lazy" width="1100" height="825"><figcaption>원본 13쪽</figcaption></figure>
+<h4 id="section-2-6" data-page="14">회귀계수의 유의성 검정</h4>
+<ul data-page="14"><li>Wald test</li><li>회귀방정식 𝑌෡ = 𝛽 + 𝛽 𝑋𝑖 에서 회귀계수 𝛽 (기울기)에 대한 검증 𝑖 0 1 1<ul><li>H0 : 𝛽1 = 0</li><li>HA : 𝛽1 ≠ 0</li><li>t 검정 = 𝛽1 / SE(𝛽1), 자유도 = n - 2</li><li>SE(𝛽1) =</li></ul></li></ul>
+<figure class="kb-figure" data-page="14"><img src="../../../lessons/bios-11/original-p14.webp" alt="원본 14쪽" loading="lazy" width="1100" height="825"><figcaption>원본 14쪽</figcaption></figure>
+<h4 id="section-2-7" data-page="15">단순선형회귀분석 결과</h4>
+<pre class="kb-code" data-page="15"><code>. reg cost qol
+Source SS df MS Number of obs = 60
+F(1, 58) = 5.17
+Model 10665224.6 1 10665224.6 Prob &gt; F = 0.0267
+Residual 119607836 58 2062204.07 R-squared = 0.0819
+Adj R-squared = 0.0660
+Total 130273061 59 2208017.98 Root MSE = 1436
+cost Coef. Std. Err. t P&gt;|t| [95% Conf. Interval]
+qol 1587.317 697.9824 2.27 0.027 190.1534 2984.481
+_cons 2446.465 439.7938 5.56 0.000 1566.122 3326.808</code></pre>
+<h3 id="section-2-8" data-page="16">R program</h3>
+<ul data-page="16"><li>상관분석</li><li>상관분석</li></ul>
+</section>
+<section class="kb-section kb-practices" aria-labelledby="practice">
+<h2 id="practice">실습</h2>
+<p class="kb-practice-help">실행을 누르면 브라우저 안의 R(webR)이 코드를 돌립니다. 처음에는 R을 내려받느라 10~30초 걸립니다. 코드를 고쳐 다시 돌려 보고, 예시 결과와 비교할 수 있습니다. RStudio용 전체 스크립트: <a href="../../../lessons/bios-11/bios-11.R" download>bios-11.R</a></p>
+<section class="kb-practice" id="practice-bios-11-1" data-practice="bios-11-1">
+<h3>실습 1. 공분산으로 상관계수 직접 계산</h3>
+<p>실습 자료 vas.csv는 수업용 합성(synthetic) 자료입니다(60명: 대조군 30, 치료군 30 · CSV 내려받기 · 변수 설명). RStudio에서는 작업 폴더에 두고 read.csv(&quot;vas.csv&quot;)로 읽습니다.</p>
+<textarea class="kb-practice-code" spellcheck="false" aria-label="실습 1 R 코드">vas &lt;- read.csv(&quot;vas.csv&quot;)
+r &lt;- cov(vas$qol, vas$cost) / sqrt(var(vas$qol) * var(vas$cost))
+n &lt;- nrow(vas)
+t &lt;- r * sqrt((n - 2) / (1 - r^2))
+c(r = r, t = t, p = 2 * (1 - pt(abs(t), df = n - 2)))
+cor.test(vas$qol, vas$cost)
+c(spearman = cor(vas$qol, vas$cost, method = &quot;spearman&quot;), kendall = cor(vas$qol, vas$cost, method = &quot;kendall&quot;))
+</textarea>
+<div class="kb-practice-tools"><button class="kb-btn kb-btn-primary" type="button" data-action="run">실행</button><button class="kb-btn" type="button" data-action="check">예시 결과와 비교</button><button class="kb-btn" type="button" data-action="reset">처음으로</button><button class="kb-btn" type="button" data-action="download">.R 내려받기</button><a class="kb-btn" href="../../../practice/bios-11-1/index.html" target="_blank" rel="noopener">새 창</a></div>
+<p class="kb-practice-status" aria-live="polite"></p>
+<pre class="kb-practice-out" hidden></pre>
+<details class="kb-example"><summary>예시 결과</summary><pre>          r           t           p 
+0.335559515 2.712838173 0.008766525 
+
+	Pearson's product-moment correlation
+
+data:  vas$qol and vas$cost
+t = 2.7128, df = 58, p-value = 0.008767
+alternative hypothesis: true correlation is not equal to 0
+95 percent confidence interval:
+ 0.08923855 0.54319987
+sample estimates:
+      cor 
+0.3355595 
+
+ spearman   kendall 
+0.3449847 0.2564972 </pre></details>
+</section>
+<section class="kb-practice" id="practice-bios-11-2" data-practice="bios-11-2">
+<h3>실습 2. 단순선형회귀</h3>
+<textarea class="kb-practice-code" spellcheck="false" aria-label="실습 2 R 코드">vas &lt;- read.csv(&quot;vas.csv&quot;)
+fit &lt;- lm(cost ~ qol, data = vas)
+summary(fit)
+anova(fit)
+plot(cost ~ qol, data = vas); abline(fit, col = &quot;blue&quot;)
+</textarea>
+<div class="kb-practice-tools"><button class="kb-btn kb-btn-primary" type="button" data-action="run">실행</button><button class="kb-btn" type="button" data-action="check">예시 결과와 비교</button><button class="kb-btn" type="button" data-action="reset">처음으로</button><button class="kb-btn" type="button" data-action="download">.R 내려받기</button><a class="kb-btn" href="../../../practice/bios-11-2/index.html" target="_blank" rel="noopener">새 창</a></div>
+<p class="kb-practice-status" aria-live="polite"></p>
+<pre class="kb-practice-out" hidden></pre>
+<details class="kb-example"><summary>예시 결과</summary><pre>
+Call:
+lm(formula = cost ~ qol, data = vas)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-191377  -77332  -29157   68128  301349 
+
+Coefficients:
+            Estimate Std. Error t value Pr(&gt;|t|)   
+(Intercept)   -13972     126156  -0.111  0.91219   
+qol           442415     163082   2.713  0.00877 **
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 109400 on 58 degrees of freedom
+Multiple R-squared:  0.1126,	Adjusted R-squared:  0.0973 
+F-statistic: 7.359 on 1 and 58 DF,  p-value: 0.008767
+
+Analysis of Variance Table
+
+Response: cost
+          Df     Sum Sq    Mean Sq F value   Pr(&gt;F)   
+qol        1 8.8068e+10 8.8068e+10  7.3595 0.008767 **
+Residuals 58 6.9406e+11 1.1967e+10                    
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre></details>
+</section>
+<section class="kb-practice" id="practice-bios-11-3" data-practice="bios-11-3">
+<h3>실습 3. 회귀진단 그래프</h3>
+<textarea class="kb-practice-code" spellcheck="false" aria-label="실습 3 R 코드">vas &lt;- read.csv(&quot;vas.csv&quot;)
+fit &lt;- lm(cost ~ qol, data = vas)
+c(rmse = sqrt(mean(residuals(fit)^2)))
+par(mfrow = c(2, 2)); plot(fit, las = 1); par(mfrow = c(1, 1))
+</textarea>
+<div class="kb-practice-tools"><button class="kb-btn kb-btn-primary" type="button" data-action="run">실행</button><button class="kb-btn" type="button" data-action="check">예시 결과와 비교</button><button class="kb-btn" type="button" data-action="reset">처음으로</button><button class="kb-btn" type="button" data-action="download">.R 내려받기</button><a class="kb-btn" href="../../../practice/bios-11-3/index.html" target="_blank" rel="noopener">새 창</a></div>
+<p class="kb-practice-status" aria-live="polite"></p>
+<pre class="kb-practice-out" hidden></pre>
+<details class="kb-example"><summary>예시 결과</summary><pre>    rmse 
+107553.2 </pre></details>
+</section>
+</section>
+<footer class="kb-chapter-foot">
+<p>출처: <a href="../../../lessons/bios-11/bios-11-slides.pdf" target="_blank" rel="noopener">bios-11-slides.pdf</a> (전체 17쪽) · 발표 화면: <a href="../../../classes/biostatistics/11-correlation-regression/present/index.html">11주차 수업</a> · 고친 날: 2026-12-29</p>
+<nav class="kb-pager" aria-label="이전 장, 다음 장"><a class="kb-prev" href="../10-anova/index.html" data-week="10"><small>이전 장</small>10. ANOVA</a><a class="kb-next" href="../12-categorical-logistic/index.html" data-week="12"><small>다음 장</small>12. 범주형자료분석·로짓회귀분석</a></nav>
+</footer>
+</div>
+<script type="application/json" id="kb-practice-data">{"envs":{"11-correlation-regression":{"setup":"","bind":{},"files":[{"path":"vas.csv","url":"../../../lessons/bios-data/vas.csv"}]}},"practices":{"bios-11-1":{"env":"11-correlation-regression","packages":[],"checks":[{"type":"no-error"},{"type":"output-includes","value":"0.08923855 0.54319987"},{"type":"output-includes","value":"0.3355595"},{"type":"output-includes","value":"0.3449847 0.2564972"}],"requires":[]},"bios-11-2":{"env":"11-correlation-regression","packages":[],"checks":[{"type":"no-error"},{"type":"output-includes","value":"F-statistic: 7.359 on 1 and 58 DF,  p-value: 0.008767"},{"type":"output-includes","value":"qol        1 8.8068e+10 8.8068e+10  7.3595 0.008767 **"},{"type":"output-includes","value":"Residuals 58 6.9406e+11 1.1967e+10"}],"requires":[]},"bios-11-3":{"env":"11-correlation-regression","packages":[],"checks":[{"type":"no-error"},{"type":"output-includes","value":"107553.2"}],"requires":[]}}}</script>
+</main>
+<aside class="kb-aside" aria-label="이 페이지"><p class="kb-aside-title">이 페이지</p>
+<ol><li><a href="#section-1">1. 통계학과 의학연구 11. 상관분석 회귀분석</a><ol><li><a href="#section-1-1">상관분석</a></li></ol></li><li><a href="#section-2">2. 기술통계1 12. 범주형자료분석 로짓회귀분석</a><ol><li><a href="#section-2-1">회귀분석</a></li><li><a href="#section-2-8">R program</a></li></ol></li><li><a href="#practice">실습</a><ol><li><a href="#practice-bios-11-1">실습 1. 공분산으로 상관계수 직접 계산</a></li><li><a href="#practice-bios-11-2">실습 2. 단순선형회귀</a></li><li><a href="#practice-bios-11-3">실습 3. 회귀진단 그래프</a></li></ol></li></ol></aside>
+</div>
+</body>
+</html>

@@ -1,0 +1,2083 @@
+{
+  "course": "economic-evaluation",
+  "slug": "13-trial-based-ee",
+  "week": 13,
+  "title": "임상연구 병행 경제성평가",
+  "status": "draft",
+  "mode": "verbatim",
+  "source": {
+    "dir": "econ-13",
+    "pdf": "econ-13-slides.pdf",
+    "pages": 58
+  },
+  "sections": [
+    {
+      "id": "the-gold-standard-gold-standard",
+      "title": "The gold standard 1. Gold standard의 특징",
+      "pages": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "basis": "number",
+      "body": [
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "Naturalistic settings",
+              "level": 0
+            },
+            {
+              "text": "Commonly used comparator, CE therapy, usual care",
+              "level": 1
+            },
+            {
+              "text": "Need for adequate power (Homogeneity)",
+              "level": 0
+            },
+            {
+              "text": "Clinical setting, clinical indications",
+              "level": 1
+            },
+            {
+              "text": "Adequate length of follow-up",
+              "level": 0
+            },
+            {
+              "text": "Clinical endpoint vs. economic endpoint",
+              "level": 1
+            },
+            {
+              "text": "Timeframe",
+              "level": 0
+            },
+            {
+              "text": "Resulting information이 의료기술의 채택과 확산 등의 중요한 결정에 기여할 수 있어야함.",
+              "level": 1
+            }
+          ],
+          "page": 5
+        },
+        {
+          "t": "h3",
+          "text": "The gold standard 2. Cost measure에 대한 gold standard",
+          "page": 6
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "Cost incurred after R.과 Cost incurred prior to R.을 모두 측정",
+              "level": 0
+            },
+            {
+              "text": "Cost after R.은 Result variable",
+              "level": 1
+            },
+            {
+              "text": "Cost prior to R.은 Explanatory variable",
+              "level": 1
+            },
+            {
+              "text": "Dz와 Tx에 related and unrelated cost를 모두 측정",
+              "level": 0
+            },
+            {
+              "text": "Adequate power를 위함",
+              "level": 1
+            },
+            {
+              "text": "치료와 특정 의료서비스의 관계를 판단하는 것이 아님",
+              "level": 1
+            },
+            {
+              "text": "치료에 대한 점증적 비용을 결정",
+              "level": 1
+            }
+          ],
+          "page": 6
+        },
+        {
+          "t": "h3",
+          "text": "The gold standard 3. Type of analysis 에 대한 issue",
+          "page": 7
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "CBA, CEA, CMA 중 어떤 것을 CT와 같이할 지 에 대해 골고루 고려",
+              "level": 0
+            }
+          ],
+          "page": 7
+        },
+        {
+          "t": "h4",
+          "text": "4. Type of cost에 대한 issue",
+          "page": 7
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "Direct medical, direct nonmedical, productivity, intangible",
+              "level": 0
+            },
+            {
+              "text": "Perspective",
+              "level": 0
+            }
+          ],
+          "page": 7
+        },
+        {
+          "t": "h3",
+          "text": "The gold standard 5. Feasibility 에 영향을 주는 요인들",
+          "page": 8
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "Service가 공급되고 있는 상황이면, 병원 기반 연구나 의료시스템 기반 연 구의 경우 수월함",
+              "level": 0
+            },
+            {
+              "text": "의료 서비스가 사용되고 있으며, cost data가 수립되어 있으면 수월",
+              "level": 0
+            },
+            {
+              "text": "Administrative data에 대한 연구자의 접근 권한이 있으면 수월",
+              "level": 0
+            },
+            {
+              "text": "병원 기반 연구는 gold standard study의 좋은 후보임",
+              "level": 0
+            },
+            {
+              "text": "장점 : 병원의 폐쇄적 상황, 대단위의 medical record",
+              "level": 1
+            },
+            {
+              "text": "한계 : Episode of care 가 지속되면 병원 밖을 벗어나게 됨(퇴원), 비급여 비용",
+              "level": 1
+            }
+          ],
+          "page": 8
+        },
+        {
+          "t": "h3",
+          "text": "The gold standard 6. Gold standard assessment에 대한 Feasibility issue",
+          "page": 9
+        },
+        {
+          "t": "h4",
+          "text": "(1) Naturalistic settings vs. timeframe",
+          "page": 9
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "Early trial vs. usual practice",
+              "level": 0
+            },
+            {
+              "text": "Post-marketing studies : too late to inform important early decision, patient unwilling to enroll to randomization",
+              "level": 0
+            },
+            {
+              "text": "-> 치료기술 개발 중에 분석하고, 개발 후에 다시 분석함",
+              "level": 0
+            }
+          ],
+          "page": 9
+        },
+        {
+          "t": "h5",
+          "text": "(2) Adequate power : need larger No. of participants",
+          "page": 9
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "Funders need vs. adequate need for EE.",
+              "level": 0
+            }
+          ],
+          "page": 9
+        },
+        {
+          "t": "h5",
+          "text": "(3) Longer F/U",
+          "page": 10
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "Clinical endpoint vs. economic endpoint",
+              "level": 1
+            }
+          ],
+          "page": 10
+        },
+        {
+          "t": "h5",
+          "text": "(4) Addition burden of E. data collection",
+          "page": 10
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "이중 부담",
+              "level": 1
+            },
+            {
+              "text": "E.CRF의 작성",
+              "level": 1
+            },
+            {
+              "text": "임상연구에 참여하지 않는 기관의 자료 수집에 대한 부담",
+              "level": 1
+            },
+            {
+              "text": "> 결국 feasibility 와 imperfect information 사이의 trade-off",
+              "level": 0
+            }
+          ],
+          "page": 10
+        }
+      ]
+    },
+    {
+      "id": "six-study-design-issues",
+      "title": "Six study design issues 임상연구 병행 경제성평가 연구를 디자인 할 때의 고려 점 들",
+      "pages": [
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54
+      ],
+      "basis": "number",
+      "body": [
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "Preplanning",
+              "level": 0
+            },
+            {
+              "text": "Medical service use(resource use) 측정 항목 결정",
+              "level": 0
+            },
+            {
+              "text": "Data collection form 결정",
+              "level": 0
+            },
+            {
+              "text": "Price weight (unit cost)결정",
+              "level": 0
+            },
+            {
+              "text": "Naturistic study design 결정",
+              "level": 0
+            },
+            {
+              "text": "Full benefit과 cost of therapy가 임상시험 관찰 기간 중 측정되지 않을 것을 대비한 결정",
+              "level": 0
+            }
+          ],
+          "page": 11
+        },
+        {
+          "t": "h3",
+          "text": "Six study design issues 1. Preplanning issues",
+          "page": 12
+        },
+        {
+          "t": "h4",
+          "text": "(1) Length of follow-up for E.E",
+          "page": 12
+        },
+        {
+          "t": "h5",
+          "text": "1. 개념",
+          "page": 12
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "임상연구의 결과를 경제성평가의 benefit으로 사용",
+              "level": 0
+            },
+            {
+              "text": "임상연구의 Time horizon으로 인해 결과 해석의 제한이 발생",
+              "level": 0
+            },
+            {
+              "text": "경제적 관점에서의 적절한 T.H는 illness과 관련된 의료 서비스의 실제적인 차이가 관찰 될 수 있는 기간이 포함되어야 함.",
+              "level": 0
+            },
+            {
+              "text": "Economic time horizon : answering economic question",
+              "level": 0
+            }
+          ],
+          "page": 12
+        },
+        {
+          "t": "h5",
+          "text": "2. Identifying appropriate economic time horizon",
+          "page": 12
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "Identifying economic episode of care",
+              "level": 0
+            },
+            {
+              "text": "Decision analysis",
+              "level": 0
+            }
+          ],
+          "page": 12
+        },
+        {
+          "t": "h4",
+          "text": "3. Economic episode of care",
+          "page": 13
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "Episode of care : 환자의 임상적 진단(연구에서는 Randomization)으로 시작해서, 상황이 해결될 때를 종료 시점으로 하는 기간",
+              "level": 0
+            },
+            {
+              "text": "Clinical episode : clinical condition",
+              "level": 0
+            },
+            {
+              "text": "Economic episode : economic condition, return of cost or other outcomes(preference for current health)",
+              "level": 0
+            },
+            {
+              "text": "Ex. Mehta et al. : diabetic foot ulcers, Schulman et al. : migraine headache",
+              "level": 0
+            },
+            {
+              "text": "Differences in mean daily cost, differences in the proportion of patients with cost",
+              "level": 0
+            }
+          ],
+          "page": 13
+        },
+        {
+          "t": "figure",
+          "page": 14
+        },
+        {
+          "t": "p",
+          "text": "(1) Length of follow-up for E.E",
+          "strong": true,
+          "page": 15
+        },
+        {
+          "t": "h4",
+          "text": "4. Decision analysis",
+          "page": 15
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "Decision analytic model : 질환에 대해서 치료기술의 효과들을 증명하기 위해 시뮬레이 션을 이용하는 연구. 치료기술이 기대여명에 영향을 미치고 이것이 치료기술의 경제성 에 영향을 미치는 경우.",
+              "level": 0
+            },
+            {
+              "text": "Trial의 T.H가 이것을 반영해서 충분히 길어지거나, 기대여명에 대한 예측 모형을 개발 할 수 있도록 연구가 설계되어야 함.",
+              "level": 0
+            }
+          ],
+          "page": 15
+        },
+        {
+          "t": "p",
+          "text": "(2) Estimating arithmetic means, variances, corr of cost & QOL",
+          "page": 16
+        },
+        {
+          "t": "h5",
+          "text": "1. Sample size estimation for EE 의 개요",
+          "page": 16
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "In RCT : 임상 질문에 답을 줄 수 있는 최소한의 피험자 숫자",
+              "level": 0
+            },
+            {
+              "text": "경제성평가 목적의 샘플사이즈는 달라짐",
+              "level": 0
+            },
+            {
+              "text": "Old method : cost diff, effectiveness diff -> 더 큰 숫자를 사용",
+              "level": 0
+            },
+            {
+              "text": "- ex: 비용의 차이가 100,000원 이라고 추정, mortality 의 차이가 10%라고 추정",
+              "level": 0
+            },
+            {
+              "text": "Purpose of EE : prove out the value of cost of Tx.",
+              "level": 0
+            },
+            {
+              "text": "To rule out unacceptably high cost-effectiveness ratio",
+              "level": 0
+            },
+            {
+              "text": "To rule out NMB of Tx are less than 0.",
+              "level": 0
+            },
+            {
+              "text": "이상의 H0 를 위해서는 더 많은 정보가 필요함.",
+              "level": 0
+            }
+          ],
+          "page": 16
+        },
+        {
+          "t": "p",
+          "text": "(2) Estimating arithmetic means, variances, corr of cost & QOL",
+          "page": 17
+        },
+        {
+          "t": "h5",
+          "text": "2. Information needed for Sample size estimation for EE",
+          "page": 17
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "Delta cost, delta effect expectation",
+              "level": 0
+            },
+            {
+              "text": "SDs for cost and effect in each of Tx groups",
+              "level": 0
+            },
+            {
+              "text": "WTP",
+              "level": 0
+            },
+            {
+              "text": "Correlation between the delta cost and effect",
+              "level": 0
+            }
+          ],
+          "page": 17
+        },
+        {
+          "t": "h5",
+          "text": "3. Sources of information",
+          "page": 17
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "Prior studies",
+              "level": 0
+            },
+            {
+              "text": "Patient records",
+              "level": 0
+            },
+            {
+              "text": "Feasibility studies, Pilot study 17",
+              "level": 0
+            }
+          ],
+          "page": 17
+        },
+        {
+          "t": "p",
+          "text": "(2) Estimating arithmetic means, variances, corr of cost & QOL",
+          "page": 18
+        },
+        {
+          "t": "h5",
+          "text": "4. Power of economic outcomes",
+          "page": 18
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "Less power than clinical outcomes cases",
+              "level": 0
+            }
+          ],
+          "page": 18
+        },
+        {
+          "t": "p",
+          "text": "Power calculation for detecting delta cost and delta effect",
+          "page": 18
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "More power than clinical outcome cases",
+              "level": 0
+            }
+          ],
+          "page": 18
+        },
+        {
+          "t": "p",
+          "text": "Delta cost >0.05, delta effect >0.05",
+          "page": 18
+        },
+        {
+          "t": "p",
+          "text": "C.E ratio could be less than WTP with significance",
+          "page": 18
+        },
+        {
+          "t": "p",
+          "text": "결국 WTP에 영향을 받을 수 밖에 없음.",
+          "page": 18
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "만일 연구에서 disease specific measure를 쓴다면 WTP의 판단은?",
+              "level": 0
+            }
+          ],
+          "page": 18
+        },
+        {
+          "t": "p",
+          "text": "Ex) symptom free days, case of detected 등",
+          "page": 18
+        },
+        {
+          "t": "p",
+          "text": "(2) Estimating arithmetic means, variances, corr of cost & QOL",
+          "page": 19
+        },
+        {
+          "t": "h5",
+          "text": "5. Example",
+          "page": 19
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "Gupta study : comparison of antifungal agent for toenail",
+              "level": 0
+            },
+            {
+              "text": "One triazole antifungal agent cost per toenail fungus : $5.67 per S,F days",
+              "level": 0
+            },
+            {
+              "text": "Two triazole compound cost per toenail fungus : $8.88 per S,F days",
+              "level": 0
+            },
+            {
+              "text": "Cost-effective result?",
+              "level": 0
+            },
+            {
+              "text": "Maximum WTP and C.E result implication",
+              "level": 0
+            }
+          ],
+          "page": 19
+        },
+        {
+          "t": "p",
+          "text": "$0 $5.67 $8.88 $100",
+          "page": 19
+        },
+        {
+          "t": "h5",
+          "text": "(3) Identifying the medical services used by study",
+          "page": 20
+        },
+        {
+          "t": "p",
+          "text": "1. 방법",
+          "strong": true,
+          "page": 20
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "Medical chart review, Administrative data",
+              "level": 0
+            },
+            {
+              "text": "Patient log",
+              "level": 0
+            },
+            {
+              "text": "Survey of patient and experts",
+              "level": 0
+            }
+          ],
+          "page": 20
+        },
+        {
+          "t": "p",
+          "text": "2. 고려할 점",
+          "strong": true,
+          "page": 20
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "CRF에 measurement 기록할 수 있도록 개발",
+              "level": 0
+            },
+            {
+              "text": "새로운 치료 기술에 의해 clinical practice가 바뀔 수 있는 부분을 염두에 두고 개발",
+              "level": 0
+            },
+            {
+              "text": "Ex : 새로운 치료 기술에 의해 유발되는 Adverse outcome 등",
+              "level": 0
+            }
+          ],
+          "page": 20
+        },
+        {
+          "t": "h5",
+          "text": "(4) Pilot testing data collection instruments and procedures",
+          "page": 21
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "Pilot test for efficiency, clarity, ease of use",
+              "level": 0
+            },
+            {
+              "text": "Low quality CRF -> Low quality conclusion",
+              "level": 0
+            }
+          ],
+          "page": 21
+        },
+        {
+          "t": "h5",
+          "text": "(5) Gauging levels of patient interest in the study",
+          "page": 21
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "Medical service use, QOL, patient preference 의 source",
+              "level": 0
+            },
+            {
+              "text": "Data collection depend on patient interest",
+              "level": 0
+            },
+            {
+              "text": "Level of interest : Drop out percentage 등을 예측할 수 있음.",
+              "level": 0
+            }
+          ],
+          "page": 21
+        },
+        {
+          "t": "h3",
+          "text": "Six study design issues 2. What medical service use should we measure?",
+          "page": 22
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "Overview",
+              "level": 0
+            }
+          ],
+          "page": 22
+        },
+        {
+          "t": "p",
+          "text": "Administrative data에 접근이 가능한 경우",
+          "page": 22
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "수집비용과 수집항목 사이의 trade-off 할 필요 없음",
+              "level": 1
+            }
+          ],
+          "page": 22
+        },
+        {
+          "t": "p",
+          "text": "CRF로 수행하는 prospective study 의 목표",
+          "page": 22
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "Cost drivers : 두 환자 집단에서 발생하는 차이의 대부분을 차지하는 서비스 측정",
+              "level": 1
+            },
+            {
+              "text": "치료기술의 총 비용의 대부분을 차지하는 서비스 측정",
+              "level": 1
+            }
+          ],
+          "page": 22
+        },
+        {
+          "t": "p",
+          "text": "Cost drivers 측정 항목 : 두 치료기술의 비용에 미치는 영향을 측정",
+          "page": 22
+        },
+        {
+          "t": "p",
+          "text": "총비용 측정 항목 : 전반적 비용의 변이(variability)를 측정",
+          "page": 22
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "총 항목을 제대로 측정하지 못하면 두 치료기술의 비용 차이를 밝혀내더라도 관측되지 않는 항목들에서 차이가 상쇄될 수 있다는 비판에 직면함. 22",
+              "level": 1
+            },
+            {
+              "text": "Method",
+              "level": 0
+            }
+          ],
+          "page": 22
+        },
+        {
+          "t": "p",
+          "text": "가장 좋은 방법은 되도록 많은 서비스 항목을 측정",
+          "page": 23
+        },
+        {
+          "t": "p",
+          "text": "Economic CRF가 얼마나 많은 항목을 측정해야 하는가의 가이드라인은 없음",
+          "page": 23
+        },
+        {
+          "t": "p",
+          "text": "결국 항목 숫자와 수집에 드는 비용 간의 trade-off",
+          "page": 23
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "Information source",
+              "level": 0
+            }
+          ],
+          "page": 23
+        },
+        {
+          "t": "p",
+          "text": "Medical record",
+          "page": 23
+        },
+        {
+          "t": "p",
+          "text": "Practical experience for developing ECRF",
+          "page": 23
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "분석에 필요한 모든 의료서비스를 파악하기 힘든 경우 대안",
+              "level": 0
+            }
+          ],
+          "page": 24
+        },
+        {
+          "t": "p",
+          "text": "치료 대상 질환과 관련된 의료서비스 만으로 데이터 수집을 국한",
+          "page": 24
+        },
+        {
+          "t": "p",
+          "text": "연구 사이트(기관)의 의료 서비스 만으로 국한",
+          "page": 24
+        },
+        {
+          "t": "p",
+          "text": "데이터 수집 대상을 임상연구 참여자 만으로 국한",
+          "page": 24
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "> 이상의 대안들은 경제성평가의 결과 해석을 약화시키는 대가를 초래할",
+              "level": 0
+            }
+          ],
+          "page": 24
+        },
+        {
+          "t": "p",
+          "text": "수 있다는 것을 명심.",
+          "page": 24
+        },
+        {
+          "t": "h4",
+          "text": "(1) Limit data collection to disease-related services",
+          "page": 25
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "모든 의료 서비스 이용에 영향을 미치지 않은 경우",
+              "level": 0
+            },
+            {
+              "text": "Unrelated service use의 데이터를 모으는 데 드는 비용의 우려",
+              "level": 1
+            },
+            {
+              "text": "Unrelated service use 의 데이터를 수집 때문에 발생하는 변이가 related service use로 부 터 발생하는 하는 기대 차이를 확인하는 것을 더 어렵게 함.",
+              "level": 1
+            },
+            {
+              "text": "해결책 : limit data collection to disease related services",
+              "level": 0
+            }
+          ],
+          "page": 25
+        },
+        {
+          "t": "p",
+          "text": "(1) Limit data collection to disease-related services",
+          "page": 26
+        },
+        {
+          "t": "p",
+          "text": "Pros",
+          "page": 26
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "연구 비와 비용 추정을 위한 변이를 모두 줄일 수 있음.",
+              "level": 0
+            }
+          ],
+          "page": 26
+        },
+        {
+          "t": "p",
+          "text": "Problems",
+          "page": 26
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "질환과 관련 없음에 대한 accuracy, reliability, validity의 근거 없음.",
+              "level": 0
+            },
+            {
+              "text": "complicated clinical condition",
+              "level": 0
+            }
+          ],
+          "page": 26
+        },
+        {
+          "t": "p",
+          "text": "(2) Limit the delivery settings medical service use is collected",
+          "page": 27
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "Overview",
+              "level": 0
+            },
+            {
+              "text": "임상연구 수행 기관에서만 데이터 수집하면 비용이 덜 듦.",
+              "level": 1
+            },
+            {
+              "text": "비 수행 기관의 데이터 수집을 무시하는 것이, 실제로는 다른 세팅에서 비용이 발생해 서 합치면 비슷한 비용이 발생하는 치료기술들을, 자칫 한 치료기술이 다른 치료기술보 다 비용이 더 나온다고 결론 내릴 수 있음.",
+              "level": 1
+            },
+            {
+              "text": "다른 세팅 에서 많은 치료가 발생하거나, 다른 세팅에서 치료 대안 간에 차이가 있는 것 이 확실하다면 -> 데이터 수집을 이 세팅으로 확대해야 함.",
+              "level": 1
+            }
+          ],
+          "page": 27
+        },
+        {
+          "t": "p",
+          "text": "(2) Limit the delivery settings medical service use is collected",
+          "page": 28
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "Overview",
+              "level": 0
+            },
+            {
+              "text": "Unaffiliated hospital로 데이터 수집을 확대한 경우",
+              "level": 1
+            },
+            {
+              "text": "-> 환자가 작성하거나, 건강보험 데이터 등을 확보하는 방법을 사용",
+              "level": 1
+            },
+            {
+              "text": "-> 데이터 수집이 어려울 수 있음.",
+              "level": 1
+            }
+          ],
+          "page": 28
+        },
+        {
+          "t": "p",
+          "text": "(2) Limit the delivery settings medical service use is collected",
+          "page": 29
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "Data collection from participants or proxies",
+              "level": 0
+            },
+            {
+              "text": "How often? Recall bias vs. cost of data collection and burden of p.",
+              "level": 1
+            }
+          ],
+          "page": 29
+        },
+        {
+          "t": "p",
+          "text": "Ex) 10% of patients – 퇴원 후 5개월 지나면 입원을 망각",
+          "page": 29
+        },
+        {
+          "t": "p",
+          "text": "50% of patients – 퇴원 후 10-11개월 지나면 입원을 망각",
+          "page": 29
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "What services do they remember?",
+              "level": 1
+            }
+          ],
+          "page": 29
+        },
+        {
+          "t": "p",
+          "text": "의료 공급자를 직접 접촉함.",
+          "page": 29
+        },
+        {
+          "t": "p",
+          "text": "Standard set of service 를 가정함.",
+          "page": 29
+        },
+        {
+          "t": "p",
+          "text": "Standard set of service는 DRG 등의 적응증 이나 병력, intensity marker 의 여부에 따라",
+          "page": 29
+        },
+        {
+          "t": "p",
+          "text": "다르게 책정될 수 있음.",
+          "page": 29
+        },
+        {
+          "t": "p",
+          "text": "(2) Limit the delivery settings medical service use is collected",
+          "page": 30
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "Data collection methods",
+              "level": 0
+            },
+            {
+              "text": "Memory and memory aids(diary)",
+              "level": 1
+            },
+            {
+              "text": "Memory aid는 바로 연구자에 전달되어 CRF에 코딩 됨.",
+              "level": 1
+            },
+            {
+              "text": "Diary를 사용하게 되면 얼마나 자주 피험자와 접촉해야 하는지를 결정",
+              "level": 1
+            },
+            {
+              "text": "Health Insurance data matching",
+              "level": 1
+            }
+          ],
+          "page": 30
+        },
+        {
+          "t": "h5",
+          "text": "(3) Limit participants from whom economic data are collect",
+          "page": 31
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "Overview",
+              "level": 0
+            }
+          ],
+          "page": 31
+        },
+        {
+          "t": "p",
+          "text": "1. Same or less power for economic endpoints than clinical endpoints",
+          "page": 31
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "Limit the confidence for study conclusion",
+              "level": 1
+            }
+          ],
+          "page": 31
+        },
+        {
+          "t": "h5",
+          "text": "2. More power for E. than C.E",
+          "page": 31
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "Randomized sample : could limit to the participants",
+              "level": 1
+            },
+            {
+              "text": "Non random sampling : problematic -> self-selection bias",
+              "level": 1
+            },
+            {
+              "text": "Participants try to enroll in effective study but not enroll in cost study",
+              "level": 1
+            }
+          ],
+          "page": 31
+        },
+        {
+          "t": "p",
+          "text": "(3) Limit participants from whom economic data are collect",
+          "page": 32
+        },
+        {
+          "t": "p",
+          "text": "Data collection burden 을 줄이는 대안",
+          "page": 32
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "Limit the economic assessment to the study center",
+              "level": 0
+            },
+            {
+              "text": "Problem : study center 중에서 협조적인 센터와 비협조적인 센터 사이의 차이가 발생",
+              "level": 0
+            },
+            {
+              "text": "비협조적인 센터의 missing data를 해결하기 위해 복잡한 imputation을 해야 함.",
+              "level": 0
+            }
+          ],
+          "page": 32
+        },
+        {
+          "t": "h5",
+          "text": "(4) General recommended strategy",
+          "page": 33
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "Identifying types of medical services : CRF",
+              "level": 0
+            },
+            {
+              "text": "Collect the data(e.g. hospitalization) independent of their causes",
+              "level": 0
+            },
+            {
+              "text": "Record information about hospitalization : primary and secondary diagnosis",
+              "level": 0
+            },
+            {
+              "text": "Attention to be given to high-cost services : make up large portion of total cost",
+              "level": 0
+            },
+            {
+              "text": "Ex) H. failure – hospital stay, severe H. failure – outpatient visit cost",
+              "level": 1
+            }
+          ],
+          "page": 33
+        },
+        {
+          "t": "h3",
+          "text": "Six study design issues 3. At what level should medical service use be aggregated?",
+          "page": 34
+        },
+        {
+          "t": "p",
+          "text": "Overview",
+          "page": 34
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "Medical cost : medical service use(count) ⅹ price weight",
+              "level": 0
+            },
+            {
+              "text": "Medical service aggregation level (Inpatient care)",
+              "level": 0
+            }
+          ],
+          "page": 34
+        },
+        {
+          "t": "p",
+          "text": "Count hospitalizations",
+          "page": 34
+        },
+        {
+          "t": "p",
+          "text": "Days in the hospital stratified by location in the hospital",
+          "page": 34
+        },
+        {
+          "t": "p",
+          "text": "Individual services provided",
+          "page": 34
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "Considerations",
+              "level": 0
+            }
+          ],
+          "page": 34
+        },
+        {
+          "t": "p",
+          "text": "Likely difference of aggregation level information affecting the study results",
+          "page": 34
+        },
+        {
+          "t": "p",
+          "text": "Cost of collecting data",
+          "page": 34
+        },
+        {
+          "t": "p",
+          "text": "Most aggregate level",
+          "page": 35
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "Outpatient care",
+              "level": 0
+            },
+            {
+              "text": "No. of visits, diagnostic tests, procedures, treatments",
+              "level": 0
+            }
+          ],
+          "page": 35
+        },
+        {
+          "t": "p",
+          "text": "Hospital care",
+          "page": 35
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "Types of services count X price weight",
+              "level": 0
+            }
+          ],
+          "page": 35
+        },
+        {
+          "t": "p",
+          "text": "Common approach",
+          "page": 35
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "Sum the individual costs of a hospital stay (days in the hospital)",
+              "level": 0
+            },
+            {
+              "text": "Stratified by intensity of care, laboratory evaluations, procedures, medications",
+              "level": 0
+            },
+            {
+              "text": "Example : Estimation of cost per day ⅹ number of days",
+              "level": 0
+            },
+            {
+              "text": "Least specific approach",
+              "level": 1
+            }
+          ],
+          "page": 35
+        },
+        {
+          "t": "p",
+          "text": "Use single cost estimate from a single center to value all hospitalization",
+          "page": 36
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "Most specific approach",
+              "level": 1
+            }
+          ],
+          "page": 36
+        },
+        {
+          "t": "p",
+          "text": "Use diagnosis specific price weight estimates from each center",
+          "page": 36
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "> Adopt a strategy that falls somewhere between these extremes",
+              "level": 1
+            }
+          ],
+          "page": 36
+        },
+        {
+          "t": "h3",
+          "text": "Six study design issues 4. Which price weight estimates should be used for the study?",
+          "page": 37
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "Publicly available source examples",
+              "level": 0
+            }
+          ],
+          "page": 37
+        },
+        {
+          "t": "p",
+          "text": "U.S.",
+          "page": 37
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "Hospital charges adjusted using cost to charge ratios",
+              "level": 1
+            },
+            {
+              "text": "Internal hospital costing system",
+              "level": 1
+            },
+            {
+              "text": "DRG for hospitalization",
+              "level": 1
+            },
+            {
+              "text": "RBRVS for physician services",
+              "level": 1
+            }
+          ],
+          "page": 37
+        },
+        {
+          "t": "p",
+          "text": "Europe",
+          "page": 37
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "Fee schedules",
+              "level": 1
+            },
+            {
+              "text": "DRGs",
+              "level": 1
+            },
+            {
+              "text": "Hospital costing system",
+              "level": 1
+            },
+            {
+              "text": "Trial specific costing exercise",
+              "level": 0
+            },
+            {
+              "text": "Analysis of accounting data",
+              "level": 1
+            },
+            {
+              "text": "Time and motion studies",
+              "level": 1
+            },
+            {
+              "text": "Cost allocation projections for expensive capital equipment",
+              "level": 1
+            }
+          ],
+          "page": 37
+        },
+        {
+          "t": "h3",
+          "text": "Six study design issues 5. How naturalistic should the study design be?",
+          "page": 39
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "Overview",
+              "level": 0
+            },
+            {
+              "text": "Purpose of E.E is to inform real world decision makers about real word CEA information",
+              "level": 0
+            },
+            {
+              "text": "Naturalistic model could answer directly to the decision question",
+              "level": 0
+            },
+            {
+              "text": "Contents of naturalistic design",
+              "level": 0
+            },
+            {
+              "text": "Sample inclusion criteria",
+              "level": 1
+            },
+            {
+              "text": "ITT analysis",
+              "level": 1
+            },
+            {
+              "text": "Loss to F/U",
+              "level": 1
+            },
+            {
+              "text": "Protocol induced cost and effect",
+              "level": 1
+            }
+          ],
+          "page": 39
+        },
+        {
+          "t": "h4",
+          "text": "(1) Sample inclusion criteria",
+          "page": 40
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "Phase Ⅲ efficacy trial",
+              "level": 0
+            },
+            {
+              "text": "Cream skimming : healthiest eligible patients",
+              "level": 1
+            },
+            {
+              "text": "Reverse cream skimming : sickest eligible patients",
+              "level": 1
+            },
+            {
+              "text": "Not represent the heterogeneous population in general practice",
+              "level": 1
+            },
+            {
+              "text": "Efficacy, efficiency, effectiveness could be differ",
+              "level": 1
+            },
+            {
+              "text": "Homogenous sample의 결과를 heterogeneous population으로 해석할 수 있는 valid 하고 reliable 한 명확한 방법이 없음.",
+              "level": 1
+            }
+          ],
+          "page": 40
+        },
+        {
+          "t": "h5",
+          "text": "(2) Intention-to-treat analysis",
+          "page": 41
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "Treatment decision과 관련된 economic question",
+              "level": 0
+            },
+            {
+              "text": "Whether to prescribe a therapy",
+              "level": 1
+            },
+            {
+              "text": "Not whether the patient received the therapy prescribed",
+              "level": 1
+            },
+            {
+              "text": "Not whether the patient switched to other therapy",
+              "level": 1
+            },
+            {
+              "text": "결국 initial treatment decision이 관건이 됨 -> ITT analysis",
+              "level": 1
+            }
+          ],
+          "page": 41
+        },
+        {
+          "t": "h5",
+          "text": "(3) Loss to F/U",
+          "page": 42
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "Minimize the occurrence of missing and censored data",
+              "level": 0
+            },
+            {
+              "text": "Bipolar disorder research example",
+              "level": 1
+            },
+            {
+              "text": "Intensive outreach to reschedule the respond to missed interviews",
+              "level": 1
+            },
+            {
+              "text": "Telephone assessment",
+              "level": 1
+            },
+            {
+              "text": "Proxy interview",
+              "level": 1
+            },
+            {
+              "text": "Ensure that follow-up continues until the end of the study period",
+              "level": 0
+            },
+            {
+              "text": "Polsky et al example (Antipsychotics)",
+              "level": 1
+            },
+            {
+              "text": "특정 임상 스테이지(예 : 치료실패 등)에 도달했다고 F.U을 바로 중단해서는 안됨",
+              "level": 1
+            },
+            {
+              "text": "Efficacy study design 과의 차이점",
+              "level": 1
+            },
+            {
+              "text": "Tx failure는 cost 의 pattern 변화와 관련이 있음",
+              "level": 1
+            }
+          ],
+          "page": 42
+        },
+        {
+          "t": "p",
+          "text": "Initiation of alternative therapies",
+          "page": 43
+        },
+        {
+          "t": "p",
+          "text": "Elongation of the duration of the episode of care",
+          "page": 43
+        },
+        {
+          "t": "p",
+          "text": "Discontinuation of all treatment",
+          "page": 43
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "결국, E.E 에서 이런 피험자에 대한 관찰 중단은 bias를 유발함",
+              "level": 1
+            },
+            {
+              "text": "Loss to F/U에 대한 bias를 줄이는 방법",
+              "level": 0
+            },
+            {
+              "text": "All study participants are followed for a fixed time period (1year, death)",
+              "level": 1
+            },
+            {
+              "text": "End follow-up on a given calendar date (500th death is observed)",
+              "level": 1
+            }
+          ],
+          "page": 43
+        },
+        {
+          "t": "p",
+          "text": "Analytic methods addressing censored data 필요함",
+          "page": 44
+        },
+        {
+          "t": "p",
+          "text": "Long-term CVD trial에 많이 사용됨",
+          "page": 44
+        },
+        {
+          "t": "p",
+          "text": "Administrative censoring이 발생함 : MCAR 로 분류됨",
+          "page": 44
+        },
+        {
+          "t": "h5",
+          "text": "(4) Protocol induced cost and effect",
+          "page": 45
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "Clinical trial protocols",
+              "level": 0
+            },
+            {
+              "text": "Standardized the care of participants",
+              "level": 1
+            },
+            {
+              "text": "Require a substantial number of investigations and diagnostic tests",
+              "level": 1
+            },
+            {
+              "text": "Prescribe aggressive documentation and treatment of the outcomes",
+              "level": 1
+            },
+            {
+              "text": "Not preformed under normal clinical practice condition",
+              "level": 1
+            },
+            {
+              "text": "Protocol induced cost에 대한 일반적인 해결책",
+              "level": 0
+            },
+            {
+              "text": "Exclude from the E.E",
+              "level": 1
+            },
+            {
+              "text": "Protocol 이 피험자에 영향을 미치지 않으면 별 문제 없음.",
+              "level": 1
+            },
+            {
+              "text": "그러나 완전히 영향이 없었다는 것을 전제하기는 쉽지 않음. 45",
+              "level": 1
+            },
+            {
+              "text": "Example 1. Not commonly used in U.C and little or no impact on clinical care",
+              "level": 0
+            },
+            {
+              "text": "Simple addition of a constant to the cost estimates",
+              "level": 1
+            },
+            {
+              "text": "Impact on arithmetic mean of both treatments",
+              "level": 1
+            },
+            {
+              "text": "Little impact on the difference between the cost of both therapies",
+              "level": 1
+            },
+            {
+              "text": "Example 2. Have been performed in some participants, but not in others",
+              "level": 0
+            },
+            {
+              "text": "Bias the cost analysis to the null",
+              "level": 1
+            },
+            {
+              "text": "Can not observe a difference that might have existed between the groups",
+              "level": 1
+            },
+            {
+              "text": "Inclusion or exclusion of this cost makes little difference : bias",
+              "level": 1
+            },
+            {
+              "text": "Example 3. Protocol calls for more active monitoring for either outcomes or adverse events than U.C",
+              "level": 0
+            },
+            {
+              "text": "Detection more outcomes than U.C -> Increase in cost associated with the treatment of those outcomes",
+              "level": 1
+            },
+            {
+              "text": "Earlier detection of outcomes at a less severe stage of outcome -> Lower the cost associate with each of them",
+              "level": 1
+            },
+            {
+              "text": "Example 4. Protocol mandates treatment of outcomes is more intensive than U.C",
+              "level": 0
+            },
+            {
+              "text": "Cost and effect 모두에 영향을 미침",
+              "level": 1
+            },
+            {
+              "text": "Mandate treatment 자체가 cost effective 한 경우",
+              "level": 1
+            }
+          ],
+          "page": 45
+        },
+        {
+          "t": "p",
+          "text": "Outcome을 더 많이 발생시키는 treatment에 유리하게 작용함",
+          "page": 49
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "Mandate treatment 자체가 not cost effective 한 경우",
+              "level": 1
+            }
+          ],
+          "page": 49
+        },
+        {
+          "t": "p",
+          "text": "Outcome을 더 많이 발생시키는 treatment에 불리하게 작용함",
+          "page": 49
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "Example 5. Protocol requires more aggressive active monitoring and treatment of outcomes than U.C",
+              "level": 0
+            },
+            {
+              "text": "Worst case",
+              "level": 1
+            },
+            {
+              "text": "실제 임상의 비용과 효과를 추정할 수 없음.",
+              "level": 1
+            },
+            {
+              "text": "Protocol induced service에 대한 영향을 보정하기가 불가능하지는 않더라도 매우 어려움 .",
+              "level": 1
+            }
+          ],
+          "page": 50
+        },
+        {
+          "t": "h3",
+          "text": "Six study design issues 6. What should we do if the full benefit and cost of the therapy are",
+          "page": 51
+        },
+        {
+          "t": "p",
+          "text": "not expected to be observed during the period of observation in the trials?",
+          "page": 51
+        },
+        {
+          "t": "h4",
+          "text": "(1) Within-trial evaluation",
+          "page": 51
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "Ex. Therapies for chronic conditions Trials",
+              "level": 0
+            },
+            {
+              "text": "End study follow-up before the study medication would be discontinue in UC (die)",
+              "level": 1
+            },
+            {
+              "text": "Should maintain the same time horizons for cost and effect that were observed in the trial (F/U – 1 year, cost effect measure – 1year)",
+              "level": 1
+            },
+            {
+              "text": "Limitations",
+              "level": 0
+            },
+            {
+              "text": "Cannot observe long-term use yields outcomes",
+              "level": 1
+            },
+            {
+              "text": "Cost-effectiveness ratio is heterogeneous with time of F/U",
+              "level": 1
+            }
+          ],
+          "page": 51
+        },
+        {
+          "t": "p",
+          "text": "not expected to be observed during the period of observation in the trials?",
+          "page": 52
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "Solution",
+              "level": 0
+            },
+            {
+              "text": "Decision analytic models (using trial data, clinical registries, other sources)",
+              "level": 1
+            },
+            {
+              "text": "Within trial 처럼 cost와 effect의 follow up 을 time horizons 까지 유지",
+              "level": 1
+            },
+            {
+              "text": "결국, 치료가 끝나기 전에 trial follow-up이 끝나는 경우에는, 최소한 longer term cost and effect에 대한 credibly assessing plan을 가지고 있어야함.",
+              "level": 0
+            }
+          ],
+          "page": 52
+        },
+        {
+          "t": "p",
+          "text": "not expected to be observed during the period of observation in the trials?",
+          "page": 53
+        },
+        {
+          "t": "h4",
+          "text": "2. Developing decision analytic models directly from trials",
+          "page": 53
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "Advantage",
+              "level": 0
+            }
+          ],
+          "page": 53
+        },
+        {
+          "t": "p",
+          "text": "Can evaluate the trajectory of the CE ratio over time",
+          "page": 53
+        },
+        {
+          "t": "p",
+          "text": "Can make projections for the years after the trial",
+          "page": 53
+        },
+        {
+          "t": "p",
+          "text": "Trial enables a limited assessment of the internal validity of the model",
+          "page": 53
+        },
+        {
+          "t": "p",
+          "text": "Can determine if the model can replicate the cost-effectiveness trajectory observed in the trial",
+          "page": 53
+        },
+        {
+          "t": "figure",
+          "page": 54
+        }
+      ]
+    },
+    {
+      "id": "inappropriate-to-perform-an-e-e-within-a",
+      "title": "Inappropriate to perform an E.E within a trial 1. Reasons",
+      "pages": [
+        55
+      ],
+      "basis": "number",
+      "body": [
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "Trial design has biases about economic value observation",
+              "level": 0
+            },
+            {
+              "text": "Mandated so much care",
+              "level": 1
+            },
+            {
+              "text": "Differentially followed participants based on outcomes (cured or failed not f.u.)",
+              "level": 1
+            },
+            {
+              "text": "Economic results will not affect the decision to use the therapy",
+              "level": 0
+            },
+            {
+              "text": "Effective therapy and the people will not worry about its cost (ex. 신의료기술로서 치명적 질환을 치료할 수 있는 유일한 치료술인 경우)",
+              "level": 1
+            },
+            {
+              "text": "Novel therapy that clinicians will use them even if they are not cost effective (NICU)",
+              "level": 1
+            }
+          ],
+          "page": 55
+        }
+      ]
+    },
+    {
+      "id": "contributes-to-a-successful-ee-within-tr",
+      "title": "Contributes to a successful EE within trial 1. Successful EE Requirements",
+      "pages": [
+        56,
+        57,
+        58
+      ],
+      "basis": "number",
+      "body": [
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "Early planning of the economic component of the trial",
+              "level": 0
+            },
+            {
+              "text": "Alerting the clinical investigators at the outset that the economic data will be collected along with the clinical data",
+              "level": 0
+            },
+            {
+              "text": "Expecting all participants in the study to contribute both clinical and economic data to the study",
+              "level": 0
+            }
+          ],
+          "page": 56
+        },
+        {
+          "t": "h3",
+          "text": "2. Less successful",
+          "page": 56
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "Design the clinical study in advance of economic study",
+              "level": 0
+            },
+            {
+              "text": "Recruit the clinical investigators before economic study is in place",
+              "level": 0
+            },
+            {
+              "text": "Introduce economic study just as the trial initiates enrollment 56",
+              "level": 0
+            },
+            {
+              "text": "Investigators are not obligated to enroll participants into EE",
+              "level": 0
+            }
+          ],
+          "page": 56
+        },
+        {
+          "t": "h3",
+          "text": "4. Ethical issues about the participant recruitment to EE",
+          "page": 57
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "Exclusion criteria – eliminate patients who are unlikely to cooperate with data",
+              "level": 0
+            },
+            {
+              "text": "Single informed consent agreement for both the clinical and economic information",
+              "level": 0
+            },
+            {
+              "text": "Billing information 제공에 대한 개인정보동의",
+              "level": 0
+            }
+          ],
+          "page": 57
+        },
+        {
+          "t": "h3",
+          "text": "Contributes to a successful EE within trial 5. Other successful EE as a part of clinical trials requirements",
+          "page": 58
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "Cooperation and coordination : 기관, 연구자, 환자",
+              "level": 0
+            },
+            {
+              "text": "Willing to take the risk of determining that the therapy may be clinically effective not cost-effective",
+              "level": 0
+            }
+          ],
+          "page": 58
+        }
+      ]
+    }
+  ],
+  "generated": {
+    "by": "converter",
+    "date": "2026-12-29",
+    "digest": "2ab163135fbef419"
+  },
+  "updated": "2026-12-29"
+}

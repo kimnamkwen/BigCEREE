@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>실습 4. survminer 그래프(선택) · 수업 자료집 · BigCEREE</title>
+<link rel="stylesheet" href="../../kb/assets/kb.css">
+<script src="../../kb/assets/kb.js" defer></script>
+<script src="../../kb/assets/practice.js" type="module"></script>
+</head>
+<body class="kb kb-practice-page" data-gate="biostatistics/13">
+<a class="kb-skip" href="#kb-main">본문 바로가기</a>
+<header class="kb-top">
+<div class="kb-top-inner">
+<a class="kb-home" href="../../index.html" aria-label="BigCEREE 홈">BigCEREE</a>
+<a class="kb-shelf" href="../../kb/index.html">수업 자료집</a>
+<a class="kb-book-link" href="../../kb/biostatistics/index.html">보건의료통계학</a>
+<span class="kb-top-space"></span>
+<div class="kb-search" role="search">
+<label class="kb-visually-hidden" for="kb-search-input">자료집 검색</label>
+<input id="kb-search-input" type="search" placeholder="자료집 검색" autocomplete="off" data-root="../../">
+<div class="kb-search-results" id="kb-search-results" hidden></div>
+</div>
+<a class="kb-top-link" href="../../kb/biostatistics/13-survival/index.html#practice" data-week="13">13장 실습</a>
+
+</div>
+</header>
+<div class="kb-layout kb-layout-wide">
+
+<main class="kb-main" id="kb-main" tabindex="-1">
+<div class="kb-gated">
+<nav class="kb-crumb" aria-label="위치"><a href="../../practice/index.html">실습</a> › 보건의료통계학 › <a href="../../kb/biostatistics/13-survival/index.html#practice-bios-13-4">13. 생존분석</a></nav>
+<section class="kb-practice" id="practice-bios-13-4" data-practice="bios-13-4">
+<h1>실습 4. survminer 그래프(선택)</h1>
+<p>survminer는 의존 패키지가 많아 처음 실행할 때 1분 이상 걸릴 수 있습니다.</p>
+<p class="kb-practice-meta">패키지: survival, survminer · 처음 실행할 때 내려받습니다</p><textarea class="kb-practice-code" spellcheck="false" aria-label="실습 4 R 코드">library(survival); library(survminer)
+leukemia &lt;- readRDS(&quot;leukemia.rds&quot;)
+km_fit &lt;- survfit(Surv(survt, status) ~ rx, data = leukemia)
+ggsurvplot(km_fit, data = leukemia, pval = TRUE, risk.table = TRUE,
+           legend.labs = c(&quot;Tx=0&quot;, &quot;Tx=1&quot;), palette = c(&quot;#E7B800&quot;, &quot;#2E9FDF&quot;))
+</textarea>
+<div class="kb-practice-tools"><button class="kb-btn kb-btn-primary" type="button" data-action="run">실행</button><button class="kb-btn" type="button" data-action="check">예시 결과와 비교</button><button class="kb-btn" type="button" data-action="reset">처음으로</button><button class="kb-btn" type="button" data-action="download">.R 내려받기</button></div>
+<p class="kb-practice-status" aria-live="polite"></p>
+<pre class="kb-practice-out" hidden></pre>
+<details class="kb-example"><summary>예시 결과 (난수 때문에 실행마다 조금 다릅니다)</summary><pre>Loading required package: ggpubr
+
+Attaching package: ‘survminer’
+
+The following object is masked from ‘package:survival’:
+
+    myeloma
+
+Ignoring unknown labels:
+• colour : &quot;Strata&quot;</pre></details>
+</section>
+
+</div>
+<script type="application/json" id="kb-practice-data">{"envs":{"13-survival":{"setup":"","bind":{},"files":[{"path":"vas.csv","url":"../../lessons/bios-data/vas.csv"}]}},"practices":{"bios-13-4":{"env":"13-survival","packages":["survival","survminer"],"checks":[{"type":"no-error"},{"type":"output-includes","value":"Ignoring unknown labels:"},{"type":"output-includes","value":"• colour : \"Strata\""}],"requires":[]}}}</script>
+</main>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,35 @@
+{
+  "id": "econ-02-1",
+  "course": "economic-evaluation",
+  "chapters": [
+    "02-types"
+  ],
+  "title": "효용 측정: VAS · TTO · SG",
+  "intro": "같은 건강상태라도 측정 방법에 따라 효용값이 달라집니다. 응답 값은 예시 값입니다. VAS는 0–100 척도(슬라이드의 식은 0–10 척도 기준)로 계산합니다.",
+  "env": "02-types",
+  "packages": [],
+  "starter": {
+    "code": "u_vas <- function(x, d, top = 100) (x - d) / (top - d)\nu_tto <- function(x, t) x / t\nu_sg  <- function(p) p\nround(c(VAS = u_vas(70, 10), TTO = u_tto(7, 10), SG = u_sg(0.85)), 4)\n"
+  },
+  "solutionVisible": true,
+  "widget": {
+    "href": "classes/economic-evaluation/02-types/present/index.html#utility-practice"
+  },
+  "checks": [
+    {
+      "type": "no-error"
+    },
+    {
+      "type": "output-includes",
+      "value": "0.6667 0.7000 0.8500"
+    }
+  ],
+  "source": {
+    "lesson": "02-types",
+    "cell": 1,
+    "heading": "utility-practice"
+  },
+  "example": {
+    "output": "   VAS    TTO     SG \n0.6667 0.7000 0.8500 "
+  }
+}

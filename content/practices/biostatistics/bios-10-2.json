@@ -1,0 +1,40 @@
+{
+  "id": "bios-10-2",
+  "course": "biostatistics",
+  "chapters": [
+    "10-anova"
+  ],
+  "title": "사후검정(Bonferroni, Tukey)",
+  "env": "10-anova",
+  "packages": [],
+  "starter": {
+    "code": "aov_df <- data.frame(treatment = factor(c(1, 1, 1, 2, 2, 2, 3, 3, 4, 4)),\n                     weight = c(117.5, 113.8, 104.4, 48.9, 50.4, 58.9, 70.4, 86.9, 87.7, 67.3))\npairwise.t.test(aov_df$weight, aov_df$treatment, p.adj = \"bonf\")\nTukeyHSD(aov(weight ~ treatment, data = aov_df))\n"
+  },
+  "solutionVisible": true,
+  "script": "lessons/bios-10/bios-10.R",
+  "checks": [
+    {
+      "type": "no-error"
+    },
+    {
+      "type": "output-includes",
+      "value": "3-2  25.91667  -2.745467  54.578800 0.0736977"
+    },
+    {
+      "type": "output-includes",
+      "value": "4-2  24.76667  -3.895467  53.428800 0.0869430"
+    },
+    {
+      "type": "output-includes",
+      "value": "4-3  -1.15000 -32.547794  30.247794 0.9991879"
+    }
+  ],
+  "source": {
+    "lesson": "10-anova",
+    "cell": 2,
+    "heading": "posthoc-practice"
+  },
+  "example": {
+    "output": "\n\tPairwise comparisons using t tests with pooled SD \n\ndata:  aov_df$weight and aov_df$treatment \n\n  1      2      3     \n2 0.0012 -      -     \n3 0.0420 0.1219 -     \n4 0.0359 0.1457 1.0000\n\nP value adjustment method: bonferroni \n  Tukey multiple comparisons of means\n    95% family-wise confidence level\n\nFit: aov(formula = weight ~ treatment, data = aov_df)\n\n$treatment\n         diff        lwr        upr     p adj\n2-1 -59.16667 -84.802858 -33.530475 0.0008486\n3-1 -33.25000 -61.912134  -4.587866 0.0268406\n4-1 -34.40000 -63.062134  -5.737866 0.0230968\n3-2  25.91667  -2.745467  54.578800 0.0736977\n4-2  24.76667  -3.895467  53.428800 0.0869430\n4-3  -1.15000 -32.547794  30.247794 0.9991879\n"
+  }
+}
