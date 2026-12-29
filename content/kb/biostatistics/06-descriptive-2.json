@@ -279,6 +279,10 @@
                 {
                   "text": "n-1",
                   "tex": "n-1"
+                },
+                {
+                  "text": "n-1",
+                  "tex": "n-1"
                 }
               ]
             },
@@ -445,6 +449,10 @@
               "level": 0,
               "math": [
                 {
+                  "text": "u=96",
+                  "tex": "u=96"
+                },
+                {
                   "text": "n=15",
                   "tex": "n=15"
                 },
@@ -543,7 +551,7 @@
         {
           "t": "formula",
           "text": "",
-          "tex": "\\bar{p}\\pm z_{(1-\\alpha/2)}\\sqrt{\\hat{p}(1-\\hat{p})/n}\\quad(\\bar{p}\\pm z_{(1-\\alpha/2)}SE)",
+          "tex": "\\bar{p}\\pm z_{(1-\\alpha/2)}\\sqrt{\\hat{p}(1-\\hat{p})/n}\\quad(\\bar{p}\\pm z_{(1-\\alpha/2)}\\text{SE})",
           "page": 16,
           "from": "image"
         },
@@ -554,7 +562,7 @@
         {
           "t": "formula",
           "text": "",
-          "tex": "\\begin{gathered}n=300,\\ n(\\text{구강검사})=123/300,\\ \\hat{p}=0.41,\\ z=1.96\\\\ SE=0.028396009\\\\ CI=0.354343822,\\ 0.465656\\end{gathered}",
+          "tex": "\\begin{gathered}n=300,\\ n(\\text{구강검사})=123/300,\\ \\hat{p}=0.41,\\ z=1.96\\\\ \\text{SE}=0.028396009\\\\ \\text{CI}=0.354343822,\\ 0.465656\\end{gathered}",
           "page": 17,
           "from": "image"
         },
@@ -588,7 +596,7 @@
         {
           "t": "formula",
           "text": "",
-          "tex": "(\\hat{p}_1-\\hat{p}_2)\\pm z_{(1-\\alpha/2)}\\sqrt{\\frac{\\hat{p}_1(1-\\hat{p}_1)}{n_1}+\\frac{\\hat{p}_2(1-\\hat{p}_2)}{n_2}}=(\\hat{p}_1-\\hat{p}_2)\\pm z_{(1-\\alpha/2)}SE",
+          "tex": "(\\hat{p}_1-\\hat{p}_2)\\pm z_{(1-\\alpha/2)}\\sqrt{\\frac{\\hat{p}_1(1-\\hat{p}_1)}{n_1}+\\frac{\\hat{p}_2(1-\\hat{p}_2)}{n_2}}=(\\hat{p}_1-\\hat{p}_2)\\pm z_{(1-\\alpha/2)}\\text{SE}",
           "page": 19,
           "from": "image"
         },
@@ -599,7 +607,7 @@
         {
           "t": "formula",
           "text": "",
-          "tex": "\\begin{gathered}n_1=78,\\ n_2=90,\\ p_1=(78/100),\\ p_2=(90/100),\\ p_1-p_2=0.12,\\ z=1.96\\\\ SE=0.0511468\\\\ CI=0.01975,\\ 0.2202\\end{gathered}",
+          "tex": "\\begin{gathered}n_1=78,\\ n_2=90,\\ p_1=(78/100),\\ p_2=(90/100),\\ p_1-p_2=0.12,\\ z=1.96\\\\ \\text{SE}=0.0511468\\\\ \\text{CI}=0.01975,\\ 0.2202\\end{gathered}",
           "page": 20,
           "from": "image"
         },

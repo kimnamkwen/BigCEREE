@@ -1118,8 +1118,8 @@
               "level": 1,
               "math": [
                 {
-                  "text": "medical service use(count) ⅹ price weight",
-                  "tex": "\\text{medical service use(count)} \\times \\text{price weight}"
+                  "text": "ⅹ",
+                  "tex": "\\times"
                 }
               ]
             },
@@ -1178,8 +1178,8 @@
               "level": 1,
               "math": [
                 {
-                  "text": "Types of services count X price weight",
-                  "tex": "\\text{Types of services count} \\times \\text{price weight}"
+                  "text": "X",
+                  "tex": "\\times"
                 }
               ]
             },
@@ -1206,8 +1206,8 @@
               "level": 0,
               "math": [
                 {
-                  "text": "cost per day ⅹ number of days",
-                  "tex": "\\text{cost per day} \\times \\text{number of days}"
+                  "text": "ⅹ",
+                  "tex": "\\times"
                 }
               ]
             },

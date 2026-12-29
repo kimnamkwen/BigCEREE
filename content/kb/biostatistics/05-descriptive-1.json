@@ -470,6 +470,13 @@
         {
           "t": "formula",
           "text": "",
+          "tex": "\\text{모집단의 비율 } p = 0.08",
+          "page": 19,
+          "from": "image"
+        },
+        {
+          "t": "formula",
+          "text": "",
           "tex": "\\text{표본의 비율} = \\hat{p}",
           "page": 19,
           "from": "image"
@@ -492,6 +499,13 @@
           "t": "formula",
           "text": "",
           "tex": "z = \\frac{\\hat{p} - p}{\\sqrt{\\frac{p(1-p)}{n}}}",
+          "page": 19,
+          "from": "image"
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "np > 5,\\quad n(1-p) > 5",
           "page": 19,
           "from": "image"
         },

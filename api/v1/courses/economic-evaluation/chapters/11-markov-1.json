@@ -527,6 +527,10 @@
                 {
                   "text": "pk = pk-1 · Ak",
                   "tex": "p_k = p_{k-1} \\cdot A_k"
+                },
+                {
+                  "text": "pk",
+                  "tex": "p_k"
                 }
               ]
             },

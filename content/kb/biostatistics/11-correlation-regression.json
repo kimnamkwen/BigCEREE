@@ -547,7 +547,7 @@
         {
           "t": "formula",
           "text": "",
-          "tex": "\\begin{aligned} SSM &= \\hat{\\beta}_1^2 (n-1) S_x^2 \\\\ SSR &= \\sum (Y - \\hat{Y})^2 \\\\ SST &= \\sum (Y - \\bar{Y})^2 \\end{aligned}",
+          "tex": "\\begin{aligned} \\mathrm{SSM} &= \\hat{\\beta}_1^2 (n-1) S_x^2 \\\\ \\mathrm{SSR} &= \\sum (Y - \\hat{Y})^2 \\\\ \\mathrm{SST} &= \\sum (Y - \\bar{Y})^2 \\end{aligned}",
           "page": 13,
           "from": "image"
         },
@@ -622,7 +622,7 @@
               "math": [
                 {
                   "text": "𝛽1 / SE(𝛽1)",
-                  "tex": "\\beta_1 / SE(\\beta_1)"
+                  "tex": "\\beta_1 / \\mathrm{SE}(\\beta_1)"
                 },
                 {
                   "text": "n - 2",
@@ -636,7 +636,7 @@
               "math": [
                 {
                   "text": "SE(𝛽1)",
-                  "tex": "SE(\\beta_1)"
+                  "tex": "\\mathrm{SE}(\\beta_1)"
                 }
               ]
             }
@@ -646,7 +646,7 @@
         {
           "t": "formula",
           "text": "",
-          "tex": "SE(\\beta_1) = \\sqrt{\\frac{\\dfrac{\\sum_{i=1}^{n} e_i^2}{n-2}}{\\sum_{i=1}^{n} (x_i - \\bar{x})^2}}",
+          "tex": "\\mathrm{SE}(\\beta_1) = \\sqrt{\\frac{\\dfrac{\\sum_{i=1}^{n} e_i^2}{n-2}}{\\sum_{i=1}^{n} (x_i - \\bar{x})^2}}",
           "page": 14,
           "from": "image"
         },

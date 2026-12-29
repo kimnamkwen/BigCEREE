@@ -983,6 +983,13 @@
         {
           "t": "formula",
           "text": "",
+          "tex": "n \\ge 30",
+          "page": 33,
+          "from": "image"
+        },
+        {
+          "t": "formula",
+          "text": "",
           "tex": "\\text{표준 오차 (s)} = \\frac{\\sigma}{\\sqrt{n}}",
           "page": 33,
           "from": "image"
@@ -1312,6 +1319,13 @@
           "t": "formula",
           "text": "",
           "tex": "\\text{mean} = \\text{median} = \\text{mode}",
+          "page": 42,
+          "from": "image"
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "\\begin{aligned} 68\\% &: \\mu \\pm \\sigma \\\\ 95\\% &: \\mu \\pm 2\\sigma \\\\ 99\\% &: \\mu \\pm 3\\sigma \\end{aligned}",
           "page": 42,
           "from": "image"
         },

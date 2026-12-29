@@ -247,6 +247,13 @@
           "from": "image"
         },
         {
+          "t": "formula",
+          "text": "",
+          "tex": "Z = \\frac{(k + 0.5) - 0.5 \\times n}{\\sqrt{0.5^2 \\times n}} \\sim N(0,1)",
+          "page": 7,
+          "from": "image"
+        },
+        {
           "t": "figure",
           "page": 7
         },
@@ -365,6 +372,13 @@
           "t": "p",
           "text": "p value= 0.011976",
           "page": 10
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "\\sigma_W = \\sqrt{\\frac{n(n+1)(2n+1)}{24} - \\frac{t^3 - t}{48}}",
+          "page": 10,
+          "from": "image"
         },
         {
           "t": "formula",
@@ -661,6 +675,20 @@
             ]
           ],
           "page": 15
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "SD_{\\text{pooled}} = \\sqrt{\\frac{(SD_1^2 + SD_2^2)}{2}}",
+          "page": 15,
+          "from": "image"
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "n_1 \\ge \\frac{2(z_{\\alpha/2} + z_\\beta)^2 \\sigma^2}{(\\mu_1 - \\mu_2)^2}",
+          "page": 15,
+          "from": "image"
         },
         {
           "t": "figure",

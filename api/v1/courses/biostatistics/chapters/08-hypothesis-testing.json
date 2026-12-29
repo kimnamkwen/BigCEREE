@@ -369,6 +369,13 @@
           "from": "image"
         },
         {
+          "t": "formula",
+          "text": "",
+          "tex": "(\\bar{x}:\\ \\text{관련통계량},\\quad \\mu_0:\\ \\text{가설상의 모수},\\quad \\sigma/\\sqrt{n}:\\ \\bar{x}\\text{의 표준오차})",
+          "page": 13,
+          "from": "image"
+        },
+        {
           "t": "figure",
           "page": 13
         },
@@ -490,6 +497,14 @@
                 {
                   "text": "H1",
                   "tex": "H_1"
+                },
+                {
+                  "text": "H0",
+                  "tex": "H_0"
+                },
+                {
+                  "text": "H0",
+                  "tex": "H_0"
                 }
               ]
             }

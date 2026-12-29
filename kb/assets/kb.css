@@ -105,6 +105,7 @@ a { color: var(--primary); }
 .kb-formula { overflow-x: auto; padding: 8px 12px; border-radius: 8px; background: var(--surface-soft); font-family: 'Cambria Math', 'Times New Roman', serif; }
 .kb-math { overflow-x: auto; overflow-y: hidden; margin: 12px 0 16px; padding: 4px 0; }
 .kb-math .katex-display { margin: 0; text-align: left; }
+.kb-math .katex-display > .katex { text-align: left; }
 .kb-main .katex { font-size: 1.08em; }
 .kb-note { font-size: 0.88rem; color: var(--muted) !important; }
 .kb-figure { margin: 14px 0 20px; }

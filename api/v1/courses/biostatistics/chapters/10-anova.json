@@ -379,21 +379,21 @@
         {
           "t": "formula",
           "text": "",
-          "tex": "SSA = \\sum_{j=1}^{k} n_j (\\bar{x}_{\\cdot j} - \\bar{x}_{\\cdot\\cdot})^2 = \\sum_{j=1}^{k} \\frac{T_{\\cdot j}^2}{n_j} - T_{\\cdot\\cdot}^2 / N",
+          "tex": "\\mathrm{SSA} = \\sum_{j=1}^{k} n_j (\\bar{x}_{\\cdot j} - \\bar{x}_{\\cdot\\cdot})^2 = \\sum_{j=1}^{k} \\frac{T_{\\cdot j}^2}{n_j} - T_{\\cdot\\cdot}^2 / N",
           "page": 12,
           "from": "image"
         },
         {
           "t": "formula",
           "text": "",
-          "tex": "SSW = \\sum_{j=1}^{k} \\sum_{i=1}^{n_i} (x_{ij} - \\bar{x}_{\\cdot j})^2 = \\sum_{j=1}^{k} \\sum_{i=1}^{n_i} x_{ij}^2 - \\sum_{j=1}^{k} \\frac{(T_{\\cdot j})^2}{n_j}",
+          "tex": "\\mathrm{SSW} = \\sum_{j=1}^{k} \\sum_{i=1}^{n_i} (x_{ij} - \\bar{x}_{\\cdot j})^2 = \\sum_{j=1}^{k} \\sum_{i=1}^{n_i} x_{ij}^2 - \\sum_{j=1}^{k} \\frac{(T_{\\cdot j})^2}{n_j}",
           "page": 12,
           "from": "image"
         },
         {
           "t": "formula",
           "text": "",
-          "tex": "SST = \\sum_{j=1}^{k} \\sum_{i=1}^{n_i} (x_{ij} - \\bar{x})^2",
+          "tex": "\\mathrm{SST} = \\sum_{j=1}^{k} \\sum_{i=1}^{n_i} (x_{ij} - \\bar{x})^2",
           "page": 12,
           "from": "image"
         },

@@ -330,21 +330,21 @@
         {
           "t": "formula",
           "text": "",
-          "tex": "OR = \\frac{\\dfrac{p_{tx}}{1-p_{tx}}}{\\dfrac{p_{notx}}{1-p_{notx}}}",
+          "tex": "\\mathrm{OR} = \\frac{\\dfrac{p_{tx}}{1-p_{tx}}}{\\dfrac{p_{notx}}{1-p_{notx}}}",
           "page": 13,
           "from": "image"
         },
         {
           "t": "formula",
           "text": "",
-          "tex": "RR = \\frac{p_{tx}}{p_{notx}}",
+          "tex": "\\mathrm{RR} = \\frac{p_{tx}}{p_{notx}}",
           "page": 13,
           "from": "image"
         },
         {
           "t": "formula",
           "text": "",
-          "tex": "RR = \\frac{OR}{(1-p_{notx}) + (p_{notx} \\times OR)}",
+          "tex": "\\mathrm{RR} = \\frac{\\mathrm{OR}}{(1-p_{notx}) + (p_{notx} \\times \\mathrm{OR})}",
           "page": 13,
           "from": "image"
         },
