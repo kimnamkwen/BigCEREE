@@ -26,9 +26,10 @@ description: Drive 수업자료 폴더에 올라온 강의 PDF를 BigCEREE 수�
 
 ## 순서
 
-1. **자료 받기**: `node scripts/class-materials.mjs sync <과목>/<주차>`
-   - 환경 변수 `CLASS_MATERIALS_DRIVE_FOLDER_ID`, `CLASS_MATERIALS_DRIVE_ACCESS_TOKEN`(읽기 전용 단기 토큰)이 필요하다. 없으면 요청자에게 받거나, 요청자가 `.materials/<과목>/<주차>/source/`에 PDF를 직접 넣는다. 새 주차는 `manifest.json`의 `folderName`(예: `14-reporting`)이 페이지 주소가 된다.
-2. **준비**: `node scripts/class-materials.mjs prepare <과목>/<주차>`
+1. **자료 받기**: `node scripts/class-materials.mjs sync <학기>/<과목>/<주차>`
+   - 환경 변수 `CLASS_MATERIALS_DRIVE_FOLDER_ID`, `CLASS_MATERIALS_DRIVE_ACCESS_TOKEN`(읽기 전용 단기 토큰)이 필요하다. 없으면 요청자에게 받거나, 요청자가 `.materials/<학기>/<과목>/<주차>/source/`에 PDF를 직접 넣는다. 새 주차는 `manifest.json`의 `folderName`(예: `14-reporting`)이 페이지 주소가 된다.
+   - Drive 폴더는 `수업자료/<학기>/<과목>/<주차>/`(예: `2026-2/경제성평가/14`)이다. sync가 출력한 경고(폴더 이름, 하위 폴더, PDF 개수 등)는 요청자에게 그대로 전하고, Drive 폴더를 직접 바꾸지 않는다.
+2. **준비**: `node scripts/class-materials.mjs prepare <학기>/<과목>/<주차>`
    - `pages/pNN.webp`(쪽 이미지), `pages.json`(쪽별 글자 줄과 위치), `review.json`(자동 검사 제안), `draft.json`(빈 초안)이 생긴다. 다시 실행해도 기존 결정과 Claude 제안은 남는다.
 3. **삭제 제안 보태기**: 쪽 이미지를 모두 보고, 자동 검사가 못 찾는 것을 `review.json`의 `proposals`에 더한다.
    - 대상: 사람 사진, 서명·손글씨 연락처, 다른 기관 로고, 교재·논문에서 가져온 그림·표, 학생 이름·학번, 그 밖의 개인정보.
@@ -40,12 +41,12 @@ description: Drive 수업자료 폴더에 올라온 강의 PDF를 BigCEREE 수�
    - `slides` 블록: `{ "t": "slides", "from": 4, "to": 7 }`로 절마다 원본 쪽을 붙인다. 모든 쪽이 한 번씩 들어가게 한다.
    - `toc`의 `id`는 본문 제목의 `id`와 같아야 한다. 실습 절은 `practice` 아래에 둔다.
    - 삭제 제안 대상인 글(연락처 등)은 본문에 쓰지 않는다.
-5. **R 실습**: `node scripts/class-materials.mjs recommend <과목>/<주차>`로 추천을 보고, 맞으면 `{ "t": "r", "label": "R · 실습 1. …", "template": "<id>", "values": { … } }`로 넣는다. `values`는 강의 수치에 맞춘다. 맞는 템플릿이 없으면 `code`로 직접 쓰되, 강의 PDF에 있는 코드·수치만 쓴다. 새 템플릿이 필요해 보이면 PR 설명에 제안만 적는다(`content/r-templates/`는 사람이 추가).
-6. **검사**: `node scripts/class-materials.mjs status <과목>/<주차>`. 형식 오류는 고친다. 남는 것은 '결정하지 않은 삭제 제안'뿐이어야 한다.
+5. **R 실습**: `node scripts/class-materials.mjs recommend <학기>/<과목>/<주차>`로 추천을 보고, 맞으면 `{ "t": "r", "label": "R · 실습 1. …", "template": "<id>", "values": { … } }`로 넣는다. `values`는 강의 수치에 맞춘다. 맞는 템플릿이 없으면 `code`로 직접 쓰되, 강의 PDF에 있는 코드·수치만 쓴다. 새 템플릿이 필요해 보이면 PR 설명에 제안만 적는다(`content/r-templates/`는 사람이 추가).
+6. **검사**: `node scripts/class-materials.mjs status <학기>/<과목>/<주차>`. 형식 오류는 고친다. 남는 것은 '결정하지 않은 삭제 제안'뿐이어야 한다.
 7. **관리자 결정 받기**: 요청자에게 `review.json`의 제안 목록(쪽·종류·이유)을 보여 주고 결정을 받는다. 관리자는 시연 화면(`admin/lessons/`)에서 파일을 불러와 결정할 수도 있다. 결정을 대신 정하지 않는다.
-8. **반영**: `node scripts/class-materials.mjs apply <과목>/<주차>`
+8. **반영**: `node scripts/class-materials.mjs apply <학기>/<과목>/<주차>`
    - 공개할 쪽 이미지(가림·대체 반영), 쪽 이미지로 만든 공개용 PDF, R·CSV 파일을 `lessons/<자산>/`에, 수업 데이터와 페이지를 저장하고 수업 목록의 '준비 중'을 '입장'으로 바꾼다.
-   - `.materials/<과목>/<주차>/pr-body.md`에 PR 설명이 생긴다.
+   - `.materials/<학기>/<과목>/<주차>/pr-body.md`에 PR 설명이 생긴다.
 9. **확인과 PR**: `node --test scripts/*.test.mjs`, `node scripts/lessons.mjs check`를 통과시킨다. 페이지를 로컬 서버에서 `?preview=1`로 열어 본다. `feature/` 아래 새 브랜치에 커밋하고 `pr-body.md`로 **초안 PR**을 만든다. 병합하지 않는다.
 
 ## 보고

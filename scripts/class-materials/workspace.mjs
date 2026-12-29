@@ -1,31 +1,83 @@
-// The work folder of one week: .materials/<course>/<NN>/ inside the repository.
+// The work folder of one week: .materials/<semester>/<course>/<NN>/ inside the repository
+// (.materials/<course>/<NN>/ for Drive folders without a semester).
 //   source/          files synced from Drive
 //   manifest.json    synced file list (no Drive IDs)
 //   pages/, pages.json   page images and positioned text (prepare)
 //   review.json      removal proposals and decisions
-//   draft.json       lesson data written by Claude Code
+//   draft.json       lesson data: written by the converter (convert), then edited by people
+//   draft.next.json  a new conversion when draft.json was already edited
+//   convert-report.json  what the converter found and what to check first
 // Nothing here is committed: it can hold unreviewed personal data.
-import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { createHash } from 'node:crypto';
+import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmdirSync, rmSync, writeFileSync } from 'node:fs';
+import { basename, dirname, join } from 'node:path';
 import { readJson, readText, writeJson } from '../lib/files.mjs';
 import { renderLesson } from '../lessons/format.mjs';
 import { loadRTemplates } from '../lessons/r-template-store.mjs';
 import { recommendTemplates } from '../lessons/r-templates.mjs';
 import { validateLesson } from '../lessons/validate.mjs';
-import { courseInfo, parseWeekFolder } from './courses.mjs';
+import { courseFromFolder, courseInfo, parseSemesterFolder, parseWeekFolder } from './courses.mjs';
+import { convertPdf } from '../converter/index.mjs';
 import { readPdfPages } from './pdf.mjs';
 import { numberProposals, scanPages, validateReview } from './review.mjs';
 
 const pageName = n => `p${String(n).padStart(2, '0')}.webp`;
 
 // `root` is the repository; tests pass a temporary copy.
+// `key` is "2026-1/economic-evaluation/14" or, without a semester, "economic-evaluation/14".
 export function openWeek(root, key) {
-  const [course, week] = (key ?? '').split('/');
-  if (!course || !/^\d{2}$/.test(week ?? '')) throw new Error('과목/주차 형식으로 적어 주세요. 예: economic-evaluation/14');
+  const parts = (key ?? '').split('/');
+  const semester = parts.length === 3 ? parseSemesterFolder(parts[0]) : undefined;
+  const [courseName, week] = parts.slice(-2);
+  if (parts.length < 2 || parts.length > 3 || (parts.length === 3 && !semester) || !courseName || !/^\d{2}$/.test(week ?? '')) {
+    throw new Error('학기/과목/주차 형식으로 적어 주세요. 예: 2026-1/economic-evaluation/14');
+  }
+  const course = courseFromFolder(courseName) ?? courseName;
   const info = courseInfo(course);
-  const dir = join(root, '.materials', course, week);
+  const path = [semester, course, week].filter(Boolean);
+  const dir = join(root, '.materials', ...path);
   const file = name => join(dir, name);
-  return { root, course, week, info, dir, file, asset: `${info.asset}-${week}` };
+  return { root, key: path.join('/'), semester, course, week, info, dir, file, asset: `${info.asset}-${week}` };
+}
+
+// Week folders made without a semester (".materials/<course>/<NN>"), as keys.
+export function unassignedWeeks(root) {
+  const base = join(root, '.materials');
+  if (!existsSync(base)) return [];
+  return readdirSync(base, { withFileTypes: true })
+    .filter(entry => entry.isDirectory() && courseFromFolder(entry.name))
+    .flatMap(entry => readdirSync(join(base, entry.name)).filter(name => /^\d{2}$/.test(name)).map(week => `${courseFromFolder(entry.name)}/${week}`));
+}
+
+// Matches a week with its semester, separately from conversion: moves the week folder to
+// ".materials/<semester>/<course>/<NN>" and records the semester in the manifest and drafts.
+// A week already in another semester is moved; an occupied target is refused.
+export function assignSemester(week, semesterName) {
+  const semester = parseSemesterFolder(semesterName ?? '');
+  if (!semester) throw new Error(`학기는 2026-1, 2026-2처럼 적어 주세요(입력: ${semesterName ?? '없음'}).`);
+  if (!existsSync(week.dir)) throw new Error(`${week.key}: 작업 폴더가 없습니다.`);
+  const target = openWeek(week.root, `${semester}/${week.course}/${week.week}`);
+  if (target.dir !== week.dir) {
+    if (existsSync(target.dir)) throw new Error(`${target.key}: 이미 있는 작업 폴더입니다. 두 폴더를 확인한 뒤 하나를 정리해 주세요.`);
+    mkdirSync(dirname(target.dir), { recursive: true });
+    renameSync(week.dir, target.dir);
+    // Leave no empty course or semester folder behind.
+    for (let dir = dirname(week.dir); dir !== join(week.root, '.materials') && existsSync(dir) && !readdirSync(dir).length; dir = dirname(dir)) rmdirSync(dir);
+  }
+  if (existsSync(target.file('manifest.json'))) writeJson(target.file('manifest.json'), { ...readJson(target.file('manifest.json')), semester });
+  for (const name of ['draft.json', 'draft.next.json']) {
+    if (!existsSync(target.file(name))) continue;
+    const draft = readJson(target.file(name));
+    if (draft.kb?.sources) draft.kb.sources = draft.kb.sources.map(source => ({ ...source, semester }));
+    writeJson(target.file(name), draft);
+  }
+  return target;
+}
+
+// Warnings of the last sync that concern this week, or the Drive folder as a whole.
+export function syncWarnings(week) {
+  const path = join(week.root, '.materials', 'sync-warnings.json');
+  return existsSync(path) ? readJson(path).filter(warning => !warning.key || warning.key === week.key) : [];
 }
 
 // The page address comes from the existing page folder or the Drive folder name.
@@ -34,7 +86,7 @@ function resolveSlug(week) {
   if (existing) return existing;
   const manifest = existsSync(week.file('manifest.json')) ? readJson(week.file('manifest.json')) : undefined;
   const slugName = manifest && parseWeekFolder(manifest.folderName)?.slugName;
-  if (!slugName) throw new Error(`${week.course}/${week.week}: Drive 폴더 이름을 ${week.week}-reporting처럼 정해 주세요.`);
+  if (!slugName) throw new Error(`${week.key}: Drive 폴더 이름을 ${week.week}-reporting처럼 정해 주세요.`);
   return `${week.week}-${slugName}`;
 }
 
@@ -94,14 +146,32 @@ export async function prepare(week) {
   return { slug, totalPages: pages.length, proposals: review.proposals.length, textless: pages.filter(page => !page.lines.length).map(page => page.n) };
 }
 
+const digest = blocks => createHash('sha256').update(JSON.stringify(blocks)).digest('hex').slice(0, 16);
+
+// Writes the converter's lesson draft. A draft people have edited since the last
+// conversion is kept, and the new one goes to draft.next.json.
+export async function convert(week) {
+  if (!existsSync(week.file('draft.json'))) throw new Error(`${week.key}: prepare를 먼저 실행해 주세요.`);
+  const pdf = sourcePdf(week);
+  const draft = readJson(week.file('draft.json'));
+  const result = await convertPdf(readFileSync(pdf), { week: Number(week.week), file: basename(pdf) });
+  const sources = result.kb.sources.map(source => ({ ...source, ...(week.semester && { semester: week.semester }) }));
+  const converted = { ...draft, toc: result.toc, blocks: result.blocks, kb: { ...result.kb, sources, generated: digest(result.blocks) } };
+  const edited = draft.blocks.length > 0 && draft.kb?.generated !== digest(draft.blocks);
+  const target = edited ? 'draft.next.json' : 'draft.json';
+  writeJson(week.file(target), converted);
+  writeJson(week.file('convert-report.json'), result.report);
+  return { target, edited, report: result.report };
+}
+
 export function recommend(week) {
-  if (!existsSync(week.file('draft.json'))) throw new Error(`${week.course}/${week.week}: prepare를 먼저 실행해 주세요.`);
+  if (!existsSync(week.file('draft.json'))) throw new Error(`${week.key}: prepare를 먼저 실행해 주세요.`);
   return recommendTemplates(readJson(week.file('draft.json')), [...loadRTemplates().values()]);
 }
 
 // Everything that must hold before apply. Returns the loaded files with the errors.
 export function check(week) {
-  if (!existsSync(week.file('pages.json'))) throw new Error(`${week.course}/${week.week}: prepare를 먼저 실행해 주세요.`);
+  if (!existsSync(week.file('pages.json'))) throw new Error(`${week.key}: prepare를 먼저 실행해 주세요.`);
   const pagesInfo = readJson(week.file('pages.json'));
   const review = readJson(week.file('review.json'));
   const draft = readJson(week.file('draft.json'));

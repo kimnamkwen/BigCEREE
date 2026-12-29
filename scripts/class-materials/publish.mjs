@@ -68,7 +68,7 @@ async function writeSlides(week, pagesInfo, plan, assetDir, pdfName) {
 
 function prDescription({ week, totalPages, publishedCount, excluded, listsChanged, review, recommendations }) {
   return [
-    `## ${week.info.name} ${Number(week.week)}주차 수업 자료`,
+    `## ${week.info.name} ${week.semester ? `${week.semester}학기 ` : ''}${Number(week.week)}주차 수업 자료`,
     '',
     `- 원본 ${totalPages}쪽 중 ${publishedCount}쪽 공개${excluded.length ? ` (제외: ${excluded.join(', ')}쪽)` : ''}`,
     '- 공개용 PDF는 공개하는 쪽 이미지로 다시 만들었습니다.',

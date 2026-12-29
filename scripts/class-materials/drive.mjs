@@ -1,10 +1,10 @@
-// Downloads lesson materials from the Drive folder "<root>/<course>/<week>/".
+// Downloads lesson materials from the Drive folder "<root>/<semester>/<course>/<week>/".
 // Uses the Drive client of the publication collector (read-only access token).
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { driveRequest } from '../publication-drive.mjs';
-import { isCourse, parseWeekFolder } from './courses.mjs';
+import { courseFromFolder, courseNames, parseSemesterFolder, parseWeekFolder } from './courses.mjs';
 
 const folderType = 'application/vnd.google-apps.folder';
 const allowed = /\.(pdf|r|csv)$/i;
@@ -37,37 +37,66 @@ function safeFileName(name) {
   return clean;
 }
 
+// Layout: <root>/<semester>/<course>/<week>/, or the older <root>/<course>/<week>/.
+// Anything that does not fit is reported as a warning and left out; warnings never stop a sync.
 async function listMaterials({ folderId, accessToken, only }) {
   const weeks = [];
-  const skipped = [];
-  for (const courseFolder of await listChildren(folderId, accessToken)) {
-    if (courseFolder.mimeType !== folderType || !isCourse(courseFolder.name)) continue;
-    for (const weekFolder of await listChildren(courseFolder.id, accessToken)) {
-      if (weekFolder.mimeType !== folderType) continue;
-      const parsed = parseWeekFolder(weekFolder.name);
-      if (!parsed) { skipped.push({ path: `${courseFolder.name}/${weekFolder.name}`, reason: 'folder-name' }); continue; }
-      const key = `${courseFolder.name}/${parsed.week}`;
+  const warnings = [];
+  const warn = (kind, path, message, key) => warnings.push({ kind, path, message, ...(key && { key }) });
+  const seen = new Map();
+
+  async function listCourse(semester, course, folder, path) {
+    for (const item of await listChildren(folder.id, accessToken)) {
+      const name = item.name.normalize('NFC').trim();
+      const weekPath = `${path}/${name}`;
+      if (item.mimeType !== folderType) { warn('misplaced-file', weekPath, '주차 폴더 밖에 있는 파일은 받지 않습니다.'); continue; }
+      const parsed = parseWeekFolder(name);
+      if (!parsed) { warn('week-folder', weekPath, '주차 폴더 이름을 14 또는 14-reporting처럼 정해 주세요.'); continue; }
+      const key = [semester, course, parsed.week].filter(Boolean).join('/');
+      if (seen.has(key)) { warn('duplicate', weekPath, `${key} 폴더가 둘 이상입니다. ${seen.get(key)} 폴더만 받습니다.`, key); continue; }
+      seen.set(key, weekPath);
       if (only && !only.includes(key)) continue;
       const files = [];
-      for (const file of await listChildren(weekFolder.id, accessToken)) {
-        if (file.mimeType === folderType) continue;
-        if (!allowed.test(file.name)) { skipped.push({ path: `${key}/${file.name}`, reason: 'file-type' }); continue; }
-        if (Number(file.size) > maxFileBytes) { skipped.push({ path: `${key}/${file.name}`, reason: 'too-large' }); continue; }
+      for (const file of await listChildren(item.id, accessToken)) {
+        const filePath = `${weekPath}/${file.name}`;
+        if (file.mimeType === folderType) { warn('subfolder', filePath, '주차 폴더 안의 하위 폴더는 받지 않습니다. 파일을 주차 폴더로 옮겨 주세요.', key); continue; }
+        if (!allowed.test(file.name)) { warn('file-type', filePath, 'PDF, R, CSV 파일만 받습니다.', key); continue; }
+        if (Number(file.size) > maxFileBytes) { warn('too-large', filePath, '50MB보다 큰 파일은 받지 않습니다.', key); continue; }
         files.push(file);
       }
-      weeks.push({ course: courseFolder.name, ...parsed, folderName: weekFolder.name, files });
+      const pdfs = files.filter(file => /\.pdf$/i.test(file.name)).length;
+      if (pdfs !== 1) warn('pdf-count', weekPath, `PDF가 한 개여야 합니다(현재 ${pdfs}개).`, key);
+      weeks.push({ key, semester, course, ...parsed, folderName: name, files });
     }
   }
-  return { weeks, skipped };
+
+  for (const item of await listChildren(folderId, accessToken)) {
+    const name = item.name.normalize('NFC').trim();
+    if (item.mimeType !== folderType) { warn('misplaced-file', name, '학기 폴더 밖에 있는 파일은 받지 않습니다.'); continue; }
+    const legacyCourse = courseFromFolder(name);
+    if (legacyCourse) { await listCourse(undefined, legacyCourse, item, name); continue; }
+    const semester = parseSemesterFolder(name);
+    if (!semester) { warn('semester-folder', name, '학기 폴더 이름을 2026-1 또는 2026년 1학기처럼 정해 주세요.'); continue; }
+    for (const courseItem of await listChildren(item.id, accessToken)) {
+      const courseName = courseItem.name.normalize('NFC').trim();
+      const path = `${name}/${courseName}`;
+      if (courseItem.mimeType !== folderType) { warn('misplaced-file', path, '과목 폴더 밖에 있는 파일은 받지 않습니다.'); continue; }
+      const course = courseFromFolder(courseName);
+      if (!course) { warn('course-folder', path, `등록되지 않은 과목 폴더입니다. 과목 ID나 이름으로 적어 주세요(${courseNames()}).`); continue; }
+      await listCourse(semester, course, courseItem, path);
+    }
+  }
+  return { weeks, warnings };
 }
 
-// Downloads changed files into <workDir>/<course>/<week>/source/ and records a manifest.
+// Downloads changed files into <workDir>/<semester>/<course>/<week>/source/ and records a manifest.
 // The manifest keeps a hash of the Drive file ID, never the ID or a link.
+// Warnings of the run go to <workDir>/sync-warnings.json for `status`.
 export async function syncMaterials({ folderId, accessToken, workDir, only }) {
-  const { weeks, skipped } = await listMaterials({ folderId, accessToken, only });
+  const { weeks, warnings } = await listMaterials({ folderId, accessToken, only });
   const results = [];
   for (const week of weeks) {
-    const dir = join(workDir, week.course, week.week);
+    const dir = join(workDir, ...week.key.split('/'));
     const sourceDir = join(dir, 'source');
     mkdirSync(sourceDir, { recursive: true });
     const manifestPath = join(dir, 'manifest.json');
@@ -82,9 +111,9 @@ export async function syncMaterials({ folderId, accessToken, workDir, only }) {
       if (!known || known.md5 !== file.md5Checksum || !existsSync(path)) {
         const response = await driveRequest('/' + encodeURIComponent(file.id), { alt: 'media', supportsAllDrives: 'true' }, accessToken);
         const bytes = Buffer.from(await response.arrayBuffer());
-        if (bytes.length > maxFileBytes) throw new Error(`${week.course}/${week.week}/${name}: 파일이 너무 큽니다.`);
+        if (bytes.length > maxFileBytes) throw new Error(`${week.key}/${name}: 파일이 너무 큽니다.`);
         if (file.md5Checksum && createHash('md5').update(bytes).digest('hex') !== file.md5Checksum) {
-          throw new Error(`${week.course}/${week.week}/${name}: 받은 파일이 Drive 체크섬과 다릅니다.`);
+          throw new Error(`${week.key}/${name}: 받은 파일이 Drive 체크섬과 다릅니다.`);
         }
         writeFileSync(path, bytes);
         changed++;
@@ -95,9 +124,11 @@ export async function syncMaterials({ folderId, accessToken, workDir, only }) {
     for (const old of previous.files) {
       if (!files.some(file => file.name === old.name)) rmSync(join(sourceDir, old.name), { force: true });
     }
-    const manifest = { course: week.course, week: week.week, folderName: week.folderName, files };
+    const manifest = { ...(week.semester && { semester: week.semester }), course: week.course, week: week.week, folderName: week.folderName, files };
     writeFileSync(manifestPath, JSON.stringify(manifest, null, 2) + '\n');
-    results.push({ course: week.course, week: week.week, files: files.length, changed });
+    results.push({ key: week.key, files: files.length, changed });
   }
-  return { results, skipped };
+  mkdirSync(workDir, { recursive: true });
+  writeFileSync(join(workDir, 'sync-warnings.json'), JSON.stringify(warnings, null, 2) + '\n');
+  return { results, warnings };
 }

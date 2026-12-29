@@ -11,6 +11,9 @@ on:
       - scripts/lessons/**
       - scripts/class-materials*
       - scripts/class-materials/**
+      - scripts/converter*
+      - scripts/converter/**
+      - lessons/**
       - scripts/package.json
       - scripts/package-lock.json
       - .github/workflows/lessons.yml
@@ -31,7 +34,9 @@ jobs:
           node-version: '24'
       - run: npm ci --prefix scripts --ignore-scripts --no-audit --no-fund
       - name: Lesson data, templates and material conversion
-        run: node --test scripts/lessons.test.mjs scripts/class-materials.test.mjs
+        run: node --test scripts/lessons.test.mjs scripts/class-materials.test.mjs scripts/converter.test.mjs
+      - name: Converter against the lessons in this repository
+        run: node scripts/class-materials.mjs convert --evaluate
 
   r-templates:
     runs-on: ubuntu-latest

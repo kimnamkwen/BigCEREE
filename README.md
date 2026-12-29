@@ -55,21 +55,28 @@ node --test scripts/lessons.test.mjs
 
 ## 수업 자료 변환 (Drive → 수업 페이지)
 
-Drive의 `수업자료/<과목 ID>/<주차>/` 폴더에 공개용으로 정리한 강의 PDF 한 개와 R·CSV 파일을 올리면, Claude Code가 수업 페이지 초안을 만들고 PR을 엽니다. 자세한 순서는 `.claude/skills/class-materials/SKILL.md`에 있습니다. 지금은 Claude Code에서 직접 실행하고(D2), 품질을 확인한 뒤 GitHub Actions로 옮깁니다.
+Drive의 `수업자료/<학기>/<과목>/<주차>/` 폴더에 강의 PDF 한 개와 R·CSV 파일을 올리면, 자체 변환기(`convert`)가 언어 모델 없이 수업 페이지 초안을 만듭니다. 사람이 관리 화면에서 고치고 삭제 제안을 결정한 뒤 `apply`로 PR을 엽니다. 변환기 설계는 `docs/specs/converter.md`에 있습니다. `.claude/skills/class-materials/SKILL.md`의 Claude Code 순서는 변환기가 다 갖춰질 때까지 쓰는 임시 방법입니다.
 
 ```sh
 npm ci --prefix scripts --ignore-scripts --no-audit --no-fund
-node scripts/class-materials.mjs sync economic-evaluation/14      # Drive에서 받기(.materials/, 커밋하지 않음)
-node scripts/class-materials.mjs prepare economic-evaluation/14   # 쪽 이미지·글자·삭제 제안·빈 초안
-node scripts/class-materials.mjs recommend economic-evaluation/14 # 추천 R 실습
-node scripts/class-materials.mjs status economic-evaluation/14    # 반영 전 검사
-node scripts/class-materials.mjs apply economic-evaluation/14     # 공개용 파일과 수업 페이지 생성
-node --test scripts/class-materials.test.mjs
+node scripts/class-materials.mjs sync 2026-1/economic-evaluation/14      # Drive에서 받기(.materials/, 커밋하지 않음)
+node scripts/class-materials.mjs prepare 2026-1/economic-evaluation/14   # 쪽 이미지·글자·삭제 제안·빈 초안
+node scripts/class-materials.mjs convert 2026-1/economic-evaluation/14   # PDF에서 수업 초안(draft.json)과 변환 보고서
+node scripts/class-materials.mjs semester 2026-1 economic-evaluation/14  # 학기 없이 만든 주차에 학기 붙이기(--all: 학기 없는 주차 전부)
+node scripts/class-materials.mjs recommend 2026-1/economic-evaluation/14 # 추천 R 실습
+node scripts/class-materials.mjs status 2026-1/economic-evaluation/14    # Drive 폴더 경고와 반영 전 검사
+node scripts/class-materials.mjs apply 2026-1/economic-evaluation/14     # 공개용 파일과 수업 페이지 생성
+node scripts/class-materials.mjs convert --evaluate                      # 저장소의 26주차로 변환기 평가
+node --test scripts/class-materials.test.mjs scripts/converter.test.mjs
 ```
 
-- **폴더 이름:** 과목 폴더는 `economic-evaluation`, `biostatistics`처럼 수업 주소와 같습니다. 주차 폴더는 `14` 또는 새 주차라면 `14-reporting`처럼 페이지 주소를 붙입니다.
+- **폴더 이름:** 학기 폴더는 `2026-1`, `2026-1학기`, `2026년 1학기` 모두 `2026-1`로 읽습니다. 과목 폴더는 `economic-evaluation`처럼 수업 주소이거나 `경제성평가`처럼 `content/courses.json`의 과목 이름입니다. 주차 폴더는 `14` 또는 새 주차라면 `14-reporting`처럼 페이지 주소를 붙이고, 그 안에 PDF 한 개와 R·CSV 파일을 하위 폴더 없이 둡니다. 학기 폴더 없이 `수업자료/<과목>/<주차>/`로 둔 예전 폴더도 읽으며, 이때는 `economic-evaluation/14`처럼 적습니다.
+- **폴더 경고:** 규칙에 맞지 않는 학기·과목·주차 폴더, 주차 폴더 안의 하위 폴더, PDF가 없거나 둘 이상인 주차, PDF·R·CSV가 아닌 파일, 같은 주차를 가리키는 폴더 두 개는 받지 않고 경고로 알립니다. `sync`가 경고를 출력하고 `.materials/sync-warnings.json`에 남기며, `status`가 그 주차와 관련된 경고를 다시 보여 줍니다. 경고가 있어도 나머지는 받습니다.
 - **Drive 연결:** 발표논문 수집(PR 3)과 같은 방식으로 읽기 전용 서비스 계정을 씁니다. 로컬 실행에는 `CLASS_MATERIALS_DRIVE_FOLDER_ID`와 단기 토큰 `CLASS_MATERIALS_DRIVE_ACCESS_TOKEN`이 필요합니다.
-- **삭제 제안(D6):** 자동 검사가 이메일·전화번호·주민등록번호·학번·저작권 표시·출처 표기를 찾고, Claude Code가 사진·교재 그림 등을 더합니다. 관리자가 제안마다 승인 또는 반려하기 전에는 반영되지 않습니다. 승인한 제안은 영역 가림, 쪽 비공개, 빈 화면 대체로 처리합니다.
+- **변환기:** PDF의 글 위치·글자 크기로 머리글·바닥글을 지우고, 쪽 종류(표지·목차·본문·끝)를 가르고, 목차 쪽·번호 붙은 제목·구분 쪽으로 절을 나눕니다. 글머리 수준, 표, R 코드, 수식 줄을 옮기고 절마다 근거 쪽을 남깁니다. 원본 글만 옮기며 요약·해설은 쓰지 않습니다(`kb.mode: verbatim`). 이미 고친 `draft.json`은 덮어쓰지 않고 새 초안을 `draft.next.json`에 둡니다. 글자 정보가 없는 쪽은 OCR(RapidOCR) 단계가 붙을 때까지 `convert-report.json`의 '먼저 볼 곳'에 올립니다.
+- **학기 매칭:** 학기를 모를 때는 `economic-evaluation/14`처럼 학기 없이 받아 변환하고, 학기가 정해지면 `semester`로 따로 붙입니다. 작업 폴더를 `.materials/<학기>/<과목>/<주차>/`로 옮기고 `manifest.json`과 초안의 출처(`kb.sources`)에 학기를 적습니다. 다른 학기로 옮길 수도 있고, 옮길 자리에 이미 폴더가 있으면 멈춥니다. `status`는 학기가 없는 주차에 안내를 띄웁니다.
+- **변환기 평가:** `convert --evaluate`가 저장소의 공개 PDF 26개를 변환해 사람이 만든 수업 데이터와 비교합니다. 2026-12-25 기준 절 경계 84/101(83%), 근거 쪽 60/63(95%), 26주차 모두 형식 검사 통과입니다.
+- **삭제 제안(D6):** 자동 검사가 이메일·전화번호·주민등록번호·학번·저작권 표시·출처 표기를 찾고, 관리자가 사진·교재 그림 등을 더합니다. 관리자가 제안마다 승인 또는 반려하기 전에는 반영되지 않습니다. 승인한 제안은 영역 가림, 쪽 비공개, 빈 화면 대체로 처리합니다.
 - **공개용 PDF:** 공개하는 쪽 이미지로 다시 만듭니다. 가린 글자가 PDF 글자 정보에 남지 않습니다.
 - **반영 범위(D4):** 결과는 PR까지입니다. 이미 있는 주차는 `--replace`를 붙여야 덮어씁니다. 수업 열기는 계속 `classes/access.json`에서 합니다.
 
