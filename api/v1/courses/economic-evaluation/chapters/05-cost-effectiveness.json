@@ -449,7 +449,13 @@
             },
             {
               "text": "X2 test (검정통계량 Q)",
-              "level": 1
+              "level": 1,
+              "math": [
+                {
+                  "text": "X2",
+                  "tex": "\\chi^2"
+                }
+              ]
             },
             {
               "text": "Forest plot",
@@ -710,7 +716,17 @@
             },
             {
               "text": "C0/E0 vs. C1/E1",
-              "level": 0
+              "level": 0,
+              "math": [
+                {
+                  "text": "C0/E0",
+                  "tex": "C_0/E_0"
+                },
+                {
+                  "text": "C1/E1",
+                  "tex": "C_1/E_1"
+                }
+              ]
             },
             {
               "text": "점증적 비용효과비(ICER): 대안들의 관계가 대체적일때",
@@ -718,15 +734,41 @@
             },
             {
               "text": "ICER = (C1-C0)/(E1-E0)",
-              "level": 0
+              "level": 0,
+              "math": [
+                {
+                  "text": "ICER = (C1-C0)/(E1-E0)",
+                  "tex": "\\text{ICER} = (C_1-C_0)/(E_1-E_0)"
+                }
+              ]
             },
             {
               "text": "C1: 평가대상 프로그램의 비용 C0: 비교 프로그램의 비용",
-              "level": 0
+              "level": 0,
+              "math": [
+                {
+                  "text": "C1",
+                  "tex": "C_1"
+                },
+                {
+                  "text": "C0",
+                  "tex": "C_0"
+                }
+              ]
             },
             {
               "text": "E1: 평가대상 프로그램의 효과 E0: 비교 프로그램의 효과",
-              "level": 0
+              "level": 0,
+              "math": [
+                {
+                  "text": "E1",
+                  "tex": "E_1"
+                },
+                {
+                  "text": "E0",
+                  "tex": "E_0"
+                }
+              ]
             },
             {
               "text": "가정: 규모수익 불변, 가분성",
@@ -797,27 +839,63 @@
           "items": [
             {
               "text": "∆C/∆E < NT",
-              "level": 0
+              "level": 0,
+              "math": [
+                {
+                  "text": "∆C/∆E < NT",
+                  "tex": "\\Delta C/\\Delta E < \\text{NT}"
+                }
+              ]
             },
             {
               "text": "NT∆E - ∆C > 0",
-              "level": 0
+              "level": 0,
+              "math": [
+                {
+                  "text": "NT∆E - ∆C > 0",
+                  "tex": "\\text{NT}\\,\\Delta E - \\Delta C > 0"
+                }
+              ]
             },
             {
               "text": "NT∆E - ∆C: net monetary benefit(NMB)",
-              "level": 0
+              "level": 0,
+              "math": [
+                {
+                  "text": "NT∆E - ∆C",
+                  "tex": "\\text{NT}\\,\\Delta E - \\Delta C"
+                }
+              ]
             },
             {
               "text": "NMB = NT∆E - ∆C>0 : cost-effective",
-              "level": 0
+              "level": 0,
+              "math": [
+                {
+                  "text": "NMB = NT∆E - ∆C>0",
+                  "tex": "\\text{NMB} = \\text{NT}\\,\\Delta E - \\Delta C>0"
+                }
+              ]
             },
             {
               "text": "∆E-(∆C/NT): net health benefit(NHB)",
-              "level": 0
+              "level": 0,
+              "math": [
+                {
+                  "text": "∆E-(∆C/NT)",
+                  "tex": "\\Delta E-(\\Delta C/\\text{NT})"
+                }
+              ]
             },
             {
               "text": "NHB = ∆E-(∆C/NT)>0: cost-effective",
-              "level": 0
+              "level": 0,
+              "math": [
+                {
+                  "text": "NHB = ∆E-(∆C/NT)>0",
+                  "tex": "\\text{NHB} = \\Delta E-(\\Delta C/\\text{NT})>0"
+                }
+              ]
             }
           ],
           "page": 33
@@ -865,6 +943,10 @@
     "by": "Claude Code (편집 시안)",
     "date": "2026-12-29",
     "rules": "verbatim"
+  },
+  "math": {
+    "by": "Claude Code (편집 시안)",
+    "date": "2026-12-29"
   },
   "practices": [
     "econ-05-1",

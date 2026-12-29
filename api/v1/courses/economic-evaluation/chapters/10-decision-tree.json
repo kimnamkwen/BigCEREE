@@ -453,6 +453,13 @@
           "page": 21
         },
         {
+          "t": "formula",
+          "text": "",
+          "tex": "\\begin{aligned} &\\text{If } p < 0.00067 && \\longrightarrow \\text{Spray} \\\\ &\\text{If } 0.00067 < p < 0.00303 && \\longrightarrow \\text{Test} \\\\ &\\text{If } p > 0.00303 && \\longrightarrow \\text{Don't spray} \\end{aligned}",
+          "page": 22,
+          "from": "image"
+        },
+        {
           "t": "figure",
           "page": 22
         },
@@ -470,7 +477,13 @@
             },
             {
               "text": "106명 – 80명 = 26명",
-              "level": 0
+              "level": 0,
+              "math": [
+                {
+                  "text": "106명 – 80명 = 26명",
+                  "tex": "106\\text{명} - 80\\text{명} = 26\\text{명}"
+                }
+              ]
             }
           ],
           "page": 23
@@ -496,6 +509,10 @@
     "by": "Claude Code (편집 시안)",
     "date": "2026-12-29",
     "rules": "verbatim"
+  },
+  "math": {
+    "by": "Claude Code (편집 시안)",
+    "date": "2026-12-29"
   },
   "practices": [
     "econ-10-1",

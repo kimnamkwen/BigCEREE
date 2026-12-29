@@ -6,6 +6,7 @@
   },
   "dependencies": {
     "@napi-rs/canvas": "1.2.0",
+    "katex": "0.19.1",
     "pdf-lib": "1.17.1",
     "pdfjs-dist": "6.5.438"
   }

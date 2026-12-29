@@ -128,6 +128,7 @@ node --test scripts/kb.test.mjs
 - **장 데이터:** 절마다 제목·소제목·목록·표·코드·수식·그림(쪽 이미지) 블록이 있고, 블록마다 원본 쪽 번호가 붙습니다. 슬라이드마다 반복되는 제목은 한 번만 쓰고, 그림이 있는 쪽은 쪽 이미지로 넣습니다. 원본 글만 옮깁니다(`mode: verbatim`).
 - **고친 장:** 변환 때 기록한 `generated.digest`와 절 내용이 다르면 고친 장으로 보고 `convert`가 덮어쓰지 않습니다. `--force`로만 바꿉니다.
 - **실습:** 수업 페이지의 R 코드를 그대로 옮기고, 수업의 준비 코드·자료(`_env/`)를 같이 둡니다. 앞 실습이 필요한 실습은 `requires`로 먼저 실행합니다. 확인 조건은 두 번 실행해 같게 나온 출력 줄만 씁니다.
+- **수식:** 수식 블록의 `tex`(LaTeX), 문장이나 목록 항목의 `math`(`[{ text, tex }]`, 글 속 수식 자리와 LaTeX)를 빌드 때 KaTeX로 조판합니다. 원문 글은 그대로 두고 LaTeX만 덧붙입니다. 슬라이드에 이미지로만 있는 수식은 `{ "t": "formula", "text": "", "tex": …, "from": "image" }`로 둡니다. `check`가 모든 LaTeX를 KaTeX로 읽어 봅니다. KaTeX 파일은 `kb/assets/katex/`에 함께 둡니다.
 - **API:** `api/v1/`의 JSON은 `docs/specs/api/openapi.yaml`의 1단계 주소와 같습니다. 용어집(`concepts.json`)은 아직 없습니다.
 
 ## 링크 및 참고

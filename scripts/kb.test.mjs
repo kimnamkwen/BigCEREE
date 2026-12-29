@@ -73,6 +73,24 @@ test('edited chapters use only text the converter found in the PDF', async () =>
   }
 });
 
+test('formulas are typeset and keep their text', async () => {
+  const { texHtml } = await import('./kb/site.mjs');
+  assert.match(texHtml('\\frac{C_1 - C_0}{E_1 - E_0}', true), /class="katex-display"/);
+  assert.match(texHtml('\\mu_1'), /<math/);
+  for (const course of readJson(join(root, 'content/courses.json'))) {
+    for (const name of readdirSync(join(root, 'content/kb', course.id))) {
+      const chapter = readJson(join(root, 'content/kb', course.id, name));
+      const nodes = chapter.sections.flatMap(section => section.body);
+      const typeset = nodes.some(node => node.tex || node.math || node.items?.some(item => item.math));
+      const html = readFileSync(join(root, 'kb', course.id, chapter.slug, 'index.html'), 'utf8');
+      assert.equal(html.includes('katex/katex.min.css'), typeset, name);
+      if (typeset) assert.match(html, /class="katex"/, name);
+      // A formula taken from a slide image has no text of its own and says so.
+      for (const node of nodes.filter(item => item.t === 'formula' && !item.text)) assert.equal(node.from, 'image', name);
+    }
+  }
+});
+
 test('practice text and code do not point at the slides', () => {
   for (const course of readJson(join(root, 'content/courses.json'))) {
     const folder = join(root, 'content/practices', course.id);

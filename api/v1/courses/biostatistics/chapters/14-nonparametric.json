@@ -188,7 +188,17 @@
             },
             {
               "text": "H0 : 중위수는 특정 값이다. HA : 중위수는 특정 값이 아니다",
-              "level": 0
+              "level": 0,
+              "math": [
+                {
+                  "text": "H0",
+                  "tex": "H_0"
+                },
+                {
+                  "text": "HA",
+                  "tex": "H_A"
+                }
+              ]
             },
             {
               "text": "데이터 수가 20 미만이면 이항분포를 이용 p-value 확인",
@@ -207,6 +217,13 @@
           "page": 6
         },
         {
+          "t": "formula",
+          "text": "",
+          "tex": "Z = \\frac{(k + 0.5) - 0.5 \\times n}{\\sqrt{0.5^2 \\times n}} \\sim N(0,1)",
+          "page": 6,
+          "from": "image"
+        },
+        {
           "t": "figure",
           "page": 6
         },
@@ -214,6 +231,20 @@
           "t": "p",
           "text": "k= 8 n= 20 Z= -0.67082 p= 0.251167",
           "page": 7
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "H_0 : x = M_0, \\quad H_A : x \\ne M_0",
+          "page": 7,
+          "from": "image"
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "H_0 : x \\le 3, \\quad H_A : x > 3 \\quad (\\alpha = 0.05)",
+          "page": 7,
+          "from": "image"
         },
         {
           "t": "figure",
@@ -280,6 +311,48 @@
           "page": 8
         },
         {
+          "t": "formula",
+          "text": "",
+          "tex": "H_0 : \\text{median difference } (M) = 0, \\quad H_1 : \\text{median difference } (M) \\ne 0",
+          "page": 9,
+          "from": "image"
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "d_i = x_i - y_i",
+          "page": 9,
+          "from": "image"
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "\\frac{n(n+1)}{2} \\sim n\\text{은 sample pair의 숫자}",
+          "page": 9,
+          "from": "image"
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "W = \\min(W^-, W^+)",
+          "page": 9,
+          "from": "image"
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "\\frac{n(n+1)}{2} > 20, \\quad \\mu_w = \\frac{n(n+1)}{4}",
+          "page": 9,
+          "from": "image"
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "\\sigma_W = \\sqrt{\\frac{n(n+1)(2n+1)}{24} - \\frac{t^3 - t}{48}}",
+          "page": 9,
+          "from": "image"
+        },
+        {
           "t": "figure",
           "page": 9
         },
@@ -292,6 +365,13 @@
           "t": "p",
           "text": "p value= 0.011976",
           "page": 10
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "z = \\frac{W - \\mu_W}{\\sigma_W}",
+          "page": 10,
+          "from": "image"
         },
         {
           "t": "figure",
@@ -346,6 +426,48 @@
           "t": "h4",
           "text": "0.324605",
           "page": 11
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "U_1 = n_1 \\cdot n_2 + \\frac{n_1 \\cdot (n_1 + 1)}{2} - T_1",
+          "page": 11,
+          "from": "image"
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "U_2 = n_1 \\cdot n_2 + \\frac{n_2 \\cdot (n_2 + 1)}{2} - T_2",
+          "page": 11,
+          "from": "image"
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "U = \\min(U_1, U_2)",
+          "page": 11,
+          "from": "image"
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "\\mu_U = \\frac{n_1 \\cdot n_2}{2}",
+          "page": 11,
+          "from": "image"
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "\\sigma_U = \\sqrt{\\frac{n_1 \\cdot n_2 \\cdot (n_1 + n_2 + 1)}{12}}",
+          "page": 11,
+          "from": "image"
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "z = \\frac{U - \\mu_U}{\\sigma_U}",
+          "page": 11,
+          "from": "image"
         },
         {
           "t": "figure",
@@ -456,6 +578,34 @@
             }
           ],
           "page": 14
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "z = \\frac{(\\overline{x_1} - \\overline{x_2}) - (\\mu_1 - \\mu_2)}{\\sqrt{\\frac{\\sigma_1^2}{n_1} + \\frac{\\sigma_2^2}{n_2}}}",
+          "page": 14,
+          "from": "image"
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "n_1 \\ge \\frac{(r + 1)}{r} \\times \\frac{(z_{\\alpha/2} + z_\\beta)^2 \\sigma^2}{(\\mu_1 - \\mu_2)^2}",
+          "page": 14,
+          "from": "image"
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "SD_{\\text{pooled}} = \\sqrt{\\frac{(SD_1^2 + SD_2^2)}{2}}",
+          "page": 14,
+          "from": "image"
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "n_1 \\ge \\frac{2(z_{\\alpha/2} + z_\\beta)^2 \\sigma^2}{(\\mu_1 - \\mu_2)^2}",
+          "page": 14,
+          "from": "image"
         },
         {
           "t": "figure",
@@ -638,12 +788,24 @@
         {
           "t": "p",
           "text": "Alpha = 0.05",
-          "page": 20
+          "page": 20,
+          "math": [
+            {
+              "text": "Alpha = 0.05",
+              "tex": "\\alpha = 0.05"
+            }
+          ]
         },
         {
           "t": "p",
           "text": "Beta = 0.2",
-          "page": 20
+          "page": 20,
+          "math": [
+            {
+              "text": "Beta = 0.2",
+              "tex": "\\beta = 0.2"
+            }
+          ]
         },
         {
           "t": "p",
@@ -659,6 +821,10 @@
     "digest": "d2640bcc2ad8d13c"
   },
   "updated": "2026-12-29",
+  "math": {
+    "by": "Claude Code (편집 시안)",
+    "date": "2026-12-29"
+  },
   "practices": [
     "bios-14-1",
     "bios-14-2",

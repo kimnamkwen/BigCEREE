@@ -408,11 +408,38 @@
           "page": 12
         },
         {
+          "t": "formula",
+          "text": "",
+          "tex": "E(X) = \\begin{cases} \\displaystyle\\sum_{\\text{모든 } x} x\\,p(x) & (\\text{이산형}) \\\\ \\displaystyle\\int_{-\\infty}^{\\infty} x\\,f(x)\\,dx & (\\text{연속형}) \\end{cases}",
+          "page": 12,
+          "from": "image"
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "\\sigma^2 = \\frac{\\sum_{i=1}^{N} (x_i - \\mu)^2}{N}",
+          "page": 12,
+          "from": "image"
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "\\text{표준편차} = \\sqrt{\\text{분산}}",
+          "page": 12,
+          "from": "image"
+        },
+        {
           "t": "list",
           "items": [
             {
               "text": "변동계수(Coefficient of Variation) = 표준편차 / 평균 * 100",
-              "level": 0
+              "level": 0,
+              "math": [
+                {
+                  "text": "표준편차 / 평균 * 100",
+                  "tex": "\\text{표준편차} / \\text{평균} \\times 100"
+                }
+              ]
             }
           ],
           "page": 12
@@ -457,6 +484,27 @@
           "page": 14
         },
         {
+          "t": "formula",
+          "text": "",
+          "tex": "P(E_i) \\ge 0",
+          "page": 14,
+          "from": "image"
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "P(E_1) + P(E_2) + P(E_3) \\ldots + P(E_n) = 1",
+          "page": 14,
+          "from": "image"
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "P(E_i \\text{ or } E_j) = P(E_i) + P(E_j)",
+          "page": 14,
+          "from": "image"
+        },
+        {
           "t": "figure",
           "page": 14
         },
@@ -475,12 +523,61 @@
           "page": 16
         },
         {
+          "t": "formula",
+          "text": "",
+          "tex": "n \\times (n-1) \\times (n-2) \\ldots 1",
+          "page": 16,
+          "from": "image"
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "4!",
+          "page": 16,
+          "from": "image"
+        },
+        {
           "t": "figure",
           "page": 16
         },
         {
+          "t": "formula",
+          "text": "",
+          "tex": "{}_{n}P_{r} = \\frac{n!}{(n-r)!}",
+          "page": 17,
+          "from": "image"
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "{}_{4}P_{2} = \\frac{4!}{2!}",
+          "page": 17,
+          "from": "image"
+        },
+        {
           "t": "figure",
           "page": 17
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "\\binom{n}{r}",
+          "page": 18,
+          "from": "image"
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "{}_{n}C_{r} = \\frac{n!}{r!\\,(n-r)!}",
+          "page": 18,
+          "from": "image"
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "{}_{4}C_{2} = \\frac{4!}{2!\\,(4-2)!}",
+          "page": 18,
+          "from": "image"
         },
         {
           "t": "figure",
@@ -492,6 +589,20 @@
           "page": 19
         },
         {
+          "t": "formula",
+          "text": "",
+          "tex": "{}_{n}P_{p,q,r} = \\frac{n!}{p!\\,q!\\,r!} \\quad (\\text{단 } p+q+r=n)",
+          "page": 19,
+          "from": "image"
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "{}_{4}P_{2,2} = \\frac{4!}{2!\\,2!}",
+          "page": 19,
+          "from": "image"
+        },
+        {
           "t": "figure",
           "page": 19
         },
@@ -501,8 +612,29 @@
           "page": 20
         },
         {
+          "t": "formula",
+          "text": "",
+          "tex": "P(A) = \\frac{n(A)}{n(U)}",
+          "page": 20,
+          "from": "image"
+        },
+        {
           "t": "figure",
           "page": 20
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "P(B \\mid A) = \\frac{n(B \\cap A)}{n(A)}",
+          "page": 21,
+          "from": "image"
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "\\frac{10}{50} = 0.2",
+          "page": 21,
+          "from": "image"
         },
         {
           "t": "figure",
@@ -514,6 +646,20 @@
           "page": 22
         },
         {
+          "t": "formula",
+          "text": "",
+          "tex": "p(A \\cup B) = p(A) + p(B)",
+          "page": 22,
+          "from": "image"
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "p(A \\cup B) = p(A) + p(B) - p(A \\cap B)",
+          "page": 22,
+          "from": "image"
+        },
+        {
           "t": "figure",
           "page": 22
         },
@@ -521,6 +667,34 @@
           "t": "h3",
           "text": "7. 승산법칙 : 교집합을 구하는 공식",
           "page": 23
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "P(A \\mid B) = \\frac{P(A \\cap B)}{P(B)}",
+          "page": 23,
+          "from": "image"
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "P(A \\cap B) = P(A \\mid B) \\times P(B)",
+          "page": 23,
+          "from": "image"
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "P(B) \\neq 0",
+          "page": 23,
+          "from": "image"
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "P(B) = P(B \\mid A) \\times P(A) + P(B \\mid A^c) \\times P(A^c)",
+          "page": 23,
+          "from": "image"
         },
         {
           "t": "figure",
@@ -532,16 +706,114 @@
           "page": 24
         },
         {
+          "t": "formula",
+          "text": "",
+          "tex": "P(A \\mid B) = \\frac{P(A \\cap B)}{P(B)}",
+          "page": 24,
+          "from": "image"
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "\\Pr(B) = \\int_A \\Pr(B \\mid A)\\, \\Pr(A)\\, dA",
+          "page": 24,
+          "from": "image"
+        },
+        {
           "t": "figure",
           "page": 24
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "\\text{질병의 사전확률} = P[D]",
+          "page": 25,
+          "from": "image"
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "\\text{Sensitivity} = \\frac{\\text{검사에서 양성이 나온 환자수}}{\\text{환자수}} = P(R \\mid D)",
+          "page": 25,
+          "from": "image"
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "\\text{Specificity} = \\frac{\\text{검사에서 음성이 나온 환자수}}{\\text{환자가 아닌 사람수}} = P(\\text{no}R \\mid \\text{no}D)",
+          "page": 25,
+          "from": "image"
         },
         {
           "t": "figure",
           "page": 25
         },
         {
+          "t": "formula",
+          "text": "",
+          "tex": "\\text{조건부확률} = P[D \\mid R]",
+          "page": 26,
+          "from": "image"
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "P[D \\mid R] = \\frac{P[R \\cap D]}{P(R)}",
+          "page": 26,
+          "from": "image"
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "P[R] = P[R \\cap D] + [R \\cap \\text{no}D]",
+          "page": 26,
+          "from": "image"
+        },
+        {
           "t": "figure",
           "page": 26
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "P[D \\mid R] = \\frac{P(R \\cap D)}{P(R)} = \\frac{P(R \\cap D)}{P(R \\cap D) + P(R \\cap \\text{no}D)}",
+          "page": 27,
+          "from": "image"
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "P(R \\cap D) = P(R \\mid D) \\times P(D)",
+          "page": 27,
+          "from": "image"
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "P(R \\cap \\text{no}D) = P(R \\mid \\text{no}D) \\times P(\\text{no}D)",
+          "page": 27,
+          "from": "image"
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "P(R \\mid D) = \\text{Sensitivity} = \\frac{\\text{검사에서 양성이 나온 환자수}}{\\text{환자수}}",
+          "page": 27,
+          "from": "image"
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "P(\\text{no}R \\mid \\text{no}D) = \\text{Specificity} = \\frac{\\text{검사에서 음성이 나온 환자수}}{\\text{환자가 아닌 사람수}}",
+          "page": 27,
+          "from": "image"
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "\\begin{aligned} P[D \\mid R] &= \\frac{P(R \\cap D)}{P(R)} = \\frac{P(R \\cap D)}{P(R \\cap D) + P(R \\cap \\text{no}D)} \\\\ &= \\frac{P(D) \\times \\text{Sensitivity}}{P(D) \\times \\text{Sensitivity} + (1 - P(D)) \\times (1 - \\text{Specificity})} \\end{aligned}",
+          "page": 27,
+          "from": "image"
         },
         {
           "t": "figure",
@@ -565,15 +837,33 @@
             },
             {
               "text": "odd = probability / (1 – probability)",
-              "level": 0
+              "level": 0,
+              "math": [
+                {
+                  "text": "odd = probability / (1 – probability)",
+                  "tex": "\\text{odd} = \\text{probability} / (1 - \\text{probability})"
+                }
+              ]
             },
             {
               "text": "probability = odd / (1 + odd)",
-              "level": 0
+              "level": 0,
+              "math": [
+                {
+                  "text": "probability = odd / (1 + odd)",
+                  "tex": "\\text{probability} = \\text{odd} / (1 + \\text{odd})"
+                }
+              ]
             },
             {
               "text": "Likelihood ratio를 이용한 계산 방법 : prior(odd) * LR = posterior(odd)",
-              "level": 0
+              "level": 0,
+              "math": [
+                {
+                  "text": "prior(odd) * LR = posterior(odd)",
+                  "tex": "\\text{prior(odd)} \\times \\text{LR} = \\text{posterior(odd)}"
+                }
+              ]
             },
             {
               "text": "http://araw.mede.uic.edu/cgi-bin/testcalc.pl",
@@ -668,6 +958,20 @@
           "page": 32
         },
         {
+          "t": "formula",
+          "text": "",
+          "tex": "\\text{표준 오차 (SE)} = \\frac{\\sigma}{\\sqrt{n}}",
+          "page": 32,
+          "from": "image"
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "\\frac{\\sigma^2}{n}",
+          "page": 32,
+          "from": "image"
+        },
+        {
           "t": "figure",
           "page": 32
         },
@@ -675,6 +979,13 @@
           "t": "h3",
           "text": "3. 중심극한정의(Central limit theory)",
           "page": 33
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "\\text{표준 오차 (s)} = \\frac{\\sigma}{\\sqrt{n}}",
+          "page": 33,
+          "from": "image"
         },
         {
           "t": "figure",
@@ -933,7 +1244,13 @@
         {
           "t": "h4",
           "text": "2. 성공할 확률을 p 실패할 확률은 1-p로서 q라고 표시함.",
-          "page": 39
+          "page": 39,
+          "math": [
+            {
+              "text": "1-p",
+              "tex": "1-p"
+            }
+          ]
         },
         {
           "t": "h4",
@@ -946,6 +1263,13 @@
           "page": 39
         },
         {
+          "t": "formula",
+          "text": "",
+          "tex": "f(x) = {}_{n}C_{x}\\, p^x q^{n-x} = \\binom{n}{x} p^x q^{n-x}",
+          "page": 40,
+          "from": "image"
+        },
+        {
           "t": "figure",
           "page": 40
         },
@@ -953,6 +1277,27 @@
           "t": "h3",
           "text": "9. 포와슨분포",
           "page": 41
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "f(x) = \\frac{e^{-\\lambda} \\lambda^x}{x!} \\qquad x = 0, 1, 2, \\ldots",
+          "page": 41,
+          "from": "image"
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "f(x) \\ge 0, \\quad \\sum f(x) = 1",
+          "page": 41,
+          "from": "image"
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "\\lambda = 3,\\ x = 2",
+          "page": 41,
+          "from": "image"
         },
         {
           "t": "figure",
@@ -964,8 +1309,57 @@
           "page": 42
         },
         {
+          "t": "formula",
+          "text": "",
+          "tex": "\\text{mean} = \\text{median} = \\text{mode}",
+          "page": 42,
+          "from": "image"
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "\\frac{1}{\\sigma\\sqrt{2\\pi}}\\, e^{-\\frac{1}{2}\\left(\\frac{x-\\mu}{\\sigma}\\right)^2}",
+          "page": 42,
+          "from": "image"
+        },
+        {
           "t": "figure",
           "page": 42
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "(\\mu = 0,\\ \\sigma = 1)",
+          "page": 43,
+          "from": "image"
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "f(x) = \\frac{1}{\\sqrt{2\\pi\\sigma}}\\, e^{-(x-\\mu)^2/2\\sigma^2}, \\quad -\\infty < x < \\infty",
+          "page": 43,
+          "from": "image"
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "\\int_{z_0}^{z_1} \\frac{1}{\\sqrt{2\\pi\\sigma}}\\, e^{-(x-\\mu)^2/2\\sigma^2}",
+          "page": 43,
+          "from": "image"
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "z = \\frac{x-\\mu}{\\sigma}",
+          "page": 43,
+          "from": "image"
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "f(x) = \\frac{1}{\\sqrt{2\\pi}}\\, e^{-\\frac{x^2}{2}}",
+          "page": 43,
+          "from": "image"
         },
         {
           "t": "figure",
@@ -1079,5 +1473,9 @@
     "date": "2026-12-29",
     "digest": "3661ab9d5f31e43d"
   },
-  "updated": "2026-12-29"
+  "updated": "2026-12-29",
+  "math": {
+    "by": "Claude Code (편집 시안)",
+    "date": "2026-12-29"
+  }
 }

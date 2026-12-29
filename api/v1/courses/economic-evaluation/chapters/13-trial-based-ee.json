@@ -502,7 +502,13 @@
             },
             {
               "text": "이상의 H0 를 위해서는 더 많은 정보가 필요함.",
-              "level": 0
+              "level": 0,
+              "math": [
+                {
+                  "text": "H0",
+                  "tex": "H_0"
+                }
+              ]
             }
           ],
           "page": 16
@@ -1109,7 +1115,13 @@
             },
             {
               "text": "Medical cost : medical service use(count) ⅹ price weight",
-              "level": 1
+              "level": 1,
+              "math": [
+                {
+                  "text": "medical service use(count) ⅹ price weight",
+                  "tex": "\\text{medical service use(count)} \\times \\text{price weight}"
+                }
+              ]
             },
             {
               "text": "Medical service aggregation level (Inpatient care)",
@@ -1163,7 +1175,13 @@
             },
             {
               "text": "Types of services count X price weight",
-              "level": 1
+              "level": 1,
+              "math": [
+                {
+                  "text": "Types of services count X price weight",
+                  "tex": "\\text{Types of services count} \\times \\text{price weight}"
+                }
+              ]
             },
             {
               "text": "Common approach",
@@ -1185,7 +1203,13 @@
           "items": [
             {
               "text": "Example : Estimation of cost per day ⅹ number of days",
-              "level": 0
+              "level": 0,
+              "math": [
+                {
+                  "text": "cost per day ⅹ number of days",
+                  "tex": "\\text{cost per day} \\times \\text{number of days}"
+                }
+              ]
             },
             {
               "text": "Least specific approach",
@@ -1921,6 +1945,10 @@
     "by": "Claude Code (편집 시안)",
     "date": "2026-12-29",
     "rules": "verbatim"
+  },
+  "math": {
+    "by": "Claude Code (편집 시안)",
+    "date": "2026-12-29"
   },
   "practices": [
     "econ-13-1"

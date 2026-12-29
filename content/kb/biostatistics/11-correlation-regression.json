@@ -45,11 +45,23 @@
             },
             {
               "text": "모집단 상관계수 ρ(rho), 표본 상관계수 r",
-              "level": 2
+              "level": 2,
+              "math": [
+                {
+                  "text": "ρ",
+                  "tex": "\\rho"
+                }
+              ]
             },
             {
               "text": "-1 ≤ ρ ≤ 1",
-              "level": 2
+              "level": 2,
+              "math": [
+                {
+                  "text": "-1 ≤ ρ ≤ 1",
+                  "tex": "-1 \\le \\rho \\le 1"
+                }
+              ]
             },
             {
               "text": "부호 : 선형 상관 관계의 방향(정, 역)",
@@ -65,7 +77,13 @@
             },
             {
               "text": "상관계수의 분포 : t 분포 (자유도 = n-2)",
-              "level": 1
+              "level": 1,
+              "math": [
+                {
+                  "text": "n-2",
+                  "tex": "n-2"
+                }
+              ]
             },
             {
               "text": "상관계수의 검정 통계량",
@@ -73,6 +91,20 @@
             }
           ],
           "page": 5
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "r = \\frac{\\mathit{Cov}(X, Y)}{\\sqrt{\\mathit{Var}(X)\\,\\mathit{Var}(Y)}}",
+          "page": 5,
+          "from": "image"
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "t = r \\sqrt{\\frac{n - 2}{1 - r^2}}",
+          "page": 5,
+          "from": "image"
         },
         {
           "t": "figure",
@@ -120,11 +152,31 @@
           "items": [
             {
               "text": "귀무가설 (H0) : ρ = 0",
-              "level": 0
+              "level": 0,
+              "math": [
+                {
+                  "text": "H0",
+                  "tex": "H_0"
+                },
+                {
+                  "text": "ρ = 0",
+                  "tex": "\\rho = 0"
+                }
+              ]
             },
             {
               "text": "대립가설 (HA) : ρ ≠ 0",
-              "level": 0
+              "level": 0,
+              "math": [
+                {
+                  "text": "HA",
+                  "tex": "H_A"
+                },
+                {
+                  "text": "ρ ≠ 0",
+                  "tex": "\\rho \\neq 0"
+                }
+              ]
             }
           ],
           "page": 7
@@ -136,16 +188,42 @@
           "page": 7
         },
         {
+          "t": "formula",
+          "text": "",
+          "tex": "r = \\frac{\\mathit{Cov}(X, Y)}{\\sqrt{\\mathit{Var}(X)\\,\\mathit{Var}(Y)}}",
+          "page": 7,
+          "from": "image"
+        },
+        {
           "t": "p",
           "text": "5. 검정통계량의 분포 : t – 분포(df = n-2)",
           "strong": true,
-          "page": 7
+          "page": 7,
+          "math": [
+            {
+              "text": "df = n-2",
+              "tex": "\\mathrm{df} = n-2"
+            }
+          ]
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "t = r \\sqrt{\\frac{n - 2}{1 - r^2}}",
+          "page": 7,
+          "from": "image"
         },
         {
           "t": "p",
           "text": "6. 결정 원칙 : a=0.05에서 t의 양측 검정",
           "strong": true,
-          "page": 7
+          "page": 7,
+          "math": [
+            {
+              "text": "a=0.05",
+              "tex": "\\alpha=0.05"
+            }
+          ]
         },
         {
           "t": "p",
@@ -221,11 +299,27 @@
             },
             {
               "text": "단순선형회귀방정식 ∶ 𝑌 = 𝛽0 + 𝛽1 𝑋 (cf.중회귀방정식 𝑌 = 𝛽0 + 𝛽1 𝑋1 + 𝛽2 𝑋2 + …)",
-              "level": 1
+              "level": 1,
+              "math": [
+                {
+                  "text": "𝑌 = 𝛽0 + 𝛽1 𝑋",
+                  "tex": "Y = \\beta_0 + \\beta_1 X"
+                },
+                {
+                  "text": "𝑌 = 𝛽0 + 𝛽1 𝑋1 + 𝛽2 𝑋2 + …",
+                  "tex": "Y = \\beta_0 + \\beta_1 X_1 + \\beta_2 X_2 + \\dots"
+                }
+              ]
             },
             {
               "text": "회귀계수 : 𝛽1",
-              "level": 1
+              "level": 1,
+              "math": [
+                {
+                  "text": "𝛽1",
+                  "tex": "\\beta_1"
+                }
+              ]
             }
           ],
           "page": 9
@@ -302,15 +396,33 @@
             },
             {
               "text": "𝑌෡ = 𝛽 + 𝛽 𝑋𝑖 𝑖 0 1",
-              "level": 1
+              "level": 1,
+              "math": [
+                {
+                  "text": "𝑌෡ = 𝛽 + 𝛽 𝑋𝑖 𝑖 0 1",
+                  "tex": "\\hat{Y}_i = \\beta_0 + \\beta_1 X_i"
+                }
+              ]
             },
             {
               "text": "𝑌𝑖 = 𝛽0 + 𝛽1𝑋𝑖 + ε",
-              "level": 1
+              "level": 1,
+              "math": [
+                {
+                  "text": "𝑌𝑖 = 𝛽0 + 𝛽1𝑋𝑖 + ε",
+                  "tex": "Y_i = \\beta_0 + \\beta_1 X_i + \\varepsilon"
+                }
+              ]
             },
             {
               "text": "σ𝑛 ( 𝑌 − 𝑌)෠2 𝑖=1 𝑖",
-              "level": 1
+              "level": 1,
+              "math": [
+                {
+                  "text": "σ𝑛 ( 𝑌 − 𝑌)෠2 𝑖=1 𝑖",
+                  "tex": "\\sum_{i=1}^{n} (Y_i - \\hat{Y})^2"
+                }
+              ]
             },
             {
               "text": "데이터에서 최소자승직선을 구하는 연립 방정식",
@@ -325,14 +437,41 @@
           "page": 12
         },
         {
+          "t": "formula",
+          "text": "",
+          "tex": "\\begin{aligned} \\sum y_i &= na + b \\sum x_i \\\\ \\sum x_i y_i &= a \\sum x_i + b \\sum x_i^2 \\end{aligned}",
+          "page": 12,
+          "from": "image"
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "b = \\frac{n \\sum xy - (\\sum x)(\\sum y)}{n \\sum x^2 - (\\sum x^2)} \\qquad a = \\frac{\\sum y - b \\sum x}{n}",
+          "page": 12,
+          "from": "image"
+        },
+        {
           "t": "list",
           "items": [
             {
               "text": "혹은, b = 𝐶𝑜𝑣(𝑋,𝑌) , 𝑉𝑎𝑟(𝑋)",
-              "level": 1
+              "level": 1,
+              "math": [
+                {
+                  "text": "b = 𝐶𝑜𝑣(𝑋,𝑌) , 𝑉𝑎𝑟(𝑋)",
+                  "tex": "b = \\frac{\\mathit{Cov}(X,Y)}{\\mathit{Var}(X)},"
+                }
+              ]
             }
           ],
           "page": 12
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "\\sum y_i = na + b \\sum x_i",
+          "page": 12,
+          "from": "image"
         },
         {
           "t": "figure",
@@ -373,14 +512,51 @@
           "items": [
             {
               "text": "설명력 (R square) = SSM/SST",
-              "level": 0
+              "level": 0,
+              "math": [
+                {
+                  "text": "SSM/SST",
+                  "tex": "\\mathrm{SSM}/\\mathrm{SST}"
+                }
+              ]
             },
             {
               "text": "F 검정 : H0 : 모델의 모든 회귀계수는 0, HA : 적어도 1 이상은 0이 아님13",
-              "level": 0
+              "level": 0,
+              "math": [
+                {
+                  "text": "H0",
+                  "tex": "H_0"
+                },
+                {
+                  "text": "HA",
+                  "tex": "H_A"
+                }
+              ]
             }
           ],
           "page": 13
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "\\hat{Y} = \\hat{\\beta}_0 + \\hat{\\beta}_1 X",
+          "page": 13,
+          "from": "image"
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "\\begin{aligned} SSM &= \\hat{\\beta}_1^2 (n-1) S_x^2 \\\\ SSR &= \\sum (Y - \\hat{Y})^2 \\\\ SST &= \\sum (Y - \\bar{Y})^2 \\end{aligned}",
+          "page": 13,
+          "from": "image"
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "\\mathrm{MSM} = \\mathrm{SSM}/1, \\quad \\mathrm{MSR} = \\mathrm{SSR}/(N-2), \\quad \\mathrm{V.R} = \\mathrm{MSM}/\\mathrm{MSR}",
+          "page": 13,
+          "from": "image"
         },
         {
           "t": "figure",
@@ -400,26 +576,79 @@
             },
             {
               "text": "회귀방정식 𝑌෡ = 𝛽 + 𝛽 𝑋𝑖 에서 회귀계수 𝛽 (기울기)에 대한 검증 𝑖 0 1 1",
-              "level": 0
+              "level": 0,
+              "math": [
+                {
+                  "text": "𝑌෡ = 𝛽 + 𝛽 𝑋𝑖",
+                  "tex": "\\hat{Y}_i = \\beta_0 + \\beta_1 X_i"
+                },
+                {
+                  "text": "𝛽",
+                  "tex": "\\beta_1"
+                }
+              ]
             },
             {
               "text": "H0 : 𝛽1 = 0",
-              "level": 1
+              "level": 1,
+              "math": [
+                {
+                  "text": "H0",
+                  "tex": "H_0"
+                },
+                {
+                  "text": "𝛽1 = 0",
+                  "tex": "\\beta_1 = 0"
+                }
+              ]
             },
             {
               "text": "HA : 𝛽1 ≠ 0",
-              "level": 1
+              "level": 1,
+              "math": [
+                {
+                  "text": "HA",
+                  "tex": "H_A"
+                },
+                {
+                  "text": "𝛽1 ≠ 0",
+                  "tex": "\\beta_1 \\neq 0"
+                }
+              ]
             },
             {
               "text": "t 검정 = 𝛽1 / SE(𝛽1), 자유도 = n - 2",
-              "level": 1
+              "level": 1,
+              "math": [
+                {
+                  "text": "𝛽1 / SE(𝛽1)",
+                  "tex": "\\beta_1 / SE(\\beta_1)"
+                },
+                {
+                  "text": "n - 2",
+                  "tex": "n - 2"
+                }
+              ]
             },
             {
               "text": "SE(𝛽1) =",
-              "level": 1
+              "level": 1,
+              "math": [
+                {
+                  "text": "SE(𝛽1)",
+                  "tex": "SE(\\beta_1)"
+                }
+              ]
             }
           ],
           "page": 14
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "SE(\\beta_1) = \\sqrt{\\frac{\\dfrac{\\sum_{i=1}^{n} e_i^2}{n-2}}{\\sum_{i=1}^{n} (x_i - \\bar{x})^2}}",
+          "page": 14,
+          "from": "image"
         },
         {
           "t": "figure",
@@ -462,5 +691,9 @@
     "date": "2026-12-29",
     "digest": "894895175641e6b1"
   },
-  "updated": "2026-12-29"
+  "updated": "2026-12-29",
+  "math": {
+    "by": "Claude Code (편집 시안)",
+    "date": "2026-12-29"
+  }
 }

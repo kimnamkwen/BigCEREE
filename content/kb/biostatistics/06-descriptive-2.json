@@ -126,6 +126,13 @@
           "page": 5
         },
         {
+          "t": "formula",
+          "text": "",
+          "tex": "\\bar{x}=\\frac{\\sum x_i}{n}",
+          "page": 5,
+          "from": "image"
+        },
+        {
           "t": "figure",
           "page": 5
         },
@@ -196,8 +203,22 @@
       "basis": "number",
       "body": [
         {
+          "t": "formula",
+          "text": "",
+          "tex": "\\bar{x}\\pm z\\times\\frac{\\sigma}{\\sqrt{n}}",
+          "page": 7,
+          "from": "image"
+        },
+        {
           "t": "figure",
           "page": 7
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "\\bar{x}\\pm z\\times\\frac{\\sigma}{\\sqrt{n}}",
+          "page": 8,
+          "from": "image"
         },
         {
           "t": "figure",
@@ -213,7 +234,13 @@
           "items": [
             {
               "text": "표본수가 30이상으로 클 때 σ의 추정치로 s를 대체하고, 모평균이나 모평 균차이의 신뢰구간을 설정하는데 정규분포이론을 사용하는 것은 타당 한 것으로 알려져 있음.",
-              "level": 0
+              "level": 0,
+              "math": [
+                {
+                  "text": "σ",
+                  "tex": "\\sigma"
+                }
+              ]
             },
             {
               "text": "표본수가 작을 때는 신뢰구간을 설정하는데 약간 다른 방법을 사용함. “Student t분포”",
@@ -233,15 +260,37 @@
             },
             {
               "text": "변수 t는 -∞에서 +∞까지의 범위를 갖는다.",
-              "level": 0
+              "level": 0,
+              "math": [
+                {
+                  "text": "-∞",
+                  "tex": "-\\infty"
+                },
+                {
+                  "text": "+∞",
+                  "tex": "+\\infty"
+                }
+              ]
             },
             {
               "text": "을 계산할 때 분모로 사용되는 n-1의 수치가 달라질 때마다 다른 분포를 갖게 되므로 t-분포는 여러 분포의 군이다. n-1을 자유도라고 부름.",
-              "level": 0
+              "level": 0,
+              "math": [
+                {
+                  "text": "n-1",
+                  "tex": "n-1"
+                }
+              ]
             },
             {
               "text": "n-1이 무한대로 접근 할수록 t분포는 정규분포로 접근한다.",
-              "level": 0
+              "level": 0,
+              "math": [
+                {
+                  "text": "n-1",
+                  "tex": "n-1"
+                }
+              ]
             },
             {
               "text": "t 분포를 이용하려면 신뢰계수와 자유도를 알아야 함.",
@@ -253,10 +302,30 @@
             },
             {
               "text": "신뢰구간 : 추정평균±(신뢰도 계수)×(표준오차)",
-              "level": 0
+              "level": 0,
+              "math": [
+                {
+                  "text": "추정평균±(신뢰도 계수)×(표준오차)",
+                  "tex": "\\text{추정평균}\\pm(\\text{신뢰도 계수})\\times(\\text{표준오차})"
+                }
+              ]
             }
           ],
           "page": 9
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "t=\\frac{\\bar{x}-\\mu}{\\frac{s}{\\sqrt{n}}}",
+          "page": 10,
+          "from": "image"
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "\\bar{x}\\pm t_{(1-\\alpha/2)}\\frac{s}{\\sqrt{n}}",
+          "page": 10,
+          "from": "image"
         },
         {
           "t": "figure",
@@ -341,10 +410,23 @@
             },
             {
               "text": "표본을 취할 때 모집단 평균 의 100(1-α)%의 신뢰구간은",
-              "level": 0
+              "level": 0,
+              "math": [
+                {
+                  "text": "100(1-α)%",
+                  "tex": "100(1-\\alpha)\\%"
+                }
+              ]
             }
           ],
           "page": 12
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "\\bar{x}\\pm t_{(1-\\alpha/2)}\\frac{s}{\\sqrt{n}}",
+          "page": 12,
+          "from": "image"
         },
         {
           "t": "figure",
@@ -360,11 +442,35 @@
           "items": [
             {
               "text": "u=96, n=15, df=14, s=35 t(14,0.025)=2.144",
-              "level": 0
+              "level": 0,
+              "math": [
+                {
+                  "text": "n=15",
+                  "tex": "n=15"
+                },
+                {
+                  "text": "df=14",
+                  "tex": "\\text{df}=14"
+                },
+                {
+                  "text": "s=35",
+                  "tex": "s=35"
+                },
+                {
+                  "text": "t(14,0.025)=2.144",
+                  "tex": "t_{(14,\\,0.025)}=2.144"
+                }
+              ]
             },
             {
               "text": "CI=96±2.144(9.04) = 76.617, 115.382",
-              "level": 0
+              "level": 0,
+              "math": [
+                {
+                  "text": "CI=96±2.144(9.04) = 76.617, 115.382",
+                  "tex": "\\text{CI}=96\\pm 2.144(9.04)=76.617,\\ 115.382"
+                }
+              ]
             }
           ],
           "page": 13
@@ -381,8 +487,36 @@
       "basis": "number",
       "body": [
         {
+          "t": "formula",
+          "text": "",
+          "tex": "(\\sigma_1^2/n_1)+(\\sigma_2^2/n_2)",
+          "page": 14,
+          "from": "image"
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "\\text{CI}=\\bar{x}_1-\\bar{x}_2\\pm z_{1-\\alpha/2}\\sqrt{\\frac{\\sigma_1^2}{n_1}+\\frac{\\sigma_2^2}{n_2}}",
+          "page": 14,
+          "from": "image"
+        },
+        {
           "t": "figure",
           "page": 14
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "\\bar{x}_1-\\bar{x}_2\\pm z_{1-\\alpha/2}\\sqrt{\\frac{\\sigma_1^2}{n_1}+\\frac{\\sigma_2^2}{n_2}}",
+          "page": 15,
+          "from": "image"
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "\\text{신뢰구간}=(0.34089,\\ 1.8591)",
+          "page": 15,
+          "from": "image"
         },
         {
           "t": "figure",
@@ -400,8 +534,29 @@
       "basis": "number",
       "body": [
         {
+          "t": "formula",
+          "text": "",
+          "tex": "\\text{SE}=\\sqrt{p(1-p)/n}",
+          "page": 16,
+          "from": "image"
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "\\bar{p}\\pm z_{(1-\\alpha/2)}\\sqrt{\\hat{p}(1-\\hat{p})/n}\\quad(\\bar{p}\\pm z_{(1-\\alpha/2)}SE)",
+          "page": 16,
+          "from": "image"
+        },
+        {
           "t": "figure",
           "page": 16
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "\\begin{gathered}n=300,\\ n(\\text{구강검사})=123/300,\\ \\hat{p}=0.41,\\ z=1.96\\\\ SE=0.028396009\\\\ CI=0.354343822,\\ 0.465656\\end{gathered}",
+          "page": 17,
+          "from": "image"
         },
         {
           "t": "figure",
@@ -424,8 +579,29 @@
           "page": 18
         },
         {
+          "t": "formula",
+          "text": "",
+          "tex": "\\sigma_{\\hat{p}_1-\\hat{p}_2}=\\sqrt{\\frac{\\hat{p}_1(1-\\hat{p}_1)}{n_1}+\\frac{\\hat{p}_2(1-\\hat{p}_2)}{n_2}}",
+          "page": 19,
+          "from": "image"
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "(\\hat{p}_1-\\hat{p}_2)\\pm z_{(1-\\alpha/2)}\\sqrt{\\frac{\\hat{p}_1(1-\\hat{p}_1)}{n_1}+\\frac{\\hat{p}_2(1-\\hat{p}_2)}{n_2}}=(\\hat{p}_1-\\hat{p}_2)\\pm z_{(1-\\alpha/2)}SE",
+          "page": 19,
+          "from": "image"
+        },
+        {
           "t": "figure",
           "page": 19
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "\\begin{gathered}n_1=78,\\ n_2=90,\\ p_1=(78/100),\\ p_2=(90/100),\\ p_1-p_2=0.12,\\ z=1.96\\\\ SE=0.0511468\\\\ CI=0.01975,\\ 0.2202\\end{gathered}",
+          "page": 20,
+          "from": "image"
         },
         {
           "t": "figure",
@@ -454,5 +630,9 @@
     "date": "2026-12-29",
     "digest": "73f05b2adba202ae"
   },
-  "updated": "2026-12-29"
+  "updated": "2026-12-29",
+  "math": {
+    "by": "Claude Code (편집 시안)",
+    "date": "2026-12-29"
+  }
 }

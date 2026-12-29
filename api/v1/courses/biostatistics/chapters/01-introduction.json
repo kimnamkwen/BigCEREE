@@ -202,6 +202,10 @@
     "digest": "1aed75e2466ee1cd"
   },
   "updated": "2026-12-29",
+  "math": {
+    "by": "Claude Code (편집 시안)",
+    "date": "2026-12-29"
+  },
   "practices": [
     "bios-01-1"
   ]

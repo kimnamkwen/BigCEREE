@@ -1,7 +1,22 @@
 // Checks the book chapters and practices before pages are built from them.
 import { existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
+import katex from 'katex';
 import { readJson } from '../lib/files.mjs';
+
+function texProblem(tex) {
+  try { katex.renderToString(tex, { throwOnError: true, strict: 'ignore' }); return ''; } catch (error) { return error.message.split('\n')[0]; }
+}
+// Inline formulas name a piece of their text; the piece has to be there and the LaTeX has to parse.
+function mathProblems(text, math, say) {
+  if (math === undefined) return;
+  if (!Array.isArray(math)) { say('math는 목록이어야 합니다'); return; }
+  for (const entry of math) {
+    if (!entry.text || !String(text).includes(entry.text)) say(`수식 자리가 글에 없습니다: ${entry.text}`);
+    const problem = typeof entry.tex === 'string' ? texProblem(entry.tex) : 'tex가 없습니다';
+    if (problem) say(`LaTeX 오류(${entry.text}): ${problem}`);
+  }
+}
 
 const NODE_TYPES = new Set(['h3', 'h4', 'h5', 'p', 'list', 'table', 'code', 'formula', 'note', 'figure']);
 const CHECK_TYPES = new Set(['no-error', 'output-includes']);
@@ -29,6 +44,14 @@ export function checkChapter(chapter, root, where) {
         const image = join(root, 'lessons', chapter.source.dir, `original-p${pad(node.page)}.webp`);
         if (!existsSync(image)) say(`${section.id}: 쪽 이미지가 없습니다: ${node.page}쪽`);
       } else if (!['list', 'table'].includes(node.t) && typeof node.text !== 'string') say(`${section.id}: ${node.t}에 text가 없습니다`);
+      if (node.tex !== undefined) {
+        if (node.t !== 'formula') say(`${section.id}: tex는 formula에만 둡니다`);
+        const problem = texProblem(node.tex);
+        if (problem) say(`${section.id}: LaTeX 오류(${node.page}쪽): ${problem}`);
+      }
+      if (node.t === 'formula' && !node.text && !(node.tex && node.from === 'image')) say(`${section.id}: 글 없는 수식은 tex와 from: "image"가 있어야 합니다`);
+      if (node.t !== 'figure') mathProblems(node.text, node.math, text => say(`${section.id}: ${text}`));
+      for (const item of node.items ?? []) mathProblems(item.text, item.math, text => say(`${section.id}: ${text}`));
       if (node.page !== undefined && !(Number.isInteger(node.page) && node.page >= 1 && node.page <= chapter.source.pages)) say(`${section.id}: 쪽 번호가 범위 밖입니다: ${node.page}`);
     }
   }

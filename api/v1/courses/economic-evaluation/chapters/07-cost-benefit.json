@@ -84,7 +84,13 @@
             },
             {
               "text": "분석의 목적 : NSB>0",
-              "level": 0
+              "level": 0,
+              "math": [
+                {
+                  "text": "NSB>0",
+                  "tex": "\\text{NSB}>0"
+                }
+              ]
             },
             {
               "text": "Decision rule : 평가 맥락, 예산고정상태에서의 자원 할당여부",
@@ -92,7 +98,13 @@
             },
             {
               "text": "An alternative form : ratio of benefit/cost >1",
-              "level": 0
+              "level": 0,
+              "math": [
+                {
+                  "text": "benefit/cost >1",
+                  "tex": "\\text{benefit}/\\text{cost} >1"
+                }
+              ]
             }
           ],
           "page": 7
@@ -894,11 +906,27 @@
           "items": [
             {
               "text": "대부분의 연구에서 A1측정",
-              "level": 0
+              "level": 0,
+              "math": [
+                {
+                  "text": "A1",
+                  "tex": "A_1"
+                }
+              ]
             },
             {
               "text": "이론적으로는 A1=A3, A1=B1(소득효과가 거의 없어 무시할 수 있다는 전제)",
-              "level": 0
+              "level": 0,
+              "math": [
+                {
+                  "text": "A1=A3",
+                  "tex": "A_1=A_3"
+                },
+                {
+                  "text": "A1=B1",
+                  "tex": "A_1=B_1"
+                }
+              ]
             },
             {
               "text": "그러나 실증적 증거는 WTA가 WTP 보다 (매우) 높음.",
@@ -1063,15 +1091,33 @@
           "items": [
             {
               "text": "W : 확실한 결과(outcome)",
-              "level": 0
+              "level": 0,
+              "math": [
+                {
+                  "text": "W",
+                  "tex": "W"
+                }
+              ]
             },
             {
               "text": "W* : 치료 결과가 불확실",
-              "level": 0
+              "level": 0,
+              "math": [
+                {
+                  "text": "W*",
+                  "tex": "W^*"
+                }
+              ]
             },
             {
               "text": "W** : 치료 결과뿐만 아니라 미래 의료 이용 자체가 불확실한 상황에서 치료 프로그램에 대한 접근 보장(건강보험, 보장성 등의 개념 포함)",
-              "level": 0
+              "level": 0,
+              "math": [
+                {
+                  "text": "W**",
+                  "tex": "W^{**}"
+                }
+              ]
             }
           ],
           "page": 44
@@ -1107,15 +1153,33 @@
             },
             {
               "text": "W : 확실한 건강 성과, 공급자 측면",
-              "level": 1
+              "level": 1,
+              "math": [
+                {
+                  "text": "W",
+                  "tex": "W"
+                }
+              ]
             },
             {
               "text": "W* : 불확실한 치료 가치, 공급자 측면",
-              "level": 1
+              "level": 1,
+              "math": [
+                {
+                  "text": "W*",
+                  "tex": "W^*"
+                }
+              ]
             },
             {
               "text": "W** : 치료 프로그램 접근성에 대한 가치(현재, 미래), 공급자 + 수요자 측면",
-              "level": 1
+              "level": 1,
+              "math": [
+                {
+                  "text": "W**",
+                  "tex": "W^{**}"
+                }
+              ]
             }
           ],
           "page": 48
@@ -1606,6 +1670,10 @@
     "by": "Claude Code (편집 시안)",
     "date": "2026-12-29",
     "rules": "verbatim"
+  },
+  "math": {
+    "by": "Claude Code (편집 시안)",
+    "date": "2026-12-29"
   },
   "practices": [
     "econ-07-1",

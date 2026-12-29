@@ -488,6 +488,20 @@
           "page": 20
         },
         {
+          "t": "formula",
+          "text": "",
+          "tex": "\\begin{array}{c|ccc} & \\text{W} & \\text{S} & \\text{D} \\\\ \\hline \\text{W} & a_{11} & a_{12} & a_{13} \\\\ \\text{S} & a_{21} & a_{22} & a_{23} \\\\ \\text{D} & a_{31} & a_{32} & a_{33} \\end{array}",
+          "page": 20,
+          "from": "image"
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "\\sum a_{ij} = 1 \\quad \\text{for all } i \\text{ (rows sum to 1)}",
+          "page": 20,
+          "from": "image"
+        },
+        {
           "t": "figure",
           "page": 20
         },
@@ -500,7 +514,21 @@
             },
             {
               "text": "P0 · A = p1, p1 · A = p2 -> 일반화 : pk = pk-1 · Ak (pk의 총합 =1)",
-              "level": 0
+              "level": 0,
+              "math": [
+                {
+                  "text": "P0 · A = p1",
+                  "tex": "P_0 \\cdot A = p_1"
+                },
+                {
+                  "text": "p1 · A = p2",
+                  "tex": "p_1 \\cdot A = p_2"
+                },
+                {
+                  "text": "pk = pk-1 · Ak",
+                  "tex": "p_k = p_{k-1} \\cdot A_k"
+                }
+              ]
             },
             {
               "text": "Fundamental Matrix solution",
@@ -508,6 +536,13 @@
             }
           ],
           "page": 21
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "\\begin{bmatrix} 1 & 0 & 0 \\end{bmatrix} \\begin{bmatrix} 0.3 & 0.5 & 0.2 \\\\ 0.4 & 0.2 & 0.4 \\\\ 0 & 0 & 1 \\end{bmatrix} = \\begin{bmatrix} 0.3 & 0.5 & 0.2 \\end{bmatrix}",
+          "page": 21,
+          "from": "image"
         },
         {
           "t": "figure",
@@ -544,7 +579,13 @@
             },
             {
               "text": "개인/코호트가 t에서 t+1로 이동",
-              "level": 0
+              "level": 0,
+              "math": [
+                {
+                  "text": "t+1",
+                  "tex": "t+1"
+                }
+              ]
             },
             {
               "text": "Markov trace를 제공, 각 cycle에서 사람들의 분포를 제공",
@@ -899,6 +940,10 @@
     "by": "Claude Code (편집 시안)",
     "date": "2026-12-29",
     "rules": "verbatim"
+  },
+  "math": {
+    "by": "Claude Code (편집 시안)",
+    "date": "2026-12-29"
   },
   "practices": [
     "econ-11-1",

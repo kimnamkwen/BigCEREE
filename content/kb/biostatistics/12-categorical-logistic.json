@@ -35,6 +35,34 @@
           "page": 5
         },
         {
+          "t": "formula",
+          "text": "",
+          "tex": "z = \\frac{y_i - \\mu}{\\sigma}",
+          "page": 5,
+          "from": "image"
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "\\chi^2_{(1)} = \\left(\\frac{y - \\mu}{\\sigma}\\right)^2 = z^2",
+          "page": 5,
+          "from": "image"
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "\\chi^2_{(2)} = \\left(\\frac{y_1 - \\mu}{\\sigma}\\right)^2 + \\left(\\frac{y_2 - \\mu}{\\sigma}\\right)^2 = z_1^2 + z_2^2",
+          "page": 5,
+          "from": "image"
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "\\chi^2_{(n)} = z_1^2 + z_2^2 + \\cdots + z_n^2",
+          "page": 5,
+          "from": "image"
+        },
+        {
           "t": "figure",
           "page": 5
         },
@@ -50,6 +78,13 @@
         {
           "t": "figure",
           "page": 7
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "\\chi^2 = \\sum_{i=1}^{n} \\frac{(O_i - E_i)^2}{E_i}",
+          "page": 8,
+          "from": "image"
         },
         {
           "t": "figure",
@@ -69,8 +104,22 @@
           "page": 10
         },
         {
+          "t": "formula",
+          "text": "",
+          "tex": "(\\text{Column} - 1) \\times (\\text{Row} - 1)",
+          "page": 11,
+          "from": "image"
+        },
+        {
           "t": "figure",
           "page": 11
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "\\chi^2 = \\sum_{i=1}^{n} \\frac{(O_i - E_i)^2}{E_i}",
+          "page": 12,
+          "from": "image"
         },
         {
           "t": "figure",
@@ -86,6 +135,13 @@
           "page": 13
         },
         {
+          "t": "formula",
+          "text": "",
+          "tex": "\\chi^2 = \\frac{(|b - c| - 1)^2}{b + c}",
+          "page": 14,
+          "from": "image"
+        },
+        {
           "t": "figure",
           "page": 14
         },
@@ -93,6 +149,27 @@
           "t": "h3",
           "text": "5. Kappa Statistics",
           "page": 15
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "\\begin{aligned} &K > 0.75 &&: \\text{Excellent} \\\\ &0.4 \\le K \\le 0.75 &&: \\text{Good} \\\\ &0 \\le K \\le 0.4 &&: \\text{Marginal} \\end{aligned}",
+          "page": 15,
+          "from": "image"
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "K = (P_{\\text{observed}} - P_{\\text{expected}}) / (1 - P_{\\text{expected}})",
+          "page": 15,
+          "from": "image"
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "se(k) = \\sqrt{\\frac{1}{n(1 - p_e)^2} \\times \\left(P_e + P_e^2 - \\sum_{i=1}^{c} [a_i b_i (a_i + b_i)]\\right)}",
+          "page": 15,
+          "from": "image"
         },
         {
           "t": "figure",
@@ -125,6 +202,34 @@
           "page": 16
         },
         {
+          "t": "formula",
+          "text": "",
+          "tex": "E(u_i \\mid X_i) = 0",
+          "page": 17,
+          "from": "image"
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "E(Y_i \\mid X_i) = E(\\beta_0 + \\beta_1 X_i + u_i \\mid X_i) = \\beta_0 + \\beta_1 X_i",
+          "page": 17,
+          "from": "image"
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "E(Y) = 1 \\times \\Pr(Y=1) + 0 \\times \\Pr(Y=0) = \\Pr(Y=1)",
+          "page": 17,
+          "from": "image"
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "E(Y \\mid X) = \\Pr(Y=1 \\mid X)",
+          "page": 17,
+          "from": "image"
+        },
+        {
           "t": "figure",
           "page": 17
         },
@@ -134,12 +239,68 @@
           "page": 18
         },
         {
+          "t": "formula",
+          "text": "",
+          "tex": "Y = \\beta_0 + \\beta_1 X_1 + u_i",
+          "page": 18,
+          "from": "image"
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "E(Y \\mid X=x) = \\Pr(Y=1 \\mid X=x)",
+          "page": 18,
+          "from": "image"
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "\\beta_1 = \\frac{\\Pr(Y=1 \\mid X=x+\\Delta x) - \\Pr(Y=1 \\mid X=x)}{\\Delta x}",
+          "page": 18,
+          "from": "image"
+        },
+        {
           "t": "figure",
           "page": 18
         },
         {
           "t": "figure",
           "page": 19
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "\\widehat{\\mathit{deny}} = \\underset{(.032)}{-.080} + \\underset{(.098)}{.604}\\,\\mathit{P/I\\ ratio} \\qquad (n = 2380)",
+          "page": 20,
+          "from": "image"
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "\\Pr(\\widehat{\\mathit{deny} = 1 \\mid \\mathit{P/I\\ ratio} = .3}) = -.080 + .604 \\times .3 = .151",
+          "page": 20,
+          "from": "image"
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "\\Pr(\\widehat{\\mathit{deny} = 1 \\mid \\mathit{P/I\\ ratio} = .4}) = -.080 + .604 \\times .4 = .212",
+          "page": 20,
+          "from": "image"
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "\\Pr(\\mathit{deny} = 1 \\mid \\mathit{P/I\\ ratio} = 0.3)",
+          "page": 20,
+          "from": "image"
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "\\Pr(\\mathit{deny} = 1 \\mid \\mathit{P/I\\ ratio} = 0.4)",
+          "page": 20,
+          "from": "image"
         },
         {
           "t": "figure",
@@ -155,6 +316,20 @@
           "page": 22
         },
         {
+          "t": "formula",
+          "text": "",
+          "tex": "0 \\le \\Pr(Y=1 \\mid X) \\le 1",
+          "page": 22,
+          "from": "image"
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "p(x) = \\frac{1}{1 + e^{-(x - \\mu)/s}}",
+          "page": 22,
+          "from": "image"
+        },
+        {
           "t": "figure",
           "page": 22
         },
@@ -168,7 +343,13 @@
           "items": [
             {
               "text": "ln(p/1-p) = b0 + b1*x1",
-              "level": 0
+              "level": 0,
+              "math": [
+                {
+                  "text": "ln(p/1-p) = b0 + b1*x1",
+                  "tex": "\\ln(p/(1-p)) = b_0 + b_1 x_1"
+                }
+              ]
             }
           ],
           "page": 23
@@ -198,11 +379,23 @@
           "items": [
             {
               "text": "승산의 확률 변환 = p = odd/(1+odd)",
-              "level": 0
+              "level": 0,
+              "math": [
+                {
+                  "text": "p = odd/(1+odd)",
+                  "tex": "p = \\text{odd}/(1 + \\text{odd})"
+                }
+              ]
             },
             {
               "text": "Ex) b1 = 0.2 -> exp(0.2) = 1.22 (승산 비)",
-              "level": 0
+              "level": 0,
+              "math": [
+                {
+                  "text": "b1 = 0.2 -> exp(0.2) = 1.22",
+                  "tex": "b_1 = 0.2 \\rightarrow \\exp(0.2) = 1.22"
+                }
+              ]
             },
             {
               "text": "b1 이 한 단위 증가하면 종속변수의 승산비는 1.22배 증가 = 종속변수의 승산이 22% 증가",
@@ -210,7 +403,13 @@
             },
             {
               "text": "확률로 변환하면 p =1.22/2.22 종속변수의 발생 확률은 0.55 (55%)",
-              "level": 0
+              "level": 0,
+              "math": [
+                {
+                  "text": "p =1.22/2.22",
+                  "tex": "p = 1.22/2.22"
+                }
+              ]
             }
           ],
           "page": 23
@@ -248,5 +447,9 @@
     "date": "2026-12-29",
     "digest": "8f205291687b4b1e"
   },
-  "updated": "2026-12-29"
+  "updated": "2026-12-29",
+  "math": {
+    "by": "Claude Code (편집 시안)",
+    "date": "2026-12-29"
+  }
 }

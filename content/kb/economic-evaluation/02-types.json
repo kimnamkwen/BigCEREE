@@ -226,12 +226,14 @@
         {
           "t": "formula",
           "text": "(C1-S1)/E",
-          "page": 9
+          "page": 9,
+          "tex": "(C_1-S_1)/E"
         },
         {
           "t": "formula",
           "text": "[(C1+C2+C3+C4)-(S1+S2+S3+S4)]/E",
-          "page": 9
+          "page": 9,
+          "tex": "[(C_1+C_2+C_3+C_4)-(S_1+S_2+S_3+S_4)]/E"
         },
         {
           "t": "h4",
@@ -241,12 +243,14 @@
         {
           "t": "formula",
           "text": "(C1-S1)/U",
-          "page": 9
+          "page": 9,
+          "tex": "(C_1-S_1)/U"
         },
         {
           "t": "formula",
           "text": "[(C1+C2+C3+C4)-(S1+S2+S3+S4)]/U",
-          "page": 9
+          "page": 9,
+          "tex": "[(C_1+C_2+C_3+C_4)-(S_1+S_2+S_3+S_4)]/U"
         },
         {
           "t": "h4",
@@ -256,12 +260,14 @@
         {
           "t": "formula",
           "text": "(W’)-(C1+C2+C3+C4)",
-          "page": 9
+          "page": 9,
+          "tex": "(W')-(C_1+C_2+C_3+C_4)"
         },
         {
           "t": "formula",
           "text": "[(W+V+S1+S2+S3+S4)]- (C1+C2+C3+C4)]",
-          "page": 9
+          "page": 9,
+          "tex": "[(W+V+S_1+S_2+S_3+S_4)]-(C_1+C_2+C_3+C_4)]"
         },
         {
           "t": "figure",
@@ -366,6 +372,20 @@
           "page": 17
         },
         {
+          "t": "formula",
+          "text": "",
+          "tex": "\\text{QALY} = \\text{효용} \\times \\text{생존연수}",
+          "page": 18,
+          "from": "image"
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "\\text{최선지지요법: } 0.61 \\times 0.37 = 0.226 \\qquad \\text{화학요법: } 0.34 \\times 0.56 = 0.190",
+          "page": 18,
+          "from": "image"
+        },
+        {
           "t": "figure",
           "page": 18
         },
@@ -438,6 +458,13 @@
           "page": 23
         },
         {
+          "t": "formula",
+          "text": "",
+          "tex": "U(i)=(x-d)/(10-d)",
+          "page": 24,
+          "from": "image"
+        },
+        {
           "t": "figure",
           "page": 24
         },
@@ -455,11 +482,23 @@
             },
             {
               "text": "U(i) Ⅹ t년 = x 년 Ⅹ 1",
-              "level": 0
+              "level": 0,
+              "math": [
+                {
+                  "text": "U(i) Ⅹ t년 = x 년 Ⅹ 1",
+                  "tex": "U(i) \\times t\\text{년} = x\\text{년} \\times 1"
+                }
+              ]
             },
             {
               "text": "U(i) = x/t",
-              "level": 0
+              "level": 0,
+              "math": [
+                {
+                  "text": "U(i) = x/t",
+                  "tex": "U(i) = x/t"
+                }
+              ]
             }
           ],
           "page": 25
@@ -482,7 +521,13 @@
             },
             {
               "text": "U(A) = p",
-              "level": 0
+              "level": 0,
+              "math": [
+                {
+                  "text": "U(A) = p",
+                  "tex": "U(A) = p"
+                }
+              ]
             }
           ],
           "page": 26
@@ -502,6 +547,13 @@
         {
           "t": "figure",
           "page": 29
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "u = 1.371 \\times (b_1 \\times b_2 \\times \\dots \\times b_8) - 0.371",
+          "page": 30,
+          "from": "image"
         },
         {
           "t": "figure",
@@ -525,11 +577,23 @@
             },
             {
               "text": "Net benefit = Benefit – Cost >0",
-              "level": 1
+              "level": 1,
+              "math": [
+                {
+                  "text": "Net benefit = Benefit – Cost >0",
+                  "tex": "\\text{Net benefit} = \\text{Benefit} - \\text{Cost} > 0"
+                }
+              ]
             },
             {
               "text": "Benefit cost ratio = Benefit/Cost >1",
-              "level": 1
+              "level": 1,
+              "math": [
+                {
+                  "text": "Benefit cost ratio = Benefit/Cost >1",
+                  "tex": "\\text{Benefit cost ratio} = \\text{Benefit}/\\text{Cost} > 1"
+                }
+              ]
             }
           ],
           "page": 31
@@ -849,5 +913,9 @@
     "by": "Claude Code (편집 시안)",
     "date": "2026-12-29",
     "rules": "verbatim"
+  },
+  "math": {
+    "by": "Claude Code (편집 시안)",
+    "date": "2026-12-29"
   }
 }

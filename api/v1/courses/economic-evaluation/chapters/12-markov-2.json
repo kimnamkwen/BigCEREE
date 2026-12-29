@@ -128,6 +128,20 @@
           "page": 8
         },
         {
+          "t": "formula",
+          "text": "",
+          "tex": "p = \\text{prob. of dying by year 1} \\qquad \\text{(doesn't matter when)}",
+          "page": 8,
+          "from": "image"
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "r = \\frac{\\#\\text{deaths}}{\\#\\text{person-time}} = \\frac{15}{<100}",
+          "page": 8,
+          "from": "image"
+        },
+        {
           "t": "figure",
           "page": 8
         },
@@ -138,12 +152,24 @@
         },
         {
           "t": "formula",
-          "text": "p = 1 – exp(-rt) p = probability, r = rate, t = time",
+          "text": "p = 1 – exp(-rt)",
+          "page": 9,
+          "tex": "p = 1 - \\exp(-rt)"
+        },
+        {
+          "t": "p",
+          "text": "p = probability, r = rate, t = time",
           "page": 9
         },
         {
           "t": "formula",
-          "text": "r = -[ln (1-p)]/t p = probability, r = rate, t = time",
+          "text": "r = -[ln (1-p)]/t",
+          "page": 9,
+          "tex": "r = -[\\ln(1-p)]/t"
+        },
+        {
+          "t": "p",
+          "text": "p = probability, r = rate, t = time",
           "page": 9
         },
         {
@@ -163,6 +189,13 @@
             }
           ],
           "page": 9
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "tp1 = 1 - (1 - pt_t)^{\\frac{1}{t}}",
+          "page": 9,
+          "from": "image"
         },
         {
           "t": "figure",
@@ -205,6 +238,13 @@
           "page": 10
         },
         {
+          "t": "formula",
+          "text": "",
+          "tex": "\\frac{\\text{rate of event with treatment}}{\\text{rate of event without treatment}} = \\frac{r_{tx}}{r_{notx}}",
+          "page": 10,
+          "from": "image"
+        },
+        {
           "t": "figure",
           "page": 10
         },
@@ -232,6 +272,13 @@
           "page": 11
         },
         {
+          "t": "formula",
+          "text": "",
+          "tex": "\\frac{\\text{probability of event with treatment}}{\\text{probability of event without treatment}} = \\frac{p_{tx}}{p_{notx}}",
+          "page": 11,
+          "from": "image"
+        },
+        {
           "t": "figure",
           "page": 11
         },
@@ -249,7 +296,13 @@
             },
             {
               "text": "생존분석 회귀계수에 Exp(b) 해서 추정",
-              "level": 0
+              "level": 0,
+              "math": [
+                {
+                  "text": "Exp(b)",
+                  "tex": "\\operatorname{Exp}(b)"
+                }
+              ]
             },
             {
               "text": "transition matrix의 개별 probability의 값에 곱해서 활용",
@@ -259,6 +312,13 @@
           "page": 12
         },
         {
+          "t": "formula",
+          "text": "",
+          "tex": "\\frac{\\text{probability of event with treatment}}{\\text{probability of event without treatment}} = \\frac{p_{tx}}{p_{notx}}",
+          "page": 12,
+          "from": "image"
+        },
+        {
           "t": "figure",
           "page": 12
         },
@@ -266,6 +326,27 @@
           "t": "h3",
           "text": "4. OR vs. RR 공식",
           "page": 13
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "OR = \\frac{\\dfrac{p_{tx}}{1-p_{tx}}}{\\dfrac{p_{notx}}{1-p_{notx}}}",
+          "page": 13,
+          "from": "image"
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "RR = \\frac{p_{tx}}{p_{notx}}",
+          "page": 13,
+          "from": "image"
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "RR = \\frac{OR}{(1-p_{notx}) + (p_{notx} \\times OR)}",
+          "page": 13,
+          "from": "image"
         },
         {
           "t": "figure",
@@ -288,7 +369,13 @@
         {
           "t": "h3",
           "text": "1. Survival function(생존함수) : S(t)",
-          "page": 14
+          "page": 14,
+          "math": [
+            {
+              "text": "S(t)",
+              "tex": "S(t)"
+            }
+          ]
         },
         {
           "t": "list",
@@ -301,13 +388,26 @@
           "page": 14
         },
         {
+          "t": "formula",
+          "text": "",
+          "tex": "\\begin{aligned} S(t) &= \\Pr(\\text{event occurs \\underline{after} time } t) \\\\ &= \\Pr(T > t) \\end{aligned}",
+          "page": 14,
+          "from": "image"
+        },
+        {
           "t": "figure",
           "page": 14
         },
         {
           "t": "h3",
           "text": "2. Hazard function(위험함수) : h(t)",
-          "page": 15
+          "page": 15,
+          "math": [
+            {
+              "text": "h(t)",
+              "tex": "h(t)"
+            }
+          ]
         },
         {
           "t": "list",
@@ -324,13 +424,26 @@
           "page": 15
         },
         {
+          "t": "formula",
+          "text": "",
+          "tex": "\\begin{aligned} h(t) &= \\text{hazard rate at time } t \\\\ &= r \\end{aligned}",
+          "page": 15,
+          "from": "image"
+        },
+        {
           "t": "figure",
           "page": 15
         },
         {
           "t": "h3",
           "text": "3. Cumulative hazard function(누적위험함수) : H(t)",
-          "page": 16
+          "page": 16,
+          "math": [
+            {
+              "text": "H(t)",
+              "tex": "H(t)"
+            }
+          ]
         },
         {
           "t": "list",
@@ -345,6 +458,13 @@
             }
           ],
           "page": 16
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "H(t) = \\int_0^t h(u)\\,du",
+          "page": 16,
+          "from": "image"
         },
         {
           "t": "figure",
@@ -365,26 +485,75 @@
           "items": [
             {
               "text": "확률밀도함수 f(t) : 특정 시점 t에서 event가 발생할 확률",
-              "level": 0
+              "level": 0,
+              "math": [
+                {
+                  "text": "f(t)",
+                  "tex": "f(t)"
+                }
+              ]
             },
             {
               "text": "누적확률함수 F(t) : 특정 시점 t까지 event가 발생할 누적 확률",
-              "level": 0
+              "level": 0,
+              "math": [
+                {
+                  "text": "F(t)",
+                  "tex": "F(t)"
+                }
+              ]
             },
             {
               "text": "생존함수 S(t) : 특정 시점 t에 살아있을 확률 S(t) = 1-F(t)",
-              "level": 0
+              "level": 0,
+              "math": [
+                {
+                  "text": "S(t)",
+                  "tex": "S(t)"
+                },
+                {
+                  "text": "S(t) = 1-F(t)",
+                  "tex": "S(t) = 1-F(t)"
+                }
+              ]
             },
             {
               "text": "위험함수 h(t) : t까지 살았을 때, 직후에 바로 event가 일어날 조건부 확률 h(t) = f(t)/S(t)",
-              "level": 0
+              "level": 0,
+              "math": [
+                {
+                  "text": "h(t)",
+                  "tex": "h(t)"
+                },
+                {
+                  "text": "h(t) = f(t)/S(t)",
+                  "tex": "h(t) = f(t)/S(t)"
+                }
+              ]
             },
             {
               "text": "누적위험함수 H(t) : h(t)의 누적 확률(적분), 살아있는 사람들중에서 event가 발생한 사람들의 숫자를 적분",
-              "level": 0
+              "level": 0,
+              "math": [
+                {
+                  "text": "H(t)",
+                  "tex": "H(t)"
+                },
+                {
+                  "text": "h(t)",
+                  "tex": "h(t)"
+                }
+              ]
             }
           ],
           "page": 17
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "H(t) = \\int_0^t \\frac{f(u)}{S(u)}\\,du",
+          "page": 17,
+          "from": "image"
         },
         {
           "t": "figure",
@@ -408,10 +577,23 @@
             },
             {
               "text": "f(t) = h(t) × S(t)",
-              "level": 0
+              "level": 0,
+              "math": [
+                {
+                  "text": "f(t) = h(t) × S(t)",
+                  "tex": "f(t) = h(t) \\times S(t)"
+                }
+              ]
             }
           ],
           "page": 18
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "S(t) = \\exp\\{-H(t)\\}",
+          "page": 18,
+          "from": "image"
         },
         {
           "t": "figure",
@@ -448,6 +630,13 @@
           "page": 19
         },
         {
+          "t": "formula",
+          "text": "",
+          "tex": "\\begin{array}{l} f(t) = \\lambda \\exp\\{-\\lambda t\\} \\\\ \\textit{with} \\\\ h(t) = \\lambda \\\\ S(t) = \\exp\\{-\\lambda t\\} \\\\ H(t) = \\lambda t \\end{array}",
+          "page": 19,
+          "from": "image"
+        },
+        {
           "t": "figure",
           "page": 19
         },
@@ -455,6 +644,13 @@
           "t": "h3",
           "text": "2. Transition probability 계산",
           "page": 20
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "tp(t) = 1 - \\exp\\{-\\lambda u\\} \\qquad u\\text{: a cycle length}",
+          "page": 20,
+          "from": "image"
         },
         {
           "t": "list",
@@ -465,7 +661,13 @@
             },
             {
               "text": "급성 심근경색의 일간 위험 : γ = 4.9119×10^-5",
-              "level": 0
+              "level": 0,
+              "math": [
+                {
+                  "text": "γ = 4.9119×10^-5",
+                  "tex": "\\gamma = 4.9119 \\times 10^{-5}"
+                }
+              ]
             },
             {
               "text": "계산 결과 : 1.78%",
@@ -510,14 +712,33 @@
             },
             {
               "text": "r (감마) : shape parameter",
-              "level": 1
+              "level": 1,
+              "math": [
+                {
+                  "text": "r",
+                  "tex": "\\gamma"
+                }
+              ]
             },
             {
               "text": "r (람다) : scale parameter",
-              "level": 1
+              "level": 1,
+              "math": [
+                {
+                  "text": "r",
+                  "tex": "\\lambda"
+                }
+              ]
             }
           ],
           "page": 21
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "\\begin{array}{l} h(t) = \\lambda \\gamma t^{\\gamma - 1} \\\\ S(t) = \\exp\\{-\\lambda t^{\\gamma}\\} \\\\ H(t) = \\lambda t^{\\gamma} \\end{array}",
+          "page": 21,
+          "from": "image"
         },
         {
           "t": "figure",
@@ -527,6 +748,13 @@
           "t": "h3",
           "text": "2. Transition probability 계산",
           "page": 22
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "tp(t) = 1 - \\exp\\{-\\lambda u\\} \\qquad u\\text{: a cycle length}",
+          "page": 22,
+          "from": "image"
         },
         {
           "t": "h4",
@@ -632,6 +860,10 @@
     "by": "Claude Code (편집 시안)",
     "date": "2026-12-29",
     "rules": "verbatim"
+  },
+  "math": {
+    "by": "Claude Code (편집 시안)",
+    "date": "2026-12-29"
   },
   "practices": [
     "econ-12-1",

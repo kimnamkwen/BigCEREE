@@ -220,7 +220,13 @@
         {
           "t": "p",
           "text": "9. Survival data 구성 (T, δ)",
-          "page": 10
+          "page": 10,
+          "math": [
+            {
+              "text": "(T, δ)",
+              "tex": "(T, \\delta)"
+            }
+          ]
         },
         {
           "t": "p",
@@ -230,7 +236,17 @@
         {
           "t": "p",
           "text": "δ : 실패에 대한 지표 (δ=1 사건이 발생한 경우, δ=0 time censoring 한 경우)",
-          "page": 10
+          "page": 10,
+          "math": [
+            {
+              "text": "δ=1",
+              "tex": "\\delta = 1"
+            },
+            {
+              "text": "δ=0",
+              "tex": "\\delta = 0"
+            }
+          ]
         },
         {
           "t": "p",
@@ -247,7 +263,13 @@
           "items": [
             {
               "text": "Observed survival time : T = min(U, V)",
-              "level": 0
+              "level": 0,
+              "math": [
+                {
+                  "text": "T = min(U, V)",
+                  "tex": "T = \\min(U, V)"
+                }
+              ]
             }
           ],
           "page": 10
@@ -255,12 +277,19 @@
         {
           "t": "p",
           "text": "δ = 1, if U ≦ V(When event is observed)",
-          "page": 10
+          "page": 10,
+          "math": [
+            {
+              "text": "δ = 1, if U ≦ V",
+              "tex": "\\delta = 1,\\ \\text{if } U \\le V"
+            }
+          ]
         },
         {
           "t": "formula",
           "text": "δ = 0 , if U>V",
-          "page": 10
+          "page": 10,
+          "tex": "\\delta = 0,\\ \\text{if } U > V"
         },
         {
           "t": "h3",
@@ -577,8 +606,43 @@
           "page": 17
         },
         {
+          "t": "formula",
+          "text": "",
+          "tex": "\\widehat{P_{(1)}} = \\frac{\\text{투입 환자 수} - \\text{첫 기간에 사망한 환자수}}{\\text{투입 환자수}}",
+          "page": 17,
+          "from": "image"
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "\\widehat{P_{(11)}} = \\frac{\\text{11번째 기간에 투입한 환자수} - \\text{11번째 기간에 사망한 환자수}}{\\text{11번째 기간에 투입한 환자수}}",
+          "page": 17,
+          "from": "image"
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "\\widehat{P_{(j)}} = \\frac{n_j - d_j}{n_j} = 1 - \\hat{q}_j",
+          "page": 17,
+          "from": "image"
+        },
+        {
           "t": "figure",
           "page": 17
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "\\begin{aligned} \\text{1개월} &= (5-1)/5 = 0.8 \\\\ \\text{3개월} &= (4-1)/4 \\\\ \\text{5개월} &= (2-1)/2 \\end{aligned}",
+          "page": 18,
+          "from": "image"
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "(4/5) \\times (3/4) \\times (1/2)",
+          "page": 18,
+          "from": "image"
         },
         {
           "t": "figure",
@@ -598,6 +662,13 @@
             }
           ],
           "page": 19
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "\\widehat{p_{(t)}} = \\prod_{j/t(j) \\le 1} \\widehat{p_{(j)}} = \\prod_{j/t(j) \\le 1} \\frac{n_j - d_j}{n_j}",
+          "page": 19,
+          "from": "image"
         },
         {
           "t": "figure",
@@ -629,6 +700,13 @@
             }
           ],
           "page": 22
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "\\frac{(O_1 - E_1)^2}{E_1} + \\frac{(O_2 - E_2)^2}{E_2}",
+          "page": 22,
+          "from": "image"
         },
         {
           "t": "figure",
@@ -746,8 +824,22 @@
           "page": 24
         },
         {
+          "t": "formula",
+          "text": "",
+          "tex": "h(t) = h_0(t) \\times \\exp(\\beta_1 x_1 + \\beta_2 x_2 + \\cdots + \\beta_k x_k)",
+          "page": 24,
+          "from": "image"
+        },
+        {
           "t": "figure",
           "page": 24
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "\\begin{aligned} \\frac{h_i(t)}{h_j(t)} &= \\frac{h_0(t) \\times \\exp(\\beta_1 x_{i1} + \\beta_2 x_{i2} + \\cdots + \\beta_k x_{ik})}{h_0(t) \\times \\exp(\\beta_1 x_{j1} + \\beta_2 x_{j2} + \\cdots + \\beta_k x_{jk})} \\\\ &= \\exp(\\beta_1 (x_{i1} - x_{j1}) + \\beta_2 (x_{i2} - x_{j2}) + \\cdots + \\beta_k (x_{ik} - x_{jk})) \\end{aligned}",
+          "page": 25,
+          "from": "image"
         },
         {
           "t": "figure",
@@ -799,6 +891,10 @@
     "digest": "775f2a45573b6785"
   },
   "updated": "2026-12-29",
+  "math": {
+    "by": "Claude Code (편집 시안)",
+    "date": "2026-12-29"
+  },
   "practices": [
     "bios-13-1",
     "bios-13-2",

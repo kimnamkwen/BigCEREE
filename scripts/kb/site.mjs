@@ -9,11 +9,39 @@
 // buildSite returns every file with `same` telling whether it is unchanged.
 import { existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
+import katex from 'katex';
 import { readJson, readText, writeText } from '../lib/files.mjs';
 import { loadRTemplates } from '../lessons/r-template-store.mjs';
 import { fillTemplate } from '../lessons/r-templates.mjs';
 
 const esc = value => String(value ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+// ---------- math ----------
+// LaTeX is set into HTML when the pages are built (KaTeX); the page only loads the
+// stylesheet and fonts. MathML goes along for screen readers.
+export const texHtml = (tex, displayMode = false) => katex.renderToString(tex, { displayMode, throwOnError: true, output: 'htmlAndMathml', strict: 'ignore' });
+
+// Text with inline formulas: each `math` entry names a piece of the text and its LaTeX.
+// Pieces are found in the original text (a repeated piece takes the next unused place),
+// so a later search never lands inside formula markup already inserted.
+function withMath(text, math = []) {
+  const ranges = [];
+  for (const { text: piece, tex } of math) {
+    let at = text.indexOf(piece);
+    while (at >= 0 && ranges.some(range => at < range.end && at + piece.length > range.start)) at = text.indexOf(piece, at + 1);
+    if (at < 0) throw new Error(`수식 자리를 찾지 못했습니다: ${piece}`);
+    ranges.push({ start: at, end: at + piece.length, tex });
+  }
+  ranges.sort((a, b) => a.start - b.start);
+  let html = '';
+  let cursor = 0;
+  for (const range of ranges) {
+    html += esc(text.slice(cursor, range.start)) + texHtml(range.tex);
+    cursor = range.end;
+  }
+  return html + esc(text.slice(cursor));
+}
+const hasMath = chapter => chapter.sections.some(section => section.body.some(node => node.tex || node.math || node.items?.some(item => item.math)));
+
 // Practice notes may hold <sup> and <sub>; everything else is escaped.
 const noteHtml = text => esc(text).replace(/&lt;(\/?)(sup|sub)&gt;/g, '<$1$2>');
 const noTags = text => String(text ?? '').replace(/<\/?(?:sup|sub)>/g, '');
@@ -64,7 +92,7 @@ function listHtml(items) {
       html += '</li>';
       for (let d = depth; d > level; d--) html += '</ul></li>';
     }
-    html += `<li>${esc(item.text)}`;
+    html += `<li>${withMath(item.text, item.math)}`;
     depth = level;
   }
   html += '</li>';
@@ -78,7 +106,7 @@ function nodeHtml(node, chapter, rootPath, ids) {
     case 'h3': case 'h4': case 'h5': {
       const id = ids.next(node.t);
       ids.heading = node.text;
-      return `<${node.t} id="${id}"${src}>${headingText(node.text)}</${node.t}>\n`;
+      return `<${node.t} id="${id}"${src}>${node.math ? withMath(node.text, node.math) : headingText(node.text)}</${node.t}>\n`;
     }
     case 'list': return listHtml(node.items).replace(/^<ul>/, `<ul${src}>`);
     case 'table': {
@@ -86,14 +114,16 @@ function nodeHtml(node, chapter, rootPath, ids) {
       return `<div class="kb-table"${src}><table>\n<thead><tr>${head.map(cell => `<th>${esc(cell)}</th>`).join('')}</tr></thead>\n<tbody>${rows.map(row => `<tr>${row.map(cell => `<td>${esc(cell)}</td>`).join('')}</tr>`).join('\n')}</tbody>\n</table></div>\n`;
     }
     case 'code': return `<pre class="kb-code"${src}><code>${esc(node.text)}</code></pre>\n`;
-    case 'formula': return `<p class="kb-formula"${src}>${esc(node.text)}</p>\n`;
+    case 'formula': return node.tex
+      ? `<div class="kb-math"${src}${node.text ? ` data-text="${esc(node.text)}"` : ''}>${texHtml(node.tex, true)}</div>\n`
+      : `<p class="kb-formula"${src}>${esc(node.text)}</p>\n`;
     case 'note': return `<p class="kb-note"${src}>${esc(node.text)}</p>\n`;
     case 'figure': {
       // The nearest heading tells a screen reader what the slide is about.
       const about = ids.heading ?? chapter.title;
       return `<figure class="kb-figure"${src}><img src="${rootPath}${pageImage(chapter.source.dir, node.page)}" alt="${esc(about)} (${node.page}쪽)" loading="lazy" width="1100" height="825"><figcaption>원본 ${node.page}쪽</figcaption></figure>\n`;
     }
-    default: return node.strong ? `<p${src}><strong>${esc(node.text)}</strong></p>\n` : `<p${src}>${esc(node.text)}</p>\n`;
+    default: return node.strong ? `<p${src}><strong>${withMath(node.text, node.math)}</strong></p>\n` : `<p${src}>${withMath(node.text, node.math)}</p>\n`;
   }
 }
 
@@ -174,7 +204,7 @@ const SITE_MENU = [
   ['경제성평가', 'index.html#economic'], ['강의', 'index.html#lecture'], ['수업', 'classes/index.html'], ['프로젝트', 'index.html#project'],
 ];
 
-function frame({ rootPath, title, book, bodyClass, gate, toc, main, aside, scripts = [], practice }) {
+function frame({ rootPath, title, book, bodyClass, gate, toc, main, aside, scripts = [], practice, math = false }) {
   const practiceLink = practice ?? { href: `${rootPath}practice/index.html`, label: '실습' };
   const practiceAttrs = `href="${practiceLink.href}"${practiceLink.week ? ` data-week="${practiceLink.week}"` : ''}`;
   const bookLink = book ? `<a class="kb-book-link" href="${rootPath}kb/${book.course.id}/index.html">${esc(book.course.name)}</a>` : '';
@@ -187,7 +217,7 @@ function frame({ rootPath, title, book, bodyClass, gate, toc, main, aside, scrip
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>${esc(title)} | 수업 자료집</title>
-<link rel="stylesheet" href="${rootPath}kb/assets/kb.css">
+<link rel="stylesheet" href="${rootPath}kb/assets/kb.css">${math ? `\n<link rel="stylesheet" href="${rootPath}kb/assets/katex/katex.min.css">` : ''}
 <script src="${rootPath}kb/assets/kb.js" defer></script>
 ${scripts.map(src => `<script src="${src}" type="module"></script>`).join('\n')}
 </head>
@@ -301,6 +331,7 @@ ${practices.length ? `<script type="application/json" id="kb-practice-data">${pr
     title: `${chapter.week}. ${chapter.title}`,
     book,
     bodyClass: 'kb-chapter-page',
+    math: hasMath(chapter),
     gate: `${book.course.id}/${pad(chapter.week)}`,
     toc: bookToc(book, rootPath, chapter, toc),
     main,
