@@ -27,8 +27,49 @@
           "page": 5
         },
         {
-          "t": "p",
-          "text": "1. Research topic : FIN(G)ER 2. Research group 3. Funding approval and research role 4. Systematic Review 5. Economic evaluation alongside clinical trial protocol developing 6. Develop medelling analyses 7. Big data analyses 8. Update systematic review and policy, BM analysis, Interim analysis 9. EE alongside Clinical trial, Modeling analysis 10. Documentation for reimbursement",
+          "t": "list",
+          "items": [
+            {
+              "text": "1. Research topic : FIN(G)ER",
+              "level": 0
+            },
+            {
+              "text": "2. Research group",
+              "level": 0
+            },
+            {
+              "text": "3. Funding approval and research role",
+              "level": 0
+            },
+            {
+              "text": "4. Systematic Review",
+              "level": 0
+            },
+            {
+              "text": "5. Economic evaluation alongside clinical trial protocol developing",
+              "level": 0
+            },
+            {
+              "text": "6. Develop medelling analyses",
+              "level": 0
+            },
+            {
+              "text": "7. Big data analyses",
+              "level": 0
+            },
+            {
+              "text": "8. Update systematic review and policy, BM analysis, Interim analysis",
+              "level": 0
+            },
+            {
+              "text": "9. EE alongside Clinical trial, Modeling analysis",
+              "level": 0
+            },
+            {
+              "text": "10. Documentation for reimbursement",
+              "level": 0
+            }
+          ],
           "page": 5
         },
         {
@@ -37,43 +78,41 @@
           "page": 6
         },
         {
-          "t": "h4",
-          "text": "1. 어깨, 무릎 수술 후 한의 재활 치료 경제성평가(가천대)",
-          "page": 6
-        },
-        {
-          "t": "h4",
-          "text": "2. PTSD 환자 VR 치료기술 경제성평가(원광대)",
-          "page": 6
-        },
-        {
-          "t": "h4",
-          "text": "3. 화병 환자 VR 치료기술 경제성평가(대전대)",
-          "page": 6
-        },
-        {
-          "t": "h4",
-          "text": "4. 교통사고 환자 의한 협진 경제성평가(부산대)",
-          "page": 6
-        },
-        {
-          "t": "h4",
-          "text": "5. 의한 협진 시범사업 경제성평가(요통, 경추통, 슬통, 견비통, 얼굴마비, 뇌줄중)",
-          "page": 6
-        },
-        {
-          "t": "h4",
-          "text": "6. 관상동맥경화증 환자 PCI+RA vs. PCI+IVL(Shockwave Co.)",
-          "page": 6
-        },
-        {
-          "t": "h4",
-          "text": "7. 아토피 피부염 환자 치료기술(Micro needle, Plasma) 경제성평가",
-          "page": 6
-        },
-        {
-          "t": "h4",
-          "text": "8. 안구건조증 환자 치료기술 경제성평가",
+          "t": "list",
+          "items": [
+            {
+              "text": "1. 어깨, 무릎 수술 후 한의 재활 치료 경제성평가(가천대)",
+              "level": 0
+            },
+            {
+              "text": "2. PTSD 환자 VR 치료기술 경제성평가(원광대)",
+              "level": 0
+            },
+            {
+              "text": "3. 화병 환자 VR 치료기술 경제성평가(대전대)",
+              "level": 0
+            },
+            {
+              "text": "4. 교통사고 환자 의한 협진 경제성평가(부산대)",
+              "level": 0
+            },
+            {
+              "text": "5. 의한 협진 시범사업 경제성평가(요통, 경추통, 슬통, 견비통, 얼굴마비, 뇌줄중)",
+              "level": 0
+            },
+            {
+              "text": "6. 관상동맥경화증 환자 PCI+RA vs. PCI+IVL(Shockwave Co.)",
+              "level": 0
+            },
+            {
+              "text": "7. 아토피 피부염 환자 치료기술(Micro needle, Plasma) 경제성평가",
+              "level": 0
+            },
+            {
+              "text": "8. 안구건조증 환자 치료기술 경제성평가",
+              "level": 0
+            }
+          ],
           "page": 6
         }
       ]
@@ -125,16 +164,11 @@
       "body": [
         {
           "t": "h3",
-          "text": "경제성평가의 종류",
-          "page": 8
-        },
-        {
-          "t": "h4",
           "text": "분석 목적 분류 & 연구 방법 분류",
           "page": 8
         },
         {
-          "t": "p",
+          "t": "h4",
           "text": "Types according to the analytic objectives",
           "page": 8
         },
@@ -161,7 +195,7 @@
           "page": 8
         },
         {
-          "t": "p",
+          "t": "h4",
           "text": "Types according to the analytic methods",
           "page": 8
         },
@@ -175,27 +209,58 @@
             {
               "text": "Analysis using decision analytic modelling : Decision tree, Markov modelling",
               "level": 0
-            },
-            {
-              "text": "Possible formulae of economic evaluation",
-              "level": 0
             }
           ],
           "page": 8
         },
         {
-          "t": "h5",
-          "text": "1. 비용효과분석 (C1-S1)/E [(C1+C2+C3+C4)-(S1+S2+S3+S4)]/E",
+          "t": "h3",
+          "text": "Possible formulae of economic evaluation",
           "page": 9
         },
         {
-          "t": "p",
-          "text": "2. 비용효용분석 (C1-S1)/U [(C1+C2+C3+C4)-(S1+S2+S3+S4)]/U",
+          "t": "h4",
+          "text": "1. 비용효과분석",
           "page": 9
         },
         {
-          "t": "p",
-          "text": "3. 비용편익분석 (W’)-(C1+C2+C3+C4) [(W+V+S1+S2+S3+S4)]- (C1+C2+C3+C4)]",
+          "t": "formula",
+          "text": "(C1-S1)/E",
+          "page": 9
+        },
+        {
+          "t": "formula",
+          "text": "[(C1+C2+C3+C4)-(S1+S2+S3+S4)]/E",
+          "page": 9
+        },
+        {
+          "t": "h4",
+          "text": "2. 비용효용분석",
+          "page": 9
+        },
+        {
+          "t": "formula",
+          "text": "(C1-S1)/U",
+          "page": 9
+        },
+        {
+          "t": "formula",
+          "text": "[(C1+C2+C3+C4)-(S1+S2+S3+S4)]/U",
+          "page": 9
+        },
+        {
+          "t": "h4",
+          "text": "3. 비용편익분석",
+          "page": 9
+        },
+        {
+          "t": "formula",
+          "text": "(W’)-(C1+C2+C3+C4)",
+          "page": 9
+        },
+        {
+          "t": "formula",
+          "text": "[(W+V+S1+S2+S3+S4)]- (C1+C2+C3+C4)]",
           "page": 9
         },
         {
@@ -203,12 +268,13 @@
           "page": 10
         },
         {
+          "t": "h3",
+          "text": "Cost analysis",
+          "page": 11
+        },
+        {
           "t": "list",
           "items": [
-            {
-              "text": "Cost analysis",
-              "level": 0
-            },
             {
               "text": "Situation : Outcomes are same",
               "level": 0
@@ -224,11 +290,18 @@
             {
               "text": "Ex : patent drug vs. generic drug",
               "level": 1
-            },
-            {
-              "text": "Cost effectiveness analysis",
-              "level": 0
-            },
+            }
+          ],
+          "page": 11
+        },
+        {
+          "t": "h3",
+          "text": "Cost effectiveness analysis",
+          "page": 12
+        },
+        {
+          "t": "list",
+          "items": [
             {
               "text": "Situation : Same area alternatives",
               "level": 0
@@ -242,25 +315,21 @@
               "level": 1
             }
           ],
-          "page": 11
-        },
-        {
-          "t": "p",
-          "text": "Ex : Kim S.Y. et al.-Cost effectiveness analysis of antihypertensive drugs,",
           "page": 12
         },
         {
           "t": "p",
-          "text": "Korean Health Economic Review, Vol.6(1), 2000.",
+          "text": "Ex : Kim S.Y. et al.-Cost effectiveness analysis of antihypertensive drugs, Korean Health Economic Review, Vol.6(1), 2000.",
           "page": 12
+        },
+        {
+          "t": "h3",
+          "text": "Cost utility analysis",
+          "page": 13
         },
         {
           "t": "list",
           "items": [
-            {
-              "text": "Cost utility analysis",
-              "level": 0
-            },
             {
               "text": "Situation : Comparing different area alternatives using QALY",
               "level": 0
@@ -308,10 +377,6 @@
           "t": "list",
           "items": [
             {
-              "text": "Cost utility analysis",
-              "level": 0
-            },
-            {
               "text": "QALY (Quality Adjusted Life Year)",
               "level": 0
             },
@@ -343,56 +408,12 @@
           "page": 20
         },
         {
-          "t": "h4",
-          "text": "Cost utility analysis",
-          "page": 21
-        },
-        {
-          "t": "p",
-          "text": "Perfect Health =1 0.9 0.8 Increased",
-          "page": 21
-        },
-        {
-          "t": "p",
-          "text": "Quality",
-          "page": 21
-        },
-        {
-          "t": "p",
-          "text": "QOL Increased",
-          "page": 21
-        },
-        {
-          "t": "p",
-          "text": "Quantity",
-          "page": 21
-        },
-        {
-          "t": "p",
-          "text": "Without With Acupuncture Acupuncture",
-          "page": 21
-        },
-        {
-          "t": "p",
-          "text": "Dead =0 Time 1 dead Time 2 dead",
-          "page": 21
-        },
-        {
-          "t": "p",
-          "text": "Life years( Quantity of Life) 21",
-          "page": 21
-        },
-        {
           "t": "figure",
           "page": 21
         },
         {
           "t": "list",
           "items": [
-            {
-              "text": "Cost utility analysis",
-              "level": 0
-            },
             {
               "text": "QOL (Quality of Life) Measuring Preference (utility, value, preference)",
               "level": 0
@@ -421,16 +442,6 @@
           "page": 24
         },
         {
-          "t": "list",
-          "items": [
-            {
-              "text": "Cost utility analysis",
-              "level": 0
-            }
-          ],
-          "page": 25
-        },
-        {
           "t": "h4",
           "text": "2. Time trade-off",
           "page": 25
@@ -439,44 +450,23 @@
           "t": "list",
           "items": [
             {
-              "text": "어떤 건강 생태 i로 t년 생존해 있다고 사망하는 경우 가 있다고 가정할 때, 완전한 건강상태로 몇 년 사는 것과 교환할 수 있는가?",
-              "level": 1
+              "text": "어떤 건강 생태 i로 t년 생존해 있다고 사망하는 경우가 있다고 가정할 때, 완전한 건강상태로 몇 년 사는 것과 교환할 수 있는가?",
+              "level": 0
             },
             {
               "text": "U(i) Ⅹ t년 = x 년 Ⅹ 1",
-              "level": 1
+              "level": 0
             },
             {
-              "text": "U(i) = x/t QOL 1",
-              "level": 1
-            }
-          ],
-          "page": 25
-        },
-        {
-          "t": "p",
-          "text": "State i",
-          "page": 25
-        },
-        {
-          "t": "p",
-          "text": "time",
-          "page": 25
-        },
-        {
-          "t": "p",
-          "text": "0 x Years t Years",
-          "page": 25
-        },
-        {
-          "t": "list",
-          "items": [
-            {
-              "text": "Cost utility analysis",
+              "text": "U(i) = x/t",
               "level": 0
             }
           ],
-          "page": 26
+          "page": 25
+        },
+        {
+          "t": "figure",
+          "page": 25
         },
         {
           "t": "h4",
@@ -487,39 +477,18 @@
           "t": "list",
           "items": [
             {
-              "text": "어떤 건강상태 A인 상태에서 치료방법을 선택할 수있음. 선택 1의 경우 어떤 사망확률(p)로 완전한 건 강을 되찾아 t년 살 수 있음. 선택 2의 경우는 현재의 건강상태로 t년을 살게 됨.",
-              "level": 1
+              "text": "어떤 건강상태 A인 상태에서 치료방법을 선택할 수있음. 선택 1의 경우 어떤 사망확률(p)로 완전한 건강을 되찾아 t년 살 수 있음. 선택 2의 경우는 현재의 건강상태로 t년을 살게 됨.",
+              "level": 0
             },
             {
-              "text": "U(A) = p 확률 p 완전한 건강상태 t년 선택1",
-              "level": 1
+              "text": "U(A) = p",
+              "level": 0
             }
           ],
           "page": 26
         },
         {
-          "t": "p",
-          "text": "즉시 사망",
-          "page": 26
-        },
-        {
-          "t": "p",
-          "text": "확률 1-p",
-          "page": 26
-        },
-        {
-          "t": "p",
-          "text": "SG",
-          "page": 26
-        },
-        {
-          "t": "p",
-          "text": "A 상태 t년",
-          "page": 26
-        },
-        {
-          "t": "p",
-          "text": "선택2",
+          "t": "figure",
           "page": 26
         },
         {
@@ -539,12 +508,13 @@
           "page": 30
         },
         {
+          "t": "h3",
+          "text": "Cost benefit analysis",
+          "page": 31
+        },
+        {
           "t": "list",
           "items": [
-            {
-              "text": "Cost benefit analysis",
-              "level": 0
-            },
             {
               "text": "Assumption : Can compare different area alternatives",
               "level": 0
@@ -573,10 +543,6 @@
           "t": "list",
           "items": [
             {
-              "text": "Cost benefit analysis",
-              "level": 0
-            },
-            {
               "text": "Health benefit calculation methods",
               "level": 0
             },
@@ -603,16 +569,12 @@
             {
               "text": "Willingness to pay method",
               "level": 2
-            },
-            {
-              "text": "Cost benefit analysis",
-              "level": 0
             }
           ],
           "page": 32
         },
         {
-          "t": "h5",
+          "t": "h4",
           "text": "1. The human capital approach",
           "page": 33
         },
@@ -621,27 +583,27 @@
           "items": [
             {
               "text": "보건의료프로그램에 대한 투자는 개인의 human capital에 투자하는 것으로 볼 수 있음.",
-              "level": 1
+              "level": 0
             },
             {
-              "text": "생산된 healthy time은 시장에서 개인의 재생된 혹 은 증가된 생산성으로 정량화 될 수 있음.",
-              "level": 1
+              "text": "생산된 healthy time은 시장에서 개인의 재생된 혹은 증가된 생산성으로 정량화 될 수 있음.",
+              "level": 0
             },
             {
-              "text": "HCA는 시장 임금율을 사용한 healthy time에 화폐 가치를 두고, 프로그램의 가치는 미래 수입에 대 한 현재가치로 평가함.",
-              "level": 1
+              "text": "HCA는 시장 임금율을 사용한 healthy time에 화폐 가치를 두고, 프로그램의 가치는 미래 수입에 대한 현재가치로 평가함.",
+              "level": 0
             },
             {
               "text": "HCA concept의 2가지 사용상 차이점",
-              "level": 1
+              "level": 0
             },
             {
               "text": "Sole : 모든 건강 증진의 측면을 HCA만으로 측정",
-              "level": 2
+              "level": 1
             },
             {
               "text": "Part : 보건의료중재로 인한 이익의 일부분 만을 HCA로 측정 (생산성 변화- 임금 데이터를 사용)",
-              "level": 2
+              "level": 1
             }
           ],
           "page": 33
@@ -651,17 +613,7 @@
           "page": 34
         },
         {
-          "t": "list",
-          "items": [
-            {
-              "text": "Cost benefit analysis",
-              "level": 0
-            }
-          ],
-          "page": 35
-        },
-        {
-          "t": "h5",
+          "t": "h4",
           "text": "2. Revealed preference studies",
           "page": 35
         },
@@ -670,11 +622,11 @@
           "items": [
             {
               "text": "Wage-risk studies",
-              "level": 1
+              "level": 0
             },
             {
-              "text": "위험한 직업과 관련하여 건강위험과 일을 받아들이면 서 요구하는 임금 사이의 관계 연구",
-              "level": 2
+              "text": "위험한 직업과 관련하여 건강위험과 일을 받아들이면서 요구하는 임금 사이의 관계 연구",
+              "level": 1
             },
             {
               "text": "사례 Box 7.6",
@@ -682,15 +634,15 @@
             },
             {
               "text": "손상에 따른 건강 위험과 다른 상품, 서비스의 소비할 때 드는 소득 증가에 대한 개인선호도",
-              "level": 2
+              "level": 1
             },
             {
               "text": "장점 : 건강 대비 돈과 관련된 소비자의 실제 선택",
-              "level": 2
+              "level": 1
             },
             {
               "text": "단점 : 평가된 가치의 변이가 넓음. 평가가 맥락적이고 직업 특이적임",
-              "level": 2
+              "level": 1
             }
           ],
           "page": 35
@@ -704,17 +656,7 @@
           "page": 37
         },
         {
-          "t": "list",
-          "items": [
-            {
-              "text": "Cost benefit analysis",
-              "level": 0
-            }
-          ],
-          "page": 38
-        },
-        {
-          "t": "p",
+          "t": "h4",
           "text": "3 Contingent valuation studies",
           "page": 38
         },
@@ -723,71 +665,82 @@
           "items": [
             {
               "text": "Survey method",
-              "level": 1
+              "level": 0
             },
             {
               "text": "응답자들에게 가설 시나리오를 주고 설문조사 시행",
-              "level": 2
+              "level": 1
             },
             {
               "text": "Contingent : 실제 시장에 존재하는 프로그램이나 건강 편익에 대한 조건",
-              "level": 2
+              "level": 1
             },
             {
               "text": "Maximum : contingent에 대한 최대한의 WTP",
-              "level": 2
+              "level": 1
             },
             {
               "text": "왜 Maximum WTP인가",
-              "level": 1
+              "level": 0
             },
             {
               "text": "초콜릿을 사려고 하는 사람이 초콜릿에 매기는 가치의 정도는 이를 사기 위한 최대한의 WTP임",
-              "level": 2
-            },
-            {
-              "text": "Consumer surplus",
               "level": 1
             },
             {
-              "text": "소비자가 시장에서 지불하는 가격(cost)과 소비자가 느 끼는 가치(WTP)의 차이",
-              "level": 2
+              "text": "Consumer surplus",
+              "level": 0
+            },
+            {
+              "text": "소비자가 시장에서 지불하는 가격(cost)과 소비자가 느끼는 가치(WTP)의 차이",
+              "level": 1
             }
           ],
           "page": 38
         },
         {
-          "t": "h4",
+          "t": "h3",
           "text": "Types according to the analytic objectives",
           "page": 39
         },
         {
-          "t": "p",
-          "text": "Type Cost Effectiveness Result Cost analysis Monetary unit Same types and Least cost",
+          "t": "table",
+          "rows": [
+            [
+              "Type",
+              "Cost",
+              "Effectiveness",
+              "Result"
+            ],
+            [
+              "Cost analysis",
+              "Monetary unit",
+              "Same types and same outcomes",
+              "Least cost alternative"
+            ],
+            [
+              "Cost effectiveness analysis",
+              "Monetary unit",
+              "Natural units",
+              "Cost per LY gained Cost per SCORAD decrease"
+            ],
+            [
+              "Cost utility analysis",
+              "Monetary unit",
+              "QALY",
+              "Cost per QALY"
+            ],
+            [
+              "Cost benefit analysis",
+              "Monetary unit",
+              "Monetary unit",
+              "Net benefit Benefit-cost ratio"
+            ]
+          ],
           "page": 39
         },
         {
-          "t": "p",
-          "text": "same outcomes alternative",
-          "page": 39
-        },
-        {
-          "t": "p",
-          "text": "Cost effectiveness Monetary unit Natural units Cost per LY gained analysis Cost per SCORAD",
-          "page": 39
-        },
-        {
-          "t": "p",
-          "text": "decrease",
-          "page": 39
-        },
-        {
-          "t": "p",
-          "text": "Cost utility analysis Monetary unit QALY Cost per QALY Cost benefit Monetary unit Monetary unit Net benefit analysis Benefit-cost ratio",
-          "page": 39
-        },
-        {
-          "t": "h4",
+          "t": "h3",
           "text": "Types according to the analytic methods",
           "page": 40
         },
@@ -822,13 +775,8 @@
           "page": 43
         },
         {
-          "t": "list",
-          "items": [
-            {
-              "text": "EE decision analytic modelling",
-              "level": 0
-            }
-          ],
+          "t": "h3",
+          "text": "EE decision analytic modelling",
           "page": 44
         },
         {
@@ -839,7 +787,7 @@
     },
     {
       "id": "section-3",
-      "title": "연구 가설",
+      "title": "논문 검색 및 리뷰 주제",
       "pages": [
         45
       ],
@@ -851,43 +799,41 @@
           "page": 45
         },
         {
-          "t": "h4",
-          "text": "1. 어깨, 무릎 수술 후 한의 재활 치료 경제성평가(가천대)",
-          "page": 45
-        },
-        {
-          "t": "h4",
-          "text": "2. PTSD 환자 VR 치료기술 경제성평가(원광대)",
-          "page": 45
-        },
-        {
-          "t": "h4",
-          "text": "3. 화병 환자 VR 치료기술 경제성평가(대전대)",
-          "page": 45
-        },
-        {
-          "t": "h4",
-          "text": "4. 교통사고 환자 의한 협진 경제성평가(부산대)",
-          "page": 45
-        },
-        {
-          "t": "h4",
-          "text": "5. 의한 협진 시범사업 경제성평가(요통, 경추통, 슬통, 견비통, 얼굴마비, 뇌줄중)",
-          "page": 45
-        },
-        {
-          "t": "h4",
-          "text": "6. 관상동맥경화증 환자 PCI+RA vs. PCI+IVL(Shockwave Co.)",
-          "page": 45
-        },
-        {
-          "t": "h4",
-          "text": "7. 아토피 피부염 환자 치료기술(Micro needle, Plasma) 경제성평가",
-          "page": 45
-        },
-        {
-          "t": "h4",
-          "text": "8. 안구건조증 환자 치료기술 경제성평가",
+          "t": "list",
+          "items": [
+            {
+              "text": "1. 어깨, 무릎 수술 후 한의 재활 치료 경제성평가(가천대)",
+              "level": 0
+            },
+            {
+              "text": "2. PTSD 환자 VR 치료기술 경제성평가(원광대)",
+              "level": 0
+            },
+            {
+              "text": "3. 화병 환자 VR 치료기술 경제성평가(대전대)",
+              "level": 0
+            },
+            {
+              "text": "4. 교통사고 환자 의한 협진 경제성평가(부산대)",
+              "level": 0
+            },
+            {
+              "text": "5. 의한 협진 시범사업 경제성평가(요통, 경추통, 슬통, 견비통, 얼굴마비, 뇌줄중)",
+              "level": 0
+            },
+            {
+              "text": "6. 관상동맥경화증 환자 PCI+RA vs. PCI+IVL(Shockwave Co.)",
+              "level": 0
+            },
+            {
+              "text": "7. 아토피 피부염 환자 치료기술(Micro needle, Plasma) 경제성평가",
+              "level": 0
+            },
+            {
+              "text": "8. 안구건조증 환자 치료기술 경제성평가",
+              "level": 0
+            }
+          ],
           "page": 45
         }
       ]
@@ -898,5 +844,10 @@
     "date": "2026-12-29",
     "digest": "58a09c935107c836"
   },
-  "updated": "2026-12-29"
+  "updated": "2026-12-29",
+  "edited": {
+    "by": "Claude Code (편집 시안)",
+    "date": "2026-12-29",
+    "rules": "verbatim"
+  }
 }

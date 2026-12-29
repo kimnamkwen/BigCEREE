@@ -32,20 +32,9 @@
           "t": "list",
           "items": [
             {
-              "text": "질병 발생의 완전한 경로가 직접 관찰되는 경우는 없음 (virus 감염 -> 암",
+              "text": "질병 발생의 완전한 경로가 직접 관찰되는 경우는 없음 (virus 감염 -> 암 발생)",
               "level": 0
-            }
-          ],
-          "page": 5
-        },
-        {
-          "t": "p",
-          "text": "발생)",
-          "page": 5
-        },
-        {
-          "t": "list",
-          "items": [
+            },
             {
               "text": "RCT 연구를 통한 모든 가능한 예방 치료에 대한 연구는 불가능함",
               "level": 0
@@ -197,8 +186,37 @@
       "basis": "number",
       "body": [
         {
-          "t": "p",
-          "text": "1. Determine health states 2. Determine transition 3. Choose cycle length 4. Estimate transition probabilities 5. Assign state utilities and costs 6. Evaluation 7. Sensitivity analysis",
+          "t": "list",
+          "items": [
+            {
+              "text": "1. Determine health states",
+              "level": 0
+            },
+            {
+              "text": "2. Determine transition",
+              "level": 0
+            },
+            {
+              "text": "3. Choose cycle length",
+              "level": 0
+            },
+            {
+              "text": "4. Estimate transition probabilities",
+              "level": 0
+            },
+            {
+              "text": "5. Assign state utilities and costs",
+              "level": 0
+            },
+            {
+              "text": "6. Evaluation",
+              "level": 0
+            },
+            {
+              "text": "7. Sensitivity analysis",
+              "level": 0
+            }
+          ],
           "page": 11
         },
         {
@@ -226,8 +244,31 @@
           "page": 12
         },
         {
-          "t": "p",
-          "text": "2. Type of states 1. Absorbing : 한 번 들어오면 나가지 못하는 상태 (death state) 2. Non absorbing : 연구 대상이 탈출할 수 있는 상태 (회복, 악화에 따라) 3. Temporary : 전이가 다른 state로만 이루어지고, 자기 자신으로는 안 됨 (tunnel state) 3. Markov heath state 사례",
+          "t": "h4",
+          "text": "2. Type of states",
+          "page": 12
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "1. Absorbing : 한 번 들어오면 나가지 못하는 상태 (death state)",
+              "level": 0
+            },
+            {
+              "text": "2. Non absorbing : 연구 대상이 탈출할 수 있는 상태 (회복, 악화에 따라)",
+              "level": 0
+            },
+            {
+              "text": "3. Temporary : 전이가 다른 state로만 이루어지고, 자기 자신으로는 안 됨 (tunnel state)",
+              "level": 0
+            }
+          ],
+          "page": 12
+        },
+        {
+          "t": "h4",
+          "text": "3. Markov heath state 사례",
           "page": 12
         },
         {
@@ -370,8 +411,13 @@
           "page": 19
         },
         {
-          "t": "p",
-          "text": "1. Evaluation methods 1. Closed form fundamental matrix solution",
+          "t": "h4",
+          "text": "1. Evaluation methods",
+          "page": 19
+        },
+        {
+          "t": "h5",
+          "text": "1. Closed form fundamental matrix solution",
           "page": 19
         },
         {
@@ -385,7 +431,7 @@
           "page": 19
         },
         {
-          "t": "h4",
+          "t": "h5",
           "text": "2. Cohort simulation",
           "page": 19
         },
@@ -393,30 +439,25 @@
           "t": "list",
           "items": [
             {
-              "text": "이론상 개인들의 코호트가 각각 개인들이 모델을 통해 각 state 들을 이",
+              "text": "이론상 개인들의 코호트가 각각 개인들이 모델을 통해 각 state 들을 이동",
               "level": 0
             }
           ],
           "page": 19
         },
         {
-          "t": "p",
-          "text": "동 3. 1st Order Monte Carlo simulation",
+          "t": "h5",
+          "text": "3. 1st Order Monte Carlo simulation",
           "page": 19
         },
         {
           "t": "list",
           "items": [
             {
-              "text": "이론상 코호트의 각각 개인들이 모델을 통해 한 명씩 이동한 결과를 계",
+              "text": "이론상 코호트의 각각 개인들이 모델을 통해 한 명씩 이동한 결과를 계산",
               "level": 0
             }
           ],
-          "page": 19
-        },
-        {
-          "t": "p",
-          "text": "산",
           "page": 19
         },
         {
@@ -474,7 +515,12 @@
         },
         {
           "t": "h4",
-          "text": "3. Markov cohort method 1. 방법",
+          "text": "3. Markov cohort method",
+          "page": 22
+        },
+        {
+          "t": "h5",
+          "text": "1. 방법",
           "page": 22
         },
         {
@@ -489,20 +535,9 @@
               "level": 0
             },
             {
-              "text": "이상의 과정들이 임의로 설정된 cycle 수만큼 시행하거나, 임의로 정의된",
+              "text": "이상의 과정들이 임의로 설정된 cycle 수만큼 시행하거나, 임의로 정의된 환자 비율만큼 사망할 때까지 시행",
               "level": 0
-            }
-          ],
-          "page": 22
-        },
-        {
-          "t": "p",
-          "text": "환자 비율만큼 사망할 때까지 시행",
-          "page": 22
-        },
-        {
-          "t": "list",
-          "items": [
+            },
             {
               "text": "Treeage program 의 디폴트 방법으로 설정",
               "level": 0
@@ -547,20 +582,9 @@
               "level": 0
             },
             {
-              "text": "각 cycle의 마지막에 전이확률에 따라 가장 높은 전이확률로 확인된",
+              "text": "각 cycle의 마지막에 전이확률에 따라 가장 높은 전이확률로 확인된 stage로 이동",
               "level": 0
-            }
-          ],
-          "page": 24
-        },
-        {
-          "t": "p",
-          "text": "stage로 이동",
-          "page": 24
-        },
-        {
-          "t": "list",
-          "items": [
+            },
             {
               "text": "이동된 state에서 다음 cycle을 시작",
               "level": 0
@@ -590,7 +614,7 @@
               "level": 0
             },
             {
-              "text": "기대효용에 대한 평균 값 분포와 분산, 표준편차 등도 추정될 수 있음24",
+              "text": "기대효용에 대한 평균 값 분포와 분산, 표준편차 등도 추정될 수 있음",
               "level": 0
             }
           ],
@@ -685,20 +709,9 @@
           "t": "list",
           "items": [
             {
-              "text": "Intermediate endpoint(CD4, 혈압)를 clinical endpoint (Life year saved,",
+              "text": "Intermediate endpoint(CD4, 혈압)를 clinical endpoint (Life year saved, QALY) 로 전환 가능",
               "level": 0
-            }
-          ],
-          "page": 28
-        },
-        {
-          "t": "p",
-          "text": "QALY) 로 전환 가능",
-          "page": 28
-        },
-        {
-          "t": "list",
-          "items": [
+            },
             {
               "text": "치료에 대한 장기 효과를 분석에 포함할 수 있음.",
               "level": 0
@@ -720,20 +733,9 @@
           "t": "list",
           "items": [
             {
-              "text": "전이확률은 과거력에 의존하지만 마콥 확률 과정에서는 현재에 대한 조",
+              "text": "전이확률은 과거력에 의존하지만 마콥 확률 과정에서는 현재에 대한 조건이 과거의 과정을 고려하지 않음",
               "level": 0
-            }
-          ],
-          "page": 29
-        },
-        {
-          "t": "p",
-          "text": "건이 과거의 과정을 고려하지 않음",
-          "page": 29
-        },
-        {
-          "t": "list",
-          "items": [
+            },
             {
               "text": "해결책 : History state, Tunnel states",
               "level": 0
@@ -892,5 +894,10 @@
     "date": "2026-12-29",
     "digest": "977efa5602e91a97"
   },
-  "updated": "2026-12-29"
+  "updated": "2026-12-29",
+  "edited": {
+    "by": "Claude Code (편집 시안)",
+    "date": "2026-12-29",
+    "rules": "verbatim"
+  }
 }

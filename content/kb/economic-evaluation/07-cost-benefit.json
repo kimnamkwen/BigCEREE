@@ -39,7 +39,7 @@
           "t": "list",
           "items": [
             {
-              "text": "다른 경제성 평가와의 방법의 차이점은 프로그램의 결과를 화폐단위로 측 정",
+              "text": "다른 경제성 평가와의 방법의 차이점은 프로그램의 결과를 화폐단위로 측정",
               "level": 0
             },
             {
@@ -79,7 +79,7 @@
               "level": 0
             },
             {
-              "text": "Net social benefit : program benefit의 증가 분과 program cost 증가 분에 대 한 각각의 미래 할인율의 차이",
+              "text": "Net social benefit : program benefit의 증가 분과 program cost 증가 분에 대한 각각의 미래 할인율의 차이",
               "level": 0
             },
             {
@@ -182,7 +182,7 @@
             },
             {
               "text": "cost per QALY, league table",
-              "level": 0
+              "level": 1
             },
             {
               "text": "의사 결정 시에는 output, benefit 에 현금화를 해야함.",
@@ -217,11 +217,11 @@
             },
             {
               "text": "주체가 의사결정자",
-              "level": 0
+              "level": 1
             },
             {
               "text": "자원할당을 목적",
-              "level": 0
+              "level": 1
             },
             {
               "text": "CBA : welfare economics philosophy",
@@ -229,11 +229,11 @@
             },
             {
               "text": "주체가 개인 소비자",
-              "level": 0
+              "level": 1
             },
             {
               "text": "사회적 후생의 증가",
-              "level": 0
+              "level": 1
             }
           ],
           "page": 13
@@ -261,11 +261,11 @@
             },
             {
               "text": "보건 프로그램과 다른 분야 프로그램의 WTP 비교 시도",
-              "level": 0
+              "level": 1
             },
             {
               "text": "교통, 환경의 경제성 평가 비교 등",
-              "level": 0
+              "level": 1
             }
           ],
           "page": 14
@@ -334,11 +334,11 @@
             },
             {
               "text": "산전 HIV screening : 엄마 아이의 효용",
-              "level": 0
+              "level": 1
             },
             {
               "text": "알츠하이머 환자 와 간병인의 health state preference value",
-              "level": 0
+              "level": 1
             },
             {
               "text": "WTP technique를 사용한 CBA는 광범위한 효과를 정량화 함.",
@@ -346,7 +346,7 @@
             },
             {
               "text": "새로운 AIDS 약에 대한 Total social WTP : 환자 + 현재 비환자의 효용",
-              "level": 0
+              "level": 1
             }
           ],
           "page": 16
@@ -464,15 +464,15 @@
           "t": "list",
           "items": [
             {
-              "text": "보건의료 프로그램에 대한 투자는 개인의 human capital에 투자하는 것으 로 볼 수 있음.",
+              "text": "보건의료 프로그램에 대한 투자는 개인의 human capital에 투자하는 것으로 볼 수 있음.",
               "level": 0
             },
             {
-              "text": "생산된 healthy time은 시장에서 개인의 재생된 혹은 증가된 생산성으로 정 량화",
+              "text": "생산된 healthy time은 시장에서 개인의 재생된 혹은 증가된 생산성으로 정량화",
               "level": 0
             },
             {
-              "text": "HCA는 시장 임금률을 사용한 healthy time에 화폐 가치를 두고, 프로그램 의 가치는 미래 수입에 대한 현재가치로 평가함.",
+              "text": "HCA는 시장 임금률을 사용한 healthy time에 화폐 가치를 두고, 프로그램의 가치는 미래 수입에 대한 현재가치로 평가함.",
               "level": 0
             },
             {
@@ -481,11 +481,11 @@
             },
             {
               "text": "Sole : 모든 건강 증진의 측면을 HCA만으로 측정",
-              "level": 0
+              "level": 1
             },
             {
               "text": "Part : 보건의료 중재로 인한 이익의 일부분 만을 HCA로 측정 (생산성 변",
-              "level": 0
+              "level": 1
             }
           ],
           "page": 20
@@ -503,28 +503,28 @@
           "t": "list",
           "items": [
             {
-              "text": "Imperfection of labor market : 이론적으로 임금율이 노동의 한계 생산성을 반영한다 하더라도 노동시장의 불완전성 존재하고, 임금율은 인종과 성 에 따른 불형평성을 반영",
+              "text": "Imperfection of labor market : 이론적으로 임금율이 노동의 한계 생산성을 반영한다 하더라도 노동시장의 불완전성 존재하고, 임금율은 인종과 성에 따른 불형평성을 반영",
               "level": 0
             },
             {
-              "text": "Shadow price on non-marketed resources : 임금을 받지 않은 노동시장 이외 의 자원에 대한 잠재가격(shadow price)을 설정해야 함.",
+              "text": "Shadow price on non-marketed resources : 임금을 받지 않은 노동시장 이외의 자원에 대한 잠재가격(shadow price)을 설정해야 함.",
               "level": 0
             },
             {
               "text": "주부가 치료를 받을 때 육아 노동의 경우 등",
-              "level": 0
+              "level": 1
             },
             {
               "text": "이 경우 shadow price를 매기는 방법",
-              "level": 0
+              "level": 1
             },
             {
               "text": "Opportunity cost of time approach : 주부의 기회비용",
-              "level": 0
+              "level": 2
             },
             {
               "text": "Replacement cost approach : 세탁, 육아 등의 비용",
-              "level": 0
+              "level": 2
             }
           ],
           "page": 22
@@ -543,7 +543,7 @@
           "t": "list",
           "items": [
             {
-              "text": "경제정책의 목표가 사회 전체의 경제적 후생의 극대화에 있다는 전제 아 래 경제적 후생의 개념이나 극대화의 조건을 연구하는 경제학 분야를 의 미",
+              "text": "경제정책의 목표가 사회 전체의 경제적 후생의 극대화에 있다는 전제 아래 경제적 후생의 개념이나 극대화의 조건을 연구하는 경제학 분야를 의미",
               "level": 0
             },
             {
@@ -582,7 +582,7 @@
               "level": 0
             },
             {
-              "text": "Nicholas Kaldor, Sir John Hicks : CBA를 수행할 수 있게 재해석하고 기초를 만듦. Compensation test와 principles of WTP를 이용하여 프로그램의 편익 을 계산",
+              "text": "Nicholas Kaldor, Sir John Hicks : CBA를 수행할 수 있게 재해석하고 기초를 만듦. Compensation test와 principles of WTP를 이용하여 프로그램의 편익을 계산",
               "level": 0
             }
           ],
@@ -605,7 +605,7 @@
               "level": 0
             },
             {
-              "text": "프로그램의 결과가 노동 생산성에 미치는 영향만 제한하여 협소하다는 관 점이다.",
+              "text": "프로그램의 결과가 노동 생산성에 미치는 영향만 제한하여 협소하다는 관점이다.",
               "level": 0
             }
           ],
@@ -628,7 +628,7 @@
               "level": 0
             },
             {
-              "text": "Mishan: 논쟁 초점과 실제 측정을 건강 손실에 대한 개인의 금전적 보상 요 구, 건강 증진에 대한 지불 용의 정도로 전환 시킴",
+              "text": "Mishan: 논쟁 초점과 실제 측정을 건강 손실에 대한 개인의 금전적 보상 요구, 건강 증진에 대한 지불 용의 정도로 전환 시킴",
               "level": 0
             }
           ],
@@ -648,15 +648,15 @@
             },
             {
               "text": "확실한 상황에서는 무한한 금전적 보상을 요구함",
-              "level": 0
+              "level": 1
             },
             {
               "text": "실측이 불가능해짐",
-              "level": 0
+              "level": 1
             },
             {
               "text": "시나리오 하에서는 이성적으로 판단하게 됨",
-              "level": 0
+              "level": 1
             },
             {
               "text": "Statistical life 하에서 2가지 연구 형태의 출현",
@@ -668,11 +668,11 @@
             },
             {
               "text": "Revealed preference studies : Wage risk trade off",
-              "level": 0
+              "level": 1
             },
             {
               "text": "Stated preference studies(Contingent valuation) : Hypothetical scenario and WTP",
-              "level": 0
+              "level": 1
             }
           ],
           "page": 27
@@ -797,11 +797,11 @@
               "level": 0
             },
             {
-              "text": "왜 Maximum WTP인가 : 초콜릿을 사려고 하는 사람이 초콜릿에 매기는 가 치의 정도는 이를 사기 위한 최대한의 WTP임",
+              "text": "왜 Maximum WTP인가 : 초콜릿을 사려고 하는 사람이 초콜릿에 매기는 가치의 정도는 이를 사기 위한 최대한의 WTP임",
               "level": 0
             },
             {
-              "text": "Consumer surplus : 소비자가 시장에서 지불하는 가격(cost)과 소비자가 느 끼는 가치(WTP)의 차이",
+              "text": "Consumer surplus : 소비자가 시장에서 지불하는 가격(cost)과 소비자가 느끼는 가치(WTP)의 차이",
               "level": 0
             }
           ],
@@ -864,11 +864,11 @@
             },
             {
               "text": "프로그램 도입",
-              "level": 0
+              "level": 1
             },
             {
               "text": "도입 시 잠재적 수혜자가 지불할 수 있는 최대의 지불금액",
-              "level": 0
+              "level": 1
             },
             {
               "text": "WTA(동등변화) : 수용의사",
@@ -876,11 +876,11 @@
             },
             {
               "text": "프로그램 사라짐",
-              "level": 0
+              "level": 1
             },
             {
               "text": "잠재적 수혜자가 변화 이후 수혜가 없어진다면 이를 받아들일 최소한의 지불금액",
-              "level": 0
+              "level": 1
             }
           ],
           "page": 36
@@ -897,7 +897,7 @@
               "level": 0
             },
             {
-              "text": "이론적으로는 A1=A3, A1=B1(소득효과가 거의 없어 무시할 수 있다는 전 제)",
+              "text": "이론적으로는 A1=A3, A1=B1(소득효과가 거의 없어 무시할 수 있다는 전제)",
               "level": 0
             },
             {
@@ -956,7 +956,7 @@
             },
             {
               "text": "관절염, 우울증, 시험관 수정 등",
-              "level": 0
+              "level": 1
             },
             {
               "text": "완전한 평가라기보다는 측정이 용이한 이슈에 대해서만 조사함",
@@ -1070,7 +1070,7 @@
               "level": 0
             },
             {
-              "text": "W** : 치료 결과뿐만 아니라 미래 의료 이용 자체가 불확실한 상황에서 치 료 프로그램에 대한 접근 보장(건강보험, 보장성 등의 개념 포함)",
+              "text": "W** : 치료 결과뿐만 아니라 미래 의료 이용 자체가 불확실한 상황에서 치료 프로그램에 대한 접근 보장(건강보험, 보장성 등의 개념 포함)",
               "level": 0
             }
           ],
@@ -1107,15 +1107,15 @@
             },
             {
               "text": "W : 확실한 건강 성과, 공급자 측면",
-              "level": 0
+              "level": 1
             },
             {
               "text": "W* : 불확실한 치료 가치, 공급자 측면",
-              "level": 0
+              "level": 1
             },
             {
-              "text": "W** : 치료 프로그램 접근성에 대한 가치(현재, 미래), 공급자 + 수요자 측 면",
-              "level": 0
+              "text": "W** : 치료 프로그램 접근성에 대한 가치(현재, 미래), 공급자 + 수요자 측면",
+              "level": 1
             }
           ],
           "page": 48
@@ -1165,7 +1165,7 @@
               "level": 0
             },
             {
-              "text": "몇 가지 금액을 적은 지불카드를 동시에 제시하고 이중 자신의 지불 의사 에 근접한 값을 선택하게 하는 방법",
+              "text": "몇 가지 금액을 적은 지불카드를 동시에 제시하고 이중 자신의 지불 의사에 근접한 값을 선택하게 하는 방법",
               "level": 0
             },
             {
@@ -1192,7 +1192,7 @@
               "level": 0
             },
             {
-              "text": "응답자가 처음 제시한 금액을 일종의 reference point로 받아들이는 ‘정박효 과’(anchoring effect)가 나타날 가능성(출발 편향)",
+              "text": "응답자가 처음 제시한 금액을 일종의 reference point로 받아들이는 ‘정박효과’(anchoring effect)가 나타날 가능성(출발 편향)",
               "level": 0
             }
           ],
@@ -1227,7 +1227,7 @@
               "level": 0
             },
             {
-              "text": "단점: 조사규모가 커야 함. 무조건 긍정 또는 부정 편향. 출발 편향의 심리 학적 근거가 되는 정박 효과 발생 가능성",
+              "text": "단점: 조사규모가 커야 함. 무조건 긍정 또는 부정 편향. 출발 편향의 심리학적 근거가 되는 정박 효과 발생 가능성",
               "level": 0
             },
             {
@@ -1246,7 +1246,7 @@
           "t": "list",
           "items": [
             {
-              "text": "CV에 의해 평가한 WTP는 실제 시장의 현시선호보다 큰 것으로 알려져 있 음(hypothetical bias)",
+              "text": "CV에 의해 평가한 WTP는 실제 시장의 현시선호보다 큰 것으로 알려져 있음(hypothetical bias)",
               "level": 0
             },
             {
@@ -1258,19 +1258,25 @@
               "level": 0
             },
             {
-              "text": "Johannesson등(1998) : WTP와 관련한 조사 대상자의 응답을 확실성의 정도 를 반영하여 조정, 자가 평가한 확실성(0-10 척도)의 정도에 기초하여 조 정함수를 추정하고 이를 조정 WTP를 구하는데 반영",
-              "level": 0
-            },
-            {
-              "text": "Cummings and Taylor(1999) : “Cheap-talk script\" 디자인. 가상 편향의 문제 를 CV 문항에서 공개적으로 논함으로써 응답자 스스로 그들의 응답에 서 가상 편향을 없애도록 유도",
-              "level": 0
-            },
-            {
-              "text": "Blumenschein 등(2001), 양분선택형질문을 통해 해당 값을 선택하겠는 지 를 물은 후, 그 응답이 “definitely sure\" 인지, ”probably sure\"인지를 질문 하여 “definitely sure\"라고 응답한 경우만을 확실한 긍정이라고 보아 분 석에 포함. 짧은 후속 질문만으로 조정을 가능하게 하고, 분석 과정에 반 영하기가 쉽다는 장점",
+              "text": "Johannesson등(1998) : WTP와 관련한 조사 대상자의 응답을 확실성의 정도를 반영하여 조정, 자가 평가한 확실성(0-10 척도)의 정도에 기초하여 조정함수를 추정하고 이를 조정 WTP를 구하는데 반영",
               "level": 0
             }
           ],
           "page": 54
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "Cummings and Taylor(1999) : “Cheap-talk script\" 디자인. 가상 편향의 문제를 CV 문항에서 공개적으로 논함으로써 응답자 스스로 그들의 응답에서 가상 편향을 없애도록 유도",
+              "level": 0
+            },
+            {
+              "text": "Blumenschein 등(2001), 양분선택형질문을 통해 해당 값을 선택하겠는지를 물은 후, 그 응답이 “definitely sure\" 인지, ”probably sure\"인지를 질문하여 “definitely sure\"라고 응답한 경우만을 확실한 긍정이라고 보아 분석에 포함. 짧은 후속 질문만으로 조정을 가능하게 하고, 분석 과정에 반영하기가 쉽다는 장점",
+              "level": 0
+            }
+          ],
+          "page": 55
         },
         {
           "t": "h3",
@@ -1286,7 +1292,7 @@
           "t": "list",
           "items": [
             {
-              "text": "보험료 인상이나 세금 인상과 같은 간접적인 수단 질문 vs. 해당 편익에 대 한 직접 지불의사를 질문",
+              "text": "보험료 인상이나 세금 인상과 같은 간접적인 수단 질문 vs. 해당 편익에 대한 직접 지불의사를 질문",
               "level": 0
             },
             {
@@ -1309,7 +1315,7 @@
           "t": "list",
           "items": [
             {
-              "text": "범위 테스트(scope test): 더 많은 편익에 대해 더 큰 지불의사를 밝히는 지 를 점검",
+              "text": "범위 테스트(scope test): 더 많은 편익에 대해 더 큰 지불의사를 밝히는지를 점검",
               "level": 0
             }
           ],
@@ -1329,7 +1335,7 @@
             },
             {
               "text": "대부분 사람들이 파는 것보다 사는 것에 더 익숙하기 때문",
-              "level": 0
+              "level": 1
             },
             {
               "text": "실증적으로 볼 때 WTA가 WTP보다 그 값이 더 큰 것으로 알려져 있음",
@@ -1400,15 +1406,15 @@
             },
             {
               "text": "기본적으로 CV와 많은 공통점을 갖고 있음",
-              "level": 0
+              "level": 1
             },
             {
               "text": "그러나 CV에 의한 WTP는 전체 특성의 덩어리에 대해 가치 평가.",
-              "level": 0
+              "level": 1
             },
             {
               "text": "DCEs는 다양한 속성 간의 trade-offs, 혹은 상대적 가치를 이해할 수 있도록 도움",
-              "level": 0
+              "level": 1
             }
           ],
           "page": 59
@@ -1419,7 +1425,7 @@
           "page": 60
         },
         {
-          "t": "p",
+          "t": "h4",
           "text": "1. The characteristics of the treatment or service must be identified",
           "page": 60
         },
@@ -1478,12 +1484,7 @@
         },
         {
           "t": "p",
-          "text": "현실적으로 응답자의 인지적, 시간적 제약 때문에 모든 조합에 대해 질문하",
-          "page": 61
-        },
-        {
-          "t": "p",
-          "text": "는 것은 힘듬",
+          "text": "현실적으로 응답자의 인지적, 시간적 제약 때문에 모든 조합에 대해 질문하는 것은 힘듬",
           "page": 61
         },
         {
@@ -1500,18 +1501,18 @@
             },
             {
               "text": "Level balance (levels of an attribute occur with equal frequency)",
-              "level": 0
+              "level": 1
             },
             {
               "text": "Orthogonality (the occurrences of any two levels of different attributes are uncorrelated)",
-              "level": 0
+              "level": 1
             },
             {
               "text": "Minimal overlap(cases where attribute levels do not vary within a choice set should be minimized)",
-              "level": 0
+              "level": 1
             },
             {
-              "text": "그러나 실제 디자인 구축과정에서는 이러한 기준들 사이에서 어느 정도 의 trade-off를 하게 됨",
+              "text": "그러나 실제 디자인 구축과정에서는 이러한 기준들 사이에서 어느 정도의 trade-off를 하게 됨",
               "level": 0
             }
           ],
@@ -1600,5 +1601,10 @@
     "date": "2026-12-29",
     "digest": "5516baf3860fd0cb"
   },
-  "updated": "2026-12-29"
+  "updated": "2026-12-29",
+  "edited": {
+    "by": "Claude Code (편집 시안)",
+    "date": "2026-12-29",
+    "rules": "verbatim"
+  }
 }

@@ -80,7 +80,7 @@
               "level": 0
             },
             {
-              "text": "주어진 시간 구간(time interval)에서 덧셈, 뺄셈이 가능하고 단위 환자나 단 위 시간으로 나눌 수도 있음.",
+              "text": "주어진 시간 구간(time interval)에서 덧셈, 뺄셈이 가능하고 단위 환자나 단위 시간으로 나눌 수도 있음.",
               "level": 0
             }
           ],
@@ -111,7 +111,7 @@
               "level": 0
             },
             {
-              "text": "예 : 100명의 환자를 추적했을 때 5년 동안의 사건 발생 건이 10건 발생했 다면 발생 확률(probability)은 0.1임. 이에 대한 1년 동안 발생한 전이확률 을 계산한다면? 0.02가 아님.",
+              "text": "예 : 100명의 환자를 추적했을 때 5년 동안의 사건 발생 건이 10건 발생했다면 발생 확률(probability)은 0.1임. 이에 대한 1년 동안 발생한 전이확률을 계산한다면? 0.02가 아님.",
               "level": 0
             }
           ],
@@ -132,17 +132,17 @@
           "page": 8
         },
         {
-          "t": "p",
+          "t": "h4",
           "text": "2. 계산식",
           "page": 9
         },
         {
-          "t": "p",
+          "t": "formula",
           "text": "p = 1 – exp(-rt) p = probability, r = rate, t = time",
           "page": 9
         },
         {
-          "t": "p",
+          "t": "formula",
           "text": "r = -[ln (1-p)]/t p = probability, r = rate, t = time",
           "page": 9
         },
@@ -150,20 +150,9 @@
           "t": "list",
           "items": [
             {
-              "text": "100명의 환자를 추적했을 때 5년 동안의 사건 발생 확률은 20건이 발생했",
+              "text": "100명의 환자를 추적했을 때 5년 동안의 사건 발생 확률은 20건이 발생했다고 하면 1년 동안 발생 건은?",
               "level": 0
-            }
-          ],
-          "page": 9
-        },
-        {
-          "t": "p",
-          "text": "다고 하면 1년 동안 발생 건은?",
-          "page": 9
-        },
-        {
-          "t": "list",
-          "items": [
+            },
             {
               "text": "1년 간의 rate로 바꿈",
               "level": 0
@@ -324,7 +313,7 @@
           "t": "list",
           "items": [
             {
-              "text": "개체가 특정 시점 t까지 생존했다고 하는 가정하에서 이벤트가 발생할 순 간 가능성",
+              "text": "개체가 특정 시점 t까지 생존했다고 하는 가정하에서 이벤트가 발생할 순간 가능성",
               "level": 0
             },
             {
@@ -391,7 +380,7 @@
               "level": 0
             },
             {
-              "text": "누적위험함수 H(t) : h(t)의 누적 확률(적분), 살아있는 사람들중에서 event 가 발생한 사람들의 숫자를 적분",
+              "text": "누적위험함수 H(t) : h(t)의 누적 확률(적분), 살아있는 사람들중에서 event가 발생한 사람들의 숫자를 적분",
               "level": 0
             }
           ],
@@ -402,7 +391,7 @@
           "page": 17
         },
         {
-          "t": "h5",
+          "t": "h4",
           "text": "1. 함수들 간 연관성",
           "page": 18
         },
@@ -520,12 +509,12 @@
               "level": 0
             },
             {
-              "text": "- r (감마) : shape parameter",
-              "level": 0
+              "text": "r (감마) : shape parameter",
+              "level": 1
             },
             {
-              "text": "- r (람다) : scale parameter",
-              "level": 0
+              "text": "r (람다) : scale parameter",
+              "level": 1
             }
           ],
           "page": 21
@@ -608,20 +597,9 @@
           "t": "list",
           "items": [
             {
-              "text": "Individual patient simulation(1st order Monte-Carlo simulation)을 시행하여",
+              "text": "Individual patient simulation(1st order Monte-Carlo simulation)을 시행하여 Markov assumption을 완화",
               "level": 0
-            }
-          ],
-          "page": 26
-        },
-        {
-          "t": "p",
-          "text": "Markov assumption을 완화",
-          "page": 26
-        },
-        {
-          "t": "list",
-          "items": [
+            },
             {
               "text": "환자가 코호트로 움직이는 것이 아니라 개별 단위로 model을 통과",
               "level": 0
@@ -649,5 +627,10 @@
     "date": "2026-12-29",
     "digest": "be75e90ad709594d"
   },
-  "updated": "2026-12-29"
+  "updated": "2026-12-29",
+  "edited": {
+    "by": "Claude Code (편집 시안)",
+    "date": "2026-12-29",
+    "rules": "verbatim"
+  }
 }
