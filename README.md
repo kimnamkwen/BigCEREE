@@ -84,12 +84,20 @@ node --test scripts/class-materials.test.mjs
 | `keywords` | 수업 내용과 맞으면 추천합니다 |
 | `courses` | 쓸 수 있는 과목. 보건의료통계학 템플릿은 `vas.csv`를 읽습니다 |
 | `pkgs` | 실습 칸이 먼저 설치할 R 패키지 |
-| `example.expect` | 기본값으로 실행했을 때 출력에 나와야 하는 글자. 브라우저 webR로 51개 모두 확인했고, 자동 검사는 아직 없습니다 |
+| `example.expect` | 기본값으로 실행했을 때 출력에 나와야 하는 글자. 아래 명령으로 webR에서 확인합니다 |
 
 수업 데이터에서는 다음처럼 씁니다.
 
 ```json
 { "t": "r", "label": "R · 실습 1. ICER와 순편익", "template": "icer-nmb", "values": { "wtp": "25000000" } }
+```
+
+기대 출력 검사는 webR(약 160MB)을 따로 설치해서 돌립니다. 51개에 1분 남짓 걸립니다. PR에서는 `Lessons` 작업의 `r-templates`가 같은 검사를 합니다.
+
+```powershell
+npm install --prefix scripts --no-save --ignore-scripts webr@0.6.1
+node scripts/lessons/check-r-templates.mjs            # 전체
+node scripts/lessons/check-r-templates.mjs icer-nmb   # 일부
 ```
 
 ### 관리 화면 (시연)

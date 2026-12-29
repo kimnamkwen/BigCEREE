@@ -32,3 +32,18 @@ jobs:
       - run: npm ci --prefix scripts --ignore-scripts --no-audit --no-fund
       - name: Lesson data, templates and material conversion
         run: node --test scripts/lessons.test.mjs scripts/class-materials.test.mjs
+
+  r-templates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - run: npm ci --prefix scripts --ignore-scripts --no-audit --no-fund
+      - run: npm install --prefix scripts --no-save --ignore-scripts --no-audit --no-fund webr@0.6.1
+      - name: R templates give their example output in webR
+        run: node scripts/lessons/check-r-templates.mjs
