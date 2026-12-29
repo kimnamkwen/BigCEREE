@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>실습 · 수업 자료집 · BigCEREE</title>
+<title>실습 | 수업 자료집</title>
 <link rel="stylesheet" href="../kb/assets/kb.css">
 <script src="../kb/assets/kb.js" defer></script>
 
@@ -13,15 +13,17 @@
 <a class="kb-skip" href="#kb-main">본문 바로가기</a>
 <header class="kb-top">
 <div class="kb-top-inner">
-<a class="kb-home" href="../index.html" aria-label="BigCEREE 홈">BigCEREE</a>
+<a class="kb-home" href="../index.html">BigCEREE</a>
+<a class="kb-shelf" href="../classes/index.html">수업</a>
 <a class="kb-shelf" href="../kb/index.html">수업 자료집</a>
 
 <span class="kb-top-space"></span>
 <div class="kb-search" role="search">
 <label class="kb-visually-hidden" for="kb-search-input">자료집 검색</label>
-<input id="kb-search-input" type="search" placeholder="자료집 검색" autocomplete="off" data-root="../">
-<div class="kb-search-results" id="kb-search-results" hidden></div>
+<input id="kb-search-input" type="search" placeholder="자료집 검색" autocomplete="off" data-root="../" aria-controls="kb-search-results" aria-expanded="false">
+<div class="kb-search-results" id="kb-search-results" role="listbox" aria-label="검색 결과" hidden></div>
 </div>
+<button class="kb-search-open" type="button" aria-label="자료집 검색 열기">검색</button>
 <a class="kb-top-link" href="../practice/index.html">실습</a>
 
 </div>
@@ -31,37 +33,37 @@
 <main class="kb-main" id="kb-main" tabindex="-1">
 <nav class="kb-crumb" aria-label="위치"><a href="../kb/index.html">수업 자료집</a> › 실습</nav>
 <h1>실습</h1>
-<p class="kb-lead">모든 실습 65개. 브라우저에서 R(webR)로 실행합니다. 주차가 열린 장의 실습만 열 수 있습니다.</p>
+<p class="kb-lead">실습 65개</p>
 <p><label class="kb-visually-hidden" for="kb-practice-filter">실습 거르기</label><input id="kb-practice-filter" class="kb-filter" type="search" placeholder="제목, 패키지로 거르기 (예: t 검정, ggplot2)"></p>
 <section class="kb-practice-book"><h2>경제성평가</h2>
 <ol class="kb-practice-groups" data-course="economic-evaluation">
 <li class="kb-practice-group" data-week="01" data-course="economic-evaluation">
 <h3><a href="../kb/economic-evaluation/01-introduction/index.html#practice" data-week="01">1. 경제성평가 연구 개요</a></h3>
-<ol><li data-search="shopping spree: 예산 안에서 중재 고르기  russell 표의 생명연수당 비용(달러)으로 9개 중재를 줄 세우고, 비용효과비가 좋은 것부터 예산이 다할 때까지 채웁니다. 각 중재에 쓸 수 있는 최대 금액(규모)은 원본에 없어 예시 값으로 정했습니다."><a href="econ-01-1/index.html" data-week="01">실습 1. Shopping spree: 예산 안에서 중재 고르기</a></li><li data-search="competing choice: 우월·확장우월과 효율적 경계  다섯 가지 전략 a–e의 1인당 비용(만 원)과 효과(qaly)를 예시 값으로 정했습니다. ① 우월 대안 제거 → ② 확장우월 대안 제거 → ③ 남은 대안의 icer 계산 → ④ 임계값 이하에서 가장 효과가 큰 전략 선택 순서로 진행합니다."><a href="econ-01-2/index.html" data-week="01">실습 2. Competing choice: 우월·확장우월과 효율적 경계</a></li></ol>
+<ol><li data-search="shopping spree: 예산 안에서 중재 고르기  russell 표의 생명연수당 비용(달러)으로 9개 중재를 줄 세우고, 비용효과비가 좋은 것부터 예산이 다할 때까지 채웁니다. 각 중재에 쓸 수 있는 최대 금액(규모)은 예시 값입니다."><a href="econ-01-1/index.html" data-week="01">실습 1. Shopping spree: 예산 안에서 중재 고르기</a></li><li data-search="competing choice: 우월, 확장우월과 효율적 경계  다섯 가지 전략 a–e의 1인당 비용(만 원)과 효과(qaly)를 예시 값으로 정했습니다. ① 우월 대안 제거 → ② 확장우월 대안 제거 → ③ 남은 대안의 icer 계산 → ④ 임계값 이하에서 가장 효과가 큰 전략 선택 순서로 진행합니다."><a href="econ-01-2/index.html" data-week="01">실습 2. Competing choice: 우월, 확장우월과 효율적 경계</a></li></ol>
 </li>
 <li class="kb-practice-group" data-week="02" data-course="economic-evaluation">
 <h3><a href="../kb/economic-evaluation/02-types/index.html#practice" data-week="02">2. 경제성평가 연구 종류</a></h3>
-<ol><li data-search="효용 측정: vas · tto · sg  같은 건강상태라도 측정 방법에 따라 효용값이 달라집니다. 응답 값은 예시 값입니다. vas는 0–100 척도(슬라이드의 식은 0–10 척도 기준)로 계산합니다."><a href="econ-02-1/index.html" data-week="02">실습 1. 효용 측정: VAS · TTO · SG</a></li><li data-search="생명연수 기준 vs. qaly 기준  witt(kiom 강의) 예시의 비용·생존·효용으로 두 기준의 결론을 비교합니다. 효용값을 바꿔 결론이 언제 뒤바뀌는지 확인해 보세요."><a href="econ-02-2/index.html" data-week="02">실습 2. 생명연수 기준 vs. QALY 기준</a></li></ol>
+<ol><li data-search="효용 측정: vas, tto, sg  같은 건강상태라도 측정 방법에 따라 효용값이 달라집니다. 응답 값은 예시 값입니다. vas는 0–100 척도로 계산합니다."><a href="econ-02-1/index.html" data-week="02">실습 1. 효용 측정: VAS, TTO, SG</a></li><li data-search="생명연수 기준 vs. qaly 기준  witt(kiom 강의) 예시의 비용, 생존, 효용으로 두 기준의 결론을 비교합니다. 효용값을 바꿔 결론이 언제 뒤바뀌는지 확인해 보세요."><a href="econ-02-2/index.html" data-week="02">실습 2. 생명연수 기준 vs. QALY 기준</a></li></ol>
 </li>
 <li class="kb-practice-group" data-week="03" data-course="economic-evaluation">
 <h3><a href="../kb/economic-evaluation/03-literature-search/index.html#practice" data-week="03">3. 경제성평가 논문 검색</a></h3>
-<ol><li data-search="pico 검색식 만들기  질환·중재·비교 검색어를 넣으면 슬라이드 28쪽의 순서대로 pubmed 검색식을 조립합니다. 경제성 필터는 수업용으로 줄인 예시 필터이며, 실제 검색에는 cda의 전체 필터를 씁니다."><a href="econ-03-1/index.html" data-week="03">실습 1. PICO 검색식 만들기</a></li></ol>
+<ol><li data-search="pico 검색식 만들기  질환, 중재, 비교 검색어를 넣으면 pubmed 검색식을 조립합니다. 경제성 필터는 수업용으로 줄인 예시 필터이며, 실제 검색에는 cda의 전체 필터를 씁니다."><a href="econ-03-1/index.html" data-week="03">실습 1. PICO 검색식 만들기</a></li></ol>
 </li>
 <li class="kb-practice-group" data-week="04" data-course="economic-evaluation">
 <h3><a href="../kb/economic-evaluation/04-cost-analysis/index.html#practice" data-week="04">4. 비용분석연구</a></h3>
-<ol><li data-search="자본비용의 연간등가비용  "><a href="econ-04-1/index.html" data-week="04">실습 1. 자본비용의 연간등가비용</a></li><li data-search="경상비 배분: 직접 배분 vs. 단계 배분  지원 부서 a(관리, 1,000만 원)와 b(세탁, 600만 원)의 비용을 진료 부서 x(3,000만 원)와 y(2,000만 원)에 배분합니다. a는 인원(b 10명, x 40명, y 50명), b는 세탁량(x 60%, y 40%) 기준입니다. 단계 배분은 a를 b·x·y에 먼저 나누고, b는 받은 몫까지 합쳐 x·y에 나눕니다."><a href="econ-04-2/index.html" data-week="04">실습 2. 경상비 배분: 직접 배분 vs. 단계 배분</a></li></ol>
+<ol><li data-search="자본비용의 연간등가비용  "><a href="econ-04-1/index.html" data-week="04">실습 1. 자본비용의 연간등가비용</a></li><li data-search="경상비 배분: 직접 배분 vs. 단계 배분  지원 부서 a(관리, 1,000만 원)와 b(세탁, 600만 원)의 비용을 진료 부서 x(3,000만 원)와 y(2,000만 원)에 배분합니다. a는 인원(b 10명, x 40명, y 50명), b는 세탁량(x 60%, y 40%) 기준입니다. 단계 배분은 a를 b, x, y에 먼저 나누고, b는 받은 몫까지 합쳐 x, y에 나눕니다."><a href="econ-04-2/index.html" data-week="04">실습 2. 경상비 배분: 직접 배분 vs. 단계 배분</a></li></ol>
 </li>
 <li class="kb-practice-group" data-week="05" data-course="economic-evaluation">
 <h3><a href="../kb/economic-evaluation/05-cost-effectiveness/index.html#practice" data-week="05">5. 비용효과분석</a></h3>
-<ol><li data-search="icer와 열등대안  "><a href="econ-05-1/index.html" data-week="05">실습 1. ICER와 열등대안</a></li><li data-search="순편익(nmb · nhb)  임계값을 바꾸면 순화폐편익(nmb = λ·e − c)이 가장 큰 대안이 바뀝니다. 이 선택은 실습 1의 icer 규칙(icer ≤ λ인 효율적 대안 중 가장 효과가 큰 것)과 항상 같습니다."><a href="econ-05-2/index.html" data-week="05">실습 2. 순편익(NMB · NHB)</a></li></ol>
+<ol><li data-search="icer와 열등대안  "><a href="econ-05-1/index.html" data-week="05">실습 1. ICER와 열등대안</a></li><li data-search="순편익(nmb, nhb)  임계값을 바꾸면 순화폐편익(nmb = λ·e − c)이 가장 큰 대안이 바뀝니다. 이 선택은 실습 1의 icer 규칙(icer ≤ λ인 효율적 대안 중 가장 효과가 큰 것)과 항상 같습니다."><a href="econ-05-2/index.html" data-week="05">실습 2. 순편익(NMB, NHB)</a></li></ol>
 </li>
 <li class="kb-practice-group" data-week="06" data-course="economic-evaluation">
 <h3><a href="../kb/economic-evaluation/06-cost-utility/index.html#practice" data-week="06">6. 비용효용분석</a></h3>
-<ol><li data-search="eq-5d 계산  다섯 차원(이동성·자기관리·일상활동·통증/불편·불안/우울)의 코드에 kim 등(2016)의 한국 eq-5d-5l 가치세트를 적용합니다. 어느 차원이든 수준 4 이상이 있으면 0.078을 추가로 뺍니다."><a href="econ-06-1/index.html" data-week="06">실습 1. EQ-5D 계산</a></li><li data-search="qaly 계산  측정 시점 사이의 효용이 직선으로 변한다고 가정하고 사다리꼴 면적을 더합니다. 시간 단위는 년입니다."><a href="econ-06-2/index.html" data-week="06">실습 2. QALY 계산</a></li><li data-search="비용과 효과 비교  환자별 qaly를 계산한 뒤 각 군의 평균 비용과 평균 qaly를 비교합니다."><a href="econ-06-3/index.html" data-week="06">실습 3. 비용과 효과 비교</a></li><li data-search="임계값 적용  임계값(λ)은 qaly 한 단위를 더 얻는 데 지불할 수 있는 비용의 기준입니다. 효용 환산에 쓰는 가치세트(national tariff)와는 다른 개념입니다. 이 자료처럼 비용과 효과가 모두 늘면 icer와 λ를 비교하며, icer ≤ λ이면 그 λ에서 비용효과적입니다."><a href="econ-06-4/index.html" data-week="06">실습 4. 임계값 적용</a></li></ol>
+<ol><li data-search="eq-5d 계산  다섯 차원(이동성, 자기관리, 일상활동, 통증/불편, 불안/우울)의 코드에 kim 등(2016)의 한국 eq-5d-5l 가치세트를 적용합니다. 어느 차원이든 수준 4 이상이 있으면 0.078을 추가로 뺍니다."><a href="econ-06-1/index.html" data-week="06">실습 1. EQ-5D 계산</a></li><li data-search="qaly 계산  측정 시점 사이의 효용이 직선으로 변한다고 가정하고 사다리꼴 면적을 더합니다. 시간 단위는 년입니다."><a href="econ-06-2/index.html" data-week="06">실습 2. QALY 계산</a></li><li data-search="비용과 효과 비교  환자별 qaly를 계산한 뒤 각 군의 평균 비용과 평균 qaly를 비교합니다."><a href="econ-06-3/index.html" data-week="06">실습 3. 비용과 효과 비교</a></li><li data-search="임계값 적용  임계값(λ)은 qaly 한 단위를 더 얻는 데 지불할 수 있는 비용의 기준입니다. 효용 환산에 쓰는 가치세트(national tariff)와는 다른 개념입니다. 이 자료처럼 비용과 효과가 모두 늘면 icer와 λ를 비교하며, icer ≤ λ이면 그 λ에서 비용효과적입니다."><a href="econ-06-4/index.html" data-week="06">실습 4. 임계값 적용</a></li></ol>
 </li>
 <li class="kb-practice-group" data-week="07" data-course="economic-evaluation">
 <h3><a href="../kb/economic-evaluation/07-cost-benefit/index.html#practice" data-week="07">7. 비용편익분석</a></h3>
-<ol><li data-search="순사회편익(nsb)과 편익/비용 비  예시 사업: 0년에 5억 원을 투자하고 1–4년에 매년 운영비 1억 원이 들며, 1–4년에 매년 2.5억 원의 편익이 생깁니다(단위: 백만 원). 할인율을 바꿔 가며 nsb와 b/c가 어떻게 변하는지 봅니다."><a href="econ-07-1/index.html" data-week="07">실습 1. 순사회편익(NSB)과 편익/비용 비</a></li><li data-search="통계적 생명가치(vsl)  작은 사망위험 감소에 대한 지불의사(또는 위험 증가에 대한 보상 요구액)를 위험 변화량으로 나누면 통계적 생명 1명의 가치가 됩니다."><a href="econ-07-2/index.html" data-week="07">실습 2. 통계적 생명가치(VSL)</a></li><li data-search="양분선택형 wtp 추정  응답자 200명을 40명씩 다섯 집단으로 나누고, 집단마다 다른 금액(1·3·5·10·20만 원)을 제시해 “이 프로그램에 이 금액을 내시겠습니까?”에 예/아니오로 답하게 했다고 가정합니다(합성 자료, csv 내려받기). 로지스틱 회귀 p(예) = 1 / (1 + e−(α + β·금액))를 적합하면 평균(=중앙) wtp는 −α/β입니다."><a href="econ-07-3/index.html" data-week="07">실습 3. 양분선택형 WTP 추정</a></li></ol>
+<ol><li data-search="순사회편익(nsb)과 편익/비용 비  예시 사업: 0년에 5억 원을 투자하고 1–4년에 매년 운영비 1억 원이 들며, 1–4년에 매년 2.5억 원의 편익이 생깁니다(단위: 백만 원). 할인율을 바꿔 가며 nsb와 b/c가 어떻게 변하는지 봅니다."><a href="econ-07-1/index.html" data-week="07">실습 1. 순사회편익(NSB)과 편익/비용 비</a></li><li data-search="통계적 생명가치(vsl)  작은 사망위험 감소에 대한 지불의사(또는 위험 증가에 대한 보상 요구액)를 위험 변화량으로 나누면 통계적 생명 1명의 가치가 됩니다."><a href="econ-07-2/index.html" data-week="07">실습 2. 통계적 생명가치(VSL)</a></li><li data-search="양분선택형 wtp 추정  응답자 200명을 40명씩 다섯 집단으로 나누고, 집단마다 다른 금액(1, 3, 5, 10, 20만 원)을 제시해 “이 프로그램에 이 금액을 내시겠습니까?”에 예/아니오로 답하게 했다고 가정합니다(합성 자료). 로지스틱 회귀 p(예) = 1 / (1 + e−(α + β·금액))를 적합하면 평균(=중앙) wtp는 −α/β입니다."><a href="econ-07-3/index.html" data-week="07">실습 3. 양분선택형 WTP 추정</a></li></ol>
 </li>
 
 <li class="kb-practice-group" data-week="09" data-course="economic-evaluation">
@@ -74,11 +76,11 @@
 </li>
 <li class="kb-practice-group" data-week="11" data-course="economic-evaluation">
 <h3><a href="../kb/economic-evaluation/11-markov-1/index.html#practice" data-week="11">11. Markov model 1</a></h3>
-<ol><li data-search="전이행렬 곱하기  원본 슬라이드 21쪽의 3상태 예시(well·sick·dead)입니다. 모두 well에서 시작합니다."><a href="econ-11-1/index.html" data-week="11">실습 1. 전이행렬 곱하기</a></li><li data-search="마코프 코호트 분석 (basic model)  원본 슬라이드 35–37쪽의 예제입니다. 기본 설정(할인 0%, 반주기 보정 없음)이 슬라이드 계산과 같습니다. 할인율과 반주기 보정을 바꿔 결과가 어떻게 달라지는지 보세요."><a href="econ-11-2/index.html" data-week="11">실습 2. 마코프 코호트 분석 (Basic model)</a></li></ol>
+<ol><li data-search="전이행렬 곱하기  3상태 예시(well, sick, dead)입니다. 모두 well에서 시작합니다."><a href="econ-11-1/index.html" data-week="11">실습 1. 전이행렬 곱하기</a></li><li data-search="마코프 코호트 분석 (basic model)  할인율과 반주기 보정을 바꿔 결과가 어떻게 달라지는지 보세요."><a href="econ-11-2/index.html" data-week="11">실습 2. 마코프 코호트 분석 (Basic model)</a></li></ol>
 </li>
 <li class="kb-practice-group" data-week="12" data-course="economic-evaluation">
 <h3><a href="../kb/economic-evaluation/12-markov-2/index.html#practice" data-week="12">12. Markov model 2</a></h3>
-<ol><li data-search="율·확률·주기 변환과 or → rr  "><a href="econ-12-1/index.html" data-week="12">실습 1. 율·확률·주기 변환과 OR → RR</a></li><li data-search="지수 vs. weibull 연간 전이확률  원본 슬라이드의 추정값(지수: 일간 위험 4.9119×10−5, weibull: λ = 0.000316275, γ = 0.7378419, 시간 단위 일)으로 10년간 연간 전이확률을 계산합니다."><a href="econ-12-2/index.html" data-week="12">실습 2. 지수 vs. Weibull 연간 전이확률</a></li></ol>
+<ol><li data-search="율, 확률, 주기 변환과 or → rr  "><a href="econ-12-1/index.html" data-week="12">실습 1. 율, 확률, 주기 변환과 OR → RR</a></li><li data-search="지수 vs. weibull 연간 전이확률  추정값(지수: 일간 위험 4.9119×10−5, weibull: λ = 0.000316275, γ = 0.7378419, 시간 단위 일)으로 10년간 연간 전이확률을 계산합니다."><a href="econ-12-2/index.html" data-week="12">실습 2. 지수 vs. Weibull 연간 전이확률</a></li></ol>
 </li>
 <li class="kb-practice-group" data-week="13" data-course="economic-evaluation">
 <h3><a href="../kb/economic-evaluation/13-trial-based-ee/index.html#practice" data-week="13">13. 임상연구 병행 경제성평가</a></h3>
@@ -89,19 +91,19 @@
 <ol class="kb-practice-groups" data-course="biostatistics">
 <li class="kb-practice-group" data-week="01" data-course="biostatistics">
 <h3><a href="../kb/biostatistics/01-introduction/index.html#practice" data-week="01">1. 강의개요</a></h3>
-<ol><li data-search="실습 자료 처음 열어 보기  실습 자료 vas.csv는 수업용 합성(synthetic) 자료입니다(60명: 대조군 30, 치료군 30 · csv 내려받기 · 변수 설명). rstudio에서는 작업 폴더에 두고 read.csv(&quot;vas.csv&quot;)로 읽습니다."><a href="bios-01-1/index.html" data-week="01">실습 1. 실습 자료 처음 열어 보기</a></li></ol>
+<ol><li data-search="실습 자료 처음 열어 보기  "><a href="bios-01-1/index.html" data-week="01">실습 1. 실습 자료 처음 열어 보기</a></li></ol>
 </li>
 <li class="kb-practice-group" data-week="02" data-course="biostatistics">
 <h3><a href="../kb/biostatistics/02-r-intro/index.html#practice" data-week="02">2. 통계분석 프로그램 소개</a></h3>
-<ol><li data-search="기초 명령어와 벡터  "><a href="bios-02-1/index.html" data-week="02">실습 1. 기초 명령어와 벡터</a></li><li data-search="factor · matrix · data frame · list  "><a href="bios-02-2/index.html" data-week="02">실습 2. factor · matrix · data frame · list</a></li><li data-search="자료 불러오기와 구조 확인  실습 자료 vas.csv는 수업용 합성(synthetic) 자료입니다(60명: 대조군 30, 치료군 30 · csv 내려받기 · 변수 설명). rstudio에서는 작업 폴더에 두고 read.csv(&quot;vas.csv&quot;)로 읽습니다."><a href="bios-02-3/index.html" data-week="02">실습 3. 자료 불러오기와 구조 확인</a></li><li data-search="간단한 그래프 ggplot2 ggplot2 그래프는 처음 실행할 때 패키지를 내려받아 시간이 조금 더 걸립니다."><a href="bios-02-4/index.html" data-week="02">실습 4. 간단한 그래프</a> <small>ggplot2</small></li></ol>
+<ol><li data-search="기초 명령어와 벡터  "><a href="bios-02-1/index.html" data-week="02">실습 1. 기초 명령어와 벡터</a></li><li data-search="factor, matrix, data frame, list  "><a href="bios-02-2/index.html" data-week="02">실습 2. factor, matrix, data frame, list</a></li><li data-search="자료 불러오기와 구조 확인  "><a href="bios-02-3/index.html" data-week="02">실습 3. 자료 불러오기와 구조 확인</a></li><li data-search="간단한 그래프 ggplot2 ggplot2 그래프는 처음 실행할 때 패키지를 내려받아 시간이 조금 더 걸립니다."><a href="bios-02-4/index.html" data-week="02">실습 4. 간단한 그래프</a> <small>ggplot2</small></li></ol>
 </li>
 <li class="kb-practice-group" data-week="03" data-course="biostatistics">
 <h3><a href="../kb/biostatistics/03-basic-statistics/index.html#practice" data-week="03">3. 기초통계학</a></h3>
-<ol><li data-search="dplyr로 자료 정리하기 dplyr rstudio 스크립트는 library(tidyverse)와 lessr의 details()를 씁니다. 브라우저에서는 가벼운 dplyr만 불러옵니다."><a href="bios-03-1/index.html" data-week="03">실습 1. dplyr로 자료 정리하기</a> <small>dplyr</small></li><li data-search="평균·분산·변동계수  "><a href="bios-03-2/index.html" data-week="03">실습 2. 평균·분산·변동계수</a></li><li data-search="진단검사 사후확률 함수  "><a href="bios-03-3/index.html" data-week="03">실습 3. 진단검사 사후확률 함수</a></li><li data-search="확률분포 계산  "><a href="bios-03-4/index.html" data-week="03">실습 4. 확률분포 계산</a></li></ol>
+<ol><li data-search="dplyr로 자료 정리하기 dplyr rstudio 스크립트는 library(tidyverse)와 lessr의 details()를 씁니다. 브라우저에서는 가벼운 dplyr만 불러옵니다."><a href="bios-03-1/index.html" data-week="03">실습 1. dplyr로 자료 정리하기</a> <small>dplyr</small></li><li data-search="평균, 분산, 변동계수  "><a href="bios-03-2/index.html" data-week="03">실습 2. 평균, 분산, 변동계수</a></li><li data-search="진단검사 사후확률 함수  "><a href="bios-03-3/index.html" data-week="03">실습 3. 진단검사 사후확률 함수</a></li><li data-search="확률분포 계산  "><a href="bios-03-4/index.html" data-week="03">실습 4. 확률분포 계산</a></li></ol>
 </li>
 <li class="kb-practice-group" data-week="04" data-course="biostatistics">
 <h3><a href="../kb/biostatistics/04-medical-research/index.html#practice" data-week="04">4. 통계학과 의학연구</a></h3>
-<ol><li data-search="군별 기저 특성(연속형 변수)  실습 자료 vas.csv는 수업용 합성(synthetic) 자료입니다(60명: 대조군 30, 치료군 30 · csv 내려받기 · 변수 설명). rstudio에서는 작업 폴더에 두고 read.csv(&quot;vas.csv&quot;)로 읽습니다."><a href="bios-04-1/index.html" data-week="04">실습 1. 군별 기저 특성(연속형 변수)</a></li><li data-search="군별 기저 특성(범주형 변수)  각 치료군의 비율 합이 100%가 되도록 margin = 2를 씁니다."><a href="bios-04-2/index.html" data-week="04">실습 2. 군별 기저 특성(범주형 변수)</a></li></ol>
+<ol><li data-search="군별 기저 특성(연속형 변수)  "><a href="bios-04-1/index.html" data-week="04">실습 1. 군별 기저 특성(연속형 변수)</a></li><li data-search="군별 기저 특성(범주형 변수)  각 치료군의 비율 합이 100%가 되도록 margin = 2를 씁니다."><a href="bios-04-2/index.html" data-week="04">실습 2. 군별 기저 특성(범주형 변수)</a></li></ol>
 </li>
 <li class="kb-practice-group" data-week="05" data-course="biostatistics">
 <h3><a href="../kb/biostatistics/05-descriptive-1/index.html#practice" data-week="05">5. 기술통계 1</a></h3>
@@ -109,39 +111,43 @@
 </li>
 <li class="kb-practice-group" data-week="06" data-course="biostatistics">
 <h3><a href="../kb/biostatistics/06-descriptive-2/index.html#practice" data-week="06">6. 기술통계 2</a></h3>
-<ol><li data-search="정규분포 함수  d(밀도), p(누적확률), q(분위수), r(난수) 함수입니다. t 분포는 dt, pt, qt, rt를 씁니다."><a href="bios-06-1/index.html" data-week="06">실습 1. 정규분포 함수</a></li><li data-search="평균의 신뢰구간(stat6_1 ~ stat6_3)  "><a href="bios-06-2/index.html" data-week="06">실습 2. 평균의 신뢰구간(stat6_1 ~ stat6_3)</a></li><li data-search="비율의 신뢰구간  "><a href="bios-06-3/index.html" data-week="06">실습 3. 비율의 신뢰구간</a></li><li data-search="기본 그래프(vas.csv)  실습 자료 vas.csv는 수업용 합성(synthetic) 자료입니다(60명: 대조군 30, 치료군 30 · csv 내려받기 · 변수 설명). rstudio에서는 작업 폴더에 두고 read.csv(&quot;vas.csv&quot;)로 읽습니다."><a href="bios-06-4/index.html" data-week="06">실습 4. 기본 그래프(vas.csv)</a></li></ol>
+<ol><li data-search="정규분포 함수  d(밀도), p(누적확률), q(분위수), r(난수) 함수입니다. t 분포는 dt, pt, qt, rt를 씁니다."><a href="bios-06-1/index.html" data-week="06">실습 1. 정규분포 함수</a></li><li data-search="평균의 신뢰구간(stat6_1 ~ stat6_3)  "><a href="bios-06-2/index.html" data-week="06">실습 2. 평균의 신뢰구간(stat6_1 ~ stat6_3)</a></li><li data-search="비율의 신뢰구간  "><a href="bios-06-3/index.html" data-week="06">실습 3. 비율의 신뢰구간</a></li><li data-search="기본 그래프(vas.csv)  "><a href="bios-06-4/index.html" data-week="06">실습 4. 기본 그래프(vas.csv)</a></li></ol>
 </li>
 <li class="kb-practice-group" data-week="08" data-course="biostatistics">
 <h3><a href="../kb/biostatistics/08-hypothesis-testing/index.html#practice" data-week="08">8. 가설검정 개요</a></h3>
-<ol><li data-search="군별 기술통계  실습 자료 vas.csv는 수업용 합성(synthetic) 자료입니다(60명: 대조군 30, 치료군 30 · csv 내려받기 · 변수 설명). rstudio에서는 작업 폴더에 두고 read.csv(&quot;vas.csv&quot;)로 읽습니다."><a href="bios-08-1/index.html" data-week="08">실습 1. 군별 기술통계</a></li><li data-search="교차표(gmodels::crosstable) gmodels "><a href="bios-08-2/index.html" data-week="08">실습 2. 교차표(gmodels::CrossTable)</a> <small>gmodels</small></li><li data-search="ggplot2 그래프 ggplot2 "><a href="bios-08-3/index.html" data-week="08">실습 3. ggplot2 그래프</a> <small>ggplot2</small></li></ol>
+<ol><li data-search="군별 기술통계  "><a href="bios-08-1/index.html" data-week="08">실습 1. 군별 기술통계</a></li><li data-search="교차표(gmodels::crosstable) gmodels "><a href="bios-08-2/index.html" data-week="08">실습 2. 교차표(gmodels::CrossTable)</a> <small>gmodels</small></li><li data-search="ggplot2 그래프 ggplot2 "><a href="bios-08-3/index.html" data-week="08">실습 3. ggplot2 그래프</a> <small>ggplot2</small></li></ol>
 </li>
 <li class="kb-practice-group" data-week="09" data-course="biostatistics">
 <h3><a href="../kb/biostatistics/09-mean-comparison/index.html#practice" data-week="09">9. 평균비교</a></h3>
-<ol><li data-search="단일집단 t 검정  실습 자료 vas.csv는 수업용 합성(synthetic) 자료입니다(60명: 대조군 30, 치료군 30 · csv 내려받기 · 변수 설명). rstudio에서는 작업 폴더에 두고 read.csv(&quot;vas.csv&quot;)로 읽습니다."><a href="bios-09-1/index.html" data-week="09">실습 1. 단일집단 t 검정</a></li><li data-search="두 독립집단 t 검정  "><a href="bios-09-2/index.html" data-week="09">실습 2. 두 독립집단 t 검정</a></li><li data-search="짝비교 t 검정  "><a href="bios-09-3/index.html" data-week="09">실습 3. 짝비교 t 검정</a></li></ol>
+<ol><li data-search="단일집단 t 검정  "><a href="bios-09-1/index.html" data-week="09">실습 1. 단일집단 t 검정</a></li><li data-search="두 독립집단 t 검정  "><a href="bios-09-2/index.html" data-week="09">실습 2. 두 독립집단 t 검정</a></li><li data-search="짝비교 t 검정  "><a href="bios-09-3/index.html" data-week="09">실습 3. 짝비교 t 검정</a></li></ol>
 </li>
 <li class="kb-practice-group" data-week="10" data-course="biostatistics">
 <h3><a href="../kb/biostatistics/10-anova/index.html#practice" data-week="10">10. ANOVA</a></h3>
-<ol><li data-search="일원분산분석 예제  "><a href="bios-10-1/index.html" data-week="10">실습 1. 일원분산분석 예제</a></li><li data-search="사후검정(bonferroni, tukey)  "><a href="bios-10-2/index.html" data-week="10">실습 2. 사후검정(Bonferroni, Tukey)</a></li><li data-search="ses에 따른 vas_1 평균 비교  실습 자료 vas.csv는 수업용 합성(synthetic) 자료입니다(60명: 대조군 30, 치료군 30 · csv 내려받기 · 변수 설명). rstudio에서는 작업 폴더에 두고 read.csv(&quot;vas.csv&quot;)로 읽습니다."><a href="bios-10-3/index.html" data-week="10">실습 3. ses에 따른 vas_1 평균 비교</a></li></ol>
+<ol><li data-search="일원분산분석 예제  "><a href="bios-10-1/index.html" data-week="10">실습 1. 일원분산분석 예제</a></li><li data-search="사후검정(bonferroni, tukey)  "><a href="bios-10-2/index.html" data-week="10">실습 2. 사후검정(Bonferroni, Tukey)</a></li><li data-search="ses에 따른 vas_1 평균 비교  "><a href="bios-10-3/index.html" data-week="10">실습 3. ses에 따른 vas_1 평균 비교</a></li></ol>
 </li>
 <li class="kb-practice-group" data-week="11" data-course="biostatistics">
 <h3><a href="../kb/biostatistics/11-correlation-regression/index.html#practice" data-week="11">11. 상관분석·회귀분석</a></h3>
-<ol><li data-search="공분산으로 상관계수 직접 계산  실습 자료 vas.csv는 수업용 합성(synthetic) 자료입니다(60명: 대조군 30, 치료군 30 · csv 내려받기 · 변수 설명). rstudio에서는 작업 폴더에 두고 read.csv(&quot;vas.csv&quot;)로 읽습니다."><a href="bios-11-1/index.html" data-week="11">실습 1. 공분산으로 상관계수 직접 계산</a></li><li data-search="단순선형회귀  "><a href="bios-11-2/index.html" data-week="11">실습 2. 단순선형회귀</a></li><li data-search="회귀진단 그래프  "><a href="bios-11-3/index.html" data-week="11">실습 3. 회귀진단 그래프</a></li></ol>
+<ol><li data-search="공분산으로 상관계수 직접 계산  "><a href="bios-11-1/index.html" data-week="11">실습 1. 공분산으로 상관계수 직접 계산</a></li><li data-search="단순선형회귀  "><a href="bios-11-2/index.html" data-week="11">실습 2. 단순선형회귀</a></li><li data-search="회귀진단 그래프  "><a href="bios-11-3/index.html" data-week="11">실습 3. 회귀진단 그래프</a></li></ol>
 </li>
 <li class="kb-practice-group" data-week="12" data-course="biostatistics">
 <h3><a href="../kb/biostatistics/12-categorical-logistic/index.html#practice" data-week="12">12. 범주형자료분석·로짓회귀분석</a></h3>
-<ol><li data-search="적합도 검정  "><a href="bios-12-1/index.html" data-week="12">실습 1. 적합도 검정</a></li><li data-search="독립성 검정과 fisher 정확검정  실습 자료 vas.csv는 수업용 합성(synthetic) 자료입니다(60명: 대조군 30, 치료군 30 · csv 내려받기 · 변수 설명). rstudio에서는 작업 폴더에 두고 read.csv(&quot;vas.csv&quot;)로 읽습니다."><a href="bios-12-2/index.html" data-week="12">실습 2. 독립성 검정과 Fisher 정확검정</a></li><li data-search="로지스틱 회귀  "><a href="bios-12-3/index.html" data-week="12">실습 3. 로지스틱 회귀</a></li></ol>
+<ol><li data-search="적합도 검정  "><a href="bios-12-1/index.html" data-week="12">실습 1. 적합도 검정</a></li><li data-search="독립성 검정과 fisher 정확검정  "><a href="bios-12-2/index.html" data-week="12">실습 2. 독립성 검정과 Fisher 정확검정</a></li><li data-search="로지스틱 회귀  "><a href="bios-12-3/index.html" data-week="12">실습 3. 로지스틱 회귀</a></li></ol>
 </li>
 <li class="kb-practice-group" data-week="13" data-course="biostatistics">
 <h3><a href="../kb/biostatistics/13-survival/index.html#practice" data-week="13">13. 생존분석</a></h3>
-<ol><li data-search="백혈병 자료와 생명표  교과서에 널리 쓰이는 공개 예제 자료(급성 백혈병 재발, 42명)를 코드 안에서 직접 만듭니다."><a href="bios-13-1/index.html" data-week="13">실습 1. 백혈병 자료와 생명표</a></li><li data-search="kaplan-meier와 log-rank 검정 survival 실습 1을 먼저 실행하세요."><a href="bios-13-2/index.html" data-week="13">실습 2. Kaplan-Meier와 log-rank 검정</a> <small>survival</small></li><li data-search="cox 비례위험모형 survival 실습 1을 먼저 실행하세요."><a href="bios-13-3/index.html" data-week="13">실습 3. Cox 비례위험모형</a> <small>survival</small></li><li data-search="survminer 그래프(선택) survival survminer survminer는 의존 패키지가 많아 처음 실행할 때 1분 이상 걸릴 수 있습니다."><a href="bios-13-4/index.html" data-week="13">실습 4. survminer 그래프(선택)</a> <small>survival, survminer</small></li></ol>
+<ol><li data-search="백혈병 자료와 생명표  교과서에 널리 쓰이는 공개 예제 자료(급성 백혈병 재발, 42명)를 코드 안에서 직접 만듭니다."><a href="bios-13-1/index.html" data-week="13">실습 1. 백혈병 자료와 생명표</a></li><li data-search="kaplan-meier와 log-rank 검정 survival "><a href="bios-13-2/index.html" data-week="13">실습 2. Kaplan-Meier와 log-rank 검정</a> <small>survival</small></li><li data-search="cox 비례위험모형 survival "><a href="bios-13-3/index.html" data-week="13">실습 3. Cox 비례위험모형</a> <small>survival</small></li><li data-search="survminer 그래프(선택) survival survminer survminer는 의존 패키지가 많아 처음 실행할 때 1분 이상 걸릴 수 있습니다."><a href="bios-13-4/index.html" data-week="13">실습 4. survminer 그래프(선택)</a> <small>survival, survminer</small></li></ol>
 </li>
 <li class="kb-practice-group" data-week="14" data-course="biostatistics">
 <h3><a href="../kb/biostatistics/14-nonparametric/index.html#practice" data-week="14">14. 비모수검정·표본수 계산</a></h3>
-<ol><li data-search="표본 수 계산  "><a href="bios-14-1/index.html" data-week="14">실습 1. 표본 수 계산</a></li><li data-search="소표본(20명)의 비모수 검정  실습 자료 vas.csv는 수업용 합성(synthetic) 자료입니다(60명: 대조군 30, 치료군 30 · csv 내려받기 · 변수 설명). rstudio에서는 작업 폴더에 두고 read.csv(&quot;vas.csv&quot;)로 읽습니다. set.seed(123)으로 20명을 뽑으므로 rstudio에서도 같은 표본이 뽑힙니다."><a href="bios-14-2/index.html" data-week="14">실습 2. 소표본(20명)의 비모수 검정</a></li><li data-search="kruskal-wallis와 spearman 상관  "><a href="bios-14-3/index.html" data-week="14">실습 3. Kruskal-Wallis와 Spearman 상관</a></li></ol>
+<ol><li data-search="표본 수 계산  "><a href="bios-14-1/index.html" data-week="14">실습 1. 표본 수 계산</a></li><li data-search="소표본(20명)의 비모수 검정  set.seed(123)으로 20명을 뽑으므로 rstudio에서도 같은 표본이 뽑힙니다."><a href="bios-14-2/index.html" data-week="14">실습 2. 소표본(20명)의 비모수 검정</a></li><li data-search="kruskal-wallis와 spearman 상관  "><a href="bios-14-3/index.html" data-week="14">실습 3. Kruskal-Wallis와 Spearman 상관</a></li></ol>
 </li>
 </ol></section>
 </main>
 
 </div>
+<footer class="kb-site-foot">
+<nav aria-label="사이트 메뉴"><ul><li><a href="../index.html#center">센터 소개</a></li><li><a href="../index.html#clinical">임상 연구</a></li><li><a href="../index.html#bigdata">빅데이터 분석</a></li><li><a href="../index.html#economic">경제성평가</a></li><li><a href="../index.html#lecture">강의</a></li><li><a href="../classes/index.html">수업</a></li><li><a href="../index.html#project">프로젝트</a></li></ul></nav>
+<p>보건의료 빅데이터 및 비교효과연구 경제성평가 센터</p>
+</footer>
 </body>
 </html>

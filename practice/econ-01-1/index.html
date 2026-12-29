@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>실습 1. Shopping spree: 예산 안에서 중재 고르기 · 수업 자료집 · BigCEREE</title>
+<title>실습 1. Shopping spree: 예산 안에서 중재 고르기 | 수업 자료집</title>
 <link rel="stylesheet" href="../../kb/assets/kb.css">
 <script src="../../kb/assets/kb.js" defer></script>
 <script src="../../kb/assets/practice.js" type="module"></script>
@@ -13,15 +13,17 @@
 <a class="kb-skip" href="#kb-main">본문 바로가기</a>
 <header class="kb-top">
 <div class="kb-top-inner">
-<a class="kb-home" href="../../index.html" aria-label="BigCEREE 홈">BigCEREE</a>
+<a class="kb-home" href="../../index.html">BigCEREE</a>
+<a class="kb-shelf" href="../../classes/index.html">수업</a>
 <a class="kb-shelf" href="../../kb/index.html">수업 자료집</a>
 <a class="kb-book-link" href="../../kb/economic-evaluation/index.html">경제성평가</a>
 <span class="kb-top-space"></span>
 <div class="kb-search" role="search">
 <label class="kb-visually-hidden" for="kb-search-input">자료집 검색</label>
-<input id="kb-search-input" type="search" placeholder="자료집 검색" autocomplete="off" data-root="../../">
-<div class="kb-search-results" id="kb-search-results" hidden></div>
+<input id="kb-search-input" type="search" placeholder="자료집 검색" autocomplete="off" data-root="../../" aria-controls="kb-search-results" aria-expanded="false">
+<div class="kb-search-results" id="kb-search-results" role="listbox" aria-label="검색 결과" hidden></div>
 </div>
+<button class="kb-search-open" type="button" aria-label="자료집 검색 열기">검색</button>
 <a class="kb-top-link" href="../../kb/economic-evaluation/01-introduction/index.html#practice" data-week="01">1장 실습</a>
 
 </div>
@@ -33,7 +35,8 @@
 <nav class="kb-crumb" aria-label="위치"><a href="../../practice/index.html">실습</a> › 경제성평가 › <a href="../../kb/economic-evaluation/01-introduction/index.html#practice-econ-01-1">1. 경제성평가 연구 개요</a></nav>
 <section class="kb-practice" id="practice-econ-01-1" data-practice="econ-01-1">
 <h1>실습 1. Shopping spree: 예산 안에서 중재 고르기</h1>
-<p>Russell 표의 생명연수당 비용(달러)으로 9개 중재를 줄 세우고, 비용효과비가 좋은 것부터 예산이 다할 때까지 채웁니다. 각 중재에 쓸 수 있는 최대 금액(규모)은 원본에 없어 예시 값으로 정했습니다.</p>
+<p>Russell 표의 생명연수당 비용(달러)으로 9개 중재를 줄 세우고, 비용효과비가 좋은 것부터 예산이 다할 때까지 채웁니다. 각 중재에 쓸 수 있는 최대 금액(규모)은 예시 값입니다.</p>
+<div class="kb-practice-tools"><button class="kb-btn kb-btn-primary" type="button" data-action="run">실행</button><button class="kb-btn" type="button" data-action="check">예시 결과와 비교</button><button class="kb-btn" type="button" data-action="reset">처음으로</button><button class="kb-btn" type="button" data-action="download">.R 내려받기</button><a class="kb-btn" href="../../classes/economic-evaluation/01-introduction/present/index.html#spree-practice">계산기</a></div>
 <textarea class="kb-practice-code" spellcheck="false" aria-label="실습 1 R 코드">iv &lt;- data.frame(
   name = c(&quot;Propranolol&quot;, &quot;Pap smear 3y&quot;, &quot;Bypass left main&quot;, &quot;Lovastatin low-risk&quot;,
            &quot;Influenza vaccine 65+&quot;, &quot;CCU low-risk&quot;, &quot;Thyroid screening 5y&quot;,
@@ -55,7 +58,6 @@ res &lt;- spree(1000000)
 res[, c(&quot;name&quot;, &quot;cost_per_ly&quot;, &quot;ly_per_1M&quot;, &quot;spend&quot;, &quot;life_years&quot;)]
 sum(res$life_years)
 </textarea>
-<div class="kb-practice-tools"><button class="kb-btn kb-btn-primary" type="button" data-action="run">실행</button><button class="kb-btn" type="button" data-action="check">예시 결과와 비교</button><button class="kb-btn" type="button" data-action="reset">처음으로</button><button class="kb-btn" type="button" data-action="download">.R 내려받기</button><a class="kb-btn" href="../../classes/economic-evaluation/01-introduction/present/index.html#spree-practice">계산기(발표 화면)</a></div>
 <p class="kb-practice-status" aria-live="polite"></p>
 <pre class="kb-practice-out" hidden></pre>
 <details class="kb-example"><summary>예시 결과</summary><pre>                   name cost_per_ly ly_per_1M  spend life_years
@@ -76,5 +78,9 @@ sum(res$life_years)
 </main>
 
 </div>
+<footer class="kb-site-foot">
+<nav aria-label="사이트 메뉴"><ul><li><a href="../../index.html#center">센터 소개</a></li><li><a href="../../index.html#clinical">임상 연구</a></li><li><a href="../../index.html#bigdata">빅데이터 분석</a></li><li><a href="../../index.html#economic">경제성평가</a></li><li><a href="../../index.html#lecture">강의</a></li><li><a href="../../classes/index.html">수업</a></li><li><a href="../../index.html#project">프로젝트</a></li></ul></nav>
+<p>보건의료 빅데이터 및 비교효과연구 경제성평가 센터</p>
+</footer>
 </body>
 </html>

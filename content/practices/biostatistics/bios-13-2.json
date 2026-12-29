@@ -5,7 +5,6 @@
     "13-survival"
   ],
   "title": "Kaplan-Meier와 log-rank 검정",
-  "intro": "실습 1을 먼저 실행하세요.",
   "requires": [
     "bios-13-1"
   ],

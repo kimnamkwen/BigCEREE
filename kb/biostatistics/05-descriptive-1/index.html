@@ -4,30 +4,33 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>5. 기술통계 1 · 수업 자료집 · BigCEREE</title>
+<title>5. 기술통계 1 | 수업 자료집</title>
 <link rel="stylesheet" href="../../../kb/assets/kb.css">
 <script src="../../../kb/assets/kb.js" defer></script>
 <script src="../../../kb/assets/practice.js" type="module"></script>
 </head>
-<body class="kb kb-chapter-page" data-gate="biostatistics/05">
+<body class="kb kb-chapter-page kb-with-toc" data-gate="biostatistics/05">
 <a class="kb-skip" href="#kb-main">본문 바로가기</a>
 <header class="kb-top">
 <div class="kb-top-inner">
-<a class="kb-home" href="../../../index.html" aria-label="BigCEREE 홈">BigCEREE</a>
+<a class="kb-home" href="../../../index.html">BigCEREE</a>
+<a class="kb-shelf" href="../../../classes/index.html">수업</a>
 <a class="kb-shelf" href="../../../kb/index.html">수업 자료집</a>
 <a class="kb-book-link" href="../../../kb/biostatistics/index.html">보건의료통계학</a>
 <span class="kb-top-space"></span>
 <div class="kb-search" role="search">
 <label class="kb-visually-hidden" for="kb-search-input">자료집 검색</label>
-<input id="kb-search-input" type="search" placeholder="자료집 검색" autocomplete="off" data-root="../../../">
-<div class="kb-search-results" id="kb-search-results" hidden></div>
+<input id="kb-search-input" type="search" placeholder="자료집 검색" autocomplete="off" data-root="../../../" aria-controls="kb-search-results" aria-expanded="false">
+<div class="kb-search-results" id="kb-search-results" role="listbox" aria-label="검색 결과" hidden></div>
 </div>
+<button class="kb-search-open" type="button" aria-label="자료집 검색 열기">검색</button>
 <a class="kb-top-link" href="#practice">이 장의 실습 3개</a>
 <button class="kb-toc-toggle" type="button" aria-controls="kb-toc" aria-expanded="false">목차</button>
 </div>
 </header>
 <div class="kb-layout kb-has-aside">
-<nav class="kb-toc" id="kb-toc" aria-label="책 목차"><p class="kb-toc-title"><a href="../../../kb/biostatistics/index.html">보건의료통계학</a></p>
+<nav class="kb-toc" id="kb-toc" aria-label="책 목차"><ul class="kb-toc-extra"><li><a href="../../../kb/biostatistics/index.html">보건의료통계학 표지</a></li><li><a href="#practice">이 장의 실습 3개</a></li><li><a href="../../../classes/index.html">수업 목록</a></li></ul>
+<p class="kb-toc-title"><a href="../../../kb/biostatistics/index.html">보건의료통계학</a></p>
 <ol class="kb-toc-list" data-course="biostatistics">
 <li><a href="../../../kb/biostatistics/01-introduction/index.html" data-week="01">1. 강의개요</a></li>
 <li><a href="../../../kb/biostatistics/02-r-intro/index.html" data-week="02">2. 통계분석 프로그램 소개</a></li>
@@ -43,107 +46,109 @@
 <li><a href="../../../kb/biostatistics/13-survival/index.html" data-week="13">13. 생존분석</a></li>
 <li><a href="../../../kb/biostatistics/14-nonparametric/index.html" data-week="14">14. 비모수검정·표본수 계산</a></li>
 </ol></nav>
+<div class="kb-backdrop" hidden></div>
 <main class="kb-main" id="kb-main" tabindex="-1">
 <div class="kb-gated">
 <nav class="kb-crumb" aria-label="위치"><a href="../../../kb/index.html">수업 자료집</a> › <a href="../index.html">보건의료통계학</a> › 5장</nav>
 <h1>5. 기술통계 1</h1>
-<p class="kb-status">검토 전 초안입니다. 변환기가 원본 PDF의 글을 그대로 옮겼습니다. 내용은 원본 쪽과 함께 확인해 주세요.</p>
+<p class="kb-status">검토 전 초안</p>
 <section class="kb-section" aria-labelledby="section-1">
-<h2 id="section-1">1. 5-6. 기술통계</h2>
+<h2 id="section-1"><span class="kb-num">1.</span> 5-6. 기술통계</h2>
 <p class="kb-source"><a href="../../../lessons/bios-05/bios-05-slides.pdf#page=4" target="_blank" rel="noopener">원본 4쪽</a></p>
 </section>
 <section class="kb-section" aria-labelledby="section-2">
-<h2 id="section-2">2. 확률표본과 표본분포</h2>
+<h2 id="section-2"><span class="kb-num">2.</span> 확률표본과 표본분포</h2>
 <p class="kb-source"><a href="../../../lessons/bios-05/bios-05-slides.pdf#page=5" target="_blank" rel="noopener">원본 5–7쪽</a></p>
-<h3 id="section-2-1" data-page="5">1. 확률표본</h3>
-<h4 id="section-2-2" data-page="5">1. 확률표본의 정의</h4>
+<h3 id="section-2-1" data-page="5"><span class="kb-num">1.</span> 확률표본</h3>
+<h4 id="section-2-2" data-page="5"><span class="kb-num">1.</span> 확률표본의 정의</h4>
 <ul data-page="5"><li>모집단의 모든 구성요소가 표본에 포함될 확률이 동일한 것으로 알려져 있는 경우에 모집단에서 뽑힌 표본.</li><li>유한한 모집단 N에서 표본수가 n인 서로 다른 표본을 수없이 많이 뽑을 수 있음.</li><li>모집단이 충분히 클 때</li><li>모집단이 작으면 모집단에 대한 전수조사를 함.</li></ul>
-<h4 id="section-2-3" data-page="6">2. 단순확률표본</h4>
+<h4 id="section-2-3" data-page="6"><span class="kb-num">2.</span> 단순확률표본</h4>
 <ul data-page="6"><li>크기가 n인 표본이 크기가 N인 모집단으로부터 뽑히되, 크기 n인 모든 가 능한 표본들이 뽑힐 확률이 동일할 때 그 표본은 단순확률표본이 됨.</li></ul>
-<h4 id="section-2-4" data-page="6">3. 표본추출법</h4>
+<h4 id="section-2-4" data-page="6"><span class="kb-num">3.</span> 표본추출법</h4>
 <ul data-page="6"><li>복원추출법</li><li>비복원추출법</li></ul>
-<h3 id="section-2-5" data-page="7">2. 표본분포</h3>
-<h4 id="section-2-6" data-page="7">1. 표본분포의 정의</h4>
+<h3 id="section-2-5" data-page="7"><span class="kb-num">2.</span> 표본분포</h3>
+<h4 id="section-2-6" data-page="7"><span class="kb-num">1.</span> 표본분포의 정의</h4>
 <ul data-page="7"><li>어느 주어진 모집단으로부터 확률적으로 뽑힌 동일한 크기의 여러 표본들 로부터 얻어지며 동시에 어떤 통계량으로서 추정될 수 있는 모든 가능한 값들의 분포를 그 통계량의 표본분포라 함.</li></ul>
-<h4 id="section-2-7" data-page="7">2. 표본분포의 구성과정</h4>
+<h4 id="section-2-7" data-page="7"><span class="kb-num">2.</span> 표본분포의 구성과정</h4>
 <p data-page="7">1. 크기가 N인 유한모집단으로부터 뽑을 수 있는 크기 n인 가능한 모든 표본</p>
 <p data-page="7">을 확률적으로 뽑음</p>
-<h4 id="section-2-8" data-page="7">2. 모든 표본에 대하여 관찰의 대상이 되는 통계량을 산출함.</h4>
+<h4 id="section-2-8" data-page="7"><span class="kb-num">2.</span> 모든 표본에 대하여 관찰의 대상이 되는 통계량을 산출함.</h4>
 <p data-page="7">3. 한 쪽의 열에는 통계량의 관찰수치를 크기의 순서대로 기록하고 다른 쪽</p>
 <p data-page="7">의 열에는 그러한 관찰 수치를 갖는 표본의 수를 기록함.</p>
 </section>
 <section class="kb-section" aria-labelledby="section-3">
-<h2 id="section-3">3. 표본평균의 분포와 확률계산</h2>
+<h2 id="section-3"><span class="kb-num">3.</span> 표본평균의 분포와 확률계산</h2>
 <p class="kb-source"><a href="../../../lessons/bios-05/bios-05-slides.pdf#page=8" target="_blank" rel="noopener">원본 8–14쪽</a></p>
-<h3 id="section-3-1" data-page="8">1. 모집단의 분포와 평균의 분포</h3>
-<figure class="kb-figure" data-page="8"><img src="../../../lessons/bios-05/original-p08.webp" alt="원본 8쪽" loading="lazy" width="1100" height="825"><figcaption>원본 8쪽</figcaption></figure>
-<h3 id="section-3-2" data-page="9">2. 정규분포 모집단 표본 추출 시 표본평균의 분포</h3>
-<figure class="kb-figure" data-page="9"><img src="../../../lessons/bios-05/original-p09.webp" alt="원본 9쪽" loading="lazy" width="1100" height="825"><figcaption>원본 9쪽</figcaption></figure>
-<h3 id="section-3-3" data-page="10">3. 비정규분포 모집단에서 표본추출 시 표본평균의 분포</h3>
-<figure class="kb-figure" data-page="10"><img src="../../../lessons/bios-05/original-p10.webp" alt="원본 10쪽" loading="lazy" width="1100" height="825"><figcaption>원본 10쪽</figcaption></figure>
-<h3 id="section-3-4" data-page="11">4. 표본분포가 정규분포 하는 경우(표본의 크기=30이상)</h3>
-<h4 id="section-3-5" data-page="11">1. 정규분포 하는 모집단으로부터 표본을 뽑았을 때</h4>
-<h4 id="section-3-6" data-page="11">2. 비정규분포를 하는 모집단에서 표본을 뽑았으나 그 표본이 클 때</h4>
+<h3 id="section-3-1" data-page="8"><span class="kb-num">1.</span> 모집단의 분포와 평균의 분포</h3>
+<figure class="kb-figure" data-page="8"><img src="../../../lessons/bios-05/original-p08.webp" alt="1. 모집단의 분포와 평균의 분포 (8쪽)" loading="lazy" width="1100" height="825"><figcaption>원본 8쪽</figcaption></figure>
+<h3 id="section-3-2" data-page="9"><span class="kb-num">2.</span> 정규분포 모집단 표본 추출 시 표본평균의 분포</h3>
+<figure class="kb-figure" data-page="9"><img src="../../../lessons/bios-05/original-p09.webp" alt="2. 정규분포 모집단 표본 추출 시 표본평균의 분포 (9쪽)" loading="lazy" width="1100" height="825"><figcaption>원본 9쪽</figcaption></figure>
+<h3 id="section-3-3" data-page="10"><span class="kb-num">3.</span> 비정규분포 모집단에서 표본추출 시 표본평균의 분포</h3>
+<figure class="kb-figure" data-page="10"><img src="../../../lessons/bios-05/original-p10.webp" alt="3. 비정규분포 모집단에서 표본추출 시 표본평균의 분포 (10쪽)" loading="lazy" width="1100" height="825"><figcaption>원본 10쪽</figcaption></figure>
+<h3 id="section-3-4" data-page="11"><span class="kb-num">4.</span> 표본분포가 정규분포 하는 경우(표본의 크기=30이상)</h3>
+<h4 id="section-3-5" data-page="11"><span class="kb-num">1.</span> 정규분포 하는 모집단으로부터 표본을 뽑았을 때</h4>
+<h4 id="section-3-6" data-page="11"><span class="kb-num">2.</span> 비정규분포를 하는 모집단에서 표본을 뽑았으나 그 표본이 클 때</h4>
 <p data-page="11">3. 함수형태를 알 수 없는 모집단에서 표본을 뽑았으나 표본의 크기가 역시</p>
 <p data-page="11">클 때</p>
 <ul data-page="11"><li>표본을 복원하거나 무한모집단에서 뽑는다는 것을 전제함.</li></ul>
-<h3 id="section-3-7" data-page="12">5. 비복원추출</h3>
-<figure class="kb-figure" data-page="12"><img src="../../../lessons/bios-05/original-p12.webp" alt="원본 12쪽" loading="lazy" width="1100" height="825"><figcaption>원본 12쪽</figcaption></figure>
-<h3 id="section-3-8" data-page="13">6. 표준정규분포의 변환</h3>
+<h3 id="section-3-7" data-page="12"><span class="kb-num">5.</span> 비복원추출</h3>
+<figure class="kb-figure" data-page="12"><img src="../../../lessons/bios-05/original-p12.webp" alt="5. 비복원추출 (12쪽)" loading="lazy" width="1100" height="825"><figcaption>원본 12쪽</figcaption></figure>
+<h3 id="section-3-8" data-page="13"><span class="kb-num">6.</span> 표준정규분포의 변환</h3>
 <ul data-page="13"><li>정규분포를 표준 정규분포로 계산하는 공식</li></ul>
-<figure class="kb-figure" data-page="13"><img src="../../../lessons/bios-05/original-p13.webp" alt="원본 13쪽" loading="lazy" width="1100" height="825"><figcaption>원본 13쪽</figcaption></figure>
-<h3 id="section-3-9" data-page="14">7. 예제 (stat5_1)</h3>
+<figure class="kb-figure" data-page="13"><img src="../../../lessons/bios-05/original-p13.webp" alt="6. 표준정규분포의 변환 (13쪽)" loading="lazy" width="1100" height="825"><figcaption>원본 13쪽</figcaption></figure>
+<h3 id="section-3-9" data-page="14"><span class="kb-num">7.</span> 예제 (stat5_1)</h3>
 <p data-page="14">건강한 남자들에 있어 혈청철분치의 평균과 표준편차가 각각 100ml 당 120</p>
 <p data-page="14">과 10microgram이라면 정상 남자 100명으로 구성된 어느 확률표본의 평 균이 100ml당 118와 122사이에 있을 확률은?</p>
 <ul data-page="14"><li>Excel</li><li>R</li></ul>
 </section>
 <section class="kb-section" aria-labelledby="section-4">
-<h2 id="section-4">4. 두 표본평균 간 차이의 분포와 확률계산</h2>
+<h2 id="section-4"><span class="kb-num">4.</span> 두 표본평균 간 차이의 분포와 확률계산</h2>
 <p class="kb-source"><a href="../../../lessons/bios-05/bios-05-slides.pdf#page=15" target="_blank" rel="noopener">원본 15–17쪽</a></p>
-<h3 id="section-4-1" data-page="15">1. 개요</h3>
+<h3 id="section-4-1" data-page="15"><span class="kb-num">1.</span> 개요</h3>
 <ul data-page="15"><li>두 모집단을 비교하는 경우</li><li>두 모집단의 평균치의 차이에 관해 알고 싶어 함.</li><li>두 모집단의 평균치가 서로 다르다고 결론짓는 것의 타당함.</li><li>혈중 콜레스테롤 평균치에 있어 사무직 종사자가 근로자 집단보다 높은지 ?</li></ul>
-<h3 id="section-4-2" data-page="16">2. 공식</h3>
-<figure class="kb-figure" data-page="16"><img src="../../../lessons/bios-05/original-p16.webp" alt="원본 16쪽" loading="lazy" width="1100" height="825"><figcaption>원본 16쪽</figcaption></figure>
-<h3 id="section-4-3" data-page="17">3. 예제(stat5_2)</h3>
+<h3 id="section-4-2" data-page="16"><span class="kb-num">2.</span> 공식</h3>
+<figure class="kb-figure" data-page="16"><img src="../../../lessons/bios-05/original-p16.webp" alt="2. 공식 (16쪽)" loading="lazy" width="1100" height="825"><figcaption>원본 16쪽</figcaption></figure>
+<h3 id="section-4-3" data-page="17"><span class="kb-num">3.</span> 예제(stat5_2)</h3>
 <ul data-page="17"><li>정신지체가 있는 1집단, 정상인 2집단, 두 집단의 지능점수의 분포는 표준 편차 20으로서 거의 정규분포를 함. 각각의 집단에서 크기 15명의 표본 을 구해서 각각 지능점수의 표본평균을 구하면 x1=92. x2=105가 된다. 만 일 이 두 집단 사이에 차이가 없다면 이 이상의 차이를 갖게 될 확률은?</li></ul>
 </section>
 <section class="kb-section" aria-labelledby="section-5">
-<h2 id="section-5">5. 표본비율의 분포와 확률계산</h2>
+<h2 id="section-5"><span class="kb-num">5.</span> 표본비율의 분포와 확률계산</h2>
 <p class="kb-source"><a href="../../../lessons/bios-05/bios-05-slides.pdf#page=18" target="_blank" rel="noopener">원본 18–20쪽</a></p>
-<h3 id="section-5-1" data-page="18">1. 개요</h3>
+<h3 id="section-5-1" data-page="18"><span class="kb-num">1.</span> 개요</h3>
 <ul data-page="18"><li>도수로 나타나는 자료로부터 얻게 되는 표본의 비율과 같은 통계량의 표 본분포</li><li>표본수가 클 때에는 표본비율의 분포는 중심극한정리에 따라서 대체로 정 규분포를 함.</li></ul>
-<h3 id="section-5-2" data-page="19">2. 공식</h3>
-<figure class="kb-figure" data-page="19"><img src="../../../lessons/bios-05/original-p19.webp" alt="원본 19쪽" loading="lazy" width="1100" height="825"><figcaption>원본 19쪽</figcaption></figure>
-<h3 id="section-5-3" data-page="20">3. 예제(stat5_3)</h3>
+<h3 id="section-5-2" data-page="19"><span class="kb-num">2.</span> 공식</h3>
+<figure class="kb-figure" data-page="19"><img src="../../../lessons/bios-05/original-p19.webp" alt="2. 공식 (19쪽)" loading="lazy" width="1100" height="825"><figcaption>원본 19쪽</figcaption></figure>
+<h3 id="section-5-3" data-page="20"><span class="kb-num">3.</span> 예제(stat5_3)</h3>
 <p data-page="20">어떤 인구집단에 있어 0.08이 색맹이라고 하자. 모집단의 비율을 p라고 표</p>
 <p data-page="20">시한다면 이 보기에서는 p=0.08이라고 말할 수 있음. 우리가 이 모집단으 로부터 150명을 확률적으로 추출한다면 그 표본에서 색맹일 확률이 0.15 정도보다 클 확률은?</p>
 </section>
 <section class="kb-section" aria-labelledby="section-6">
-<h2 id="section-6">6. 두 표본비율 간 차이의 분포와 확률계산</h2>
+<h2 id="section-6"><span class="kb-num">6.</span> 두 표본비율 간 차이의 분포와 확률계산</h2>
 <p class="kb-source"><a href="../../../lessons/bios-05/bios-05-slides.pdf#page=21" target="_blank" rel="noopener">원본 21–23쪽</a></p>
-<h3 id="section-6-1" data-page="21">1. 개요</h3>
+<h3 id="section-6-1" data-page="21"><span class="kb-num">1.</span> 개요</h3>
 <ul data-page="21"><li>두 개의 모집단으로부터 얻게 되는 표본 간 비율들의 차이에 대한 확률의 평가</li><li>필요한 표본분포는 표본비율간의 차이의 분포</li><li>이항변수를 갖는 모집단으로부터 크기가 각각 n1과 n2인 독립의 확률표본 으로부터 구한 그 분석대상이 되는 특성을 지닌 관찰치의 비율이 각각 p1, p2라고 할 때 표본비율 P^1-P^2의 분포는 n1과 n2가 클 때 다음의 정 규분포 공식에 따름</li></ul>
-<h3 id="section-6-2" data-page="22">2. 공식</h3>
-<figure class="kb-figure" data-page="22"><img src="../../../lessons/bios-05/original-p22.webp" alt="원본 22쪽" loading="lazy" width="1100" height="825"><figcaption>원본 22쪽</figcaption></figure>
-<h3 id="section-6-3" data-page="23">3. 예제(stat5_4)</h3>
-<figure class="kb-figure" data-page="23"><img src="../../../lessons/bios-05/original-p23.webp" alt="원본 23쪽" loading="lazy" width="1100" height="825"><figcaption>원본 23쪽</figcaption></figure>
+<h3 id="section-6-2" data-page="22"><span class="kb-num">2.</span> 공식</h3>
+<figure class="kb-figure" data-page="22"><img src="../../../lessons/bios-05/original-p22.webp" alt="2. 공식 (22쪽)" loading="lazy" width="1100" height="825"><figcaption>원본 22쪽</figcaption></figure>
+<h3 id="section-6-3" data-page="23"><span class="kb-num">3.</span> 예제(stat5_4)</h3>
+<figure class="kb-figure" data-page="23"><img src="../../../lessons/bios-05/original-p23.webp" alt="3. 예제(stat5_4) (23쪽)" loading="lazy" width="1100" height="825"><figcaption>원본 23쪽</figcaption></figure>
 </section>
 <section class="kb-section" aria-labelledby="r-program">
-<h2 id="r-program">7. R program</h2>
+<h2 id="r-program"><span class="kb-num">7.</span> R program</h2>
 <p class="kb-source"><a href="../../../lessons/bios-05/bios-05-slides.pdf#page=24" target="_blank" rel="noopener">원본 24쪽</a></p>
 <p data-page="24">R coding</p>
 </section>
 <section class="kb-section" aria-labelledby="section-8">
-<h2 id="section-8">8. 국립보건연구원 온라인 강의 수료</h2>
+<h2 id="section-8"><span class="kb-num">8.</span> 국립보건연구원 온라인 강의 수료</h2>
 <p class="kb-source"><a href="../../../lessons/bios-05/bios-05-slides.pdf#page=25" target="_blank" rel="noopener">원본 25쪽</a></p>
 <ul data-page="25"><li>국립보건연구원<ul><li>https://library.nih.go.kr/spec/main.do</li></ul></li></ul>
-<figure class="kb-figure" data-page="25"><img src="../../../lessons/bios-05/original-p25.webp" alt="원본 25쪽" loading="lazy" width="1100" height="825"><figcaption>원본 25쪽</figcaption></figure>
+<figure class="kb-figure" data-page="25"><img src="../../../lessons/bios-05/original-p25.webp" alt="국립보건연구원 온라인 강의 수료 (25쪽)" loading="lazy" width="1100" height="825"><figcaption>원본 25쪽</figcaption></figure>
 </section>
 <section class="kb-section kb-practices" aria-labelledby="practice">
 <h2 id="practice">실습</h2>
-<p class="kb-practice-help">실행을 누르면 브라우저 안의 R(webR)이 코드를 돌립니다. 처음에는 R을 내려받느라 10~30초 걸립니다. 코드를 고쳐 다시 돌려 보고, 예시 결과와 비교할 수 있습니다. RStudio용 전체 스크립트: <a href="../../../lessons/bios-05/bios-05.R" download>bios-05.R</a></p>
+<p class="kb-practice-help">RStudio 스크립트 <a href="../../../lessons/bios-05/bios-05.R" download>bios-05.R</a></p>
 <section class="kb-practice" id="practice-bios-05-1" data-practice="bios-05-1">
 <h3>실습 1. 표본평균의 분포 만들기</h3>
+<div class="kb-practice-tools"><button class="kb-btn kb-btn-primary" type="button" data-action="run">실행</button><button class="kb-btn" type="button" data-action="check">예시 결과와 비교</button><button class="kb-btn" type="button" data-action="reset">처음으로</button><button class="kb-btn" type="button" data-action="download">.R 내려받기</button><a class="kb-btn" href="../../../practice/bios-05-1/index.html" target="_blank" rel="noopener">새 창</a></div>
 <textarea class="kb-practice-code" spellcheck="false" aria-label="실습 1 R 코드">alldata &lt;- c(2, 4, 6, 8, 10)
 m &lt;- outer(alldata, alldata, &quot;+&quot;) / 2     # 크기 2인 표본 25개(복원추출)의 평균
 table(m)
@@ -151,7 +156,6 @@ popvar &lt;- function(x) mean((x - mean(x))^2)
 c(mean_of_means = mean(m), var_of_means = popvar(m), popvar_over_n = popvar(alldata) / 2)
 hist(m, breaks = seq(1, 11, 1), main = &quot;표본평균의 분포&quot;)
 </textarea>
-<div class="kb-practice-tools"><button class="kb-btn kb-btn-primary" type="button" data-action="run">실행</button><button class="kb-btn" type="button" data-action="check">예시 결과와 비교</button><button class="kb-btn" type="button" data-action="reset">처음으로</button><button class="kb-btn" type="button" data-action="download">.R 내려받기</button><a class="kb-btn" href="../../../practice/bios-05-1/index.html" target="_blank" rel="noopener">새 창</a></div>
 <p class="kb-practice-status" aria-live="polite"></p>
 <pre class="kb-practice-out" hidden></pre>
 <details class="kb-example"><summary>예시 결과</summary><pre>m
@@ -162,6 +166,7 @@ mean_of_means  var_of_means popvar_over_n
 </section>
 <section class="kb-practice" id="practice-bios-05-2" data-practice="bios-05-2">
 <h3>실습 2. 조건문과 반복문</h3>
+<div class="kb-practice-tools"><button class="kb-btn kb-btn-primary" type="button" data-action="run">실행</button><button class="kb-btn" type="button" data-action="check">예시 결과와 비교</button><button class="kb-btn" type="button" data-action="reset">처음으로</button><button class="kb-btn" type="button" data-action="download">.R 내려받기</button><a class="kb-btn" href="../../../practice/bios-05-2/index.html" target="_blank" rel="noopener">새 창</a></div>
 <textarea class="kb-practice-code" spellcheck="false" aria-label="실습 2 R 코드">score &lt;- 95
 if (score &gt;= 96) {
   print(&quot;A+ 입니다.&quot;)
@@ -177,7 +182,6 @@ for (i in 1:5) {
 gogodan &lt;- function(i) for (j in 1:9) cat(i, &quot;x&quot;, j, &quot;=&quot;, i * j, &quot;\n&quot;)
 gogodan(3)
 </textarea>
-<div class="kb-practice-tools"><button class="kb-btn kb-btn-primary" type="button" data-action="run">실행</button><button class="kb-btn" type="button" data-action="check">예시 결과와 비교</button><button class="kb-btn" type="button" data-action="reset">처음으로</button><button class="kb-btn" type="button" data-action="download">.R 내려받기</button><a class="kb-btn" href="../../../practice/bios-05-2/index.html" target="_blank" rel="noopener">새 창</a></div>
 <p class="kb-practice-status" aria-live="polite"></p>
 <pre class="kb-practice-out" hidden></pre>
 <details class="kb-example"><summary>예시 결과</summary><pre>[1] &quot;A 입니다.&quot;
@@ -195,6 +199,7 @@ gogodan(3)
 </section>
 <section class="kb-practice" id="practice-bios-05-3" data-practice="bios-05-3">
 <h3>실습 3. 표본분포 확률 계산(stat5_1 ~ stat5_5)</h3>
+<div class="kb-practice-tools"><button class="kb-btn kb-btn-primary" type="button" data-action="run">실행</button><button class="kb-btn" type="button" data-action="check">예시 결과와 비교</button><button class="kb-btn" type="button" data-action="reset">처음으로</button><button class="kb-btn" type="button" data-action="download">.R 내려받기</button><a class="kb-btn" href="../../../practice/bios-05-3/index.html" target="_blank" rel="noopener">새 창</a></div>
 <textarea class="kb-practice-code" spellcheck="false" aria-label="실습 3 R 코드">stat5_1 &lt;- function(mu, sigma, n, a, b) pnorm(a, mu, sigma / sqrt(n)) - pnorm(b, mu, sigma / sqrt(n))
 stat5_2 &lt;- function(n1, n2, sd1, sd2, dif, x1, x2) {
   z &lt;- ((x1 - x2) - dif) / sqrt(sd1^2 / n1 + sd2^2 / n2); c(z = z, p = 1 - pnorm(z)) }
@@ -209,7 +214,6 @@ stat5_3(0.15, 0.08, 150)            # 색맹 비율
 stat5_4(0.5, 0.33, 100, 100, 0.3)   # 두 비율 차이
 stat5_5(5, 3, 0.52)                 # 이항분포
 </textarea>
-<div class="kb-practice-tools"><button class="kb-btn kb-btn-primary" type="button" data-action="run">실행</button><button class="kb-btn" type="button" data-action="check">예시 결과와 비교</button><button class="kb-btn" type="button" data-action="reset">처음으로</button><button class="kb-btn" type="button" data-action="download">.R 내려받기</button><a class="kb-btn" href="../../../practice/bios-05-3/index.html" target="_blank" rel="noopener">새 창</a></div>
 <p class="kb-practice-status" aria-live="polite"></p>
 <pre class="kb-practice-out" hidden></pre>
 <details class="kb-example"><summary>예시 결과</summary><pre>[1] 0.9544997
@@ -223,7 +227,7 @@ stat5_5(5, 3, 0.52)                 # 이항분포
 </section>
 </section>
 <footer class="kb-chapter-foot">
-<p>출처: <a href="../../../lessons/bios-05/bios-05-slides.pdf" target="_blank" rel="noopener">bios-05-slides.pdf</a> (전체 25쪽) · 발표 화면: <a href="../../../classes/biostatistics/05-descriptive-1/present/index.html">5주차 수업</a> · 고친 날: 2026-12-29</p>
+<p class="kb-foot-links"><a href="../../../lessons/bios-05/bios-05-slides.pdf" target="_blank" rel="noopener">출처 PDF</a><a href="../../../classes/biostatistics/05-descriptive-1/present/index.html">5주차 수업 화면</a></p>
 <nav class="kb-pager" aria-label="이전 장, 다음 장"><a class="kb-prev" href="../04-medical-research/index.html" data-week="04"><small>이전 장</small>4. 통계학과 의학연구</a><a class="kb-next" href="../06-descriptive-2/index.html" data-week="06"><small>다음 장</small>6. 기술통계 2</a></nav>
 </footer>
 </div>
@@ -232,5 +236,9 @@ stat5_5(5, 3, 0.52)                 # 이항분포
 <aside class="kb-aside" aria-label="이 페이지"><p class="kb-aside-title">이 페이지</p>
 <ol><li><a href="#section-1">1. 5-6. 기술통계</a></li><li><a href="#section-2">2. 확률표본과 표본분포</a><ol><li><a href="#section-2-1">1. 확률표본</a></li><li><a href="#section-2-5">2. 표본분포</a></li></ol></li><li><a href="#section-3">3. 표본평균의 분포와 확률계산</a><ol><li><a href="#section-3-1">1. 모집단의 분포와 평균의 분포</a></li><li><a href="#section-3-2">2. 정규분포 모집단 표본 추출 시 표본평균의 분포</a></li><li><a href="#section-3-3">3. 비정규분포 모집단에서 표본추출 시 표본평균의 분포</a></li><li><a href="#section-3-4">4. 표본분포가 정규분포 하는 경우(표본의 크기=30이상)</a></li><li><a href="#section-3-7">5. 비복원추출</a></li><li><a href="#section-3-8">6. 표준정규분포의 변환</a></li><li><a href="#section-3-9">7. 예제 (stat5_1)</a></li></ol></li><li><a href="#section-4">4. 두 표본평균 간 차이의 분포와 확률계산</a><ol><li><a href="#section-4-1">1. 개요</a></li><li><a href="#section-4-2">2. 공식</a></li><li><a href="#section-4-3">3. 예제(stat5_2)</a></li></ol></li><li><a href="#section-5">5. 표본비율의 분포와 확률계산</a><ol><li><a href="#section-5-1">1. 개요</a></li><li><a href="#section-5-2">2. 공식</a></li><li><a href="#section-5-3">3. 예제(stat5_3)</a></li></ol></li><li><a href="#section-6">6. 두 표본비율 간 차이의 분포와 확률계산</a><ol><li><a href="#section-6-1">1. 개요</a></li><li><a href="#section-6-2">2. 공식</a></li><li><a href="#section-6-3">3. 예제(stat5_4)</a></li></ol></li><li><a href="#r-program">7. R program</a></li><li><a href="#section-8">8. 국립보건연구원 온라인 강의 수료</a></li><li><a href="#practice">실습</a><ol><li><a href="#practice-bios-05-1">실습 1. 표본평균의 분포 만들기</a></li><li><a href="#practice-bios-05-2">실습 2. 조건문과 반복문</a></li><li><a href="#practice-bios-05-3">실습 3. 표본분포 확률 계산(stat5_1 ~ stat5_5)</a></li></ol></li></ol></aside>
 </div>
+<footer class="kb-site-foot">
+<nav aria-label="사이트 메뉴"><ul><li><a href="../../../index.html#center">센터 소개</a></li><li><a href="../../../index.html#clinical">임상 연구</a></li><li><a href="../../../index.html#bigdata">빅데이터 분석</a></li><li><a href="../../../index.html#economic">경제성평가</a></li><li><a href="../../../index.html#lecture">강의</a></li><li><a href="../../../classes/index.html">수업</a></li><li><a href="../../../index.html#project">프로젝트</a></li></ul></nav>
+<p>보건의료 빅데이터 및 비교효과연구 경제성평가 센터</p>
+</footer>
 </body>
 </html>

@@ -24,6 +24,22 @@
     });
   }
 
+  function closedLabel(text) {
+    var span = document.createElement('span');
+    span.className = 'kb-closed';
+    span.textContent = text;
+    var small = document.createElement('small');
+    small.textContent = '닫힘';
+    span.appendChild(small);
+    return span;
+  }
+  function plainText(text) {
+    var span = document.createElement('span');
+    span.className = 'kb-closed-text';
+    span.textContent = text;
+    return span;
+  }
+
   function courseOf(link) {
     var holder = link.closest('[data-course]');
     if (holder) return holder.dataset.course;
@@ -33,17 +49,21 @@
   function applyAccess(cfg) {
     document.body.classList.toggle('kb-preview', preview);
     if (!preview) {
-      // Links to chapters and practices that are not open yet.
+      // A chapter that is not open shows "닫힘" once; its sections and practices stay as plain text.
+      document.querySelectorAll('.kb-chapter-item[data-week], .kb-practice-group[data-week]').forEach(function (row) {
+        if (isOpen(cfg, courseOf(row), row.dataset.week)) return;
+        row.classList.add('is-closed');
+        var sections = row.querySelector('.kb-chapter-sections');
+        if (sections) sections.remove();
+        row.querySelectorAll('a[data-week]').forEach(function (link, index) {
+          link.replaceWith(index === 0 ? closedLabel(link.textContent) : plainText(link.textContent));
+        });
+      });
+      // Other links to chapters that are not open yet (contents, previous and next).
       document.querySelectorAll('a[data-week]').forEach(function (link) {
         var course = courseOf(link);
         if (!course || isOpen(cfg, course, link.dataset.week) || link.getAttribute('aria-current')) return;
-        var span = document.createElement('span');
-        span.className = 'kb-closed';
-        span.textContent = link.textContent;
-        var small = document.createElement('small');
-        small.textContent = '닫힘';
-        span.appendChild(small);
-        link.replaceWith(span);
+        link.replaceWith(closedLabel(link.textContent));
       });
       if (gate) {
         var parts = gate.split('/');
@@ -64,19 +84,29 @@
     document.dispatchEvent(new CustomEvent('kb:access'));
   }
 
+  // Contents sheet on narrow screens: a backdrop, Esc and a tap outside close it, and focus moves into it.
   function setupToc() {
     var button = document.querySelector('.kb-toc-toggle');
-    if (!button) return;
-    button.addEventListener('click', function () {
-      var open = document.body.classList.toggle('kb-toc-open');
+    var toc = document.getElementById('kb-toc');
+    var backdrop = document.querySelector('.kb-backdrop');
+    if (!button || !toc) return;
+    function set(open, returnFocus) {
+      document.body.classList.toggle('kb-toc-open', open);
       button.setAttribute('aria-expanded', String(open));
+      if (backdrop) backdrop.hidden = !open;
+      if (open) {
+        var target = toc.querySelector('[aria-current]') || toc.querySelector('a');
+        if (target) target.focus({ preventScroll: false });
+      } else if (returnFocus) {
+        button.focus();
+      }
+    }
+    button.addEventListener('click', function () { set(!document.body.classList.contains('kb-toc-open')); });
+    if (backdrop) backdrop.addEventListener('click', function () { set(false, true); });
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && document.body.classList.contains('kb-toc-open')) set(false, true);
     });
-    document.querySelectorAll('.kb-toc a').forEach(function (link) {
-      link.addEventListener('click', function () {
-        document.body.classList.remove('kb-toc-open');
-        button.setAttribute('aria-expanded', 'false');
-      });
-    });
+    toc.addEventListener('click', function (event) { if (event.target.closest('a')) set(false); });
   }
 
   // Marks the section being read in "이 페이지" and the book contents.
@@ -138,29 +168,66 @@
   function setupSearch() {
     var input = document.getElementById('kb-search-input');
     var panel = document.getElementById('kb-search-results');
+    var opener = document.querySelector('.kb-search-open');
     if (!input || !panel) return;
     var timer;
+    var active = -1;
+    function close() {
+      panel.hidden = true;
+      input.setAttribute('aria-expanded', 'false');
+      input.removeAttribute('aria-activedescendant');
+      active = -1;
+    }
+    function options() { return [].slice.call(panel.querySelectorAll('a')); }
+    function highlight(index) {
+      var items = options();
+      if (!items.length) return;
+      active = (index + items.length) % items.length;
+      items.forEach(function (item, i) { item.classList.toggle('is-active', i === active); item.setAttribute('aria-selected', String(i === active)); });
+      input.setAttribute('aria-activedescendant', items[active].id);
+      items[active].scrollIntoView({ block: 'nearest' });
+    }
     function show() {
       var query = input.value.trim();
-      if (!query) { panel.hidden = true; return; }
+      if (!query) { close(); return; }
       var load = index ? Promise.resolve() : fetch(new URL('api/v1/search-index.json', root)).then(function (r) { return r.json(); }).then(function (data) { index = data; });
       load.then(function () {
         var results = search(query);
-        panel.innerHTML = results.length ? results.map(function (result) {
+        active = -1;
+        panel.innerHTML = results.length ? results.map(function (result, i) {
           var url = new URL(result.entry.u, root);
           if (preview) url.searchParams.set('preview', '1');
-          return '<a href="' + url.href + '"><strong>' + escapeHtml(result.entry.t) + '</strong><small>' + escapeHtml(result.entry.p) + '</small><span class="kb-snippet">' + snippet(result.entry.x, query) + '</span></a>';
+          return '<a id="kb-result-' + i + '" role="option" aria-selected="false" href="' + url.href + '"><strong>' + escapeHtml(result.entry.t) + '</strong><small>' + escapeHtml(result.entry.p) + '</small><span class="kb-snippet">' + snippet(result.entry.x, query) + '</span></a>';
         }).join('') : '<p>찾은 결과가 없습니다' + (preview ? '' : ' (열린 장에서만 찾습니다)') + '.</p>';
         panel.hidden = false;
+        input.setAttribute('aria-expanded', 'true');
       }).catch(function () { panel.innerHTML = '<p>검색 색인을 읽지 못했습니다.</p>'; panel.hidden = false; });
     }
     input.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(show, 120); });
     input.addEventListener('focus', function () { if (input.value.trim()) show(); });
     input.addEventListener('keydown', function (event) {
-      if (event.key === 'Escape') { panel.hidden = true; input.blur(); }
-      if (event.key === 'Enter') { var first = panel.querySelector('a'); if (first) location.href = first.href; }
+      if (event.key === 'ArrowDown') { event.preventDefault(); highlight(active + 1); }
+      else if (event.key === 'ArrowUp') { event.preventDefault(); highlight(active - 1); }
+      else if (event.key === 'Escape') { close(); input.blur(); document.body.classList.remove('kb-search-active'); if (opener) opener.focus(); }
+      else if (event.key === 'Enter') {
+        var items = options();
+        var target = items[active] || items[0];
+        if (target) { event.preventDefault(); location.href = target.href; }
+      }
     });
-    document.addEventListener('click', function (event) { if (!event.target.closest('.kb-search')) panel.hidden = true; });
+    // Phones: the search box opens over the top bar from its button.
+    if (opener) {
+      opener.addEventListener('click', function () {
+        document.body.classList.add('kb-search-active');
+        input.focus();
+      });
+      input.addEventListener('blur', function () {
+        setTimeout(function () {
+          if (!panel.contains(document.activeElement) && !input.value.trim()) document.body.classList.remove('kb-search-active');
+        }, 150);
+      });
+    }
+    document.addEventListener('click', function (event) { if (!event.target.closest('.kb-search, .kb-search-open')) close(); });
   }
 
   function setupPracticeFilter() {

@@ -73,6 +73,16 @@ test('edited chapters use only text the converter found in the PDF', async () =>
   }
 });
 
+test('practice text and code do not point at the slides', () => {
+  for (const course of readJson(join(root, 'content/courses.json'))) {
+    const folder = join(root, 'content/practices', course.id);
+    for (const name of readdirSync(folder).filter(file => file.endsWith('.json'))) {
+      const practice = readJson(join(folder, name));
+      assert.doesNotMatch(`${practice.intro ?? ''}\n${practice.starter.code}`, /슬라이드/, name);
+    }
+  }
+});
+
 test('practices keep the lesson code and say which practice must run first', () => {
   const needs = readJson(join(root, 'content/practices/biostatistics/bios-13-2.json'));
   assert.deepEqual(needs.requires, ['bios-13-1']);

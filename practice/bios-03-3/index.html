@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>실습 3. 진단검사 사후확률 함수 · 수업 자료집 · BigCEREE</title>
+<title>실습 3. 진단검사 사후확률 함수 | 수업 자료집</title>
 <link rel="stylesheet" href="../../kb/assets/kb.css">
 <script src="../../kb/assets/kb.js" defer></script>
 <script src="../../kb/assets/practice.js" type="module"></script>
@@ -13,15 +13,17 @@
 <a class="kb-skip" href="#kb-main">본문 바로가기</a>
 <header class="kb-top">
 <div class="kb-top-inner">
-<a class="kb-home" href="../../index.html" aria-label="BigCEREE 홈">BigCEREE</a>
+<a class="kb-home" href="../../index.html">BigCEREE</a>
+<a class="kb-shelf" href="../../classes/index.html">수업</a>
 <a class="kb-shelf" href="../../kb/index.html">수업 자료집</a>
 <a class="kb-book-link" href="../../kb/biostatistics/index.html">보건의료통계학</a>
 <span class="kb-top-space"></span>
 <div class="kb-search" role="search">
 <label class="kb-visually-hidden" for="kb-search-input">자료집 검색</label>
-<input id="kb-search-input" type="search" placeholder="자료집 검색" autocomplete="off" data-root="../../">
-<div class="kb-search-results" id="kb-search-results" hidden></div>
+<input id="kb-search-input" type="search" placeholder="자료집 검색" autocomplete="off" data-root="../../" aria-controls="kb-search-results" aria-expanded="false">
+<div class="kb-search-results" id="kb-search-results" role="listbox" aria-label="검색 결과" hidden></div>
 </div>
+<button class="kb-search-open" type="button" aria-label="자료집 검색 열기">검색</button>
 <a class="kb-top-link" href="../../kb/biostatistics/03-basic-statistics/index.html#practice" data-week="03">3장 실습</a>
 
 </div>
@@ -33,6 +35,7 @@
 <nav class="kb-crumb" aria-label="위치"><a href="../../practice/index.html">실습</a> › 보건의료통계학 › <a href="../../kb/biostatistics/03-basic-statistics/index.html#practice-bios-03-3">3. 기초통계학</a></nav>
 <section class="kb-practice" id="practice-bios-03-3" data-practice="bios-03-3">
 <h1>실습 3. 진단검사 사후확률 함수</h1>
+<div class="kb-practice-tools"><button class="kb-btn kb-btn-primary" type="button" data-action="run">실행</button><button class="kb-btn" type="button" data-action="check">예시 결과와 비교</button><button class="kb-btn" type="button" data-action="reset">처음으로</button><button class="kb-btn" type="button" data-action="download">.R 내려받기</button></div>
 <textarea class="kb-practice-code" spellcheck="false" aria-label="실습 3 R 코드">postprobdg &lt;- function(prior, sensitivity, specificity) {
   post &lt;- (prior * sensitivity) / ((prior * sensitivity) + (1 - prior) * (1 - specificity))
   sprintf(&quot;검사 양성인 경우 사후확률은 %.2f%%&quot;, post * 100)
@@ -44,10 +47,9 @@ negativedgprob &lt;- function(prior, sensitivity, specificity) {
   sprintf(&quot;검사 음성인 경우 사후확률은 %.2f%%&quot;, postodd / (1 + postodd) * 100)
 }
 postprobdg(0.4, 0.6, 0.8)        # 예제 1: 우울증
-postprobdg(0.3, 0.74, 0.92)      # 슬라이드 함수 예
+postprobdg(0.3, 0.74, 0.92)
 negativedgprob(0.3, 0.74, 0.92)
 </textarea>
-<div class="kb-practice-tools"><button class="kb-btn kb-btn-primary" type="button" data-action="run">실행</button><button class="kb-btn" type="button" data-action="check">예시 결과와 비교</button><button class="kb-btn" type="button" data-action="reset">처음으로</button><button class="kb-btn" type="button" data-action="download">.R 내려받기</button></div>
 <p class="kb-practice-status" aria-live="polite"></p>
 <pre class="kb-practice-out" hidden></pre>
 <details class="kb-example"><summary>예시 결과</summary><pre>[1] &quot;검사 양성인 경우 사후확률은 66.67%&quot;
@@ -60,5 +62,9 @@ negativedgprob(0.3, 0.74, 0.92)
 </main>
 
 </div>
+<footer class="kb-site-foot">
+<nav aria-label="사이트 메뉴"><ul><li><a href="../../index.html#center">센터 소개</a></li><li><a href="../../index.html#clinical">임상 연구</a></li><li><a href="../../index.html#bigdata">빅데이터 분석</a></li><li><a href="../../index.html#economic">경제성평가</a></li><li><a href="../../index.html#lecture">강의</a></li><li><a href="../../classes/index.html">수업</a></li><li><a href="../../index.html#project">프로젝트</a></li></ul></nav>
+<p>보건의료 빅데이터 및 비교효과연구 경제성평가 센터</p>
+</footer>
 </body>
 </html>

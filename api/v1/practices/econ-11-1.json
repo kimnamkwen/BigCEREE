@@ -5,7 +5,7 @@
     "11-markov-1"
   ],
   "title": "전이행렬 곱하기",
-  "intro": "원본 슬라이드 21쪽의 3상태 예시(Well·Sick·Dead)입니다. 모두 Well에서 시작합니다.",
+  "intro": "3상태 예시(Well, Sick, Dead)입니다. 모두 Well에서 시작합니다.",
   "env": {
     "setup": "",
     "bind": {},

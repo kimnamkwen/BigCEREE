@@ -4,30 +4,33 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>11. Markov model 1 · 수업 자료집 · BigCEREE</title>
+<title>11. Markov model 1 | 수업 자료집</title>
 <link rel="stylesheet" href="../../../kb/assets/kb.css">
 <script src="../../../kb/assets/kb.js" defer></script>
 <script src="../../../kb/assets/practice.js" type="module"></script>
 </head>
-<body class="kb kb-chapter-page" data-gate="economic-evaluation/11">
+<body class="kb kb-chapter-page kb-with-toc" data-gate="economic-evaluation/11">
 <a class="kb-skip" href="#kb-main">본문 바로가기</a>
 <header class="kb-top">
 <div class="kb-top-inner">
-<a class="kb-home" href="../../../index.html" aria-label="BigCEREE 홈">BigCEREE</a>
+<a class="kb-home" href="../../../index.html">BigCEREE</a>
+<a class="kb-shelf" href="../../../classes/index.html">수업</a>
 <a class="kb-shelf" href="../../../kb/index.html">수업 자료집</a>
 <a class="kb-book-link" href="../../../kb/economic-evaluation/index.html">경제성평가</a>
 <span class="kb-top-space"></span>
 <div class="kb-search" role="search">
 <label class="kb-visually-hidden" for="kb-search-input">자료집 검색</label>
-<input id="kb-search-input" type="search" placeholder="자료집 검색" autocomplete="off" data-root="../../../">
-<div class="kb-search-results" id="kb-search-results" hidden></div>
+<input id="kb-search-input" type="search" placeholder="자료집 검색" autocomplete="off" data-root="../../../" aria-controls="kb-search-results" aria-expanded="false">
+<div class="kb-search-results" id="kb-search-results" role="listbox" aria-label="검색 결과" hidden></div>
 </div>
+<button class="kb-search-open" type="button" aria-label="자료집 검색 열기">검색</button>
 <a class="kb-top-link" href="#practice">이 장의 실습 2개</a>
 <button class="kb-toc-toggle" type="button" aria-controls="kb-toc" aria-expanded="false">목차</button>
 </div>
 </header>
 <div class="kb-layout kb-has-aside">
-<nav class="kb-toc" id="kb-toc" aria-label="책 목차"><p class="kb-toc-title"><a href="../../../kb/economic-evaluation/index.html">경제성평가</a></p>
+<nav class="kb-toc" id="kb-toc" aria-label="책 목차"><ul class="kb-toc-extra"><li><a href="../../../kb/economic-evaluation/index.html">경제성평가 표지</a></li><li><a href="#practice">이 장의 실습 2개</a></li><li><a href="../../../classes/index.html">수업 목록</a></li></ul>
+<p class="kb-toc-title"><a href="../../../kb/economic-evaluation/index.html">경제성평가</a></p>
 <ol class="kb-toc-list" data-course="economic-evaluation">
 <li><a href="../../../kb/economic-evaluation/01-introduction/index.html" data-week="01">1. 경제성평가 연구 개요</a></li>
 <li><a href="../../../kb/economic-evaluation/02-types/index.html" data-week="02">2. 경제성평가 연구 종류</a></li>
@@ -43,121 +46,122 @@
 <li><a href="../../../kb/economic-evaluation/12-markov-2/index.html" data-week="12">12. Markov model 2</a></li>
 <li><a href="../../../kb/economic-evaluation/13-trial-based-ee/index.html" data-week="13">13. 임상연구 병행 경제성평가</a></li>
 </ol></nav>
+<div class="kb-backdrop" hidden></div>
 <main class="kb-main" id="kb-main" tabindex="-1">
 <div class="kb-gated">
 <nav class="kb-crumb" aria-label="위치"><a href="../../../kb/index.html">수업 자료집</a> › <a href="../index.html">경제성평가</a> › 11장</nav>
 <h1>11. Markov model 1</h1>
-<p class="kb-status">검토 전 초안입니다. 변환기 결과를 원본 글만으로 다시 배치한 편집 시안입니다(Claude Code). 내용은 원본 쪽과 함께 확인해 주세요.</p>
+<p class="kb-status">검토 전 초안</p>
 <section class="kb-section" aria-labelledby="introduction">
-<h2 id="introduction">1. Introduction</h2>
+<h2 id="introduction"><span class="kb-num">1.</span> Introduction</h2>
 <p class="kb-source"><a href="../../../lessons/econ-11/econ-11-slides.pdf#page=5" target="_blank" rel="noopener">원본 5–9쪽</a></p>
-<h3 id="introduction-1" data-page="5">1. 건강 문제들의 특징</h3>
+<h3 id="introduction-1" data-page="5"><span class="kb-num">1.</span> 건강 문제들의 특징</h3>
 <ul data-page="5"><li>질병 발생의 완전한 경로가 직접 관찰되는 경우는 없음 (virus 감염 -&gt; 암 발생)</li><li>RCT 연구를 통한 모든 가능한 예방 치료에 대한 연구는 불가능함</li><li>가장 유용한 데이터는 surrogate marker 나 intermediate endpoint</li><li>정책이나 의사결정을 위해서는 많은 source의 데이터 합성이 필요함</li></ul>
-<figure class="kb-figure" data-page="5"><img src="../../../lessons/econ-11/original-p05.webp" alt="원본 5쪽" loading="lazy" width="1100" height="825"><figcaption>원본 5쪽</figcaption></figure>
-<h3 id="introduction-2" data-page="6">2. Decision tree 사례 (Screening for Hepatitis C)</h3>
-<figure class="kb-figure" data-page="6"><img src="../../../lessons/econ-11/original-p06.webp" alt="원본 6쪽" loading="lazy" width="1100" height="825"><figcaption>원본 6쪽</figcaption></figure>
-<h3 id="introduction-3" data-page="7">3. Decision tree의 한계점</h3>
+<figure class="kb-figure" data-page="5"><img src="../../../lessons/econ-11/original-p05.webp" alt="1. 건강 문제들의 특징 (5쪽)" loading="lazy" width="1100" height="825"><figcaption>원본 5쪽</figcaption></figure>
+<h3 id="introduction-2" data-page="6"><span class="kb-num">2.</span> Decision tree 사례 (Screening for Hepatitis C)</h3>
+<figure class="kb-figure" data-page="6"><img src="../../../lessons/econ-11/original-p06.webp" alt="2. Decision tree 사례 (Screening for Hepatitis C) (6쪽)" loading="lazy" width="1100" height="825"><figcaption>원본 6쪽</figcaption></figure>
+<h3 id="introduction-3" data-page="7"><span class="kb-num">3.</span> Decision tree의 한계점</h3>
 <ul data-page="7"><li>event 발생이 반복해서 나타나는 경우</li><li>event가 반복해서 나타나는 시간정보를 확인하기 어려움</li><li>모델에서 event 발생 평균 시간을 확인할 수 없음.</li></ul>
-<figure class="kb-figure" data-page="7"><img src="../../../lessons/econ-11/original-p07.webp" alt="원본 7쪽" loading="lazy" width="1100" height="825"><figcaption>원본 7쪽</figcaption></figure>
+<figure class="kb-figure" data-page="7"><img src="../../../lessons/econ-11/original-p07.webp" alt="3. Decision tree의 한계점 (7쪽)" loading="lazy" width="1100" height="825"><figcaption>원본 7쪽</figcaption></figure>
 <ul data-page="8"><li>매년 반복해서 발생하는 모델의 구성이 복잡해짐 : bushy</li></ul>
-<figure class="kb-figure" data-page="8"><img src="../../../lessons/econ-11/original-p08.webp" alt="원본 8쪽" loading="lazy" width="1100" height="825"><figcaption>원본 8쪽</figcaption></figure>
-<h3 id="introduction-4" data-page="9">4. Markov model 의 유용성</h3>
-<h4 id="introduction-5" data-page="9">1. 유용성</h4>
+<figure class="kb-figure" data-page="8"><img src="../../../lessons/econ-11/original-p08.webp" alt="3. Decision tree의 한계점 (8쪽)" loading="lazy" width="1100" height="825"><figcaption>원본 8쪽</figcaption></figure>
+<h3 id="introduction-4" data-page="9"><span class="kb-num">4.</span> Markov model 의 유용성</h3>
+<h4 id="introduction-5" data-page="9"><span class="kb-num">1.</span> 유용성</h4>
 <ul data-page="9"><li>위험이 시간의 흐름과 관련이 있을 때</li><li>event의 시간이 중요할 때</li><li>event가 1회 이상 나타날 때(반복 발생)</li></ul>
-<h4 id="introduction-6" data-page="9">2. 개요</h4>
+<h4 id="introduction-6" data-page="9"><span class="kb-num">2.</span> 개요</h4>
 <ul data-page="9"><li>행렬 대수학으로부터 유래된 모델</li><li>Fixed time horizon 의 simple decision tree의 한계를 극복</li><li>Andre A. Markov : 1856년 러시아 출신, Markov chains 에 대한 연구로 유명</li></ul>
-<figure class="kb-figure" data-page="9"><img src="../../../lessons/econ-11/original-p09.webp" alt="원본 9쪽" loading="lazy" width="1100" height="825"><figcaption>원본 9쪽</figcaption></figure>
+<figure class="kb-figure" data-page="9"><img src="../../../lessons/econ-11/original-p09.webp" alt="2. 개요 (9쪽)" loading="lazy" width="1100" height="825"><figcaption>원본 9쪽</figcaption></figure>
 </section>
 <section class="kb-section" aria-labelledby="markov-model-building">
-<h2 id="markov-model-building">2. Markov model building</h2>
+<h2 id="markov-model-building"><span class="kb-num">2.</span> Markov model building</h2>
 <p class="kb-source"><a href="../../../lessons/econ-11/econ-11-slides.pdf#page=10" target="_blank" rel="noopener">원본 10–26쪽</a></p>
 <ul data-page="11"><li>1. Determine health states</li><li>2. Determine transition</li><li>3. Choose cycle length</li><li>4. Estimate transition probabilities</li><li>5. Assign state utilities and costs</li><li>6. Evaluation</li><li>7. Sensitivity analysis</li></ul>
-<h3 id="markov-model-building-1" data-page="12">1. Determine health state</h3>
-<h4 id="markov-model-building-2" data-page="12">1. State 정의 원칙</h4>
+<h3 id="markov-model-building-1" data-page="12"><span class="kb-num">1.</span> Determine health state</h3>
+<h4 id="markov-model-building-2" data-page="12"><span class="kb-num">1.</span> State 정의 원칙</h4>
 <ul data-page="12"><li>논문 문헌, 전문가 의견, 연구자 판단</li><li>데이터 유용성이 건강 상태 정의를 유도해서는 안됨</li></ul>
-<h4 id="markov-model-building-3" data-page="12">2. Type of states</h4>
+<h4 id="markov-model-building-3" data-page="12"><span class="kb-num">2.</span> Type of states</h4>
 <ul data-page="12"><li>1. Absorbing : 한 번 들어오면 나가지 못하는 상태 (death state)</li><li>2. Non absorbing : 연구 대상이 탈출할 수 있는 상태 (회복, 악화에 따라)</li><li>3. Temporary : 전이가 다른 state로만 이루어지고, 자기 자신으로는 안 됨 (tunnel state)</li></ul>
-<h4 id="markov-model-building-4" data-page="12">3. Markov heath state 사례</h4>
-<figure class="kb-figure" data-page="12"><img src="../../../lessons/econ-11/original-p12.webp" alt="원본 12쪽" loading="lazy" width="1100" height="825"><figcaption>원본 12쪽</figcaption></figure>
-<h3 id="markov-model-building-5" data-page="13">2. Determine transition</h3>
-<h4 id="markov-model-building-6" data-page="13">1. State transition diagram</h4>
+<h4 id="markov-model-building-4" data-page="12"><span class="kb-num">3.</span> Markov heath state 사례</h4>
+<figure class="kb-figure" data-page="12"><img src="../../../lessons/econ-11/original-p12.webp" alt="3. Markov heath state 사례 (12쪽)" loading="lazy" width="1100" height="825"><figcaption>원본 12쪽</figcaption></figure>
+<h3 id="markov-model-building-5" data-page="13"><span class="kb-num">2.</span> Determine transition</h3>
+<h4 id="markov-model-building-6" data-page="13"><span class="kb-num">1.</span> State transition diagram</h4>
 <ul data-page="13"><li>Transition 방향 결정</li><li>Initial state부터 final state까지 전체적인 임상 경로를 개발</li></ul>
-<h4 id="markov-model-building-7" data-page="13">2. 각 State에서 이동할 수 있는 경로들을 확인</h4>
+<h4 id="markov-model-building-7" data-page="13"><span class="kb-num">2.</span> 각 State에서 이동할 수 있는 경로들을 확인</h4>
 <ul data-page="13"><li>Well -&gt; Disease,</li><li>Well -&gt; Sick</li><li>Well -&gt; Dead</li><li>Sick -&gt; Sick</li><li>Sick -&gt; Dead</li><li>Dead -&gt; Dead</li></ul>
-<h4 id="markov-model-building-8" data-page="14">3. 경로의 근거 Labelling</h4>
+<h4 id="markov-model-building-8" data-page="14"><span class="kb-num">3.</span> 경로의 근거 Labelling</h4>
 <ul data-page="14"><li>Textbook, paper</li><li>전문가 자문</li><li>연구자 본인의 판단(판단 근거 기술)</li></ul>
-<h4 id="markov-model-building-9" data-page="14">4. State and Transition diagram</h4>
-<figure class="kb-figure" data-page="14"><img src="../../../lessons/econ-11/original-p14.webp" alt="원본 14쪽" loading="lazy" width="1100" height="825"><figcaption>원본 14쪽</figcaption></figure>
-<h3 id="markov-model-building-10" data-page="15">3. Choose cycle length</h3>
+<h4 id="markov-model-building-9" data-page="14"><span class="kb-num">4.</span> State and Transition diagram</h4>
+<figure class="kb-figure" data-page="14"><img src="../../../lessons/econ-11/original-p14.webp" alt="4. State and Transition diagram (14쪽)" loading="lazy" width="1100" height="825"><figcaption>원본 14쪽</figcaption></figure>
+<h3 id="markov-model-building-10" data-page="15"><span class="kb-num">3.</span> Choose cycle length</h3>
 <ul data-page="15"><li>코호트 내에서 다른 health state나 현재 state에 머무르는 인터벌 시간</li><li>Cycle length는 질병의 상태나 성과 발생 시간을 반영</li><li>급성 질환은 짧은 cycle</li><li>만성 질환은 긴 cycle</li></ul>
-<figure class="kb-figure" data-page="16"><img src="../../../lessons/econ-11/original-p16.webp" alt="원본 16쪽" loading="lazy" width="1100" height="825"><figcaption>원본 16쪽</figcaption></figure>
-<figure class="kb-figure" data-page="17"><img src="../../../lessons/econ-11/original-p17.webp" alt="원본 17쪽" loading="lazy" width="1100" height="825"><figcaption>원본 17쪽</figcaption></figure>
-<figure class="kb-figure" data-page="18"><img src="../../../lessons/econ-11/original-p18.webp" alt="원본 18쪽" loading="lazy" width="1100" height="825"><figcaption>원본 18쪽</figcaption></figure>
-<h3 id="markov-model-building-11" data-page="19">6. Evaluation</h3>
-<h4 id="markov-model-building-12" data-page="19">1. Evaluation methods</h4>
-<h5 id="markov-model-building-13" data-page="19">1. Closed form fundamental matrix solution</h5>
+<figure class="kb-figure" data-page="16"><img src="../../../lessons/econ-11/original-p16.webp" alt="3. Choose cycle length (16쪽)" loading="lazy" width="1100" height="825"><figcaption>원본 16쪽</figcaption></figure>
+<figure class="kb-figure" data-page="17"><img src="../../../lessons/econ-11/original-p17.webp" alt="3. Choose cycle length (17쪽)" loading="lazy" width="1100" height="825"><figcaption>원본 17쪽</figcaption></figure>
+<figure class="kb-figure" data-page="18"><img src="../../../lessons/econ-11/original-p18.webp" alt="3. Choose cycle length (18쪽)" loading="lazy" width="1100" height="825"><figcaption>원본 18쪽</figcaption></figure>
+<h3 id="markov-model-building-11" data-page="19"><span class="kb-num">6.</span> Evaluation</h3>
+<h4 id="markov-model-building-12" data-page="19"><span class="kb-num">1.</span> Evaluation methods</h4>
+<h5 id="markov-model-building-13" data-page="19"><span class="kb-num">1.</span> Closed form fundamental matrix solution</h5>
 <ul data-page="19"><li>Markov chain only</li></ul>
-<h5 id="markov-model-building-14" data-page="19">2. Cohort simulation</h5>
+<h5 id="markov-model-building-14" data-page="19"><span class="kb-num">2.</span> Cohort simulation</h5>
 <ul data-page="19"><li>이론상 개인들의 코호트가 각각 개인들이 모델을 통해 각 state 들을 이동</li></ul>
-<h5 id="markov-model-building-15" data-page="19">3. 1st Order Monte Carlo simulation</h5>
+<h5 id="markov-model-building-15" data-page="19"><span class="kb-num">3.</span> 1st Order Monte Carlo simulation</h5>
 <ul data-page="19"><li>이론상 코호트의 각각 개인들이 모델을 통해 한 명씩 이동한 결과를 계산</li></ul>
-<h4 id="markov-model-building-16" data-page="20">2. Fundamental matrix solution</h4>
+<h4 id="markov-model-building-16" data-page="20"><span class="kb-num">2.</span> Fundamental matrix solution</h4>
 <ul data-page="20"><li>거의 사용하지 않는 방법</li><li>모든 전이와 사건들이 cycle의 마지막에 발생한다는 전제</li><li>Three-state Markov model</li><li>Transition matrix</li></ul>
-<figure class="kb-figure" data-page="20"><img src="../../../lessons/econ-11/original-p20.webp" alt="원본 20쪽" loading="lazy" width="1100" height="825"><figcaption>원본 20쪽</figcaption></figure>
+<figure class="kb-figure" data-page="20"><img src="../../../lessons/econ-11/original-p20.webp" alt="2. Fundamental matrix solution (20쪽)" loading="lazy" width="1100" height="825"><figcaption>원본 20쪽</figcaption></figure>
 <ul data-page="21"><li>Matrix multiplication</li><li>P0 · A = p1, p1 · A = p2 -&gt; 일반화 : pk = pk-1 · Ak (pk의 총합 =1)</li><li>Fundamental Matrix solution</li></ul>
-<figure class="kb-figure" data-page="21"><img src="../../../lessons/econ-11/original-p21.webp" alt="원본 21쪽" loading="lazy" width="1100" height="825"><figcaption>원본 21쪽</figcaption></figure>
-<h4 id="markov-model-building-17" data-page="22">3. Markov cohort method</h4>
-<h5 id="markov-model-building-18" data-page="22">1. 방법</h5>
+<figure class="kb-figure" data-page="21"><img src="../../../lessons/econ-11/original-p21.webp" alt="2. Fundamental matrix solution (21쪽)" loading="lazy" width="1100" height="825"><figcaption>원본 21쪽</figcaption></figure>
+<h4 id="markov-model-building-17" data-page="22"><span class="kb-num">3.</span> Markov cohort method</h4>
+<h5 id="markov-model-building-18" data-page="22"><span class="kb-num">1.</span> 방법</h5>
 <ul data-page="22"><li>환자들은 처음에 모두 well state로 들어감 : initial state</li><li>다음 cycle 동안 환자들은 전이확률에 따라 각 state 들로 이동</li><li>이상의 과정들이 임의로 설정된 cycle 수만큼 시행하거나, 임의로 정의된 환자 비율만큼 사망할 때까지 시행</li><li>Treeage program 의 디폴트 방법으로 설정</li><li>개인/코호트가 t에서 t+1로 이동</li><li>Markov trace를 제공, 각 cycle에서 사람들의 분포를 제공</li><li>residence time의 추정값(approximation)을 제공</li><li>half-cycle correction을 허용</li><li>각 state 별 평균 환자 수를 계산</li></ul>
-<figure class="kb-figure" data-page="23"><img src="../../../lessons/econ-11/original-p23.webp" alt="원본 23쪽" loading="lazy" width="1100" height="825"><figcaption>원본 23쪽</figcaption></figure>
-<h4 id="markov-model-building-19" data-page="24">4. Monte Carlo simulation</h4>
+<figure class="kb-figure" data-page="23"><img src="../../../lessons/econ-11/original-p23.webp" alt="1. 방법 (23쪽)" loading="lazy" width="1100" height="825"><figcaption>원본 23쪽</figcaption></figure>
+<h4 id="markov-model-building-19" data-page="24"><span class="kb-num">4.</span> Monte Carlo simulation</h4>
 <ul data-page="24"><li>각 환자들은 starting stage에서 시작</li><li>각 cycle의 마지막에 전이확률에 따라 가장 높은 전이확률로 확인된 stage로 이동</li><li>이동된 state에서 다음 cycle을 시작</li><li>환자가 non dead state(Well, Sick)로 이동하면 계속 simulation을 진행</li><li>환자가 dead stage로 들어가면 simulation은 멈춤</li><li>이상의 simulation을 정해진 숫자만큼 시행(ex, 10,000 – 1,000,000)</li><li>각 trial 마다 quality adjusted survival time이 생성됨</li><li>숫자만큼 시행한 후 survival value들에 대한 distribution이 생성</li><li>Monte Carlo simulation에서 도출된 평균 값 분포는 Cohort simulation 의 기댓값과 유사</li><li>기대효용에 대한 평균 값 분포와 분산, 표준편차 등도 추정될 수 있음</li></ul>
-<figure class="kb-figure" data-page="25"><img src="../../../lessons/econ-11/original-p25.webp" alt="원본 25쪽" loading="lazy" width="1100" height="825"><figcaption>원본 25쪽</figcaption></figure>
-<h3 id="markov-model-building-20" data-page="26">7. Sensitivity analysis</h3>
-<h4 id="markov-model-building-21" data-page="26">1. Variability, Heterogeneity, Uncertainty</h4>
+<figure class="kb-figure" data-page="25"><img src="../../../lessons/econ-11/original-p25.webp" alt="4. Monte Carlo simulation (25쪽)" loading="lazy" width="1100" height="825"><figcaption>원본 25쪽</figcaption></figure>
+<h3 id="markov-model-building-20" data-page="26"><span class="kb-num">7.</span> Sensitivity analysis</h3>
+<h4 id="markov-model-building-21" data-page="26"><span class="kb-num">1.</span> Variability, Heterogeneity, Uncertainty</h4>
 <ul data-page="26"><li>Variability</li><li>Heterogeneity</li><li>Uncertainty</li></ul>
-<h4 id="markov-model-building-22" data-page="26">2. Parameter Uncertainty</h4>
+<h4 id="markov-model-building-22" data-page="26"><span class="kb-num">2.</span> Parameter Uncertainty</h4>
 <ul data-page="26"><li>(Transition) probabilities, Effectiveness, Costs</li></ul>
-<h4 id="markov-model-building-23" data-page="26">3. Model Structure and Process Uncertainity</h4>
+<h4 id="markov-model-building-23" data-page="26"><span class="kb-num">3.</span> Model Structure and Process Uncertainity</h4>
 <ul data-page="26"><li>Alternative Assumptions</li><li>Sensitivity analysis</li></ul>
 </section>
 <section class="kb-section" aria-labelledby="markov-model">
-<h2 id="markov-model">3. Markov model 해결점</h2>
+<h2 id="markov-model"><span class="kb-num">3.</span> Markov model 해결점</h2>
 <p class="kb-source"><a href="../../../lessons/econ-11/econ-11-slides.pdf#page=27" target="_blank" rel="noopener">원본 27–31쪽</a></p>
-<h3 id="markov-model-1" data-page="28">1. 장점</h3>
+<h3 id="markov-model-1" data-page="28"><span class="kb-num">1.</span> 장점</h3>
 <ul data-page="28"><li>Intermediate endpoint(CD4, 혈압)를 clinical endpoint (Life year saved, QALY) 로 전환 가능</li><li>치료에 대한 장기 효과를 분석에 포함할 수 있음.</li></ul>
-<h3 id="markov-model-2" data-page="29">2. 해결점</h3>
-<h4 id="markov-model-3" data-page="29">1. Markov assumption</h4>
+<h3 id="markov-model-2" data-page="29"><span class="kb-num">2.</span> 해결점</h3>
+<h4 id="markov-model-3" data-page="29"><span class="kb-num">1.</span> Markov assumption</h4>
 <ul data-page="29"><li>전이확률은 과거력에 의존하지만 마콥 확률 과정에서는 현재에 대한 조건이 과거의 과정을 고려하지 않음</li><li>해결책 : History state, Tunnel states</li></ul>
-<figure class="kb-figure" data-page="29"><img src="../../../lessons/econ-11/original-p29.webp" alt="원본 29쪽" loading="lazy" width="1100" height="825"><figcaption>원본 29쪽</figcaption></figure>
-<h4 id="markov-model-4" data-page="30">2. Population heterogeneity</h4>
+<figure class="kb-figure" data-page="29"><img src="../../../lessons/econ-11/original-p29.webp" alt="1. Markov assumption (29쪽)" loading="lazy" width="1100" height="825"><figcaption>원본 29쪽</figcaption></figure>
+<h4 id="markov-model-4" data-page="30"><span class="kb-num">2.</span> Population heterogeneity</h4>
 <ul data-page="30"><li>risk factors</li><li>decompose states</li></ul>
-<figure class="kb-figure" data-page="30"><img src="../../../lessons/econ-11/original-p30.webp" alt="원본 30쪽" loading="lazy" width="1100" height="825"><figcaption>원본 30쪽</figcaption></figure>
-<figure class="kb-figure" data-page="31"><img src="../../../lessons/econ-11/original-p31.webp" alt="원본 31쪽" loading="lazy" width="1100" height="825"><figcaption>원본 31쪽</figcaption></figure>
+<figure class="kb-figure" data-page="30"><img src="../../../lessons/econ-11/original-p30.webp" alt="2. Population heterogeneity (30쪽)" loading="lazy" width="1100" height="825"><figcaption>원본 30쪽</figcaption></figure>
+<figure class="kb-figure" data-page="31"><img src="../../../lessons/econ-11/original-p31.webp" alt="2. Population heterogeneity (31쪽)" loading="lazy" width="1100" height="825"><figcaption>원본 31쪽</figcaption></figure>
 </section>
 <section class="kb-section" aria-labelledby="markov-model-example-basic">
-<h2 id="markov-model-example-basic">4. Markov model example : Basic</h2>
+<h2 id="markov-model-example-basic"><span class="kb-num">4.</span> Markov model example : Basic</h2>
 <p class="kb-source"><a href="../../../lessons/econ-11/econ-11-slides.pdf#page=32" target="_blank" rel="noopener">원본 32–38쪽</a></p>
-<h3 id="markov-model-example-basic-1" data-page="33">1. Determine health states</h3>
+<h3 id="markov-model-example-basic-1" data-page="33"><span class="kb-num">1.</span> Determine health states</h3>
 <ul data-page="33"><li>Asymptomatic disease : Well</li><li>Progressive disease : Disease</li><li>Dead</li></ul>
-<figure class="kb-figure" data-page="33"><img src="../../../lessons/econ-11/original-p33.webp" alt="원본 33쪽" loading="lazy" width="1100" height="825"><figcaption>원본 33쪽</figcaption></figure>
-<h3 id="markov-model-example-basic-2" data-page="34">2. Determine transition</h3>
+<figure class="kb-figure" data-page="33"><img src="../../../lessons/econ-11/original-p33.webp" alt="1. Determine health states (33쪽)" loading="lazy" width="1100" height="825"><figcaption>원본 33쪽</figcaption></figure>
+<h3 id="markov-model-example-basic-2" data-page="34"><span class="kb-num">2.</span> Determine transition</h3>
 <ul data-page="34"><li>Initial state : Well</li><li>Well -&gt; Disease, Well -&gt; Dead</li><li>Disease -&gt; Dead</li><li>Dead -&gt; Dead</li></ul>
-<h3 id="markov-model-example-basic-3" data-page="34">3. Cycle length</h3>
+<h3 id="markov-model-example-basic-3" data-page="34"><span class="kb-num">3.</span> Cycle length</h3>
 <ul data-page="34"><li>1 year</li></ul>
-<figure class="kb-figure" data-page="35"><img src="../../../lessons/econ-11/original-p35.webp" alt="원본 35쪽" loading="lazy" width="1100" height="825"><figcaption>원본 35쪽</figcaption></figure>
-<h3 id="markov-model-example-basic-4" data-page="36">5. Assign state utilities and costs</h3>
-<figure class="kb-figure" data-page="36"><img src="../../../lessons/econ-11/original-p36.webp" alt="원본 36쪽" loading="lazy" width="1100" height="825"><figcaption>원본 36쪽</figcaption></figure>
-<h3 id="markov-model-example-basic-5" data-page="37">6. Evaluation (Calculation)</h3>
-<figure class="kb-figure" data-page="37"><img src="../../../lessons/econ-11/original-p37.webp" alt="원본 37쪽" loading="lazy" width="1100" height="825"><figcaption>원본 37쪽</figcaption></figure>
-<h3 id="markov-model-example-basic-6" data-page="38">7. Sensitivity analysis and others</h3>
+<figure class="kb-figure" data-page="35"><img src="../../../lessons/econ-11/original-p35.webp" alt="3. Cycle length (35쪽)" loading="lazy" width="1100" height="825"><figcaption>원본 35쪽</figcaption></figure>
+<h3 id="markov-model-example-basic-4" data-page="36"><span class="kb-num">5.</span> Assign state utilities and costs</h3>
+<figure class="kb-figure" data-page="36"><img src="../../../lessons/econ-11/original-p36.webp" alt="5. Assign state utilities and costs (36쪽)" loading="lazy" width="1100" height="825"><figcaption>원본 36쪽</figcaption></figure>
+<h3 id="markov-model-example-basic-5" data-page="37"><span class="kb-num">6.</span> Evaluation (Calculation)</h3>
+<figure class="kb-figure" data-page="37"><img src="../../../lessons/econ-11/original-p37.webp" alt="6. Evaluation (Calculation) (37쪽)" loading="lazy" width="1100" height="825"><figcaption>원본 37쪽</figcaption></figure>
+<h3 id="markov-model-example-basic-6" data-page="38"><span class="kb-num">7.</span> Sensitivity analysis and others</h3>
 </section>
 <section class="kb-section kb-practices" aria-labelledby="practice">
 <h2 id="practice">실습</h2>
-<p class="kb-practice-help">실행을 누르면 브라우저 안의 R(webR)이 코드를 돌립니다. 처음에는 R을 내려받느라 10~30초 걸립니다. 코드를 고쳐 다시 돌려 보고, 예시 결과와 비교할 수 있습니다.</p>
 <section class="kb-practice" id="practice-econ-11-1" data-practice="econ-11-1">
 <h3>실습 1. 전이행렬 곱하기</h3>
-<p>원본 슬라이드 21쪽의 3상태 예시(Well·Sick·Dead)입니다. 모두 Well에서 시작합니다.</p>
+<p>3상태 예시(Well, Sick, Dead)입니다. 모두 Well에서 시작합니다.</p>
+<div class="kb-practice-tools"><button class="kb-btn kb-btn-primary" type="button" data-action="run">실행</button><button class="kb-btn" type="button" data-action="check">예시 결과와 비교</button><button class="kb-btn" type="button" data-action="reset">처음으로</button><button class="kb-btn" type="button" data-action="download">.R 내려받기</button><a class="kb-btn" href="../../../practice/econ-11-1/index.html" target="_blank" rel="noopener">새 창</a><a class="kb-btn" href="../../../classes/economic-evaluation/11-markov-1/present/index.html#matrix-practice">계산기</a></div>
 <textarea class="kb-practice-code" spellcheck="false" aria-label="실습 1 R 코드">A &lt;- matrix(c(0.3, 0.5, 0.2,
               0.4, 0.2, 0.4,
               0,   0,   1), nrow = 3, byrow = TRUE,
@@ -166,7 +170,6 @@ p &lt;- c(1, 0, 0); trace &lt;- NULL
 for (k in 1:10) { p &lt;- p %*% A; trace &lt;- rbind(trace, p) }
 rownames(trace) &lt;- paste(&quot;cycle&quot;, 1:10); round(trace, 3)
 </textarea>
-<div class="kb-practice-tools"><button class="kb-btn kb-btn-primary" type="button" data-action="run">실행</button><button class="kb-btn" type="button" data-action="check">예시 결과와 비교</button><button class="kb-btn" type="button" data-action="reset">처음으로</button><button class="kb-btn" type="button" data-action="download">.R 내려받기</button><a class="kb-btn" href="../../../practice/econ-11-1/index.html" target="_blank" rel="noopener">새 창</a><a class="kb-btn" href="../../../classes/economic-evaluation/11-markov-1/present/index.html#matrix-practice">계산기(발표 화면)</a></div>
 <p class="kb-practice-status" aria-live="polite"></p>
 <pre class="kb-practice-out" hidden></pre>
 <details class="kb-example"><summary>예시 결과</summary><pre>          Well  Sick  Dead
@@ -183,7 +186,8 @@ cycle 10 0.016 0.016 0.969</pre></details>
 </section>
 <section class="kb-practice" id="practice-econ-11-2" data-practice="econ-11-2">
 <h3>실습 2. 마코프 코호트 분석 (Basic model)</h3>
-<p>원본 슬라이드 35–37쪽의 예제입니다. 기본 설정(할인 0%, 반주기 보정 없음)이 슬라이드 계산과 같습니다. 할인율과 반주기 보정을 바꿔 결과가 어떻게 달라지는지 보세요.</p>
+<p>할인율과 반주기 보정을 바꿔 결과가 어떻게 달라지는지 보세요.</p>
+<div class="kb-practice-tools"><button class="kb-btn kb-btn-primary" type="button" data-action="run">실행</button><button class="kb-btn" type="button" data-action="check">예시 결과와 비교</button><button class="kb-btn" type="button" data-action="reset">처음으로</button><button class="kb-btn" type="button" data-action="download">.R 내려받기</button><a class="kb-btn" href="../../../practice/econ-11-2/index.html" target="_blank" rel="noopener">새 창</a><a class="kb-btn" href="../../../classes/economic-evaluation/11-markov-1/present/index.html#cohort-practice">계산기</a></div>
 <textarea class="kb-practice-code" spellcheck="false" aria-label="실습 2 R 코드">P &lt;- matrix(c(0.6, 0.3, 0.1,
               0,   0.8, 0.2,
               0,   0,   1), 3, byrow = TRUE)
@@ -200,7 +204,6 @@ markov &lt;- function(cycles = 10, r = 0, hcc = FALSE) {
 res &lt;- markov()
 round(c(res, cost_per_LY = res[[&quot;Cost&quot;]] / res[[&quot;LY&quot;]], cost_per_QALY = res[[&quot;Cost&quot;]] / res[[&quot;QALY&quot;]]), 3)
 </textarea>
-<div class="kb-practice-tools"><button class="kb-btn kb-btn-primary" type="button" data-action="run">실행</button><button class="kb-btn" type="button" data-action="check">예시 결과와 비교</button><button class="kb-btn" type="button" data-action="reset">처음으로</button><button class="kb-btn" type="button" data-action="download">.R 내려받기</button><a class="kb-btn" href="../../../practice/econ-11-2/index.html" target="_blank" rel="noopener">새 창</a><a class="kb-btn" href="../../../classes/economic-evaluation/11-markov-1/present/index.html#cohort-practice">계산기(발표 화면)</a></div>
 <p class="kb-practice-status" aria-live="polite"></p>
 <pre class="kb-practice-out" hidden></pre>
 <details class="kb-example"><summary>예시 결과</summary><pre>           LY          Cost          QALY   cost_per_LY cost_per_QALY 
@@ -208,7 +211,7 @@ round(c(res, cost_per_LY = res[[&quot;Cost&quot;]] / res[[&quot;LY&quot;]], cost
 </section>
 </section>
 <footer class="kb-chapter-foot">
-<p>출처: <a href="../../../lessons/econ-11/econ-11-slides.pdf" target="_blank" rel="noopener">econ-11-slides.pdf</a> (전체 38쪽) · 발표 화면: <a href="../../../classes/economic-evaluation/11-markov-1/present/index.html">11주차 수업</a> · 고친 날: 2026-12-29</p>
+<p class="kb-foot-links"><a href="../../../lessons/econ-11/econ-11-slides.pdf" target="_blank" rel="noopener">출처 PDF</a><a href="../../../classes/economic-evaluation/11-markov-1/present/index.html">11주차 수업 화면</a></p>
 <nav class="kb-pager" aria-label="이전 장, 다음 장"><a class="kb-prev" href="../10-decision-tree/index.html" data-week="10"><small>이전 장</small>10. Decision tree model</a><a class="kb-next" href="../12-markov-2/index.html" data-week="12"><small>다음 장</small>12. Markov model 2</a></nav>
 </footer>
 </div>
@@ -217,5 +220,9 @@ round(c(res, cost_per_LY = res[[&quot;Cost&quot;]] / res[[&quot;LY&quot;]], cost
 <aside class="kb-aside" aria-label="이 페이지"><p class="kb-aside-title">이 페이지</p>
 <ol><li><a href="#introduction">1. Introduction</a><ol><li><a href="#introduction-1">1. 건강 문제들의 특징</a></li><li><a href="#introduction-2">2. Decision tree 사례 (Screening for Hepatitis C)</a></li><li><a href="#introduction-3">3. Decision tree의 한계점</a></li><li><a href="#introduction-4">4. Markov model 의 유용성</a></li></ol></li><li><a href="#markov-model-building">2. Markov model building</a><ol><li><a href="#markov-model-building-1">1. Determine health state</a></li><li><a href="#markov-model-building-5">2. Determine transition</a></li><li><a href="#markov-model-building-10">3. Choose cycle length</a></li><li><a href="#markov-model-building-11">6. Evaluation</a></li><li><a href="#markov-model-building-20">7. Sensitivity analysis</a></li></ol></li><li><a href="#markov-model">3. Markov model 해결점</a><ol><li><a href="#markov-model-1">1. 장점</a></li><li><a href="#markov-model-2">2. 해결점</a></li></ol></li><li><a href="#markov-model-example-basic">4. Markov model example : Basic</a><ol><li><a href="#markov-model-example-basic-1">1. Determine health states</a></li><li><a href="#markov-model-example-basic-2">2. Determine transition</a></li><li><a href="#markov-model-example-basic-3">3. Cycle length</a></li><li><a href="#markov-model-example-basic-4">5. Assign state utilities and costs</a></li><li><a href="#markov-model-example-basic-5">6. Evaluation (Calculation)</a></li><li><a href="#markov-model-example-basic-6">7. Sensitivity analysis and others</a></li></ol></li><li><a href="#practice">실습</a><ol><li><a href="#practice-econ-11-1">실습 1. 전이행렬 곱하기</a></li><li><a href="#practice-econ-11-2">실습 2. 마코프 코호트 분석 (Basic model)</a></li></ol></li></ol></aside>
 </div>
+<footer class="kb-site-foot">
+<nav aria-label="사이트 메뉴"><ul><li><a href="../../../index.html#center">센터 소개</a></li><li><a href="../../../index.html#clinical">임상 연구</a></li><li><a href="../../../index.html#bigdata">빅데이터 분석</a></li><li><a href="../../../index.html#economic">경제성평가</a></li><li><a href="../../../index.html#lecture">강의</a></li><li><a href="../../../classes/index.html">수업</a></li><li><a href="../../../index.html#project">프로젝트</a></li></ul></nav>
+<p>보건의료 빅데이터 및 비교효과연구 경제성평가 센터</p>
+</footer>
 </body>
 </html>
