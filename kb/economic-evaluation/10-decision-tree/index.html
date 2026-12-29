@@ -9,25 +9,28 @@
 <script src="../../../kb/assets/kb.js" defer></script>
 <script src="../../../kb/assets/practice.js" type="module"></script>
 </head>
-<body class="kb kb-chapter-page" data-gate="economic-evaluation/10">
+<body class="kb kb-chapter-page kb-with-toc" data-gate="economic-evaluation/10">
 <a class="kb-skip" href="#kb-main">본문 바로가기</a>
 <header class="kb-top">
 <div class="kb-top-inner">
-<a class="kb-home" href="../../../index.html" aria-label="BigCEREE 홈">BigCEREE</a>
+<a class="kb-home" href="../../../index.html">BigCEREE</a>
+<a class="kb-shelf" href="../../../classes/index.html">수업</a>
 <a class="kb-shelf" href="../../../kb/index.html">수업 자료집</a>
 <a class="kb-book-link" href="../../../kb/economic-evaluation/index.html">경제성평가</a>
 <span class="kb-top-space"></span>
 <div class="kb-search" role="search">
 <label class="kb-visually-hidden" for="kb-search-input">자료집 검색</label>
-<input id="kb-search-input" type="search" placeholder="자료집 검색" autocomplete="off" data-root="../../../">
-<div class="kb-search-results" id="kb-search-results" hidden></div>
+<input id="kb-search-input" type="search" placeholder="자료집 검색" autocomplete="off" data-root="../../../" aria-controls="kb-search-results" aria-expanded="false">
+<div class="kb-search-results" id="kb-search-results" role="listbox" aria-label="검색 결과" hidden></div>
 </div>
+<button class="kb-search-open" type="button" aria-label="자료집 검색 열기">검색</button>
 <a class="kb-top-link" href="#practice">이 장의 실습 2개</a>
 <button class="kb-toc-toggle" type="button" aria-controls="kb-toc" aria-expanded="false">목차</button>
 </div>
 </header>
 <div class="kb-layout kb-has-aside">
-<nav class="kb-toc" id="kb-toc" aria-label="책 목차"><p class="kb-toc-title"><a href="../../../kb/economic-evaluation/index.html">경제성평가</a></p>
+<nav class="kb-toc" id="kb-toc" aria-label="책 목차"><ul class="kb-toc-extra"><li><a href="../../../kb/economic-evaluation/index.html">경제성평가 표지</a></li><li><a href="#practice">이 장의 실습 2개</a></li><li><a href="../../../classes/index.html">수업 목록</a></li></ul>
+<p class="kb-toc-title"><a href="../../../kb/economic-evaluation/index.html">경제성평가</a></p>
 <ol class="kb-toc-list" data-course="economic-evaluation">
 <li><a href="../../../kb/economic-evaluation/01-introduction/index.html" data-week="01">1. 경제성평가 연구 개요</a></li>
 <li><a href="../../../kb/economic-evaluation/02-types/index.html" data-week="02">2. 경제성평가 연구 종류</a></li>
@@ -43,77 +46,79 @@
 <li><a href="../../../kb/economic-evaluation/12-markov-2/index.html" data-week="12">12. Markov model 2</a></li>
 <li><a href="../../../kb/economic-evaluation/13-trial-based-ee/index.html" data-week="13">13. 임상연구 병행 경제성평가</a></li>
 </ol></nav>
+<div class="kb-backdrop" hidden></div>
 <main class="kb-main" id="kb-main" tabindex="-1">
 <div class="kb-gated">
 <nav class="kb-crumb" aria-label="위치"><a href="../../../kb/index.html">수업 자료집</a> › <a href="../index.html">경제성평가</a> › 10장</nav>
 <h1>10. Decision tree model</h1>
 <p class="kb-status">검토 전 초안입니다. 변환기 결과를 원본 글만으로 다시 배치한 편집 시안입니다(Claude Code). 내용은 원본 쪽과 함께 확인해 주세요.</p>
 <section class="kb-section" aria-labelledby="decision-tree">
-<h2 id="decision-tree">1. Decision Tree 개요</h2>
+<h2 id="decision-tree"><span class="kb-num">1.</span> Decision Tree 개요</h2>
 <p class="kb-source"><a href="../../../lessons/econ-10/econ-10-slides.pdf#page=5" target="_blank" rel="noopener">원본 5–10쪽</a></p>
-<h3 id="decision-tree-1" data-page="5">1. Decision tree의 주요 특징</h3>
+<h3 id="decision-tree-1" data-page="5"><span class="kb-num">1.</span> Decision tree의 주요 특징</h3>
 <ul data-page="5"><li>Decision node</li><li>Chance node</li><li>Terminal node</li><li>Mutually exclusive pathways(branches)</li><li>Pathway probability estimated by multiplying probabilities along pathway</li></ul>
-<figure class="kb-figure" data-page="6"><img src="../../../lessons/econ-10/original-p06.webp" alt="원본 6쪽" loading="lazy" width="1100" height="825"><figcaption>원본 6쪽</figcaption></figure>
-<h3 id="decision-tree-2" data-page="7">2. Decision tree의 사례</h3>
+<figure class="kb-figure" data-page="6"><img src="../../../lessons/econ-10/original-p06.webp" alt="원본 6쪽 슬라이드: 1. Decision tree의 주요 특징" loading="lazy" width="1100" height="825"><figcaption>원본 6쪽</figcaption></figure>
+<h3 id="decision-tree-2" data-page="7"><span class="kb-num">2.</span> Decision tree의 사례</h3>
 <ul data-page="7"><li>Treeage program</li></ul>
-<figure class="kb-figure" data-page="7"><img src="../../../lessons/econ-10/original-p07.webp" alt="원본 7쪽" loading="lazy" width="1100" height="825"><figcaption>원본 7쪽</figcaption></figure>
-<h3 id="decision-tree-3" data-page="8">3. Decision Tree Modeling analysis process</h3>
-<h4 id="decision-tree-4" data-page="8">1. Structure the problem</h4>
+<figure class="kb-figure" data-page="7"><img src="../../../lessons/econ-10/original-p07.webp" alt="원본 7쪽 슬라이드: 2. Decision tree의 사례" loading="lazy" width="1100" height="825"><figcaption>원본 7쪽</figcaption></figure>
+<h3 id="decision-tree-3" data-page="8"><span class="kb-num">3.</span> Decision Tree Modeling analysis process</h3>
+<h4 id="decision-tree-4" data-page="8"><span class="kb-num">1.</span> Structure the problem</h4>
 <ul data-page="8"><li>Describe the decision problem and starting point</li><li>Choose a time horizon</li><li>Identify the decision alternatives</li><li>Identify the probabilities</li><li>Specify the valued outcomes</li></ul>
-<h4 id="decision-tree-5" data-page="8">2. Build the tree</h4>
+<h4 id="decision-tree-5" data-page="8"><span class="kb-num">2.</span> Build the tree</h4>
 <ul data-page="8"><li>Represent the sequence of events leading to outcomes</li><li>Estimate probability of each event at each chance node</li><li>Assign a value to each outcome</li></ul>
-<h4 id="decision-tree-6" data-page="9">3. Conduct the base case analysis</h4>
+<h4 id="decision-tree-6" data-page="9"><span class="kb-num">3.</span> Conduct the base case analysis</h4>
 <ul data-page="9"><li>Calculate the expected value of each alternative</li><li>Assess the value of information (gross and net)</li></ul>
-<h4 id="decision-tree-7" data-page="9">4. Conduct the sensitivity analysis</h4>
+<h4 id="decision-tree-7" data-page="9"><span class="kb-num">4.</span> Conduct the sensitivity analysis</h4>
 <ul data-page="9"><li>One-way sensitivity analysis</li><li>Two-way sensitivity analysis</li><li>Threshold analysis</li></ul>
 </section>
 <section class="kb-section" aria-labelledby="decision-tree-2">
-<h2 id="decision-tree-2">2. Decision Tree 사례</h2>
+<h2 id="decision-tree-2"><span class="kb-num">2.</span> Decision Tree 사례</h2>
 <p class="kb-source"><a href="../../../lessons/econ-10/econ-10-slides.pdf#page=11" target="_blank" rel="noopener">원본 11–13쪽</a></p>
-<figure class="kb-figure" data-page="10"><img src="../../../lessons/econ-10/original-p10.webp" alt="원본 10쪽" loading="lazy" width="1100" height="825"><figcaption>원본 10쪽</figcaption></figure>
-<h3 id="decision-tree-2-1" data-page="11">2. Intervention</h3>
+<figure class="kb-figure" data-page="10"><img src="../../../lessons/econ-10/original-p10.webp" alt="원본 10쪽 슬라이드: Decision Tree 사례" loading="lazy" width="1100" height="825"><figcaption>원본 10쪽</figcaption></figure>
+<h3 id="decision-tree-2-1" data-page="11"><span class="kb-num">2.</span> Intervention</h3>
 <ul data-page="11"><li>뇌염 유행 예상 지역의 살충제 살포</li></ul>
-<h3 id="decision-tree-2-2" data-page="12">3. Decision problem</h3>
+<h3 id="decision-tree-2-2" data-page="12"><span class="kb-num">3.</span> Decision problem</h3>
 <ul data-page="12"><li>뇌염모기에 의한 질병 유행이 보고되었음. 정부 당국은 인구 100,000명이 거주하는 도시에 살충제를 살포할지에 대한 의사결정이 필요한 상황</li><li>선행 역학 연구에 의하면 이 지역의 뇌염 유행 확률은 20%로 예상되며, 뇌염이 유행하면 2주 동안 도시인구 중 2%가 뇌염에 걸릴 것으로 예상되며, 이 중 30%는 사망하고 나머지 70%는 장기간의 후유증을 겪으며 회복될 것으로 예상됨.</li><li>살충제를 살포하면 뇌염이 유행하더라도 2주 동안 0.1%의 인구만 발병할 것으로 예상되지만, 살충제 독성으로 노출된 사람의 0.1%가 치명적일 것으로 예상됨(뇌염에 걸려 생존한 사람들은 살충제 독성으로 사망하지는 않을 것으로 전제함)</li></ul>
 <ul data-page="13"><li>만일 당국이 뇌염 유행 여부에 대한 검사를 시행한다면 뇌염 유행 여부가 확실해 질 것이지만, 검사하는데 1주일이 소요되며, 이후에 살충제를 살포하더라도 이 기간 동안 1%의 인구가 뇌염에 걸릴 것으로 예상됨.</li><li>당국은 유행을 예방하기 위해 바로 살충제를 살포할 것인지 결정해야 하지만, 뇌염 유행이 없다면 살충제 살포에 의한 부정적 결과를 감수해야 함.</li></ul>
 </section>
 <section class="kb-section" aria-labelledby="decision-tree-modelling-analysis">
-<h2 id="decision-tree-modelling-analysis">3. Decision Tree modelling analysis</h2>
+<h2 id="decision-tree-modelling-analysis"><span class="kb-num">3.</span> Decision Tree modelling analysis</h2>
 <p class="kb-source"><a href="../../../lessons/econ-10/econ-10-slides.pdf#page=14" target="_blank" rel="noopener">원본 14–24쪽</a></p>
-<h3 id="decision-tree-modelling-analysis-1" data-page="14">1. Structure the problem</h3>
-<h4 id="decision-tree-modelling-analysis-2" data-page="14">1. Starting point</h4>
+<h3 id="decision-tree-modelling-analysis-1" data-page="14"><span class="kb-num">1.</span> Structure the problem</h3>
+<h4 id="decision-tree-modelling-analysis-2" data-page="14"><span class="kb-num">1.</span> Starting point</h4>
 <ul data-page="14"><li>도시의 뇌염 유행 가능성</li></ul>
-<h4 id="decision-tree-modelling-analysis-3" data-page="14">2. Time horizon</h4>
+<h4 id="decision-tree-modelling-analysis-3" data-page="14"><span class="kb-num">2.</span> Time horizon</h4>
 <ul data-page="14"><li>2주</li></ul>
-<h4 id="decision-tree-modelling-analysis-4" data-page="14">3. Alternative strategies</h4>
+<h4 id="decision-tree-modelling-analysis-4" data-page="14"><span class="kb-num">3.</span> Alternative strategies</h4>
 <ul data-page="14"><li>Action : 살충제 투여 vs. 살충제 투여 안 함</li><li>Information : 테스트 vs. 테스트 안 함.</li></ul>
-<h4 id="decision-tree-modelling-analysis-5" data-page="15">4. Probabilities</h4>
+<h4 id="decision-tree-modelling-analysis-5" data-page="15"><span class="kb-num">4.</span> Probabilities</h4>
 <ul data-page="15"><li>뇌염 유행 확률 : 0.2</li><li>살충제 투여 시 뇌염 발생 확률 : 0.001</li><li>살충제 투여 안 하는 경우 뇌염 발생 확률 : 0.2</li><li>살충제 투여 결정 전 유행 여부 검사를 시행하는 경우 뇌염 발생 확률 : 0.01</li></ul>
-<h4 id="decision-tree-modelling-analysis-6" data-page="15">5. Outcomes : 사망확률</h4>
+<h4 id="decision-tree-modelling-analysis-6" data-page="15"><span class="kb-num">5.</span> Outcomes : 사망확률</h4>
 <ul data-page="15"><li>살충제 투여 시 뇌염 사망확률 : 0.3</li><li>살충제 투여 안 했을 때 뇌염 사망확률 : 0.3</li><li>정상인의 살충제 살포에 의한 사망확률 : 0.001</li><li>정상인의 살충제 살포 안 한 경우의 사망확률 : 0</li></ul>
-<h3 id="decision-tree-modelling-analysis-7" data-page="16">2. Building a Tree</h3>
-<h4 id="decision-tree-modelling-analysis-8" data-page="16">1. Develop structure</h4>
-<figure class="kb-figure" data-page="16"><img src="../../../lessons/econ-10/original-p16.webp" alt="원본 16쪽" loading="lazy" width="1100" height="825"><figcaption>원본 16쪽</figcaption></figure>
-<figure class="kb-figure" data-page="17"><img src="../../../lessons/econ-10/original-p17.webp" alt="원본 17쪽" loading="lazy" width="1100" height="825"><figcaption>원본 17쪽</figcaption></figure>
-<h4 id="decision-tree-modelling-analysis-9" data-page="18">2. Assign probability and outcome</h4>
-<figure class="kb-figure" data-page="18"><img src="../../../lessons/econ-10/original-p18.webp" alt="원본 18쪽" loading="lazy" width="1100" height="825"><figcaption>원본 18쪽</figcaption></figure>
-<h3 id="decision-tree-modelling-analysis-10" data-page="19">3. Conduct the base case analysis</h3>
+<h3 id="decision-tree-modelling-analysis-7" data-page="16"><span class="kb-num">2.</span> Building a Tree</h3>
+<h4 id="decision-tree-modelling-analysis-8" data-page="16"><span class="kb-num">1.</span> Develop structure</h4>
+<figure class="kb-figure" data-page="16"><img src="../../../lessons/econ-10/original-p16.webp" alt="원본 16쪽 슬라이드: 1. Develop structure" loading="lazy" width="1100" height="825"><figcaption>원본 16쪽</figcaption></figure>
+<figure class="kb-figure" data-page="17"><img src="../../../lessons/econ-10/original-p17.webp" alt="원본 17쪽 슬라이드: 1. Develop structure" loading="lazy" width="1100" height="825"><figcaption>원본 17쪽</figcaption></figure>
+<h4 id="decision-tree-modelling-analysis-9" data-page="18"><span class="kb-num">2.</span> Assign probability and outcome</h4>
+<figure class="kb-figure" data-page="18"><img src="../../../lessons/econ-10/original-p18.webp" alt="원본 18쪽 슬라이드: 2. Assign probability and outcome" loading="lazy" width="1100" height="825"><figcaption>원본 18쪽</figcaption></figure>
+<h3 id="decision-tree-modelling-analysis-10" data-page="19"><span class="kb-num">3.</span> Conduct the base case analysis</h3>
 <ul data-page="19"><li>대푯값들을 투여하여 분석을 시행</li></ul>
-<figure class="kb-figure" data-page="19"><img src="../../../lessons/econ-10/original-p19.webp" alt="원본 19쪽" loading="lazy" width="1100" height="825"><figcaption>원본 19쪽</figcaption></figure>
-<h3 id="decision-tree-modelling-analysis-11" data-page="20">4. Conduct the sensitivity analysis</h3>
+<figure class="kb-figure" data-page="19"><img src="../../../lessons/econ-10/original-p19.webp" alt="원본 19쪽 슬라이드: 3. Conduct the base case analysis" loading="lazy" width="1100" height="825"><figcaption>원본 19쪽</figcaption></figure>
+<h3 id="decision-tree-modelling-analysis-11" data-page="20"><span class="kb-num">4.</span> Conduct the sensitivity analysis</h3>
 <ul data-page="20"><li>추정값에 대한 결과의 민감도를 확인하는 분석을 시행</li><li>살충제 투여로 인한 사망 확률이 50% 감소한다면?</li><li>살충제 투여 사망 확률의 신뢰구간에 대한 분석은?</li><li>살충제 시행과 살충제 비시행 대안의 사망자 숫자(성과)가 같은 살충제 투여 사망확률은?</li></ul>
-<figure class="kb-figure" data-page="21"><img src="../../../lessons/econ-10/original-p21.webp" alt="원본 21쪽" loading="lazy" width="1100" height="825"><figcaption>원본 21쪽</figcaption></figure>
-<figure class="kb-figure" data-page="22"><img src="../../../lessons/econ-10/original-p22.webp" alt="원본 22쪽" loading="lazy" width="1100" height="825"><figcaption>원본 22쪽</figcaption></figure>
-<h3 id="decision-tree-modelling-analysis-12" data-page="23">5. Value of information</h3>
+<figure class="kb-figure" data-page="21"><img src="../../../lessons/econ-10/original-p21.webp" alt="원본 21쪽 슬라이드: 4. Conduct the sensitivity analysis" loading="lazy" width="1100" height="825"><figcaption>원본 21쪽</figcaption></figure>
+<figure class="kb-figure" data-page="22"><img src="../../../lessons/econ-10/original-p22.webp" alt="원본 22쪽 슬라이드: 4. Conduct the sensitivity analysis" loading="lazy" width="1100" height="825"><figcaption>원본 22쪽</figcaption></figure>
+<h3 id="decision-tree-modelling-analysis-12" data-page="23"><span class="kb-num">5.</span> Value of information</h3>
 <ul data-page="23"><li>테스트 정보가 정확하다면 테스트에 의한 정보의 가치는?</li><li>106명 – 80명 = 26명</li></ul>
-<figure class="kb-figure" data-page="23"><img src="../../../lessons/econ-10/original-p23.webp" alt="원본 23쪽" loading="lazy" width="1100" height="825"><figcaption>원본 23쪽</figcaption></figure>
-<figure class="kb-figure" data-page="24"><img src="../../../lessons/econ-10/original-p24.webp" alt="원본 24쪽" loading="lazy" width="1100" height="825"><figcaption>원본 24쪽</figcaption></figure>
+<figure class="kb-figure" data-page="23"><img src="../../../lessons/econ-10/original-p23.webp" alt="원본 23쪽 슬라이드: 5. Value of information" loading="lazy" width="1100" height="825"><figcaption>원본 23쪽</figcaption></figure>
+<figure class="kb-figure" data-page="24"><img src="../../../lessons/econ-10/original-p24.webp" alt="원본 24쪽 슬라이드: 5. Value of information" loading="lazy" width="1100" height="825"><figcaption>원본 24쪽</figcaption></figure>
 </section>
 <section class="kb-section kb-practices" aria-labelledby="practice">
 <h2 id="practice">실습</h2>
 <p class="kb-practice-help">실행을 누르면 브라우저 안의 R(webR)이 코드를 돌립니다. 처음에는 R을 내려받느라 10~30초 걸립니다. 코드를 고쳐 다시 돌려 보고, 예시 결과와 비교할 수 있습니다.</p>
 <section class="kb-practice" id="practice-econ-10-1" data-practice="econ-10-1">
 <h3>실습 1. 뇌염 의사결정나무와 임계값</h3>
+<div class="kb-practice-tools"><button class="kb-btn kb-btn-primary" type="button" data-action="run">실행</button><button class="kb-btn" type="button" data-action="check">예시 결과와 비교</button><button class="kb-btn" type="button" data-action="reset">처음으로</button><button class="kb-btn" type="button" data-action="download">.R 내려받기</button><a class="kb-btn" href="../../../practice/econ-10-1/index.html" target="_blank" rel="noopener">새 창</a><a class="kb-btn" href="../../../classes/economic-evaluation/10-decision-tree/present/index.html#tree-practice">계산기(발표 화면)</a></div>
 <textarea class="kb-practice-code" spellcheck="false" aria-label="실습 1 R 코드">tree &lt;- function(p_spray, N = 1e5) {
   spray &lt;- 0.2 * (0.001 * 0.3 + 0.999 * p_spray) + 0.8 * p_spray
   test  &lt;- 0.2 * (0.01 * 0.3 + 0.99 * p_spray)
@@ -128,7 +133,6 @@ c(spray_vs_test = uniroot(function(p) f(p)[1] - f(p)[2], c(0, 0.01))$root,
   test_vs_none  = uniroot(function(p) f(p)[2] - f(p)[3], c(0, 0.01))$root,
   spray_vs_none = uniroot(function(p) f(p)[1] - f(p)[3], c(0, 0.01))$root)
 </textarea>
-<div class="kb-practice-tools"><button class="kb-btn kb-btn-primary" type="button" data-action="run">실행</button><button class="kb-btn" type="button" data-action="check">예시 결과와 비교</button><button class="kb-btn" type="button" data-action="reset">처음으로</button><button class="kb-btn" type="button" data-action="download">.R 내려받기</button><a class="kb-btn" href="../../../practice/econ-10-1/index.html" target="_blank" rel="noopener">새 창</a><a class="kb-btn" href="../../../classes/economic-evaluation/10-decision-tree/present/index.html#tree-practice">계산기(발표 화면)</a></div>
 <p class="kb-practice-status" aria-live="polite"></p>
 <pre class="kb-practice-out" hidden></pre>
 <details class="kb-example"><summary>예시 결과</summary><pre>                spray     test no_spray
@@ -140,6 +144,7 @@ spray_vs_test  test_vs_none spray_vs_none
 <section class="kb-practice" id="practice-econ-10-2" data-practice="econ-10-2">
 <h3>실습 2. 완전정보의 기대가치(EVPI)</h3>
 <p>확률적 민감도 분석 5회 반복에서 대안 A–D의 순편익이 아래와 같을 때, 현재 정보로는 기대 순편익이 가장 큰 대안을 고르고, 완전정보가 있으면 반복마다 최선을 고릅니다.</p>
+<div class="kb-practice-tools"><button class="kb-btn kb-btn-primary" type="button" data-action="run">실행</button><button class="kb-btn" type="button" data-action="check">예시 결과와 비교</button><button class="kb-btn" type="button" data-action="reset">처음으로</button><button class="kb-btn" type="button" data-action="download">.R 내려받기</button><a class="kb-btn" href="../../../practice/econ-10-2/index.html" target="_blank" rel="noopener">새 창</a><a class="kb-btn" href="../../../classes/economic-evaluation/10-decision-tree/present/index.html#evpi-practice">계산기(발표 화면)</a></div>
 <textarea class="kb-practice-code" spellcheck="false" aria-label="실습 2 R 코드">nb &lt;- rbind(c(9, 12, 14, 8), c(12, 10, 8, 7), c(14, 20, 15, 12), c(11, 10, 12, 9), c(14, 13, 11, 10))
 colnames(nb) &lt;- c(&quot;A&quot;, &quot;B&quot;, &quot;C&quot;, &quot;D&quot;)
 best_now &lt;- which.max(colMeans(nb))            # 현재 정보로 고른 대안
@@ -147,7 +152,6 @@ c(expected_NB = colMeans(nb), choice = best_now)
 c(EV_perfect = mean(apply(nb, 1, max)), EV_current = max(colMeans(nb)),
   EVPI = mean(apply(nb, 1, max)) - max(colMeans(nb)))
 </textarea>
-<div class="kb-practice-tools"><button class="kb-btn kb-btn-primary" type="button" data-action="run">실행</button><button class="kb-btn" type="button" data-action="check">예시 결과와 비교</button><button class="kb-btn" type="button" data-action="reset">처음으로</button><button class="kb-btn" type="button" data-action="download">.R 내려받기</button><a class="kb-btn" href="../../../practice/econ-10-2/index.html" target="_blank" rel="noopener">새 창</a><a class="kb-btn" href="../../../classes/economic-evaluation/10-decision-tree/present/index.html#evpi-practice">계산기(발표 화면)</a></div>
 <p class="kb-practice-status" aria-live="polite"></p>
 <pre class="kb-practice-out" hidden></pre>
 <details class="kb-example"><summary>예시 결과</summary><pre>expected_NB.A expected_NB.B expected_NB.C expected_NB.D      choice.B 
@@ -166,5 +170,9 @@ EV_perfect EV_current       EVPI
 <aside class="kb-aside" aria-label="이 페이지"><p class="kb-aside-title">이 페이지</p>
 <ol><li><a href="#decision-tree">1. Decision Tree 개요</a><ol><li><a href="#decision-tree-1">1. Decision tree의 주요 특징</a></li><li><a href="#decision-tree-2">2. Decision tree의 사례</a></li><li><a href="#decision-tree-3">3. Decision Tree Modeling analysis process</a></li></ol></li><li><a href="#decision-tree-2">2. Decision Tree 사례</a><ol><li><a href="#decision-tree-2-1">2. Intervention</a></li><li><a href="#decision-tree-2-2">3. Decision problem</a></li></ol></li><li><a href="#decision-tree-modelling-analysis">3. Decision Tree modelling analysis</a><ol><li><a href="#decision-tree-modelling-analysis-1">1. Structure the problem</a></li><li><a href="#decision-tree-modelling-analysis-7">2. Building a Tree</a></li><li><a href="#decision-tree-modelling-analysis-10">3. Conduct the base case analysis</a></li><li><a href="#decision-tree-modelling-analysis-11">4. Conduct the sensitivity analysis</a></li><li><a href="#decision-tree-modelling-analysis-12">5. Value of information</a></li></ol></li><li><a href="#practice">실습</a><ol><li><a href="#practice-econ-10-1">실습 1. 뇌염 의사결정나무와 임계값</a></li><li><a href="#practice-econ-10-2">실습 2. 완전정보의 기대가치(EVPI)</a></li></ol></li></ol></aside>
 </div>
+<footer class="kb-site-foot">
+<nav aria-label="사이트 메뉴"><ul><li><a href="../../../index.html#center">센터 소개</a></li><li><a href="../../../index.html#clinical">임상 연구</a></li><li><a href="../../../index.html#bigdata">빅데이터 분석</a></li><li><a href="../../../index.html#economic">경제성평가</a></li><li><a href="../../../index.html#lecture">강의</a></li><li><a href="../../../classes/index.html">수업</a></li><li><a href="../../../index.html#project">프로젝트</a></li></ul></nav>
+<p>보건의료 빅데이터 및 비교효과연구 경제성평가 센터</p>
+</footer>
 </body>
 </html>

@@ -13,15 +13,17 @@
 <a class="kb-skip" href="#kb-main">본문 바로가기</a>
 <header class="kb-top">
 <div class="kb-top-inner">
-<a class="kb-home" href="../../index.html" aria-label="BigCEREE 홈">BigCEREE</a>
+<a class="kb-home" href="../../index.html">BigCEREE</a>
+<a class="kb-shelf" href="../../classes/index.html">수업</a>
 <a class="kb-shelf" href="../../kb/index.html">수업 자료집</a>
 <a class="kb-book-link" href="../../kb/economic-evaluation/index.html">경제성평가</a>
 <span class="kb-top-space"></span>
 <div class="kb-search" role="search">
 <label class="kb-visually-hidden" for="kb-search-input">자료집 검색</label>
-<input id="kb-search-input" type="search" placeholder="자료집 검색" autocomplete="off" data-root="../../">
-<div class="kb-search-results" id="kb-search-results" hidden></div>
+<input id="kb-search-input" type="search" placeholder="자료집 검색" autocomplete="off" data-root="../../" aria-controls="kb-search-results" aria-expanded="false">
+<div class="kb-search-results" id="kb-search-results" role="listbox" aria-label="검색 결과" hidden></div>
 </div>
+<button class="kb-search-open" type="button" aria-label="자료집 검색 열기">검색</button>
 <a class="kb-top-link" href="../../kb/economic-evaluation/11-markov-1/index.html#practice" data-week="11">11장 실습</a>
 
 </div>
@@ -34,6 +36,7 @@
 <section class="kb-practice" id="practice-econ-11-1" data-practice="econ-11-1">
 <h1>실습 1. 전이행렬 곱하기</h1>
 <p>원본 슬라이드 21쪽의 3상태 예시(Well·Sick·Dead)입니다. 모두 Well에서 시작합니다.</p>
+<div class="kb-practice-tools"><button class="kb-btn kb-btn-primary" type="button" data-action="run">실행</button><button class="kb-btn" type="button" data-action="check">예시 결과와 비교</button><button class="kb-btn" type="button" data-action="reset">처음으로</button><button class="kb-btn" type="button" data-action="download">.R 내려받기</button><a class="kb-btn" href="../../classes/economic-evaluation/11-markov-1/present/index.html#matrix-practice">계산기(발표 화면)</a></div>
 <textarea class="kb-practice-code" spellcheck="false" aria-label="실습 1 R 코드">A &lt;- matrix(c(0.3, 0.5, 0.2,
               0.4, 0.2, 0.4,
               0,   0,   1), nrow = 3, byrow = TRUE,
@@ -42,7 +45,6 @@ p &lt;- c(1, 0, 0); trace &lt;- NULL
 for (k in 1:10) { p &lt;- p %*% A; trace &lt;- rbind(trace, p) }
 rownames(trace) &lt;- paste(&quot;cycle&quot;, 1:10); round(trace, 3)
 </textarea>
-<div class="kb-practice-tools"><button class="kb-btn kb-btn-primary" type="button" data-action="run">실행</button><button class="kb-btn" type="button" data-action="check">예시 결과와 비교</button><button class="kb-btn" type="button" data-action="reset">처음으로</button><button class="kb-btn" type="button" data-action="download">.R 내려받기</button><a class="kb-btn" href="../../classes/economic-evaluation/11-markov-1/present/index.html#matrix-practice">계산기(발표 화면)</a></div>
 <p class="kb-practice-status" aria-live="polite"></p>
 <pre class="kb-practice-out" hidden></pre>
 <details class="kb-example"><summary>예시 결과</summary><pre>          Well  Sick  Dead
@@ -63,5 +65,9 @@ cycle 10 0.016 0.016 0.969</pre></details>
 </main>
 
 </div>
+<footer class="kb-site-foot">
+<nav aria-label="사이트 메뉴"><ul><li><a href="../../index.html#center">센터 소개</a></li><li><a href="../../index.html#clinical">임상 연구</a></li><li><a href="../../index.html#bigdata">빅데이터 분석</a></li><li><a href="../../index.html#economic">경제성평가</a></li><li><a href="../../index.html#lecture">강의</a></li><li><a href="../../classes/index.html">수업</a></li><li><a href="../../index.html#project">프로젝트</a></li></ul></nav>
+<p>보건의료 빅데이터 및 비교효과연구 경제성평가 센터</p>
+</footer>
 </body>
 </html>

@@ -9,25 +9,28 @@
 <script src="../../../kb/assets/kb.js" defer></script>
 <script src="../../../kb/assets/practice.js" type="module"></script>
 </head>
-<body class="kb kb-chapter-page" data-gate="economic-evaluation/01">
+<body class="kb kb-chapter-page kb-with-toc" data-gate="economic-evaluation/01">
 <a class="kb-skip" href="#kb-main">본문 바로가기</a>
 <header class="kb-top">
 <div class="kb-top-inner">
-<a class="kb-home" href="../../../index.html" aria-label="BigCEREE 홈">BigCEREE</a>
+<a class="kb-home" href="../../../index.html">BigCEREE</a>
+<a class="kb-shelf" href="../../../classes/index.html">수업</a>
 <a class="kb-shelf" href="../../../kb/index.html">수업 자료집</a>
 <a class="kb-book-link" href="../../../kb/economic-evaluation/index.html">경제성평가</a>
 <span class="kb-top-space"></span>
 <div class="kb-search" role="search">
 <label class="kb-visually-hidden" for="kb-search-input">자료집 검색</label>
-<input id="kb-search-input" type="search" placeholder="자료집 검색" autocomplete="off" data-root="../../../">
-<div class="kb-search-results" id="kb-search-results" hidden></div>
+<input id="kb-search-input" type="search" placeholder="자료집 검색" autocomplete="off" data-root="../../../" aria-controls="kb-search-results" aria-expanded="false">
+<div class="kb-search-results" id="kb-search-results" role="listbox" aria-label="검색 결과" hidden></div>
 </div>
+<button class="kb-search-open" type="button" aria-label="자료집 검색 열기">검색</button>
 <a class="kb-top-link" href="#practice">이 장의 실습 2개</a>
 <button class="kb-toc-toggle" type="button" aria-controls="kb-toc" aria-expanded="false">목차</button>
 </div>
 </header>
 <div class="kb-layout kb-has-aside">
-<nav class="kb-toc" id="kb-toc" aria-label="책 목차"><p class="kb-toc-title"><a href="../../../kb/economic-evaluation/index.html">경제성평가</a></p>
+<nav class="kb-toc" id="kb-toc" aria-label="책 목차"><ul class="kb-toc-extra"><li><a href="../../../kb/economic-evaluation/index.html">경제성평가 표지</a></li><li><a href="#practice">이 장의 실습 2개</a></li><li><a href="../../../classes/index.html">수업 목록</a></li></ul>
+<p class="kb-toc-title"><a href="../../../kb/economic-evaluation/index.html">경제성평가</a></p>
 <ol class="kb-toc-list" data-course="economic-evaluation">
 <li class="is-current"><a href="../../../kb/economic-evaluation/01-introduction/index.html" data-week="01" aria-current="page">1. 경제성평가 연구 개요</a><ol><li><a href="#section-1">1. 강의 개요</a></li><li><a href="#section-2">2. 경제성평가의 개요</a></li><li><a href="#practice">실습</a></li></ol></li>
 <li><a href="../../../kb/economic-evaluation/02-types/index.html" data-week="02">2. 경제성평가 연구 종류</a></li>
@@ -43,30 +46,31 @@
 <li><a href="../../../kb/economic-evaluation/12-markov-2/index.html" data-week="12">12. Markov model 2</a></li>
 <li><a href="../../../kb/economic-evaluation/13-trial-based-ee/index.html" data-week="13">13. 임상연구 병행 경제성평가</a></li>
 </ol></nav>
+<div class="kb-backdrop" hidden></div>
 <main class="kb-main" id="kb-main" tabindex="-1">
 <div class="kb-gated">
 <nav class="kb-crumb" aria-label="위치"><a href="../../../kb/index.html">수업 자료집</a> › <a href="../index.html">경제성평가</a> › 1장</nav>
 <h1>1. 경제성평가 연구 개요</h1>
 <p class="kb-status">검토 전 초안입니다. 변환기 결과를 원본 글만으로 다시 배치한 편집 시안입니다(Claude Code). 내용은 원본 쪽과 함께 확인해 주세요.</p>
 <section class="kb-section" aria-labelledby="section-1">
-<h2 id="section-1">1. 강의 개요</h2>
+<h2 id="section-1"><span class="kb-num">1.</span> 강의 개요</h2>
 <p class="kb-source"><a href="../../../lessons/econ-01/econ-01-slides.pdf#page=5" target="_blank" rel="noopener">원본 5–12쪽</a></p>
 <h3 id="section-1-1" data-page="5">경제성평가 연구 Roadmap</h3>
 <p data-page="5">Edwards R.T. et al., Economic evaluation alongside pragmatic randomized trials : developing a standard operating procedure for clinical trials units, trials, 2008.</p>
-<figure class="kb-figure" data-page="5"><img src="../../../lessons/econ-01/original-p05.webp" alt="원본 5쪽" loading="lazy" width="1100" height="825"><figcaption>원본 5쪽</figcaption></figure>
+<figure class="kb-figure" data-page="5"><img src="../../../lessons/econ-01/original-p05.webp" alt="원본 5쪽 슬라이드: 경제성평가 연구 Roadmap" loading="lazy" width="1100" height="825"><figcaption>원본 5쪽</figcaption></figure>
 <h3 id="section-1-2" data-page="6">경제성평가 연구 Roadmap – Namkwen Kim</h3>
 <ul data-page="6"><li>1. Research topic : FIN(G)ER</li><li>2. Research group</li><li>3. Funding approval and research role</li><li>4. Systematic Review</li><li>5. Economic evaluation alongside clinical trial protocol developing</li><li>6. Develop medelling analyses</li><li>7. Big data analyses</li><li>8. Update systematic review and policy, BM analysis, Interim analysis</li><li>9. EE alongside Clinical trial, Modeling analysis</li><li>10. Documentation for reimbursement</li></ul>
-<figure class="kb-figure" data-page="7"><img src="../../../lessons/econ-01/original-p07.webp" alt="원본 7쪽" loading="lazy" width="1100" height="825"><figcaption>원본 7쪽</figcaption></figure>
+<figure class="kb-figure" data-page="7"><img src="../../../lessons/econ-01/original-p07.webp" alt="원본 7쪽 슬라이드: 경제성평가 연구 Roadmap – Namkwen Kim" loading="lazy" width="1100" height="825"><figcaption>원본 7쪽</figcaption></figure>
 <h3 id="section-1-3" data-page="8">경제성평가 연구 수행</h3>
 <ul data-page="8"><li>수행 완료 연구<ul><li>한의표준임상진료지침 개발사업</li></ul></li><li>수행 중 연구<ul><li>한의혁신기술개발사업 경제 제성평가 연구</li><li>의한 협진 시범사업 경제성평가 연구</li><li>디지털 헬스케어 개발사업 경제성평가 연구</li><li>기타 의과 등 외부 의뢰 경제성평가</li></ul></li></ul>
-<figure class="kb-figure" data-page="8"><img src="../../../lessons/econ-01/original-p08.webp" alt="원본 8쪽" loading="lazy" width="1100" height="825"><figcaption>원본 8쪽</figcaption></figure>
+<figure class="kb-figure" data-page="8"><img src="../../../lessons/econ-01/original-p08.webp" alt="원본 8쪽 슬라이드: 경제성평가 연구 수행" loading="lazy" width="1100" height="825"><figcaption>원본 8쪽</figcaption></figure>
 <ul data-page="9"><li>어깨, 무릎 수술 후 한의 재활 치료 경제성평가(가천대)</li><li>PTSD 환자 VR 치료기술 경제성평가(원광대)</li><li>화병 환자 VR 치료기술 경제성평가(대전대)</li><li>교통사고 환자 의한 협진 경제성평가(부산대)</li><li>아토피피부염 플라스마, 마이크로니들링 경제성평가(동신대)</li><li>안구건조증 치료기술 경제성평가(동신대)</li><li>의한 협진 시범사업 경제성평가(만성요통, 두통, 암증상, 슬통, 견비통)</li><li>관상동맥경화증 환자의 PCI+RA vs. PCI+IVL 치료술 경제성평가(영국 SHOCKWAVE, https://shockwavemedical.com/en-eu/disease- states/cad-ivl/)</li><li>견비통 도인운동 경제성평가(동국대)</li><li>파킨슨 EFT, MARS 경제성평가(대전대)</li></ul>
-<figure class="kb-figure" data-page="10"><img src="../../../lessons/econ-01/original-p10.webp" alt="원본 10쪽" loading="lazy" width="1100" height="825"><figcaption>원본 10쪽</figcaption></figure>
-<figure class="kb-figure" data-page="11"><img src="../../../lessons/econ-01/original-p11.webp" alt="원본 11쪽" loading="lazy" width="1100" height="825"><figcaption>원본 11쪽</figcaption></figure>
-<figure class="kb-figure" data-page="12"><img src="../../../lessons/econ-01/original-p12.webp" alt="원본 12쪽" loading="lazy" width="1100" height="825"><figcaption>원본 12쪽</figcaption></figure>
+<figure class="kb-figure" data-page="10"><img src="../../../lessons/econ-01/original-p10.webp" alt="원본 10쪽 슬라이드: 경제성평가 연구 수행" loading="lazy" width="1100" height="825"><figcaption>원본 10쪽</figcaption></figure>
+<figure class="kb-figure" data-page="11"><img src="../../../lessons/econ-01/original-p11.webp" alt="원본 11쪽 슬라이드: 경제성평가 연구 수행" loading="lazy" width="1100" height="825"><figcaption>원본 11쪽</figcaption></figure>
+<figure class="kb-figure" data-page="12"><img src="../../../lessons/econ-01/original-p12.webp" alt="원본 12쪽 슬라이드: 경제성평가 연구 수행" loading="lazy" width="1100" height="825"><figcaption>원본 12쪽</figcaption></figure>
 </section>
 <section class="kb-section" aria-labelledby="section-2">
-<h2 id="section-2">2. 경제성평가의 개요</h2>
+<h2 id="section-2"><span class="kb-num">2.</span> 경제성평가의 개요</h2>
 <p class="kb-source"><a href="../../../lessons/econ-01/econ-01-slides.pdf#page=13" target="_blank" rel="noopener">원본 13–28쪽</a></p>
 <h3 id="section-2-1" data-page="13">Definition and Research areas</h3>
 <h4 id="section-2-2" data-page="13">Definition of Economic Evaluation in Healthcare</h4>
@@ -85,29 +89,29 @@
 <ul data-page="15"><li>Individual Ex : Coffee or Tea?</li><li>Social Ex : Kidney transplantation or Dialysis?</li><li>Economic Evaluation : Competing choice method</li></ul>
 <h4 id="section-2-10" data-page="15">Deciding option list according to budget (Complementary goods)</h4>
 <ul data-page="15"><li>Individual Ex : Coffee and Cream and Sugar and…</li><li>Social Ex : Nursing home and Acupuncture tx and …</li><li>Economic Evaluation : Shopping spree method</li></ul>
-<figure class="kb-figure" data-page="16"><img src="../../../lessons/econ-01/original-p16.webp" alt="원본 16쪽" loading="lazy" width="1100" height="825"><figcaption>원본 16쪽</figcaption></figure>
-<figure class="kb-figure" data-page="17"><img src="../../../lessons/econ-01/original-p17.webp" alt="원본 17쪽" loading="lazy" width="1100" height="825"><figcaption>원본 17쪽</figcaption></figure>
-<figure class="kb-figure" data-page="18"><img src="../../../lessons/econ-01/original-p18.webp" alt="원본 18쪽" loading="lazy" width="1100" height="825"><figcaption>원본 18쪽</figcaption></figure>
+<figure class="kb-figure" data-page="16"><img src="../../../lessons/econ-01/original-p16.webp" alt="원본 16쪽 슬라이드: Deciding option list according to budget (Complementary goods)" loading="lazy" width="1100" height="825"><figcaption>원본 16쪽</figcaption></figure>
+<figure class="kb-figure" data-page="17"><img src="../../../lessons/econ-01/original-p17.webp" alt="원본 17쪽 슬라이드: Deciding option list according to budget (Complementary goods)" loading="lazy" width="1100" height="825"><figcaption>원본 17쪽</figcaption></figure>
+<figure class="kb-figure" data-page="18"><img src="../../../lessons/econ-01/original-p18.webp" alt="원본 18쪽 슬라이드: Deciding option list according to budget (Complementary goods)" loading="lazy" width="1100" height="825"><figcaption>원본 18쪽</figcaption></figure>
 <h3 id="section-2-11" data-page="19">경제성평가의 종류</h3>
 <h4 id="section-2-12" data-page="19">Types according to the analytic objectives</h4>
 <ul data-page="19"><li>Cost Analysis : cost comparison</li><li>Cost Effectiveness Analysis : natural unit effectiveness</li><li>Cost Utility Analysis : QALY</li><li>Cost Benefit Analysis : monetary benefit</li></ul>
 <h4 id="section-2-13" data-page="19">Types according to the analytic methods</h4>
 <ul data-page="19"><li>Analysis using patient level data and survey : RCT piggyback, pragmatic RCT</li><li>Analysis using decision analytic modelling : Decision tree, Markov modelling</li></ul>
-<figure class="kb-figure" data-page="20"><img src="../../../lessons/econ-01/original-p20.webp" alt="원본 20쪽" loading="lazy" width="1100" height="825"><figcaption>원본 20쪽</figcaption></figure>
+<figure class="kb-figure" data-page="20"><img src="../../../lessons/econ-01/original-p20.webp" alt="원본 20쪽 슬라이드: Types according to the analytic methods" loading="lazy" width="1100" height="825"><figcaption>원본 20쪽</figcaption></figure>
 <h3 id="section-2-14" data-page="21">General Research Question</h3>
 <h4 id="section-2-15" data-page="21">임상연구 질문에 대한 일반적인 타당성</h4>
 <ul data-page="21"><li>Feasibility</li><li>Interesting</li><li>Novel</li><li>Ethical</li><li>Relevant</li></ul>
 <h4 id="section-2-16" data-page="21">임상연구 병행 경제성평가 연구 질문의 타당성</h4>
 <ul data-page="21"><li>Disease and patient state</li><li>Efficacy study or effectiveness study</li><li>Complementary good or Alternative good : Moxa vs. Anti-hypertension pill ?</li></ul>
 <h3 id="section-2-17" data-page="22">EE Research Question to Study plan</h3>
-<figure class="kb-figure" data-page="22"><img src="../../../lessons/econ-01/original-p22.webp" alt="원본 22쪽" loading="lazy" width="1100" height="825"><figcaption>원본 22쪽</figcaption></figure>
-<figure class="kb-figure" data-page="23"><img src="../../../lessons/econ-01/original-p23.webp" alt="원본 23쪽" loading="lazy" width="1100" height="825"><figcaption>원본 23쪽</figcaption></figure>
-<figure class="kb-figure" data-page="24"><img src="../../../lessons/econ-01/original-p24.webp" alt="원본 24쪽" loading="lazy" width="1100" height="825"><figcaption>원본 24쪽</figcaption></figure>
-<figure class="kb-figure" data-page="25"><img src="../../../lessons/econ-01/original-p25.webp" alt="원본 25쪽" loading="lazy" width="1100" height="825"><figcaption>원본 25쪽</figcaption></figure>
-<figure class="kb-figure" data-page="26"><img src="../../../lessons/econ-01/original-p26.webp" alt="원본 26쪽" loading="lazy" width="1100" height="825"><figcaption>원본 26쪽</figcaption></figure>
+<figure class="kb-figure" data-page="22"><img src="../../../lessons/econ-01/original-p22.webp" alt="원본 22쪽 슬라이드: EE Research Question to Study plan" loading="lazy" width="1100" height="825"><figcaption>원본 22쪽</figcaption></figure>
+<figure class="kb-figure" data-page="23"><img src="../../../lessons/econ-01/original-p23.webp" alt="원본 23쪽 슬라이드: EE Research Question to Study plan" loading="lazy" width="1100" height="825"><figcaption>원본 23쪽</figcaption></figure>
+<figure class="kb-figure" data-page="24"><img src="../../../lessons/econ-01/original-p24.webp" alt="원본 24쪽 슬라이드: EE Research Question to Study plan" loading="lazy" width="1100" height="825"><figcaption>원본 24쪽</figcaption></figure>
+<figure class="kb-figure" data-page="25"><img src="../../../lessons/econ-01/original-p25.webp" alt="원본 25쪽 슬라이드: EE Research Question to Study plan" loading="lazy" width="1100" height="825"><figcaption>원본 25쪽</figcaption></figure>
+<figure class="kb-figure" data-page="26"><img src="../../../lessons/econ-01/original-p26.webp" alt="원본 26쪽 슬라이드: EE Research Question to Study plan" loading="lazy" width="1100" height="825"><figcaption>원본 26쪽</figcaption></figure>
 <h3 id="section-2-18" data-page="27">EE Research papers</h3>
-<figure class="kb-figure" data-page="27"><img src="../../../lessons/econ-01/original-p27.webp" alt="원본 27쪽" loading="lazy" width="1100" height="825"><figcaption>원본 27쪽</figcaption></figure>
-<figure class="kb-figure" data-page="28"><img src="../../../lessons/econ-01/original-p28.webp" alt="원본 28쪽" loading="lazy" width="1100" height="825"><figcaption>원본 28쪽</figcaption></figure>
+<figure class="kb-figure" data-page="27"><img src="../../../lessons/econ-01/original-p27.webp" alt="원본 27쪽 슬라이드: EE Research papers" loading="lazy" width="1100" height="825"><figcaption>원본 27쪽</figcaption></figure>
+<figure class="kb-figure" data-page="28"><img src="../../../lessons/econ-01/original-p28.webp" alt="원본 28쪽 슬라이드: EE Research papers" loading="lazy" width="1100" height="825"><figcaption>원본 28쪽</figcaption></figure>
 </section>
 <section class="kb-section kb-practices" aria-labelledby="practice">
 <h2 id="practice">실습</h2>
@@ -115,6 +119,7 @@
 <section class="kb-practice" id="practice-econ-01-1" data-practice="econ-01-1">
 <h3>실습 1. Shopping spree: 예산 안에서 중재 고르기</h3>
 <p>Russell 표의 생명연수당 비용(달러)으로 9개 중재를 줄 세우고, 비용효과비가 좋은 것부터 예산이 다할 때까지 채웁니다. 각 중재에 쓸 수 있는 최대 금액(규모)은 원본에 없어 예시 값으로 정했습니다.</p>
+<div class="kb-practice-tools"><button class="kb-btn kb-btn-primary" type="button" data-action="run">실행</button><button class="kb-btn" type="button" data-action="check">예시 결과와 비교</button><button class="kb-btn" type="button" data-action="reset">처음으로</button><button class="kb-btn" type="button" data-action="download">.R 내려받기</button><a class="kb-btn" href="../../../practice/econ-01-1/index.html" target="_blank" rel="noopener">새 창</a><a class="kb-btn" href="../../../classes/economic-evaluation/01-introduction/present/index.html#spree-practice">계산기(발표 화면)</a></div>
 <textarea class="kb-practice-code" spellcheck="false" aria-label="실습 1 R 코드">iv &lt;- data.frame(
   name = c(&quot;Propranolol&quot;, &quot;Pap smear 3y&quot;, &quot;Bypass left main&quot;, &quot;Lovastatin low-risk&quot;,
            &quot;Influenza vaccine 65+&quot;, &quot;CCU low-risk&quot;, &quot;Thyroid screening 5y&quot;,
@@ -136,7 +141,6 @@ res &lt;- spree(1000000)
 res[, c(&quot;name&quot;, &quot;cost_per_ly&quot;, &quot;ly_per_1M&quot;, &quot;spend&quot;, &quot;life_years&quot;)]
 sum(res$life_years)
 </textarea>
-<div class="kb-practice-tools"><button class="kb-btn kb-btn-primary" type="button" data-action="run">실행</button><button class="kb-btn" type="button" data-action="check">예시 결과와 비교</button><button class="kb-btn" type="button" data-action="reset">처음으로</button><button class="kb-btn" type="button" data-action="download">.R 내려받기</button><a class="kb-btn" href="../../../practice/econ-01-1/index.html" target="_blank" rel="noopener">새 창</a><a class="kb-btn" href="../../../classes/economic-evaluation/01-introduction/present/index.html#spree-practice">계산기(발표 화면)</a></div>
 <p class="kb-practice-status" aria-live="polite"></p>
 <pre class="kb-practice-out" hidden></pre>
 <details class="kb-example"><summary>예시 결과</summary><pre>                   name cost_per_ly ly_per_1M  spend life_years
@@ -154,6 +158,7 @@ sum(res$life_years)
 <section class="kb-practice" id="practice-econ-01-2" data-practice="econ-01-2">
 <h3>실습 2. Competing choice: 우월·확장우월과 효율적 경계</h3>
 <p>다섯 가지 전략 A–E의 1인당 비용(만 원)과 효과(QALY)를 예시 값으로 정했습니다. ① 우월 대안 제거 → ② 확장우월 대안 제거 → ③ 남은 대안의 ICER 계산 → ④ 임계값 이하에서 가장 효과가 큰 전략 선택 순서로 진행합니다.</p>
+<div class="kb-practice-tools"><button class="kb-btn kb-btn-primary" type="button" data-action="run">실행</button><button class="kb-btn" type="button" data-action="check">예시 결과와 비교</button><button class="kb-btn" type="button" data-action="reset">처음으로</button><button class="kb-btn" type="button" data-action="download">.R 내려받기</button><a class="kb-btn" href="../../../practice/econ-01-2/index.html" target="_blank" rel="noopener">새 창</a><a class="kb-btn" href="../../../classes/economic-evaluation/01-introduction/present/index.html#choice-practice">계산기(발표 화면)</a></div>
 <textarea class="kb-practice-code" spellcheck="false" aria-label="실습 2 R 코드">st &lt;- data.frame(strategy = c(&quot;A&quot;, &quot;B&quot;, &quot;C&quot;, &quot;D&quot;, &quot;E&quot;),
                  cost = c(200, 350, 400, 500, 900),        # 만 원 (예시 값)
                  qaly = c(1.00, 1.05, 1.04, 1.15, 1.25))
@@ -180,7 +185,6 @@ lambda &lt;- 3000
 ok &lt;- res[res$status == &quot;&quot; &amp; (is.na(res$icer) | res$icer &lt;= lambda), ]
 ok$strategy[which.max(ok$qaly)]     # λ에서 선택할 전략
 </textarea>
-<div class="kb-practice-tools"><button class="kb-btn kb-btn-primary" type="button" data-action="run">실행</button><button class="kb-btn" type="button" data-action="check">예시 결과와 비교</button><button class="kb-btn" type="button" data-action="reset">처음으로</button><button class="kb-btn" type="button" data-action="download">.R 내려받기</button><a class="kb-btn" href="../../../practice/econ-01-2/index.html" target="_blank" rel="noopener">새 창</a><a class="kb-btn" href="../../../classes/economic-evaluation/01-introduction/present/index.html#choice-practice">계산기(발표 화면)</a></div>
 <p class="kb-practice-status" aria-live="polite"></p>
 <pre class="kb-practice-out" hidden></pre>
 <details class="kb-example"><summary>예시 결과</summary><pre>  strategy cost qaly status icer
@@ -202,5 +206,9 @@ ok$strategy[which.max(ok$qaly)]     # λ에서 선택할 전략
 <aside class="kb-aside" aria-label="이 페이지"><p class="kb-aside-title">이 페이지</p>
 <ol><li><a href="#section-1">1. 강의 개요</a><ol><li><a href="#section-1-1">경제성평가 연구 Roadmap</a></li><li><a href="#section-1-2">경제성평가 연구 Roadmap – Namkwen Kim</a></li><li><a href="#section-1-3">경제성평가 연구 수행</a></li></ol></li><li><a href="#section-2">2. 경제성평가의 개요</a><ol><li><a href="#section-2-1">Definition and Research areas</a></li><li><a href="#section-2-4">Economic Evaluation in Healthcare Area</a></li><li><a href="#section-2-8">Purposes</a></li><li><a href="#section-2-11">경제성평가의 종류</a></li><li><a href="#section-2-14">General Research Question</a></li><li><a href="#section-2-17">EE Research Question to Study plan</a></li><li><a href="#section-2-18">EE Research papers</a></li></ol></li><li><a href="#practice">실습</a><ol><li><a href="#practice-econ-01-1">실습 1. Shopping spree: 예산 안에서 중재 고르기</a></li><li><a href="#practice-econ-01-2">실습 2. Competing choice: 우월·확장우월과 효율적 경계</a></li></ol></li></ol></aside>
 </div>
+<footer class="kb-site-foot">
+<nav aria-label="사이트 메뉴"><ul><li><a href="../../../index.html#center">센터 소개</a></li><li><a href="../../../index.html#clinical">임상 연구</a></li><li><a href="../../../index.html#bigdata">빅데이터 분석</a></li><li><a href="../../../index.html#economic">경제성평가</a></li><li><a href="../../../index.html#lecture">강의</a></li><li><a href="../../../classes/index.html">수업</a></li><li><a href="../../../index.html#project">프로젝트</a></li></ul></nav>
+<p>보건의료 빅데이터 및 비교효과연구 경제성평가 센터</p>
+</footer>
 </body>
 </html>

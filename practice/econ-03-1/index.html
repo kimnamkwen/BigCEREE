@@ -13,15 +13,17 @@
 <a class="kb-skip" href="#kb-main">본문 바로가기</a>
 <header class="kb-top">
 <div class="kb-top-inner">
-<a class="kb-home" href="../../index.html" aria-label="BigCEREE 홈">BigCEREE</a>
+<a class="kb-home" href="../../index.html">BigCEREE</a>
+<a class="kb-shelf" href="../../classes/index.html">수업</a>
 <a class="kb-shelf" href="../../kb/index.html">수업 자료집</a>
 <a class="kb-book-link" href="../../kb/economic-evaluation/index.html">경제성평가</a>
 <span class="kb-top-space"></span>
 <div class="kb-search" role="search">
 <label class="kb-visually-hidden" for="kb-search-input">자료집 검색</label>
-<input id="kb-search-input" type="search" placeholder="자료집 검색" autocomplete="off" data-root="../../">
-<div class="kb-search-results" id="kb-search-results" hidden></div>
+<input id="kb-search-input" type="search" placeholder="자료집 검색" autocomplete="off" data-root="../../" aria-controls="kb-search-results" aria-expanded="false">
+<div class="kb-search-results" id="kb-search-results" role="listbox" aria-label="검색 결과" hidden></div>
 </div>
+<button class="kb-search-open" type="button" aria-label="자료집 검색 열기">검색</button>
 <a class="kb-top-link" href="../../kb/economic-evaluation/03-literature-search/index.html#practice" data-week="03">3장 실습</a>
 
 </div>
@@ -34,6 +36,7 @@
 <section class="kb-practice" id="practice-econ-03-1" data-practice="econ-03-1">
 <h1>실습 1. PICO 검색식 만들기</h1>
 <p>질환·중재·비교 검색어를 넣으면 슬라이드 28쪽의 순서대로 PubMed 검색식을 조립합니다. 경제성 필터는 수업용으로 줄인 예시 필터이며, 실제 검색에는 CDA의 전체 필터를 씁니다.</p>
+<div class="kb-practice-tools"><button class="kb-btn kb-btn-primary" type="button" data-action="run">실행</button><button class="kb-btn" type="button" data-action="check">예시 결과와 비교</button><button class="kb-btn" type="button" data-action="reset">처음으로</button><button class="kb-btn" type="button" data-action="download">.R 내려받기</button><a class="kb-btn" href="../../classes/economic-evaluation/03-literature-search/present/index.html#query-practice">계산기(발표 화면)</a></div>
 <textarea class="kb-practice-code" spellcheck="false" aria-label="실습 1 R 코드">econ_filter &lt;- paste('&quot;Economics&quot;[Mesh:NoExp]', '&quot;Costs and Cost Analysis&quot;[Mesh]',
                      'cost*[tiab]', 'economic*[tiab]', 'markov[tiab]', '&quot;decision model*&quot;[tiab]',
                      sep = &quot; OR &quot;)                      # 수업용 예시 필터
@@ -43,7 +46,6 @@ q5 &lt;- paste0(&quot;(&quot;, tiab(&quot;low back pain&quot;), &quot; AND (&quo
 q6 &lt;- paste(q1, &quot;AND&quot;, q5, 'AND (&quot;2010&quot;[dp] : &quot;3000&quot;[dp])')
 cat(q6)
 </textarea>
-<div class="kb-practice-tools"><button class="kb-btn kb-btn-primary" type="button" data-action="run">실행</button><button class="kb-btn" type="button" data-action="check">예시 결과와 비교</button><button class="kb-btn" type="button" data-action="reset">처음으로</button><button class="kb-btn" type="button" data-action="download">.R 내려받기</button><a class="kb-btn" href="../../classes/economic-evaluation/03-literature-search/present/index.html#query-practice">계산기(발표 화면)</a></div>
 <p class="kb-practice-status" aria-live="polite"></p>
 <pre class="kb-practice-out" hidden></pre>
 <details class="kb-example"><summary>예시 결과</summary><pre>(&quot;Economics&quot;[Mesh:NoExp] OR &quot;Costs and Cost Analysis&quot;[Mesh] OR cost*[tiab] OR economic*[tiab] OR markov[tiab] OR &quot;decision model*&quot;[tiab]) AND (&quot;low back pain&quot;[tiab] AND (&quot;acupuncture&quot;[tiab] OR &quot;usual care&quot;[tiab])) AND (&quot;2010&quot;[dp] : &quot;3000&quot;[dp])</pre></details>
@@ -54,5 +56,9 @@ cat(q6)
 </main>
 
 </div>
+<footer class="kb-site-foot">
+<nav aria-label="사이트 메뉴"><ul><li><a href="../../index.html#center">센터 소개</a></li><li><a href="../../index.html#clinical">임상 연구</a></li><li><a href="../../index.html#bigdata">빅데이터 분석</a></li><li><a href="../../index.html#economic">경제성평가</a></li><li><a href="../../index.html#lecture">강의</a></li><li><a href="../../classes/index.html">수업</a></li><li><a href="../../index.html#project">프로젝트</a></li></ul></nav>
+<p>보건의료 빅데이터 및 비교효과연구 경제성평가 센터</p>
+</footer>
 </body>
 </html>

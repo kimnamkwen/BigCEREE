@@ -9,25 +9,28 @@
 <script src="../../../kb/assets/kb.js" defer></script>
 <script src="../../../kb/assets/practice.js" type="module"></script>
 </head>
-<body class="kb kb-chapter-page" data-gate="biostatistics/02">
+<body class="kb kb-chapter-page kb-with-toc" data-gate="biostatistics/02">
 <a class="kb-skip" href="#kb-main">본문 바로가기</a>
 <header class="kb-top">
 <div class="kb-top-inner">
-<a class="kb-home" href="../../../index.html" aria-label="BigCEREE 홈">BigCEREE</a>
+<a class="kb-home" href="../../../index.html">BigCEREE</a>
+<a class="kb-shelf" href="../../../classes/index.html">수업</a>
 <a class="kb-shelf" href="../../../kb/index.html">수업 자료집</a>
 <a class="kb-book-link" href="../../../kb/biostatistics/index.html">보건의료통계학</a>
 <span class="kb-top-space"></span>
 <div class="kb-search" role="search">
 <label class="kb-visually-hidden" for="kb-search-input">자료집 검색</label>
-<input id="kb-search-input" type="search" placeholder="자료집 검색" autocomplete="off" data-root="../../../">
-<div class="kb-search-results" id="kb-search-results" hidden></div>
+<input id="kb-search-input" type="search" placeholder="자료집 검색" autocomplete="off" data-root="../../../" aria-controls="kb-search-results" aria-expanded="false">
+<div class="kb-search-results" id="kb-search-results" role="listbox" aria-label="검색 결과" hidden></div>
 </div>
+<button class="kb-search-open" type="button" aria-label="자료집 검색 열기">검색</button>
 <a class="kb-top-link" href="#practice">이 장의 실습 4개</a>
 <button class="kb-toc-toggle" type="button" aria-controls="kb-toc" aria-expanded="false">목차</button>
 </div>
 </header>
 <div class="kb-layout kb-has-aside">
-<nav class="kb-toc" id="kb-toc" aria-label="책 목차"><p class="kb-toc-title"><a href="../../../kb/biostatistics/index.html">보건의료통계학</a></p>
+<nav class="kb-toc" id="kb-toc" aria-label="책 목차"><ul class="kb-toc-extra"><li><a href="../../../kb/biostatistics/index.html">보건의료통계학 표지</a></li><li><a href="#practice">이 장의 실습 4개</a></li><li><a href="../../../classes/index.html">수업 목록</a></li></ul>
+<p class="kb-toc-title"><a href="../../../kb/biostatistics/index.html">보건의료통계학</a></p>
 <ol class="kb-toc-list" data-course="biostatistics">
 <li><a href="../../../kb/biostatistics/01-introduction/index.html" data-week="01">1. 강의개요</a></li>
 <li class="is-current"><a href="../../../kb/biostatistics/02-r-intro/index.html" data-week="02" aria-current="page">2. 통계분석 프로그램 소개</a><ol><li><a href="#excel">1. Excel</a></li><li><a href="#r-program">2. R program</a></li><li><a href="#practice">실습</a></li></ol></li>
@@ -43,44 +46,46 @@
 <li><a href="../../../kb/biostatistics/13-survival/index.html" data-week="13">13. 생존분석</a></li>
 <li><a href="../../../kb/biostatistics/14-nonparametric/index.html" data-week="14">14. 비모수검정·표본수 계산</a></li>
 </ol></nav>
+<div class="kb-backdrop" hidden></div>
 <main class="kb-main" id="kb-main" tabindex="-1">
 <div class="kb-gated">
 <nav class="kb-crumb" aria-label="위치"><a href="../../../kb/index.html">수업 자료집</a> › <a href="../index.html">보건의료통계학</a> › 2장</nav>
 <h1>2. 통계분석 프로그램 소개</h1>
 <p class="kb-status">검토 전 초안입니다. 변환기가 원본 PDF의 글을 그대로 옮겼습니다. 내용은 원본 쪽과 함께 확인해 주세요.</p>
 <section class="kb-section" aria-labelledby="excel">
-<h2 id="excel">1. Excel</h2>
+<h2 id="excel"><span class="kb-num">1.</span> Excel</h2>
 <p class="kb-source"><a href="../../../lessons/bios-02/bios-02-slides.pdf#page=4" target="_blank" rel="noopener">원본 4–5쪽</a></p>
-<h3 id="excel-1" data-page="4">1. 프로그램 소개</h3>
-<figure class="kb-figure" data-page="4"><img src="../../../lessons/bios-02/original-p04.webp" alt="원본 4쪽" loading="lazy" width="1100" height="825"><figcaption>원본 4쪽</figcaption></figure>
-<h3 id="excel-2" data-page="5">2. 난수 생성을 통한 분석데이터 생성</h3>
+<h3 id="excel-1" data-page="4"><span class="kb-num">1.</span> 프로그램 소개</h3>
+<figure class="kb-figure" data-page="4"><img src="../../../lessons/bios-02/original-p04.webp" alt="원본 4쪽 슬라이드: 1. 프로그램 소개" loading="lazy" width="1100" height="825"><figcaption>원본 4쪽</figcaption></figure>
+<h3 id="excel-2" data-page="5"><span class="kb-num">2.</span> 난수 생성을 통한 분석데이터 생성</h3>
 <ul data-page="5"><li>Excel Data generation</li><li>randbetween()</li><li>rand() : ROUND(0.5 + (RAND() * (1 - 0.5)), 3)</li></ul>
-<figure class="kb-figure" data-page="5"><img src="../../../lessons/bios-02/original-p05.webp" alt="원본 5쪽" loading="lazy" width="1100" height="825"><figcaption>원본 5쪽</figcaption></figure>
+<figure class="kb-figure" data-page="5"><img src="../../../lessons/bios-02/original-p05.webp" alt="원본 5쪽 슬라이드: 2. 난수 생성을 통한 분석데이터 생성" loading="lazy" width="1100" height="825"><figcaption>원본 5쪽</figcaption></figure>
 </section>
 <section class="kb-section" aria-labelledby="r-program">
-<h2 id="r-program">2. R program</h2>
+<h2 id="r-program"><span class="kb-num">2.</span> R program</h2>
 <p class="kb-source"><a href="../../../lessons/bios-02/bios-02-slides.pdf#page=6" target="_blank" rel="noopener">원본 6–14쪽</a></p>
-<h3 id="r-program-1" data-page="6">1. 의학분야 통계분석 프로그램</h3>
+<h3 id="r-program-1" data-page="6"><span class="kb-num">1.</span> 의학분야 통계분석 프로그램</h3>
 <ul data-page="6"><li>Excel</li><li>SPSS</li><li>SAS</li><li>STATA</li><li>R</li><li>Python</li></ul>
-<h3 id="r-program-2" data-page="7">1. R program 소개</h3>
+<h3 id="r-program-2" data-page="7"><span class="kb-num">1.</span> R program 소개</h3>
 <ul data-page="7"><li>1. 데이터에 대한 효율적인 조작과 저장 방법 제공</li><li>2. 배열 및 행렬에 대한 연산 기능 제공</li><li>3. 데이터 분석을 위한 다양한 도구들을 제공</li><li>4. 데이터 분석과 표현을 위한 다양한 그래픽 도구들을 제공</li><li>5. 프로그램 개발 및 조작을 위한 프로그래밍 언어로서 S지원</li><li>두 명의 저자(Robert Gentleman과 Ross Ihaka) 이름 맨 앞 철자, 1976년 Bell Lab에서 개발된 ‘S’ 언어의 이름에서</li><li>R is a language and environment for statistical computing and graphics</li><li>R is available as Free Software under the terms of the Free Software</li><li>Foundation's GNU General Public License in source code form</li><li>“GNU”라는 이름은 “GNU's Not Unix!”라는 문장의 재귀적 약어</li><li>GNU는 자유 소프트웨어를 뜻함</li><li>프로그램을 어떠한 목적으로도 실행할 수 있는 자유</li><li>자신의 필요에 맞게 개작할 수 있는 자유</li><li>복제물을 재 배포할 수 있는 자유</li></ul>
 <p data-page="9">1.</p>
 <ul data-page="9"><li>R studio</li></ul>
 <p data-page="9">스크립트</p>
 <p data-page="9">콘솔</p>
-<figure class="kb-figure" data-page="9"><img src="../../../lessons/bios-02/original-p09.webp" alt="원본 9쪽" loading="lazy" width="1100" height="825"><figcaption>원본 9쪽</figcaption></figure>
-<figure class="kb-figure" data-page="10"><img src="../../../lessons/bios-02/original-p10.webp" alt="원본 10쪽" loading="lazy" width="1100" height="825"><figcaption>원본 10쪽</figcaption></figure>
-<h3 id="r-program-3" data-page="11">1. Data type</h3>
+<figure class="kb-figure" data-page="9"><img src="../../../lessons/bios-02/original-p09.webp" alt="원본 9쪽 슬라이드: 1. R program 소개" loading="lazy" width="1100" height="825"><figcaption>원본 9쪽</figcaption></figure>
+<figure class="kb-figure" data-page="10"><img src="../../../lessons/bios-02/original-p10.webp" alt="원본 10쪽 슬라이드: 1. R program 소개" loading="lazy" width="1100" height="825"><figcaption>원본 10쪽</figcaption></figure>
+<h3 id="r-program-3" data-page="11"><span class="kb-num">1.</span> Data type</h3>
 <ul data-page="11"><li>Vector : 1차원 자료, 숫자형, 문자형, 논리형(logical)</li><li>Factor : 범주형 자료(남성=1, 여성=0)</li><li>Matrix : 2차원 자료, 행렬 연산을 위한 행렬</li><li>Array : 3차원 이상, 배열 연산을 위한 구조(Python의 Tensor)</li><li>List : 여러 타입이 혼합된 리스트</li><li>Data Frame : 통계 분석 등에 주로 사용되는 다변량 데이터 구조</li></ul>
-<h3 id="r-program-4" data-page="12">2. Library</h3>
+<h3 id="r-program-4" data-page="12"><span class="kb-num">2.</span> Library</h3>
 <ul data-page="12"><li>기본 내장 라이브러리 + 설치한 라이브러리 확인<ul><li>Search()</li></ul></li><li>추가 라이브러리 설치<ul><li>Install.packages()</li></ul></li><li>Tidyverse<ul><li>dplyr : data manipulation.</li><li>ggplot2 : data visualization.</li><li>readr, for data import.</li><li>tidyr : data tidying.</li><li>purrr : functional programming.</li><li>tibble : tibbles, a modern re-imagining of data frames.</li><li>stringr : for strings.</li><li>forcats : for factors.</li><li>lubridate : for date/times.</li></ul></li></ul>
-<h3 id="r-program-5" data-page="14">3. R program 실습</h3>
+<h3 id="r-program-5" data-page="14"><span class="kb-num">3.</span> R program 실습</h3>
 </section>
 <section class="kb-section kb-practices" aria-labelledby="practice">
 <h2 id="practice">실습</h2>
 <p class="kb-practice-help">실행을 누르면 브라우저 안의 R(webR)이 코드를 돌립니다. 처음에는 R을 내려받느라 10~30초 걸립니다. 코드를 고쳐 다시 돌려 보고, 예시 결과와 비교할 수 있습니다. RStudio용 전체 스크립트: <a href="../../../lessons/bios-02/bios-02.R" download>bios-02.R</a></p>
 <section class="kb-practice" id="practice-bios-02-1" data-practice="bios-02-1">
 <h3>실습 1. 기초 명령어와 벡터</h3>
+<div class="kb-practice-tools"><button class="kb-btn kb-btn-primary" type="button" data-action="run">실행</button><button class="kb-btn" type="button" data-action="check">예시 결과와 비교</button><button class="kb-btn" type="button" data-action="reset">처음으로</button><button class="kb-btn" type="button" data-action="download">.R 내려받기</button><a class="kb-btn" href="../../../practice/bios-02-1/index.html" target="_blank" rel="noopener">새 창</a></div>
 <textarea class="kb-practice-code" spellcheck="false" aria-label="실습 1 R 코드">(1 + 2) / 3
 10 &lt; 11
 var1 &lt;- c(1, 2, 5, 7, 8)
@@ -91,7 +96,6 @@ x &lt;- c(1, 2, 3)
 c(mean = mean(x), max = max(x), min = min(x))
 paste(c(&quot;a&quot;, &quot;b&quot;, &quot;c&quot;), collapse = &quot; &quot;)
 </textarea>
-<div class="kb-practice-tools"><button class="kb-btn kb-btn-primary" type="button" data-action="run">실행</button><button class="kb-btn" type="button" data-action="check">예시 결과와 비교</button><button class="kb-btn" type="button" data-action="reset">처음으로</button><button class="kb-btn" type="button" data-action="download">.R 내려받기</button><a class="kb-btn" href="../../../practice/bios-02-1/index.html" target="_blank" rel="noopener">새 창</a></div>
 <p class="kb-practice-status" aria-live="polite"></p>
 <pre class="kb-practice-out" hidden></pre>
 <details class="kb-example"><summary>예시 결과</summary><pre>[1] 1
@@ -103,6 +107,7 @@ mean  max  min
 </section>
 <section class="kb-practice" id="practice-bios-02-2" data-practice="bios-02-2">
 <h3>실습 2. factor · matrix · data frame · list</h3>
+<div class="kb-practice-tools"><button class="kb-btn kb-btn-primary" type="button" data-action="run">실행</button><button class="kb-btn" type="button" data-action="check">예시 결과와 비교</button><button class="kb-btn" type="button" data-action="reset">처음으로</button><button class="kb-btn" type="button" data-action="download">.R 내려받기</button><a class="kb-btn" href="../../../practice/bios-02-2/index.html" target="_blank" rel="noopener">새 창</a></div>
 <textarea class="kb-practice-code" spellcheck="false" aria-label="실습 2 R 코드">review &lt;- c(&quot;very low&quot;, &quot;low&quot;, &quot;middle&quot;, &quot;high&quot;, &quot;very high&quot;)
 review.factor &lt;- as.factor(review)
 levels(review.factor)          # 알파벳 순서로 수준이 정해짐
@@ -118,7 +123,6 @@ data1
 lst1 &lt;- list(title = &quot;List Example&quot;, numbers = 1:3)
 lst1$numbers
 </textarea>
-<div class="kb-practice-tools"><button class="kb-btn kb-btn-primary" type="button" data-action="run">실행</button><button class="kb-btn" type="button" data-action="check">예시 결과와 비교</button><button class="kb-btn" type="button" data-action="reset">처음으로</button><button class="kb-btn" type="button" data-action="download">.R 내려받기</button><a class="kb-btn" href="../../../practice/bios-02-2/index.html" target="_blank" rel="noopener">새 창</a></div>
 <p class="kb-practice-status" aria-live="polite"></p>
 <pre class="kb-practice-out" hidden></pre>
 <details class="kb-example"><summary>예시 결과</summary><pre>[1] &quot;high&quot;      &quot;low&quot;       &quot;middle&quot;    &quot;very high&quot; &quot;very low&quot; 
@@ -137,13 +141,13 @@ R3  9 10 11 12
 <section class="kb-practice" id="practice-bios-02-3" data-practice="bios-02-3">
 <h3>실습 3. 자료 불러오기와 구조 확인</h3>
 <p>실습 자료 vas.csv는 수업용 합성(synthetic) 자료입니다(60명: 대조군 30, 치료군 30 · CSV 내려받기 · 변수 설명). RStudio에서는 작업 폴더에 두고 read.csv(&quot;vas.csv&quot;)로 읽습니다.</p>
+<div class="kb-practice-tools"><button class="kb-btn kb-btn-primary" type="button" data-action="run">실행</button><button class="kb-btn" type="button" data-action="check">예시 결과와 비교</button><button class="kb-btn" type="button" data-action="reset">처음으로</button><button class="kb-btn" type="button" data-action="download">.R 내려받기</button><a class="kb-btn" href="../../../practice/bios-02-3/index.html" target="_blank" rel="noopener">새 창</a></div>
 <textarea class="kb-practice-code" spellcheck="false" aria-label="실습 3 R 코드">vas &lt;- read.csv(&quot;vas.csv&quot;)
 str(vas)
 summary(vas)
 mean(vas$age)
 table(vas$treat)
 </textarea>
-<div class="kb-practice-tools"><button class="kb-btn kb-btn-primary" type="button" data-action="run">실행</button><button class="kb-btn" type="button" data-action="check">예시 결과와 비교</button><button class="kb-btn" type="button" data-action="reset">처음으로</button><button class="kb-btn" type="button" data-action="download">.R 내려받기</button><a class="kb-btn" href="../../../practice/bios-02-3/index.html" target="_blank" rel="noopener">새 창</a></div>
 <p class="kb-practice-status" aria-live="polite"></p>
 <pre class="kb-practice-out" hidden></pre>
 <details class="kb-example"><summary>예시 결과</summary><pre>'data.frame':	60 obs. of  9 variables:
@@ -178,13 +182,13 @@ table(vas$treat)
 <section class="kb-practice" id="practice-bios-02-4" data-practice="bios-02-4">
 <h3>실습 4. 간단한 그래프</h3>
 <p>ggplot2 그래프는 처음 실행할 때 패키지를 내려받아 시간이 조금 더 걸립니다.</p>
-<p class="kb-practice-meta">패키지: ggplot2 · 처음 실행할 때 내려받습니다</p><textarea class="kb-practice-code" spellcheck="false" aria-label="실습 4 R 코드">library(ggplot2)
+<p class="kb-practice-meta">패키지: ggplot2 · 처음 실행할 때 내려받습니다</p><div class="kb-practice-tools"><button class="kb-btn kb-btn-primary" type="button" data-action="run">실행</button><button class="kb-btn" type="button" data-action="check">예시 결과와 비교</button><button class="kb-btn" type="button" data-action="reset">처음으로</button><button class="kb-btn" type="button" data-action="download">.R 내려받기</button><a class="kb-btn" href="../../../practice/bios-02-4/index.html" target="_blank" rel="noopener">새 창</a></div>
+<textarea class="kb-practice-code" spellcheck="false" aria-label="실습 4 R 코드">library(ggplot2)
 vas &lt;- read.csv(&quot;vas.csv&quot;)
 hist(vas$cost)
 scatter.smooth(y = vas$qol, x = vas$cost)
 ggplot(vas, aes(x = age, y = cost)) + geom_point()
 </textarea>
-<div class="kb-practice-tools"><button class="kb-btn kb-btn-primary" type="button" data-action="run">실행</button><button class="kb-btn" type="button" data-action="check">예시 결과와 비교</button><button class="kb-btn" type="button" data-action="reset">처음으로</button><button class="kb-btn" type="button" data-action="download">.R 내려받기</button><a class="kb-btn" href="../../../practice/bios-02-4/index.html" target="_blank" rel="noopener">새 창</a></div>
 <p class="kb-practice-status" aria-live="polite"></p>
 <pre class="kb-practice-out" hidden></pre>
 
@@ -200,5 +204,9 @@ ggplot(vas, aes(x = age, y = cost)) + geom_point()
 <aside class="kb-aside" aria-label="이 페이지"><p class="kb-aside-title">이 페이지</p>
 <ol><li><a href="#excel">1. Excel</a><ol><li><a href="#excel-1">1. 프로그램 소개</a></li><li><a href="#excel-2">2. 난수 생성을 통한 분석데이터 생성</a></li></ol></li><li><a href="#r-program">2. R program</a><ol><li><a href="#r-program-1">1. 의학분야 통계분석 프로그램</a></li><li><a href="#r-program-2">1. R program 소개</a></li><li><a href="#r-program-3">1. Data type</a></li><li><a href="#r-program-4">2. Library</a></li><li><a href="#r-program-5">3. R program 실습</a></li></ol></li><li><a href="#practice">실습</a><ol><li><a href="#practice-bios-02-1">실습 1. 기초 명령어와 벡터</a></li><li><a href="#practice-bios-02-2">실습 2. factor · matrix · data frame · list</a></li><li><a href="#practice-bios-02-3">실습 3. 자료 불러오기와 구조 확인</a></li><li><a href="#practice-bios-02-4">실습 4. 간단한 그래프</a></li></ol></li></ol></aside>
 </div>
+<footer class="kb-site-foot">
+<nav aria-label="사이트 메뉴"><ul><li><a href="../../../index.html#center">센터 소개</a></li><li><a href="../../../index.html#clinical">임상 연구</a></li><li><a href="../../../index.html#bigdata">빅데이터 분석</a></li><li><a href="../../../index.html#economic">경제성평가</a></li><li><a href="../../../index.html#lecture">강의</a></li><li><a href="../../../classes/index.html">수업</a></li><li><a href="../../../index.html#project">프로젝트</a></li></ul></nav>
+<p>보건의료 빅데이터 및 비교효과연구 경제성평가 센터</p>
+</footer>
 </body>
 </html>

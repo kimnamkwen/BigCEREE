@@ -9,25 +9,28 @@
 <script src="../../../kb/assets/kb.js" defer></script>
 <script src="../../../kb/assets/practice.js" type="module"></script>
 </head>
-<body class="kb kb-chapter-page" data-gate="economic-evaluation/06">
+<body class="kb kb-chapter-page kb-with-toc" data-gate="economic-evaluation/06">
 <a class="kb-skip" href="#kb-main">본문 바로가기</a>
 <header class="kb-top">
 <div class="kb-top-inner">
-<a class="kb-home" href="../../../index.html" aria-label="BigCEREE 홈">BigCEREE</a>
+<a class="kb-home" href="../../../index.html">BigCEREE</a>
+<a class="kb-shelf" href="../../../classes/index.html">수업</a>
 <a class="kb-shelf" href="../../../kb/index.html">수업 자료집</a>
 <a class="kb-book-link" href="../../../kb/economic-evaluation/index.html">경제성평가</a>
 <span class="kb-top-space"></span>
 <div class="kb-search" role="search">
 <label class="kb-visually-hidden" for="kb-search-input">자료집 검색</label>
-<input id="kb-search-input" type="search" placeholder="자료집 검색" autocomplete="off" data-root="../../../">
-<div class="kb-search-results" id="kb-search-results" hidden></div>
+<input id="kb-search-input" type="search" placeholder="자료집 검색" autocomplete="off" data-root="../../../" aria-controls="kb-search-results" aria-expanded="false">
+<div class="kb-search-results" id="kb-search-results" role="listbox" aria-label="검색 결과" hidden></div>
 </div>
+<button class="kb-search-open" type="button" aria-label="자료집 검색 열기">검색</button>
 <a class="kb-top-link" href="#practice">이 장의 실습 4개</a>
 <button class="kb-toc-toggle" type="button" aria-controls="kb-toc" aria-expanded="false">목차</button>
 </div>
 </header>
 <div class="kb-layout kb-has-aside">
-<nav class="kb-toc" id="kb-toc" aria-label="책 목차"><p class="kb-toc-title"><a href="../../../kb/economic-evaluation/index.html">경제성평가</a></p>
+<nav class="kb-toc" id="kb-toc" aria-label="책 목차"><ul class="kb-toc-extra"><li><a href="../../../kb/economic-evaluation/index.html">경제성평가 표지</a></li><li><a href="#practice">이 장의 실습 4개</a></li><li><a href="../../../classes/index.html">수업 목록</a></li></ul>
+<p class="kb-toc-title"><a href="../../../kb/economic-evaluation/index.html">경제성평가</a></p>
 <ol class="kb-toc-list" data-course="economic-evaluation">
 <li><a href="../../../kb/economic-evaluation/01-introduction/index.html" data-week="01">1. 경제성평가 연구 개요</a></li>
 <li><a href="../../../kb/economic-evaluation/02-types/index.html" data-week="02">2. 경제성평가 연구 종류</a></li>
@@ -43,76 +46,77 @@
 <li><a href="../../../kb/economic-evaluation/12-markov-2/index.html" data-week="12">12. Markov model 2</a></li>
 <li><a href="../../../kb/economic-evaluation/13-trial-based-ee/index.html" data-week="13">13. 임상연구 병행 경제성평가</a></li>
 </ol></nav>
+<div class="kb-backdrop" hidden></div>
 <main class="kb-main" id="kb-main" tabindex="-1">
 <div class="kb-gated">
 <nav class="kb-crumb" aria-label="위치"><a href="../../../kb/index.html">수업 자료집</a> › <a href="../index.html">경제성평가</a> › 6장</nav>
 <h1>6. 비용효용분석</h1>
 <p class="kb-status">검토 전 초안입니다. 변환기 결과를 원본 글만으로 다시 배치한 편집 시안입니다(Claude Code). 내용은 원본 쪽과 함께 확인해 주세요.</p>
 <section class="kb-section" aria-labelledby="section-1">
-<h2 id="section-1">1. 개요</h2>
+<h2 id="section-1"><span class="kb-num">1.</span> 개요</h2>
 <p class="kb-source"><a href="../../../lessons/econ-06/econ-06-slides.pdf#page=5" target="_blank" rel="noopener">원본 5–9쪽</a></p>
-<h3 id="section-1-1" data-page="5">1. CUA vs. CEA</h3>
-<h4 id="section-1-2" data-page="5">1. CEA와 CUA의 차이</h4>
+<h3 id="section-1-1" data-page="5"><span class="kb-num">1.</span> CUA vs. CEA</h3>
+<h4 id="section-1-2" data-page="5"><span class="kb-num">1.</span> CEA와 CUA의 차이</h4>
 <ul data-page="5"><li>건강 개선 효과를 Quality adjusted life years(QALYs), Disability adjusted life years(DALYs)로 측정</li><li>결과는 cost per QALY gained로 표현</li><li>CEA와 CUA는 많은 유사점이 있음 : 생산성 손실, 미래 할인 등이 같이 적용됨</li><li>CEA의 효과는 단일항목이나 프로그램 특이항목으로 가치를 포함하지 않음</li></ul>
 <ul data-page="6"><li>CUA의 효용은 단일 혹은 다측면, 일반적, 가치를 포함</li><li>두 분석 모두 타당한 효과 추정 데이터(문헌, 시험, 전문가 자문 등) 필요</li><li>CUA는 최종 효과 결과(lives saved, disability-days averted)만 사용. intermediate outcome은 QALYs로 convert 되지 않으므로 적절하지 않음.</li><li>QALYs = Quality of life + Quantity of life</li></ul>
-<h3 id="section-1-3" data-page="7">2. CUA 개발 배경</h3>
+<h3 id="section-1-3" data-page="7"><span class="kb-num">2.</span> CUA 개발 배경</h3>
 <ul data-page="7"><li>프로그램 마다 주 효과 측정이 다름</li><li>정책 결정자는 신규 프로그램의 비용-효과성뿐만 아니라 새로운 프로그램 도입을 위한 퇴출 프로그램도 결정해야 함</li><li>다양한 프로그램 효과의 측정 필요성</li><li>효용지표가 다른 지표들보다 더 중요하고 가치가 있을 수 있음</li></ul>
-<h3 id="section-1-4" data-page="8">3. CUA의 차별성</h3>
-<h4 id="section-1-5" data-page="8">1. 차별성</h4>
+<h3 id="section-1-4" data-page="8"><span class="kb-num">3.</span> CUA의 차별성</h3>
+<h4 id="section-1-5" data-page="8"><span class="kb-num">1.</span> 차별성</h4>
 <ul data-page="8"><li>CUA를 CEA의 한 유형으로 보는 경우도 있었음.</li><li>generic measure of outcome을 사용하여 넓은 범위 프로그램을 비교 가능</li><li>효과를 가치화하는데 있어 소비자 선호(효용)를 반영</li></ul>
-<h4 id="section-1-6" data-page="8">2. 이론적 배경</h4>
+<h4 id="section-1-6" data-page="8"><span class="kb-num">2.</span> 이론적 배경</h4>
 <ul data-page="8"><li>von Neumann-Morgenstern utility theorem</li><li>expected utility theory</li></ul>
-<h3 id="section-1-7" data-page="9">5. CUA가 필요한 경우</h3>
+<h3 id="section-1-7" data-page="9"><span class="kb-num">5.</span> CUA가 필요한 경우</h3>
 <ul data-page="9"><li>HRQOL이 중요한 outcome의 하나일 때</li><li>프로그램이 morbidity와 mortality 모두에 영향을 미치고, 양 측면의 효과를 모두 통합하는 공통 결과 단위를 원할 때</li><li>비교 대안들이 서로 다른 유형의 outcome을 가질 때</li><li>이미 CUA를 이용하여 평가된 프로그램과 비교할 때</li></ul>
 </section>
 <section class="kb-section" aria-labelledby="section-2">
-<h2 id="section-2">2. 효용</h2>
+<h2 id="section-2"><span class="kb-num">2.</span> 효용</h2>
 <p class="kb-source"><a href="../../../lessons/econ-06/econ-06-slides.pdf#page=10" target="_blank" rel="noopener">원본 10–20쪽</a></p>
-<h3 id="section-2-1" data-page="10">1. 효용 이론 개요</h3>
-<h4 id="section-2-2" data-page="10">1. NM utility</h4>
+<h3 id="section-2-1" data-page="10"><span class="kb-num">1.</span> 효용 이론 개요</h3>
+<h4 id="section-2-2" data-page="10"><span class="kb-num">1.</span> NM utility</h4>
 <ul data-page="10"><li>넓은 의미에서 선호(preference)와 동일한 의미</li><li>어떤 결과를 더 선호할수록 그 결과가 주는 효용이 큼</li><li>von Neumann-Morgenstern utility theory(기대효용이론): How rational individual ‘ought’to make decisions when faced with uncertain outcomes(normative model)</li><li>Cardinal utilities (vs. Ordinal utilities )</li><li>다른 효용 개념과 구별하기 위하여 NM utilities</li></ul>
 <ul data-page="11"><li>그러나 이때의 utility는 usefulness를 의미하지는 않는다. (cf. behavioral model, actual situation)</li><li>또한 19세기, 경제학자(소비자의 만족?)나 철학자들(공리주의 윤리학의 기초)이 사용하던 개념과도 다름.</li><li>20세기, Pareto, Arrow 등은 소비자이론을 뒷받침하는데 서수적효용 (ordinal utilities)으로 충분하다고 주장</li></ul>
-<h4 id="section-2-3" data-page="12">2. Axiom of NM utility theory</h4>
-<h5 id="section-2-4" data-page="12">1. Preferences exist and are transitive</h5>
+<h4 id="section-2-3" data-page="12"><span class="kb-num">2.</span> Axiom of NM utility theory</h4>
+<h5 id="section-2-4" data-page="12"><span class="kb-num">1.</span> Preferences exist and are transitive</h5>
 <ul data-page="12"><li>y가 y’보다 선호되거나, y’가 y보다 선호되거나 혹은 y와 y’사이에서 indifferent (선호 존재)</li><li>y가 y’보다 선호되고, y’가 y’’보다 선호되면, y가 y’’보다 선호된다.</li></ul>
-<h5 id="section-2-5" data-page="12">2. Independence</h5>
+<h5 id="section-2-5" data-page="12"><span class="kb-num">2.</span> Independence</h5>
 <ul data-page="12"><li>y는 outcome x1을 p1의 확률로, outcome x2를 (1-p1)의 확률로 얻는다.</li><li>y={p1, x1, x2}y’={p2, x1, x2}</li><li>Two-stage risky prospect (p, y, y’) = 확률적으로 동등한 one-stage counterpart {pp1+(1-p)p2, x1, x2}</li></ul>
-<h5 id="section-2-6" data-page="13">3. Continuity of preferences</h5>
+<h5 id="section-2-6" data-page="13"><span class="kb-num">3.</span> Continuity of preferences</h5>
 <ul data-page="13"><li>x1이 x2보다 선호되고, x2가 x3보다 선호된다면, 개인이 확실하게 x2를 얻는 것과 p의 확률로 x1을 얻고, 1-p의 확률로 x3를 얻는 risky prospect를 동일하게 평가하는(indifferent한) p가 존재</li></ul>
-<h3 id="section-2-7" data-page="14">2. Utility, Value, Preference</h3>
-<h4 id="section-2-8" data-page="14">1. 개념</h4>
+<h3 id="section-2-7" data-page="14"><span class="kb-num">2.</span> Utility, Value, Preference</h3>
+<h4 id="section-2-8" data-page="14"><span class="kb-num">1.</span> 개념</h4>
 <ul data-page="14"><li>혼용되어 사용되지만 개념의 차이가 있음.</li><li>Preference : 전체를 포괄하는 총괄적 의미</li><li>Utility와 Value는 Preference의 각각 다른 형태 : 어떻게 측정하는가에 따름<ul><li>문항 구성적 측면에서 확실성 vs. 불확실성</li><li>스케일링을 하는가 vs. 고르는가</li></ul></li></ul>
-<figure class="kb-figure" data-page="15"><img src="../../../lessons/econ-06/original-p15.webp" alt="원본 15쪽" loading="lazy" width="1100" height="825"><figcaption>원본 15쪽</figcaption></figure>
-<figure class="kb-figure" data-page="16"><img src="../../../lessons/econ-06/original-p16.webp" alt="원본 16쪽" loading="lazy" width="1100" height="825"><figcaption>원본 16쪽</figcaption></figure>
-<h3 id="section-2-9" data-page="17">3. Measuring Preference</h3>
-<h4 id="section-2-10" data-page="17">1. Rating scale, category scaling, visual analogue scale</h4>
-<h5 id="section-2-11" data-page="17">1. 종류</h5>
+<figure class="kb-figure" data-page="15"><img src="../../../lessons/econ-06/original-p15.webp" alt="원본 15쪽 슬라이드: 1. 개념" loading="lazy" width="1100" height="825"><figcaption>원본 15쪽</figcaption></figure>
+<figure class="kb-figure" data-page="16"><img src="../../../lessons/econ-06/original-p16.webp" alt="원본 16쪽 슬라이드: 1. 개념" loading="lazy" width="1100" height="825"><figcaption>원본 16쪽</figcaption></figure>
+<h3 id="section-2-9" data-page="17"><span class="kb-num">3.</span> Measuring Preference</h3>
+<h4 id="section-2-10" data-page="17"><span class="kb-num">1.</span> Rating scale, category scaling, visual analogue scale</h4>
+<h5 id="section-2-11" data-page="17"><span class="kb-num">1.</span> 종류</h5>
 <ul data-page="17"><li>0-100까지의 숫자(rating scale)</li><li>0-10의 카테고리(category scaling)</li><li>10cm의 선(visual analogue scale)</li><li>Feeling thermometer (VAS + 0-100 rating scale)</li></ul>
-<h5 id="section-2-12" data-page="18">2. 측정 방법</h5>
+<h5 id="section-2-12" data-page="18"><span class="kb-num">2.</span> 측정 방법</h5>
 <ul data-page="18"><li>죽음(d)이 최악의 상황이 아닌 경우, 다른 건강상태(x)에 대한 선호점수는 (x-d)/(1-d)</li><li>측정이 쉬우나 bias의 가능성도 높음 : end-of-scale bias, spacing out bias</li><li>관계식을 이용하여 TTO 점수나, SG 점수로 전환시키거나, 설문 대상자를 warming up 시키는 수단으로 이용</li></ul>
-<figure class="kb-figure" data-page="19"><img src="../../../lessons/econ-06/original-p19.webp" alt="원본 19쪽" loading="lazy" width="1100" height="825"><figcaption>원본 19쪽</figcaption></figure>
-<figure class="kb-figure" data-page="20"><img src="../../../lessons/econ-06/original-p20.webp" alt="원본 20쪽" loading="lazy" width="1100" height="825"><figcaption>원본 20쪽</figcaption></figure>
+<figure class="kb-figure" data-page="19"><img src="../../../lessons/econ-06/original-p19.webp" alt="원본 19쪽 슬라이드: 2. 측정 방법" loading="lazy" width="1100" height="825"><figcaption>원본 19쪽</figcaption></figure>
+<figure class="kb-figure" data-page="20"><img src="../../../lessons/econ-06/original-p20.webp" alt="원본 20쪽 슬라이드: 2. 측정 방법" loading="lazy" width="1100" height="825"><figcaption>원본 20쪽</figcaption></figure>
 </section>
 <section class="kb-section" aria-labelledby="maui">
-<h2 id="maui">3. 다속성건강측정도구(MAUI)</h2>
+<h2 id="maui"><span class="kb-num">3.</span> 다속성건강측정도구(MAUI)</h2>
 <p class="kb-source"><a href="../../../lessons/econ-06/econ-06-slides.pdf#page=21" target="_blank" rel="noopener">원본 21–22쪽</a></p>
-<h3 id="maui-1" data-page="21">1. 개요</h3>
-<h4 id="maui-2" data-page="21">1. 종류</h4>
+<h3 id="maui-1" data-page="21"><span class="kb-num">1.</span> 개요</h3>
+<h4 id="maui-2" data-page="21"><span class="kb-num">1.</span> 종류</h4>
 <ul data-page="21"><li>Quality of Well-Being</li><li>EQ-5D</li><li>Short Form 6D</li><li>Health Utilities Index(2,3)</li></ul>
-<h4 id="maui-3" data-page="22">2. National Tariff</h4>
+<h4 id="maui-3" data-page="22"><span class="kb-num">2.</span> National Tariff</h4>
 <ul data-page="22"><li>EQ-5D (3L)</li><li>EQ-5D (5L)</li></ul>
 </section>
 <section class="kb-section" aria-labelledby="quality-adjusted-life-years-qalys">
-<h2 id="quality-adjusted-life-years-qalys">4. Quality-adjusted life-years(QALYs)</h2>
+<h2 id="quality-adjusted-life-years-qalys"><span class="kb-num">4.</span> Quality-adjusted life-years(QALYs)</h2>
 <p class="kb-source"><a href="../../../lessons/econ-06/econ-06-slides.pdf#page=23" target="_blank" rel="noopener">원본 23–25쪽</a></p>
-<h3 id="quality-adjusted-life-years-qalys-1" data-page="23">1. 개요</h3>
-<h4 id="quality-adjusted-life-years-qalys-2" data-page="23">1. 기본 개념</h4>
+<h3 id="quality-adjusted-life-years-qalys-1" data-page="23"><span class="kb-num">1.</span> 개요</h3>
+<h4 id="quality-adjusted-life-years-qalys-2" data-page="23"><span class="kb-num">1.</span> 기본 개념</h4>
 <ul data-page="23"><li>삶의 질과 양을 함께 반영하는 지표</li><li>계산: Life Years Saved(삶의 양) quality weight(삶의 질)</li></ul>
-<h4 id="quality-adjusted-life-years-qalys-3" data-page="23">2. Quality weight</h4>
+<h4 id="quality-adjusted-life-years-qalys-3" data-page="23"><span class="kb-num">2.</span> Quality weight</h4>
 <ul data-page="23"><li>선호에 기초</li><li>완전한 건강과 죽음을 기준으로</li><li>구간척도로측정</li></ul>
-<h4 id="quality-adjusted-life-years-qalys-4" data-page="24">3. Quality weight 측정 방법</h4>
+<h4 id="quality-adjusted-life-years-qalys-4" data-page="24"><span class="kb-num">3.</span> Quality weight 측정 방법</h4>
 <ul data-page="24"><li>직접 측정: rating scale, standard gamble, time trade-off</li><li>기개발도구활용: HUI, EQ-5D, SF-6D</li><li>도구마다 선호 점수가 조금씩 달라짐</li></ul>
-<figure class="kb-figure" data-page="25"><img src="../../../lessons/econ-06/original-p25.webp" alt="원본 25쪽" loading="lazy" width="1100" height="825"><figcaption>원본 25쪽</figcaption></figure>
+<figure class="kb-figure" data-page="25"><img src="../../../lessons/econ-06/original-p25.webp" alt="원본 25쪽 슬라이드: 3. Quality weight 측정 방법" loading="lazy" width="1100" height="825"><figcaption>원본 25쪽</figcaption></figure>
 </section>
 <section class="kb-section kb-practices" aria-labelledby="practice">
 <h2 id="practice">실습</h2>
@@ -120,6 +124,7 @@
 <section class="kb-practice" id="practice-econ-06-1" data-practice="econ-06-1">
 <h3>실습 1. EQ-5D 계산</h3>
 <p>다섯 차원(이동성·자기관리·일상활동·통증/불편·불안/우울)의 코드에 Kim 등(2016)의 한국 EQ-5D-5L 가치세트를 적용합니다. 어느 차원이든 수준 4 이상이 있으면 0.078을 추가로 뺍니다.</p>
+<div class="kb-practice-tools"><button class="kb-btn kb-btn-primary" type="button" data-action="run">실행</button><button class="kb-btn" type="button" data-action="check">예시 결과와 비교</button><button class="kb-btn" type="button" data-action="reset">처음으로</button><button class="kb-btn" type="button" data-action="download">.R 내려받기</button><a class="kb-btn" href="../../../practice/econ-06-1/index.html" target="_blank" rel="noopener">새 창</a><a class="kb-btn" href="../../../classes/economic-evaluation/06-cost-utility/present/index.html#eq-practice">계산기(발표 화면)</a></div>
 <textarea class="kb-practice-code" spellcheck="false" aria-label="실습 1 R 코드"># Korean EQ-5D-5L: Kim et al. (2016)  — 차원 순서: MO, SC, UA, PD, AD
 weights &lt;- rbind(
   MO = c(0, .046, .058, .133, .251),
@@ -139,7 +144,6 @@ eq5d_kr &lt;- function(profile) {
 
 eq5d_kr(c(&quot;11111&quot;, &quot;21232&quot;, &quot;55555&quot;))
 </textarea>
-<div class="kb-practice-tools"><button class="kb-btn kb-btn-primary" type="button" data-action="run">실행</button><button class="kb-btn" type="button" data-action="check">예시 결과와 비교</button><button class="kb-btn" type="button" data-action="reset">처음으로</button><button class="kb-btn" type="button" data-action="download">.R 내려받기</button><a class="kb-btn" href="../../../practice/econ-06-1/index.html" target="_blank" rel="noopener">새 창</a><a class="kb-btn" href="../../../classes/economic-evaluation/06-cost-utility/present/index.html#eq-practice">계산기(발표 화면)</a></div>
 <p class="kb-practice-status" aria-live="polite"></p>
 <pre class="kb-practice-out" hidden></pre>
 <details class="kb-example"><summary>예시 결과</summary><pre>[1]  1.000  0.751 -0.066</pre></details>
@@ -147,12 +151,12 @@ eq5d_kr(c(&quot;11111&quot;, &quot;21232&quot;, &quot;55555&quot;))
 <section class="kb-practice" id="practice-econ-06-2" data-practice="econ-06-2">
 <h3>실습 2. QALY 계산</h3>
 <p>측정 시점 사이의 효용이 직선으로 변한다고 가정하고 사다리꼴 면적을 더합니다. 시간 단위는 년입니다.</p>
+<div class="kb-practice-tools"><button class="kb-btn kb-btn-primary" type="button" data-action="run">실행</button><button class="kb-btn" type="button" data-action="check">예시 결과와 비교</button><button class="kb-btn" type="button" data-action="reset">처음으로</button><button class="kb-btn" type="button" data-action="download">.R 내려받기</button><a class="kb-btn" href="../../../practice/econ-06-2/index.html" target="_blank" rel="noopener">새 창</a><a class="kb-btn" href="../../../classes/economic-evaluation/06-cost-utility/present/index.html#qaly-practice">계산기(발표 화면)</a></div>
 <textarea class="kb-practice-code" spellcheck="false" aria-label="실습 2 R 코드">time &lt;- c(0, 3, 6, 12)/12
 u &lt;- eq5d_kr(c(&quot;33333&quot;, &quot;32323&quot;, &quot;22222&quot;, &quot;11111&quot;))   # T01
 data.frame(month = time * 12, utility = u)
 qaly(u, time)
 </textarea>
-<div class="kb-practice-tools"><button class="kb-btn kb-btn-primary" type="button" data-action="run">실행</button><button class="kb-btn" type="button" data-action="check">예시 결과와 비교</button><button class="kb-btn" type="button" data-action="reset">처음으로</button><button class="kb-btn" type="button" data-action="download">.R 내려받기</button><a class="kb-btn" href="../../../practice/econ-06-2/index.html" target="_blank" rel="noopener">새 창</a><a class="kb-btn" href="../../../classes/economic-evaluation/06-cost-utility/present/index.html#qaly-practice">계산기(발표 화면)</a></div>
 <p class="kb-practice-status" aria-live="polite"></p>
 <pre class="kb-practice-out" hidden></pre>
 <details class="kb-example"><summary>예시 결과</summary><pre>  month utility
@@ -165,10 +169,10 @@ qaly(u, time)
 <section class="kb-practice" id="practice-econ-06-3" data-practice="econ-06-3">
 <h3>실습 3. 비용과 효과 비교</h3>
 <p>환자별 QALY를 계산한 뒤 각 군의 평균 비용과 평균 QALY를 비교합니다.</p>
+<div class="kb-practice-tools"><button class="kb-btn kb-btn-primary" type="button" data-action="run">실행</button><button class="kb-btn" type="button" data-action="check">예시 결과와 비교</button><button class="kb-btn" type="button" data-action="reset">처음으로</button><button class="kb-btn" type="button" data-action="download">.R 내려받기</button><a class="kb-btn" href="../../../practice/econ-06-3/index.html" target="_blank" rel="noopener">새 창</a><a class="kb-btn" href="../../../classes/economic-evaluation/06-cost-utility/present/index.html#compare">계산기(발표 화면)</a></div>
 <textarea class="kb-practice-code" spellcheck="false" aria-label="실습 3 R 코드">aggregate(cbind(cost, qaly) ~ group, data = dat, FUN = mean)
 c(delta_cost = dC, delta_qaly = dE, ICER = dC/dE)
 </textarea>
-<div class="kb-practice-tools"><button class="kb-btn kb-btn-primary" type="button" data-action="run">실행</button><button class="kb-btn" type="button" data-action="check">예시 결과와 비교</button><button class="kb-btn" type="button" data-action="reset">처음으로</button><button class="kb-btn" type="button" data-action="download">.R 내려받기</button><a class="kb-btn" href="../../../practice/econ-06-3/index.html" target="_blank" rel="noopener">새 창</a><a class="kb-btn" href="../../../classes/economic-evaluation/06-cost-utility/present/index.html#compare">계산기(발표 화면)</a></div>
 <p class="kb-practice-status" aria-live="polite"></p>
 <pre class="kb-practice-out" hidden></pre>
 <details class="kb-example"><summary>예시 결과</summary><pre>      group    cost      qaly
@@ -180,11 +184,11 @@ c(delta_cost = dC, delta_qaly = dE, ICER = dC/dE)
 <section class="kb-practice" id="practice-econ-06-4" data-practice="econ-06-4">
 <h3>실습 4. 임계값 적용</h3>
 <p>임계값(λ)은 QALY 한 단위를 더 얻는 데 지불할 수 있는 비용의 기준입니다. 효용 환산에 쓰는 가치세트(national tariff)와는 다른 개념입니다. 이 자료처럼 비용과 효과가 모두 늘면 ICER와 λ를 비교하며, ICER ≤ λ이면 그 λ에서 비용효과적입니다.</p>
+<div class="kb-practice-tools"><button class="kb-btn kb-btn-primary" type="button" data-action="run">실행</button><button class="kb-btn" type="button" data-action="check">예시 결과와 비교</button><button class="kb-btn" type="button" data-action="reset">처음으로</button><button class="kb-btn" type="button" data-action="download">.R 내려받기</button><a class="kb-btn" href="../../../practice/econ-06-4/index.html" target="_blank" rel="noopener">새 창</a><a class="kb-btn" href="../../../classes/economic-evaluation/06-cost-utility/present/index.html#threshold">계산기(발표 화면)</a></div>
 <textarea class="kb-practice-code" spellcheck="false" aria-label="실습 4 R 코드">ICER &lt;- dC / dE
 lambda &lt;- c(25000000, 50000000)
 data.frame(lambda, ICER, cost_effective = ICER &lt;= lambda)
 </textarea>
-<div class="kb-practice-tools"><button class="kb-btn kb-btn-primary" type="button" data-action="run">실행</button><button class="kb-btn" type="button" data-action="check">예시 결과와 비교</button><button class="kb-btn" type="button" data-action="reset">처음으로</button><button class="kb-btn" type="button" data-action="download">.R 내려받기</button><a class="kb-btn" href="../../../practice/econ-06-4/index.html" target="_blank" rel="noopener">새 창</a><a class="kb-btn" href="../../../classes/economic-evaluation/06-cost-utility/present/index.html#threshold">계산기(발표 화면)</a></div>
 <p class="kb-practice-status" aria-live="polite"></p>
 <pre class="kb-practice-out" hidden></pre>
 <details class="kb-example"><summary>예시 결과</summary><pre>   lambda     ICER cost_effective
@@ -202,5 +206,9 @@ data.frame(lambda, ICER, cost_effective = ICER &lt;= lambda)
 <aside class="kb-aside" aria-label="이 페이지"><p class="kb-aside-title">이 페이지</p>
 <ol><li><a href="#section-1">1. 개요</a><ol><li><a href="#section-1-1">1. CUA vs. CEA</a></li><li><a href="#section-1-3">2. CUA 개발 배경</a></li><li><a href="#section-1-4">3. CUA의 차별성</a></li><li><a href="#section-1-7">5. CUA가 필요한 경우</a></li></ol></li><li><a href="#section-2">2. 효용</a><ol><li><a href="#section-2-1">1. 효용 이론 개요</a></li><li><a href="#section-2-7">2. Utility, Value, Preference</a></li><li><a href="#section-2-9">3. Measuring Preference</a></li></ol></li><li><a href="#maui">3. 다속성건강측정도구(MAUI)</a><ol><li><a href="#maui-1">1. 개요</a></li></ol></li><li><a href="#quality-adjusted-life-years-qalys">4. Quality-adjusted life-years(QALYs)</a><ol><li><a href="#quality-adjusted-life-years-qalys-1">1. 개요</a></li></ol></li><li><a href="#practice">실습</a><ol><li><a href="#practice-econ-06-1">실습 1. EQ-5D 계산</a></li><li><a href="#practice-econ-06-2">실습 2. QALY 계산</a></li><li><a href="#practice-econ-06-3">실습 3. 비용과 효과 비교</a></li><li><a href="#practice-econ-06-4">실습 4. 임계값 적용</a></li></ol></li></ol></aside>
 </div>
+<footer class="kb-site-foot">
+<nav aria-label="사이트 메뉴"><ul><li><a href="../../../index.html#center">센터 소개</a></li><li><a href="../../../index.html#clinical">임상 연구</a></li><li><a href="../../../index.html#bigdata">빅데이터 분석</a></li><li><a href="../../../index.html#economic">경제성평가</a></li><li><a href="../../../index.html#lecture">강의</a></li><li><a href="../../../classes/index.html">수업</a></li><li><a href="../../../index.html#project">프로젝트</a></li></ul></nav>
+<p>보건의료 빅데이터 및 비교효과연구 경제성평가 센터</p>
+</footer>
 </body>
 </html>

@@ -13,15 +13,17 @@
 <a class="kb-skip" href="#kb-main">본문 바로가기</a>
 <header class="kb-top">
 <div class="kb-top-inner">
-<a class="kb-home" href="../../index.html" aria-label="BigCEREE 홈">BigCEREE</a>
+<a class="kb-home" href="../../index.html">BigCEREE</a>
+<a class="kb-shelf" href="../../classes/index.html">수업</a>
 <a class="kb-shelf" href="../../kb/index.html">수업 자료집</a>
 <a class="kb-book-link" href="../../kb/economic-evaluation/index.html">경제성평가</a>
 <span class="kb-top-space"></span>
 <div class="kb-search" role="search">
 <label class="kb-visually-hidden" for="kb-search-input">자료집 검색</label>
-<input id="kb-search-input" type="search" placeholder="자료집 검색" autocomplete="off" data-root="../../">
-<div class="kb-search-results" id="kb-search-results" hidden></div>
+<input id="kb-search-input" type="search" placeholder="자료집 검색" autocomplete="off" data-root="../../" aria-controls="kb-search-results" aria-expanded="false">
+<div class="kb-search-results" id="kb-search-results" role="listbox" aria-label="검색 결과" hidden></div>
 </div>
+<button class="kb-search-open" type="button" aria-label="자료집 검색 열기">검색</button>
 <a class="kb-top-link" href="../../kb/economic-evaluation/12-markov-2/index.html#practice" data-week="12">12장 실습</a>
 
 </div>
@@ -33,13 +35,13 @@
 <nav class="kb-crumb" aria-label="위치"><a href="../../practice/index.html">실습</a> › 경제성평가 › <a href="../../kb/economic-evaluation/12-markov-2/index.html#practice-econ-12-1">12. Markov model 2</a></nav>
 <section class="kb-practice" id="practice-econ-12-1" data-practice="econ-12-1">
 <h1>실습 1. 율·확률·주기 변환과 OR → RR</h1>
+<div class="kb-practice-tools"><button class="kb-btn kb-btn-primary" type="button" data-action="run">실행</button><button class="kb-btn" type="button" data-action="check">예시 결과와 비교</button><button class="kb-btn" type="button" data-action="reset">처음으로</button><button class="kb-btn" type="button" data-action="download">.R 내려받기</button><a class="kb-btn" href="../../classes/economic-evaluation/12-markov-2/present/index.html#conv-practice">계산기(발표 화면)</a></div>
 <textarea class="kb-practice-code" spellcheck="false" aria-label="실습 1 R 코드">p_t &lt;- 0.2; t &lt;- 5
 r &lt;- -log(1 - p_t) / t                       # 연간 율
 p1 &lt;- 1 - exp(-r)                            # 연간 확률 (= 1 - (1 - p_t)^(1/t))
 or_to_rr &lt;- function(or, p0) or / ((1 - p0) + p0 * or)
 round(c(rate = r, annual_prob = p1, naive = p_t / t, RR = or_to_rr(0.5, 0.2)), 4)
 </textarea>
-<div class="kb-practice-tools"><button class="kb-btn kb-btn-primary" type="button" data-action="run">실행</button><button class="kb-btn" type="button" data-action="check">예시 결과와 비교</button><button class="kb-btn" type="button" data-action="reset">처음으로</button><button class="kb-btn" type="button" data-action="download">.R 내려받기</button><a class="kb-btn" href="../../classes/economic-evaluation/12-markov-2/present/index.html#conv-practice">계산기(발표 화면)</a></div>
 <p class="kb-practice-status" aria-live="polite"></p>
 <pre class="kb-practice-out" hidden></pre>
 <details class="kb-example"><summary>예시 결과</summary><pre>       rate annual_prob       naive          RR 
@@ -51,5 +53,9 @@ round(c(rate = r, annual_prob = p1, naive = p_t / t, RR = or_to_rr(0.5, 0.2)), 4
 </main>
 
 </div>
+<footer class="kb-site-foot">
+<nav aria-label="사이트 메뉴"><ul><li><a href="../../index.html#center">센터 소개</a></li><li><a href="../../index.html#clinical">임상 연구</a></li><li><a href="../../index.html#bigdata">빅데이터 분석</a></li><li><a href="../../index.html#economic">경제성평가</a></li><li><a href="../../index.html#lecture">강의</a></li><li><a href="../../classes/index.html">수업</a></li><li><a href="../../index.html#project">프로젝트</a></li></ul></nav>
+<p>보건의료 빅데이터 및 비교효과연구 경제성평가 센터</p>
+</footer>
 </body>
 </html>
