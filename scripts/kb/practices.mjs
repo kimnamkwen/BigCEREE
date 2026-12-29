@@ -11,6 +11,20 @@ import { join } from 'node:path';
 import { readJson, writeJson, writeText } from '../lib/files.mjs';
 import { lessonList } from './chapters.mjs';
 
+// The book stands on its own: references to the slides ("원본 슬라이드 21쪽의",
+// "# 원본 슬라이드 31쪽 예제") are left out of practice text and code comments.
+const SLIDE_PHRASES = [
+  /\(슬라이드의[^)]*\)/gu,
+  /(?:원본\s*)?슬라이드\s*[\d–~-]+쪽의\s*(?:순서대로\s*)?/gu,
+  /원본\s*슬라이드의\s*/gu,
+];
+export function withoutSlideReferences(text) {
+  const sentences = text.split(/(?<=[.!?])\s+/u).map(sentence => SLIDE_PHRASES.reduce((out, pattern) => out.replace(pattern, ''), sentence).replace(/\s{2,}/g, ' ').trim());
+  // A sentence still about the slides, or left as just "예제입니다.", says nothing on its own.
+  return sentences.filter(sentence => sentence && !/슬라이드/u.test(sentence) && !/^예제입니다\.?$/u.test(sentence)).join(' ');
+}
+const withoutSlideComments = code => code.split('\n').map(line => line.replace(/\s*#\s*(?:원본\s*)?슬라이드[^\n]*$/u, '')).join('\n');
+
 const plain = html => html.replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
 
 // The setup and data a lesson page prepares for its R cells.
@@ -77,18 +91,18 @@ export function extractPractices(root) {
         course: course.id,
         chapters: [entry.slug],
         title,
-        ...(goal && { intro: goal }),
+        ...(goal && withoutSlideReferences(goal) && { intro: withoutSlideReferences(goal) }),
         ...(requires.length && { requires }),
         env: entry.slug,
         packages: block.pkgs ?? [],
-        starter: { code: block.code },
+        starter: { code: withoutSlideComments(block.code) },
         solutionVisible: true,
         ...(widget && heading && { widget: { href: `classes/${course.id}/${entry.slug}/present/index.html#${heading.id}` } }),
         ...(script && { script }),
         // Kept when the practices are made again: they come from running the code.
         checks: previous.checks ?? [],
-        ...(previous.example && { example: previous.example }),
         source: { lesson: entry.slug, cell: index + 1, ...(heading && { heading: heading.id }) },
+        ...(previous.example && { example: previous.example }),
       };
       writeJson(path, practice);
       written.add(`${id}.json`);

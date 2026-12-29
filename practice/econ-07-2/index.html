@@ -38,8 +38,8 @@
 <p>작은 사망위험 감소에 대한 지불의사(또는 위험 증가에 대한 보상 요구액)를 위험 변화량으로 나누면 통계적 생명 1명의 가치가 됩니다.</p>
 <div class="kb-practice-tools"><button class="kb-btn kb-btn-primary" type="button" data-action="run">실행</button><button class="kb-btn" type="button" data-action="check">예시 결과와 비교</button><button class="kb-btn" type="button" data-action="reset">처음으로</button><button class="kb-btn" type="button" data-action="download">.R 내려받기</button><a class="kb-btn" href="../../classes/economic-evaluation/07-cost-benefit/present/index.html#vsl-practice">계산기(발표 화면)</a></div>
 <textarea class="kb-practice-code" spellcheck="false" aria-label="실습 2 R 코드">vsl &lt;- function(pay, deaths, per) pay / (deaths / per)
-v &lt;- c(road_safety_GBP = vsl(50, 5, 1e5),     # 원본 슬라이드 35쪽 예제
-       wage_risk_USD   = vsl(500, 1, 1e4))    # 원본 슬라이드 30쪽 예제
+v &lt;- c(road_safety_GBP = vsl(50, 5, 1e5),
+       wage_risk_USD   = vsl(500, 1, 1e4))
 format(v, big.mark = &quot;,&quot;, scientific = FALSE)
 </textarea>
 <p class="kb-practice-status" aria-live="polite"></p>

@@ -9,7 +9,7 @@
   "env": "07-cost-benefit",
   "packages": [],
   "starter": {
-    "code": "vsl <- function(pay, deaths, per) pay / (deaths / per)\nv <- c(road_safety_GBP = vsl(50, 5, 1e5),     # 원본 슬라이드 35쪽 예제\n       wage_risk_USD   = vsl(500, 1, 1e4))    # 원본 슬라이드 30쪽 예제\nformat(v, big.mark = \",\", scientific = FALSE)\n"
+    "code": "vsl <- function(pay, deaths, per) pay / (deaths / per)\nv <- c(road_safety_GBP = vsl(50, 5, 1e5),\n       wage_risk_USD   = vsl(500, 1, 1e4))\nformat(v, big.mark = \",\", scientific = FALSE)\n"
   },
   "solutionVisible": true,
   "widget": {

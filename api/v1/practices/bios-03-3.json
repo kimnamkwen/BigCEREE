@@ -17,7 +17,7 @@
   },
   "packages": [],
   "starter": {
-    "code": "postprobdg <- function(prior, sensitivity, specificity) {\n  post <- (prior * sensitivity) / ((prior * sensitivity) + (1 - prior) * (1 - specificity))\n  sprintf(\"검사 양성인 경우 사후확률은 %.2f%%\", post * 100)\n}\nnegativedgprob <- function(prior, sensitivity, specificity) {\n  priorodd <- prior / (1 - prior)\n  negativeLR <- (1 - sensitivity) / specificity\n  postodd <- priorodd * negativeLR\n  sprintf(\"검사 음성인 경우 사후확률은 %.2f%%\", postodd / (1 + postodd) * 100)\n}\npostprobdg(0.4, 0.6, 0.8)        # 예제 1: 우울증\npostprobdg(0.3, 0.74, 0.92)      # 슬라이드 함수 예\nnegativedgprob(0.3, 0.74, 0.92)\n"
+    "code": "postprobdg <- function(prior, sensitivity, specificity) {\n  post <- (prior * sensitivity) / ((prior * sensitivity) + (1 - prior) * (1 - specificity))\n  sprintf(\"검사 양성인 경우 사후확률은 %.2f%%\", post * 100)\n}\nnegativedgprob <- function(prior, sensitivity, specificity) {\n  priorodd <- prior / (1 - prior)\n  negativeLR <- (1 - sensitivity) / specificity\n  postodd <- priorodd * negativeLR\n  sprintf(\"검사 음성인 경우 사후확률은 %.2f%%\", postodd / (1 + postodd) * 100)\n}\npostprobdg(0.4, 0.6, 0.8)        # 예제 1: 우울증\npostprobdg(0.3, 0.74, 0.92)\nnegativedgprob(0.3, 0.74, 0.92)\n"
   },
   "solutionVisible": true,
   "script": "lessons/bios-03/bios-03.R",

@@ -88,7 +88,7 @@ function nodeHtml(node, chapter, rootPath, ids) {
     case 'figure': {
       // The nearest heading tells a screen reader what the slide is about.
       const about = ids.heading ?? chapter.title;
-      return `<figure class="kb-figure"${src}><img src="${rootPath}${pageImage(chapter.source.dir, node.page)}" alt="원본 ${node.page}쪽 슬라이드: ${esc(about)}" loading="lazy" width="1100" height="825"><figcaption>원본 ${node.page}쪽</figcaption></figure>\n`;
+      return `<figure class="kb-figure"${src}><img src="${rootPath}${pageImage(chapter.source.dir, node.page)}" alt="${esc(about)} (${node.page}쪽)" loading="lazy" width="1100" height="825"><figcaption>원본 ${node.page}쪽</figcaption></figure>\n`;
     }
     default: return node.strong ? `<p${src}><strong>${esc(node.text)}</strong></p>\n` : `<p${src}>${esc(node.text)}</p>\n`;
   }
