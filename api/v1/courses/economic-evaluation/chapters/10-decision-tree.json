@@ -10,6 +10,12 @@
     "pdf": "econ-10-slides.pdf",
     "pages": 24
   },
+  "front": [
+    1,
+    2,
+    3,
+    4
+  ],
   "sections": [
     {
       "id": "decision-tree",
@@ -53,6 +59,10 @@
               "level": 0
             }
           ],
+          "page": 5
+        },
+        {
+          "t": "figure",
           "page": 5
         },
         {
@@ -138,6 +148,10 @@
           "page": 8
         },
         {
+          "t": "figure",
+          "page": 8
+        },
+        {
           "t": "h4",
           "text": "3. Conduct the base case analysis",
           "page": 9
@@ -178,6 +192,14 @@
             }
           ],
           "page": 9
+        },
+        {
+          "t": "figure",
+          "page": 9
+        },
+        {
+          "t": "figure",
+          "page": 10
         }
       ]
     },
@@ -211,6 +233,10 @@
           "page": 11
         },
         {
+          "t": "figure",
+          "page": 11
+        },
+        {
           "t": "h3",
           "text": "3. Decision problem",
           "page": 12
@@ -234,6 +260,10 @@
           "page": 12
         },
         {
+          "t": "figure",
+          "page": 12
+        },
+        {
           "t": "list",
           "items": [
             {
@@ -245,6 +275,10 @@
               "level": 0
             }
           ],
+          "page": 13
+        },
+        {
+          "t": "figure",
           "page": 13
         }
       ]
@@ -322,6 +356,10 @@
           "page": 14
         },
         {
+          "t": "figure",
+          "page": 14
+        },
+        {
           "t": "h4",
           "text": "4. Probabilities",
           "page": 15
@@ -373,6 +411,10 @@
               "level": 0
             }
           ],
+          "page": 15
+        },
+        {
+          "t": "figure",
           "page": 15
         },
         {
@@ -450,6 +492,10 @@
         },
         {
           "t": "figure",
+          "page": 20
+        },
+        {
+          "t": "figure",
           "page": 21
         },
         {
@@ -499,6 +545,7 @@
       ]
     }
   ],
+  "back": [],
   "generated": {
     "by": "converter",
     "date": "2026-12-29",

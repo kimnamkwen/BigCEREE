@@ -10,6 +10,12 @@
     "pdf": "econ-11-slides.pdf",
     "pages": 38
   },
+  "front": [
+    1,
+    2,
+    3,
+    4
+  ],
   "sections": [
     {
       "id": "introduction",
@@ -186,6 +192,10 @@
       "basis": "number",
       "body": [
         {
+          "t": "figure",
+          "page": 10
+        },
+        {
           "t": "list",
           "items": [
             {
@@ -217,6 +227,10 @@
               "level": 0
             }
           ],
+          "page": 11
+        },
+        {
+          "t": "figure",
           "page": 11
         },
         {
@@ -335,6 +349,10 @@
           "page": 13
         },
         {
+          "t": "figure",
+          "page": 13
+        },
+        {
           "t": "h4",
           "text": "3. 경로의 근거 Labelling",
           "page": 14
@@ -391,6 +409,10 @@
               "level": 0
             }
           ],
+          "page": 15
+        },
+        {
+          "t": "figure",
           "page": 15
         },
         {
@@ -458,6 +480,10 @@
               "level": 0
             }
           ],
+          "page": 19
+        },
+        {
+          "t": "figure",
           "page": 19
         },
         {
@@ -612,6 +638,10 @@
         },
         {
           "t": "figure",
+          "page": 22
+        },
+        {
+          "t": "figure",
           "page": 23
         },
         {
@@ -663,6 +693,10 @@
               "level": 0
             }
           ],
+          "page": 24
+        },
+        {
+          "t": "figure",
           "page": 24
         },
         {
@@ -730,6 +764,10 @@
             }
           ],
           "page": 26
+        },
+        {
+          "t": "figure",
+          "page": 26
         }
       ]
     },
@@ -745,6 +783,10 @@
       ],
       "basis": "number",
       "body": [
+        {
+          "t": "figure",
+          "page": 27
+        },
         {
           "t": "h3",
           "text": "1. 장점",
@@ -762,6 +804,10 @@
               "level": 0
             }
           ],
+          "page": 28
+        },
+        {
+          "t": "figure",
           "page": 28
         },
         {
@@ -836,6 +882,10 @@
       "basis": "number",
       "body": [
         {
+          "t": "figure",
+          "page": 32
+        },
+        {
           "t": "h3",
           "text": "1. Determine health states",
           "page": 33
@@ -906,6 +956,10 @@
         },
         {
           "t": "figure",
+          "page": 34
+        },
+        {
+          "t": "figure",
           "page": 35
         },
         {
@@ -930,10 +984,15 @@
           "t": "h3",
           "text": "7. Sensitivity analysis and others",
           "page": 38
+        },
+        {
+          "t": "figure",
+          "page": 38
         }
       ]
     }
   ],
+  "back": [],
   "generated": {
     "by": "converter",
     "date": "2026-12-29",

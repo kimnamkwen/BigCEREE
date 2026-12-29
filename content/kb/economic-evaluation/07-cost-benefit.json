@@ -10,6 +10,13 @@
     "pdf": "econ-07-slides.pdf",
     "pages": 68
   },
+  "front": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
   "sections": [
     {
       "id": "section-1",
@@ -58,6 +65,10 @@
           "page": 6
         },
         {
+          "t": "figure",
+          "page": 6
+        },
+        {
           "t": "h3",
           "text": "2. CBA : an approach or an analysis?",
           "page": 7
@@ -102,11 +113,15 @@
               "math": [
                 {
                   "text": "benefit/cost >1",
-                  "tex": "\\text{benefit}/\\text{cost} >1"
+                  "tex": "\\frac{\\text{benefit}}{\\text{cost}} >1"
                 }
               ]
             }
           ],
+          "page": 7
+        },
+        {
+          "t": "figure",
           "page": 7
         },
         {
@@ -134,6 +149,10 @@
               "level": 0
             }
           ],
+          "page": 9
+        },
+        {
+          "t": "figure",
           "page": 9
         },
         {
@@ -177,6 +196,10 @@
           "page": 11
         },
         {
+          "t": "figure",
+          "page": 11
+        },
+        {
           "t": "h4",
           "text": "2. CEA/CUA와 CBA의 차이점",
           "page": 12
@@ -216,6 +239,10 @@
           "page": 12
         },
         {
+          "t": "figure",
+          "page": 12
+        },
+        {
           "t": "h4",
           "text": "3. Philosophy",
           "page": 13
@@ -248,6 +275,10 @@
               "level": 1
             }
           ],
+          "page": 13
+        },
+        {
+          "t": "figure",
           "page": 13
         },
         {
@@ -302,6 +333,10 @@
           "page": 14
         },
         {
+          "t": "figure",
+          "page": 14
+        },
+        {
           "t": "h4",
           "text": "3. Process Utility – Donaldson and Shackley(1997)",
           "page": 15
@@ -330,6 +365,10 @@
               "level": 0
             }
           ],
+          "page": 15
+        },
+        {
+          "t": "figure",
           "page": 15
         },
         {
@@ -364,6 +403,10 @@
           "page": 16
         },
         {
+          "t": "figure",
+          "page": 16
+        },
+        {
           "t": "h4",
           "text": "5. CBA 선행 연구들에 대한 고찰 : Olsen and Smith",
           "page": 17
@@ -388,6 +431,10 @@
               "level": 0
             }
           ],
+          "page": 17
+        },
+        {
+          "t": "figure",
           "page": 17
         }
       ]
@@ -465,6 +512,10 @@
         },
         {
           "t": "figure",
+          "page": 18
+        },
+        {
+          "t": "figure",
           "page": 19
         },
         {
@@ -500,6 +551,10 @@
               "level": 1
             }
           ],
+          "page": 20
+        },
+        {
+          "t": "figure",
           "page": 20
         },
         {
@@ -542,6 +597,10 @@
           "page": 22
         },
         {
+          "t": "figure",
+          "page": 22
+        },
+        {
           "t": "h3",
           "text": "2. Human capital and welfare economics",
           "page": 23
@@ -567,6 +626,10 @@
               "level": 0
             }
           ],
+          "page": 23
+        },
+        {
+          "t": "figure",
           "page": 23
         },
         {
@@ -601,6 +664,10 @@
           "page": 24
         },
         {
+          "t": "figure",
+          "page": 24
+        },
+        {
           "t": "h4",
           "text": "3. HCA 접근법에 대한 비판(1970년대)",
           "page": 25
@@ -624,6 +691,10 @@
           "page": 25
         },
         {
+          "t": "figure",
+          "page": 25
+        },
+        {
           "t": "h4",
           "text": "4. 후생경제학에서 구체화 된 가치의 개념",
           "page": 26
@@ -644,6 +715,10 @@
               "level": 0
             }
           ],
+          "page": 26
+        },
+        {
+          "t": "figure",
           "page": 26
         },
         {
@@ -691,6 +766,10 @@
         },
         {
           "t": "figure",
+          "page": 27
+        },
+        {
+          "t": "figure",
           "page": 28
         },
         {
@@ -723,6 +802,10 @@
               "level": 0
             }
           ],
+          "page": 29
+        },
+        {
+          "t": "figure",
           "page": 29
         },
         {
@@ -780,6 +863,10 @@
           "page": 31
         },
         {
+          "t": "figure",
+          "page": 31
+        },
+        {
           "t": "h3",
           "text": "4. Contingent valuation studies",
           "page": 32
@@ -821,6 +908,10 @@
         },
         {
           "t": "figure",
+          "page": 32
+        },
+        {
+          "t": "figure",
           "page": 33
         },
         {
@@ -852,6 +943,10 @@
               "level": 0
             }
           ],
+          "page": 34
+        },
+        {
+          "t": "figure",
           "page": 34
         },
         {
@@ -895,6 +990,10 @@
               "level": 1
             }
           ],
+          "page": 36
+        },
+        {
+          "t": "figure",
           "page": 36
         },
         {
@@ -948,6 +1047,10 @@
           "page": 38
         },
         {
+          "t": "figure",
+          "page": 38
+        },
+        {
           "t": "p",
           "text": "상의 정도는 높아질 것임.",
           "page": 39
@@ -968,6 +1071,10 @@
               "level": 0
             }
           ],
+          "page": 39
+        },
+        {
+          "t": "figure",
           "page": 39
         },
         {
@@ -995,6 +1102,10 @@
               "level": 0
             }
           ],
+          "page": 40
+        },
+        {
+          "t": "figure",
           "page": 40
         },
         {
@@ -1055,6 +1166,10 @@
           "page": 42
         },
         {
+          "t": "figure",
+          "page": 42
+        },
+        {
           "t": "h4",
           "text": "2. 방법",
           "page": 43
@@ -1079,6 +1194,10 @@
               "level": 0
             }
           ],
+          "page": 43
+        },
+        {
+          "t": "figure",
           "page": 43
         },
         {
@@ -1120,6 +1239,10 @@
               ]
             }
           ],
+          "page": 44
+        },
+        {
+          "t": "figure",
           "page": 44
         },
         {
@@ -1185,6 +1308,10 @@
           "page": 48
         },
         {
+          "t": "figure",
+          "page": 48
+        },
+        {
           "t": "h3",
           "text": "3. 질문 방식",
           "page": 49
@@ -1217,6 +1344,10 @@
           "page": 49
         },
         {
+          "t": "figure",
+          "page": 49
+        },
+        {
           "t": "h5",
           "text": "1. 지불카드를 이용한 개방형 질문",
           "page": 50
@@ -1240,6 +1371,10 @@
           "page": 50
         },
         {
+          "t": "figure",
+          "page": 50
+        },
+        {
           "t": "h4",
           "text": "3. 입찰형 질문(Bidding)",
           "page": 51
@@ -1260,6 +1395,10 @@
               "level": 0
             }
           ],
+          "page": 51
+        },
+        {
+          "t": "figure",
           "page": 51
         },
         {
@@ -1302,6 +1441,10 @@
           "page": 53
         },
         {
+          "t": "figure",
+          "page": 53
+        },
+        {
           "t": "h4",
           "text": "5. Calibration",
           "page": 54
@@ -1329,6 +1472,10 @@
           "page": 54
         },
         {
+          "t": "figure",
+          "page": 54
+        },
+        {
           "t": "list",
           "items": [
             {
@@ -1340,6 +1487,10 @@
               "level": 0
             }
           ],
+          "page": 55
+        },
+        {
+          "t": "figure",
           "page": 55
         },
         {
@@ -1368,6 +1519,10 @@
               "level": 0
             }
           ],
+          "page": 56
+        },
+        {
+          "t": "figure",
           "page": 56
         },
         {
@@ -1406,6 +1561,10 @@
               "level": 0
             }
           ],
+          "page": 57
+        },
+        {
+          "t": "figure",
           "page": 57
         }
       ]
@@ -1453,6 +1612,10 @@
           "page": 58
         },
         {
+          "t": "figure",
+          "page": 58
+        },
+        {
           "t": "h4",
           "text": "2. 종류",
           "page": 59
@@ -1481,6 +1644,10 @@
               "level": 1
             }
           ],
+          "page": 59
+        },
+        {
+          "t": "figure",
           "page": 59
         },
         {
@@ -1527,6 +1694,10 @@
           "page": 60
         },
         {
+          "t": "figure",
+          "page": 60
+        },
+        {
           "t": "h4",
           "text": "3. Scenarios need to be drawn up",
           "page": 61
@@ -1557,6 +1728,10 @@
           "page": 61
         },
         {
+          "t": "figure",
+          "page": 61
+        },
+        {
           "t": "list",
           "items": [
             {
@@ -1580,6 +1755,10 @@
               "level": 0
             }
           ],
+          "page": 62
+        },
+        {
+          "t": "figure",
           "page": 62
         },
         {
@@ -1619,6 +1798,10 @@
           "page": 65
         },
         {
+          "t": "figure",
+          "page": 65
+        },
+        {
           "t": "h4",
           "text": "2. 단점",
           "page": 66
@@ -1651,6 +1834,10 @@
         },
         {
           "t": "figure",
+          "page": 66
+        },
+        {
+          "t": "figure",
           "page": 67
         },
         {
@@ -1660,6 +1847,7 @@
       ]
     }
   ],
+  "back": [],
   "generated": {
     "by": "converter",
     "date": "2026-12-29",

@@ -31,11 +31,44 @@ export function lessonList(root) {
   });
 }
 
+// Every slide is shown as its page image. A page of a section gets its image after
+// the text taken from it; a page outside the sections (an agenda slide between two
+// of them) opens the section after it; the cover and contents before the first
+// section and the closing slides after the last one go to `front` and `back`.
+export function withAllPages(chapter) {
+  const total = chapter.source.pages;
+  const inSections = new Set(chapter.sections.flatMap(section => section.pages));
+  const first = Math.min(...inSections);
+  const last = Math.max(...inSections);
+  const front = [];
+  const back = [];
+  for (let page = 1; page <= total; page++) {
+    if (inSections.has(page)) continue;
+    if (page < first) front.push(page);
+    else if (page > last) back.push(page);
+    else {
+      const section = chapter.sections.find(item => Math.min(...item.pages) > page);
+      section.pages = [...section.pages, page].sort((a, b) => a - b);
+      section.body.unshift({ t: 'figure', page });
+    }
+  }
+  for (const section of chapter.sections) {
+    for (const page of section.pages) {
+      if (section.body.some(node => node.t === 'figure' && node.page === page)) continue;
+      const lastOfPage = section.body.findLastIndex(node => node.page === page);
+      const nextPage = section.body.findIndex(node => node.page > page);
+      const at = lastOfPage >= 0 ? lastOfPage + 1 : nextPage >= 0 ? nextPage : section.body.length;
+      section.body.splice(at, 0, { t: 'figure', page });
+    }
+  }
+  return { ...chapter, front, back };
+}
+
 export async function convertChapter(root, lesson) {
   const bytes = new Uint8Array(readFileSync(join(root, 'lessons', lesson.dir, lesson.pdf)));
   const ir = classify(clean(await readPdf(bytes)));
-  const sections = toBook(outline(ir, { week: lesson.week }));
-  return { sections, pages: ir.pages.length };
+  const { sections, front, back } = withAllPages({ source: { pages: ir.pages.length }, sections: toBook(outline(ir, { week: lesson.week })) });
+  return { sections, front, back, pages: ir.pages.length };
 }
 
 // Writes every chapter. Returns one line per lesson for the command output.
@@ -47,7 +80,7 @@ export async function convertChapters(root, { force = false, only, date = new Da
     const path = join(root, 'content/kb', lesson.course, `${lesson.slug}.json`);
     const previous = existsSync(path) ? readJson(path) : undefined;
     if (previous && isEdited(previous) && !force) { lines.push(`${lesson.dir}\t건너뜀: 고친 장입니다(--force로 덮어씀)`); continue; }
-    const { sections, pages } = await convertChapter(root, lesson);
+    const { sections, front, back, pages } = await convertChapter(root, lesson);
     const sum = digest(sections);
     const same = previous?.generated?.digest === sum;
     const chapter = {
@@ -58,7 +91,9 @@ export async function convertChapters(root, { force = false, only, date = new Da
       status: 'draft',
       mode: 'verbatim',
       source: { dir: lesson.dir, pdf: lesson.pdf, pages },
+      front,
       sections,
+      back,
       generated: { by: 'converter', date: same ? previous.generated.date : date, digest: sum },
       updated: same ? previous.updated : date,
     };

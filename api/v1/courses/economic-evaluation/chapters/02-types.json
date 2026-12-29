@@ -10,6 +10,11 @@
     "pdf": "econ-02-slides.pdf",
     "pages": 45
   },
+  "front": [
+    1,
+    2,
+    3
+  ],
   "sections": [
     {
       "id": "section-1",
@@ -21,6 +26,10 @@
       ],
       "basis": "number",
       "body": [
+        {
+          "t": "figure",
+          "page": 4
+        },
         {
           "t": "h3",
           "text": "경제성평가 연구 Roadmap – Namkwen Kim",
@@ -73,6 +82,10 @@
           "page": 5
         },
         {
+          "t": "figure",
+          "page": 5
+        },
+        {
           "t": "h3",
           "text": "경제성평가 연구(수행 중)",
           "page": 6
@@ -113,6 +126,10 @@
               "level": 0
             }
           ],
+          "page": 6
+        },
+        {
+          "t": "figure",
           "page": 6
         }
       ]
@@ -162,6 +179,10 @@
       ],
       "basis": "number",
       "body": [
+        {
+          "t": "figure",
+          "page": 7
+        },
         {
           "t": "h3",
           "text": "분석 목적 분류 & 연구 방법 분류",
@@ -214,6 +235,10 @@
           "page": 8
         },
         {
+          "t": "figure",
+          "page": 8
+        },
+        {
           "t": "h3",
           "text": "Possible formulae of economic evaluation",
           "page": 9
@@ -227,13 +252,13 @@
           "t": "formula",
           "text": "(C1-S1)/E",
           "page": 9,
-          "tex": "(C_1-S_1)/E"
+          "tex": "\\frac{C_1-S_1}{E}"
         },
         {
           "t": "formula",
           "text": "[(C1+C2+C3+C4)-(S1+S2+S3+S4)]/E",
           "page": 9,
-          "tex": "[(C_1+C_2+C_3+C_4)-(S_1+S_2+S_3+S_4)]/E"
+          "tex": "\\frac{(C_1+C_2+C_3+C_4)-(S_1+S_2+S_3+S_4)}{E}"
         },
         {
           "t": "h4",
@@ -244,13 +269,13 @@
           "t": "formula",
           "text": "(C1-S1)/U",
           "page": 9,
-          "tex": "(C_1-S_1)/U"
+          "tex": "\\frac{C_1-S_1}{U}"
         },
         {
           "t": "formula",
           "text": "[(C1+C2+C3+C4)-(S1+S2+S3+S4)]/U",
           "page": 9,
-          "tex": "[(C_1+C_2+C_3+C_4)-(S_1+S_2+S_3+S_4)]/U"
+          "tex": "\\frac{(C_1+C_2+C_3+C_4)-(S_1+S_2+S_3+S_4)}{U}"
         },
         {
           "t": "h4",
@@ -268,6 +293,10 @@
           "text": "[(W+V+S1+S2+S3+S4)]- (C1+C2+C3+C4)]",
           "page": 9,
           "tex": "[(W+V+S_1+S_2+S_3+S_4)]-(C_1+C_2+C_3+C_4)]"
+        },
+        {
+          "t": "figure",
+          "page": 9
         },
         {
           "t": "figure",
@@ -301,6 +330,10 @@
           "page": 11
         },
         {
+          "t": "figure",
+          "page": 11
+        },
+        {
           "t": "h3",
           "text": "Cost effectiveness analysis",
           "page": 12
@@ -329,6 +362,10 @@
           "page": 12
         },
         {
+          "t": "figure",
+          "page": 12
+        },
+        {
           "t": "h3",
           "text": "Cost utility analysis",
           "page": 13
@@ -353,6 +390,10 @@
               "level": 1
             }
           ],
+          "page": 13
+        },
+        {
+          "t": "figure",
           "page": 13
         },
         {
@@ -429,6 +470,10 @@
         },
         {
           "t": "figure",
+          "page": 20
+        },
+        {
+          "t": "figure",
           "page": 21
         },
         {
@@ -455,12 +500,16 @@
         },
         {
           "t": "figure",
+          "page": 22
+        },
+        {
+          "t": "figure",
           "page": 23
         },
         {
           "t": "formula",
           "text": "",
-          "tex": "U(i)=(x-d)/(10-d)",
+          "tex": "U(i)=\\frac{x-d}{10-d}",
           "page": 24,
           "from": "image"
         },
@@ -496,7 +545,7 @@
               "math": [
                 {
                   "text": "U(i) = x/t",
-                  "tex": "U(i) = x/t"
+                  "tex": "U(i) = \\frac{x}{t}"
                 }
               ]
             }
@@ -591,7 +640,7 @@
               "math": [
                 {
                   "text": "Benefit cost ratio = Benefit/Cost >1",
-                  "tex": "\\text{Benefit cost ratio} = \\text{Benefit}/\\text{Cost} > 1"
+                  "tex": "\\text{Benefit cost ratio} = \\frac{\\text{Benefit}}{\\text{Cost}} > 1"
                 }
               ]
             }
@@ -601,6 +650,10 @@
         {
           "t": "p",
           "text": "Ex : Cost benefit analysis of traffic light & speed cameras",
+          "page": 31
+        },
+        {
+          "t": "figure",
           "page": 31
         },
         {
@@ -635,6 +688,10 @@
               "level": 2
             }
           ],
+          "page": 32
+        },
+        {
+          "t": "figure",
           "page": 32
         },
         {
@@ -674,6 +731,10 @@
         },
         {
           "t": "figure",
+          "page": 33
+        },
+        {
+          "t": "figure",
           "page": 34
         },
         {
@@ -709,6 +770,10 @@
               "level": 1
             }
           ],
+          "page": 35
+        },
+        {
+          "t": "figure",
           "page": 35
         },
         {
@@ -763,6 +828,10 @@
           "page": 38
         },
         {
+          "t": "figure",
+          "page": 38
+        },
+        {
           "t": "h3",
           "text": "Types according to the analytic objectives",
           "page": 39
@@ -801,6 +870,10 @@
               "Net benefit Benefit-cost ratio"
             ]
           ],
+          "page": 39
+        },
+        {
+          "t": "figure",
           "page": 39
         },
         {
@@ -899,10 +972,15 @@
             }
           ],
           "page": 45
+        },
+        {
+          "t": "figure",
+          "page": 45
         }
       ]
     }
   ],
+  "back": [],
   "generated": {
     "by": "converter",
     "date": "2026-12-29",

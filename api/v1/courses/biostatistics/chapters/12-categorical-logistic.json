@@ -10,6 +10,12 @@
     "pdf": "bios-12-slides.pdf",
     "pages": 25
   },
+  "front": [
+    1,
+    2,
+    3,
+    4
+  ],
   "sections": [
     {
       "id": "section-1",
@@ -160,7 +166,7 @@
         {
           "t": "formula",
           "text": "",
-          "tex": "K = (P_{\\text{observed}} - P_{\\text{expected}}) / (1 - P_{\\text{expected}})",
+          "tex": "K = \\frac{P_{\\text{observed}} - P_{\\text{expected}}}{1 - P_{\\text{expected}}}",
           "page": 15,
           "from": "image"
         },
@@ -347,7 +353,7 @@
               "math": [
                 {
                   "text": "ln(p/1-p) = b0 + b1*x1",
-                  "tex": "\\ln(p/(1-p)) = b_0 + b_1 x_1"
+                  "tex": "\\ln\\left(\\frac{p}{1-p}\\right) = b_0 + b_1 x_1"
                 }
               ]
             }
@@ -383,7 +389,7 @@
               "math": [
                 {
                   "text": "p = odd/(1+odd)",
-                  "tex": "p = \\text{odd}/(1 + \\text{odd})"
+                  "tex": "p = \\frac{\\text{odd}}{1 + \\text{odd}}"
                 }
               ]
             },
@@ -407,11 +413,15 @@
               "math": [
                 {
                   "text": "p =1.22/2.22",
-                  "tex": "p = 1.22/2.22"
+                  "tex": "p = \\frac{1.22}{2.22}"
                 }
               ]
             }
           ],
+          "page": 23
+        },
+        {
+          "t": "figure",
           "page": 23
         }
       ]
@@ -438,10 +448,19 @@
             }
           ],
           "page": 24
+        },
+        {
+          "t": "figure",
+          "page": 24
+        },
+        {
+          "t": "figure",
+          "page": 25
         }
       ]
     }
   ],
+  "back": [],
   "generated": {
     "by": "converter",
     "date": "2026-12-29",

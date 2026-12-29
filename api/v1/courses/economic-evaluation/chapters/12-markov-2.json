@@ -10,6 +10,12 @@
     "pdf": "econ-12-slides.pdf",
     "pages": 26
   },
+  "front": [
+    1,
+    2,
+    3,
+    4
+  ],
   "sections": [
     {
       "id": "transition-probabilities",
@@ -87,6 +93,10 @@
           "page": 6
         },
         {
+          "t": "figure",
+          "page": 6
+        },
+        {
           "t": "h3",
           "text": "2. Probabilities",
           "page": 7
@@ -115,6 +125,10 @@
               "level": 0
             }
           ],
+          "page": 7
+        },
+        {
+          "t": "figure",
           "page": 7
         },
         {
@@ -165,7 +179,7 @@
           "t": "formula",
           "text": "r = -[ln (1-p)]/t",
           "page": 9,
-          "tex": "r = -[\\ln(1-p)]/t"
+          "tex": "r = -\\frac{\\ln(1-p)}{t}"
         },
         {
           "t": "p",
@@ -527,7 +541,7 @@
                 },
                 {
                   "text": "h(t) = f(t)/S(t)",
-                  "tex": "h(t) = f(t)/S(t)"
+                  "tex": "h(t) = \\frac{f(t)}{S(t)}"
                 }
               ]
             },
@@ -846,10 +860,15 @@
             }
           ],
           "page": 26
+        },
+        {
+          "t": "figure",
+          "page": 26
         }
       ]
     }
   ],
+  "back": [],
   "generated": {
     "by": "converter",
     "date": "2026-12-29",

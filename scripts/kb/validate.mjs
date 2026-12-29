@@ -29,6 +29,17 @@ export function checkChapter(chapter, root, where) {
   if (!['draft', 'reviewed'].includes(chapter.status)) say(`status는 draft 또는 reviewed입니다: ${chapter.status}`);
   if (!['verbatim', 'summary'].includes(chapter.mode)) say(`mode는 verbatim 또는 summary입니다: ${chapter.mode}`);
   if (chapter.source && !existsSync(join(root, 'lessons', chapter.source.dir, chapter.source.pdf))) say(`원본 PDF가 없습니다: lessons/${chapter.source.dir}/${chapter.source.pdf}`);
+  for (const key of ['front', 'back']) {
+    for (const page of chapter[key] ?? []) {
+      if (!(Number.isInteger(page) && page >= 1 && page <= chapter.source.pages)) say(`${key}: 쪽 번호가 범위 밖입니다: ${page}`);
+      else if (!existsSync(join(root, 'lessons', chapter.source.dir, `original-p${pad(page)}.webp`))) say(`${key}: 쪽 이미지가 없습니다: ${page}쪽`);
+    }
+  }
+  // Every page of the PDF is shown once as its image.
+  const shown = [...(chapter.front ?? []), ...(chapter.back ?? []), ...(chapter.sections ?? []).flatMap(section => section.body.filter(node => node.t === 'figure').map(node => node.page))];
+  const missing = [];
+  for (let page = 1; page <= (chapter.source?.pages ?? 0); page++) if (!shown.includes(page)) missing.push(page);
+  if (missing.length) say(`쪽 이미지가 빠진 쪽: ${missing.join(', ')}`);
   const ids = new Set();
   for (const section of chapter.sections ?? []) {
     if (!/^[a-z][a-z0-9-]*$/.test(section.id ?? '')) say(`절 id 형식이 맞지 않습니다: ${section.id}`);

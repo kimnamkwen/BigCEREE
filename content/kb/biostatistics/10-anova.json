@@ -10,6 +10,12 @@
     "pdf": "bios-10-slides.pdf",
     "pages": 17
   },
+  "front": [
+    1,
+    2,
+    3,
+    4
+  ],
   "sections": [
     {
       "id": "anova",
@@ -122,7 +128,7 @@
               "math": [
                 {
                   "text": "SST/df",
-                  "tex": "\\mathrm{SST}/\\mathrm{df}"
+                  "tex": "\\frac{\\mathrm{SST}}{\\mathrm{df}}"
                 },
                 {
                   "text": "총 관측 수-1",
@@ -136,7 +142,7 @@
               "math": [
                 {
                   "text": "SSB / MSB의 df",
-                  "tex": "\\mathrm{SSB} / \\text{MSB의 df}"
+                  "tex": "\\frac{\\mathrm{SSB}}{\\text{MSB의 df}}"
                 },
                 {
                   "text": "그룹 수 -1",
@@ -150,7 +156,7 @@
               "math": [
                 {
                   "text": "SSW/MSW의 df",
-                  "tex": "\\mathrm{SSW}/\\text{MSW의 df}"
+                  "tex": "\\frac{\\mathrm{SSW}}{\\text{MSW의 df}}"
                 },
                 {
                   "text": "개별 수 –그룹 수",
@@ -164,7 +170,7 @@
               "math": [
                 {
                   "text": "MSB/MSW",
-                  "tex": "\\mathrm{MSB}/\\mathrm{MSW}"
+                  "tex": "\\frac{\\mathrm{MSB}}{\\mathrm{MSW}}"
                 }
               ]
             },
@@ -176,9 +182,17 @@
           "page": 6
         },
         {
+          "t": "figure",
+          "page": 6
+        },
+        {
+          "t": "figure",
+          "page": 7
+        },
+        {
           "t": "formula",
           "text": "",
-          "tex": "X = \\frac{U_1 / d_1}{U_2 / d_2}",
+          "tex": "X = \\frac{\\frac{U_1}{d_1}}{\\frac{U_2}{d_2}}",
           "page": 8,
           "from": "image"
         },
@@ -379,7 +393,7 @@
         {
           "t": "formula",
           "text": "",
-          "tex": "\\mathrm{SSA} = \\sum_{j=1}^{k} n_j (\\bar{x}_{\\cdot j} - \\bar{x}_{\\cdot\\cdot})^2 = \\sum_{j=1}^{k} \\frac{T_{\\cdot j}^2}{n_j} - T_{\\cdot\\cdot}^2 / N",
+          "tex": "\\mathrm{SSA} = \\sum_{j=1}^{k} n_j (\\bar{x}_{\\cdot j} - \\bar{x}_{\\cdot\\cdot})^2 = \\sum_{j=1}^{k} \\frac{T_{\\cdot j}^2}{n_j} - \\frac{T_{\\cdot\\cdot}^2}{N}",
           "page": 12,
           "from": "image"
         },
@@ -400,7 +414,7 @@
         {
           "t": "formula",
           "text": "",
-          "tex": "\\mathrm{MSA} = \\mathrm{SSA}/(k-1), \\quad \\mathrm{MSW} = \\mathrm{SSW}/(N-k), \\quad \\mathrm{V.R} = \\mathrm{MSA}/\\mathrm{MSW}",
+          "tex": "\\mathrm{MSA} = \\frac{\\mathrm{SSA}}{k-1}, \\quad \\mathrm{MSW} = \\frac{\\mathrm{SSW}}{N-k}, \\quad \\mathrm{V.R} = \\frac{\\mathrm{MSA}}{\\mathrm{MSW}}",
           "page": 12,
           "from": "image"
         },
@@ -484,6 +498,10 @@
           ]
         },
         {
+          "t": "figure",
+          "page": 13
+        },
+        {
           "t": "h3",
           "text": "7. 검정통계량의 산출 :",
           "page": 14
@@ -491,6 +509,10 @@
         {
           "t": "code",
           "text": ". oneway mmpi1 ses, tabulate bonferroni scheffe\nSummary of mmpi1\nses Mean Std. Dev. Freq.\nlow 64.142857 8.3203709 21\nmiddle 64.842105 8.4080858 19\nhigh 62.7 8.9389744 20\nTotal 63.883333 8.459458 60\nAnalysis of Variance\nSource SS df MS F Prob > F\nBetween groups 46.885589 2 23.4427945 0.32 0.7274\nWithin groups 4175.29774 57 73.2508376\nTotal 4222.18333 59 71.5624294\nBartlett's test for equal variances: chi2(2) = 0.1138 Prob>chi2 = 0.945",
+          "page": 14
+        },
+        {
+          "t": "figure",
           "page": 14
         },
         {
@@ -506,6 +528,10 @@
         {
           "t": "h4",
           "text": "9. 결론 : 세 군의 mmpi1 평균은 같음.",
+          "page": 15
+        },
+        {
+          "t": "figure",
           "page": 15
         }
       ]
@@ -554,9 +580,13 @@
           "math": [
             {
               "text": "a = 0.05/비교 횟수",
-              "tex": "\\alpha = 0.05/\\text{비교 횟수}"
+              "tex": "\\alpha = \\frac{0.05}{\\text{비교 횟수}}"
             }
           ]
+        },
+        {
+          "t": "figure",
+          "page": 16
         }
       ]
     },
@@ -577,10 +607,15 @@
             }
           ],
           "page": 17
+        },
+        {
+          "t": "figure",
+          "page": 17
         }
       ]
     }
   ],
+  "back": [],
   "generated": {
     "by": "converter",
     "date": "2026-12-29",

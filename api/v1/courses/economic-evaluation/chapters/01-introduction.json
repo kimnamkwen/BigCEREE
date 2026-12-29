@@ -10,6 +10,12 @@
     "pdf": "econ-01-slides.pdf",
     "pages": 28
   },
+  "front": [
+    1,
+    2,
+    3,
+    4
+  ],
   "sections": [
     {
       "id": "section-1",
@@ -89,6 +95,10 @@
               "level": 0
             }
           ],
+          "page": 6
+        },
+        {
+          "t": "figure",
           "page": 6
         },
         {
@@ -186,6 +196,10 @@
         },
         {
           "t": "figure",
+          "page": 9
+        },
+        {
+          "t": "figure",
           "page": 10
         },
         {
@@ -265,6 +279,10 @@
           "page": 13
         },
         {
+          "t": "figure",
+          "page": 13
+        },
+        {
           "t": "h3",
           "text": "Economic Evaluation in Healthcare Area",
           "page": 14
@@ -327,6 +345,10 @@
           "page": 14
         },
         {
+          "t": "figure",
+          "page": 14
+        },
+        {
           "t": "h3",
           "text": "Purposes",
           "page": 15
@@ -375,6 +397,10 @@
               "level": 0
             }
           ],
+          "page": 15
+        },
+        {
+          "t": "figure",
           "page": 15
         },
         {
@@ -442,6 +468,10 @@
         },
         {
           "t": "figure",
+          "page": 19
+        },
+        {
+          "t": "figure",
           "page": 20
         },
         {
@@ -504,6 +534,10 @@
           "page": 21
         },
         {
+          "t": "figure",
+          "page": 21
+        },
+        {
           "t": "h3",
           "text": "EE Research Question to Study plan",
           "page": 22
@@ -544,6 +578,7 @@
       ]
     }
   ],
+  "back": [],
   "generated": {
     "by": "converter",
     "date": "2026-12-29",

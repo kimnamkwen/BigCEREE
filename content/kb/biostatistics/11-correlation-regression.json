@@ -10,6 +10,12 @@
     "pdf": "bios-11-slides.pdf",
     "pages": 17
   },
+  "front": [
+    1,
+    2,
+    3,
+    4
+  ],
   "sections": [
     {
       "id": "section-1",
@@ -325,6 +331,10 @@
           "page": 9
         },
         {
+          "t": "figure",
+          "page": 9
+        },
+        {
           "t": "h4",
           "text": "회귀분석 순서",
           "page": 10
@@ -349,6 +359,10 @@
               "level": 0
             }
           ],
+          "page": 10
+        },
+        {
+          "t": "figure",
           "page": 10
         },
         {
@@ -516,7 +530,7 @@
               "math": [
                 {
                   "text": "SSM/SST",
-                  "tex": "\\mathrm{SSM}/\\mathrm{SST}"
+                  "tex": "\\frac{\\mathrm{SSM}}{\\mathrm{SST}}"
                 }
               ]
             },
@@ -554,7 +568,7 @@
         {
           "t": "formula",
           "text": "",
-          "tex": "\\mathrm{MSM} = \\mathrm{SSM}/1, \\quad \\mathrm{MSR} = \\mathrm{SSR}/(N-2), \\quad \\mathrm{V.R} = \\mathrm{MSM}/\\mathrm{MSR}",
+          "tex": "\\mathrm{MSM} = \\frac{\\mathrm{SSM}}{1}, \\quad \\mathrm{MSR} = \\frac{\\mathrm{SSR}}{N-2}, \\quad \\mathrm{V.R} = \\frac{\\mathrm{MSM}}{\\mathrm{MSR}}",
           "page": 13,
           "from": "image"
         },
@@ -622,7 +636,7 @@
               "math": [
                 {
                   "text": "𝛽1 / SE(𝛽1)",
-                  "tex": "\\beta_1 / \\mathrm{SE}(\\beta_1)"
+                  "tex": "\\frac{\\beta_1}{\\mathrm{SE}(\\beta_1)}"
                 },
                 {
                   "text": "n - 2",
@@ -665,6 +679,10 @@
           "page": 15
         },
         {
+          "t": "figure",
+          "page": 15
+        },
+        {
           "t": "h3",
           "text": "R program",
           "page": 16
@@ -682,10 +700,19 @@
             }
           ],
           "page": 16
+        },
+        {
+          "t": "figure",
+          "page": 16
+        },
+        {
+          "t": "figure",
+          "page": 17
         }
       ]
     }
   ],
+  "back": [],
   "generated": {
     "by": "converter",
     "date": "2026-12-29",

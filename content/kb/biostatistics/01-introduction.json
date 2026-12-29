@@ -10,6 +10,11 @@
     "pdf": "bios-01-slides.pdf",
     "pages": 11
   },
+  "front": [
+    1,
+    2,
+    3
+  ],
   "sections": [
     {
       "id": "researches",
@@ -69,6 +74,10 @@
             }
           ],
           "page": 4
+        },
+        {
+          "t": "figure",
+          "page": 4
         }
       ]
     },
@@ -81,6 +90,10 @@
       ],
       "basis": "number",
       "body": [
+        {
+          "t": "figure",
+          "page": 5
+        },
         {
           "t": "list",
           "items": [
@@ -196,6 +209,7 @@
       ]
     }
   ],
+  "back": [],
   "generated": {
     "by": "converter",
     "date": "2026-12-29",

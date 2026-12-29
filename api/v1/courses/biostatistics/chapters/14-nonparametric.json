@@ -10,6 +10,11 @@
     "pdf": "bios-14-slides.pdf",
     "pages": 20
   },
+  "front": [
+    1,
+    2,
+    3
+  ],
   "sections": [
     {
       "id": "section-1",
@@ -106,6 +111,10 @@
           "page": 4
         },
         {
+          "t": "figure",
+          "page": 4
+        },
+        {
           "t": "h4",
           "text": "2. 검정 방법",
           "page": 5
@@ -167,6 +176,10 @@
         {
           "t": "p",
           "text": "하기 위한 기법",
+          "page": 5
+        },
+        {
+          "t": "figure",
           "page": 5
         },
         {
@@ -315,6 +328,10 @@
               "level": 0
             }
           ],
+          "page": 8
+        },
+        {
+          "t": "figure",
           "page": 8
         },
         {
@@ -516,6 +533,10 @@
           "t": "p",
           "text": "Pearson correlation Spearman correlation",
           "page": 12
+        },
+        {
+          "t": "figure",
+          "page": 12
         }
       ]
     },
@@ -576,6 +597,10 @@
               "level": 0
             }
           ],
+          "page": 13
+        },
+        {
+          "t": "figure",
           "page": 13
         },
         {
@@ -839,10 +864,15 @@
           "t": "p",
           "text": "Drop out rate = 0.1",
           "page": 20
+        },
+        {
+          "t": "figure",
+          "page": 20
         }
       ]
     }
   ],
+  "back": [],
   "generated": {
     "by": "converter",
     "date": "2026-12-29",

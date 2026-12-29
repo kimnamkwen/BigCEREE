@@ -10,6 +10,12 @@
     "pdf": "econ-05-slides.pdf",
     "pages": 34
   },
+  "front": [
+    1,
+    2,
+    3,
+    4
+  ],
   "sections": [
     {
       "id": "section-1",
@@ -44,6 +50,10 @@
         {
           "t": "p",
           "text": "건강개선 프로그램과 환경개선 프로그램등 다른 공공 프로그램의 직접 비교가 어려움",
+          "page": 5
+        },
+        {
+          "t": "figure",
           "page": 5
         },
         {
@@ -91,6 +101,10 @@
           "page": 6
         },
         {
+          "t": "figure",
+          "page": 6
+        },
+        {
           "t": "h3",
           "text": "3. 결과 지표",
           "page": 7
@@ -108,6 +122,10 @@
         {
           "t": "p",
           "text": "임상시험 기간 동안 측정하기 어려운 Final intended outcome을 추정하기 위하여 modeling을 함",
+          "page": 7
+        },
+        {
+          "t": "figure",
           "page": 7
         }
       ]
@@ -180,6 +198,10 @@
           "page": 8
         },
         {
+          "t": "figure",
+          "page": 8
+        },
+        {
           "t": "h4",
           "text": "3. 중간 결과(intermediate outcome) 지표 사용 가능",
           "page": 9
@@ -204,6 +226,10 @@
               "level": 0
             }
           ],
+          "page": 9
+        },
+        {
+          "t": "figure",
           "page": 9
         },
         {
@@ -238,6 +264,10 @@
           "page": 11
         },
         {
+          "t": "figure",
+          "page": 11
+        },
+        {
           "t": "h3",
           "text": "3. 효과 자료원의 이슈",
           "page": 12
@@ -260,6 +290,10 @@
         {
           "t": "p",
           "text": "3. 포괄성(comprehensiveness): 경제성 평가에 사용된 임상자료가 의학 문헌 전체를 대표한다 할 수 있는가?",
+          "page": 12
+        },
+        {
+          "t": "figure",
           "page": 12
         },
         {
@@ -306,6 +340,10 @@
           "page": 14
         },
         {
+          "t": "figure",
+          "page": 14
+        },
+        {
           "t": "h3",
           "text": "6. 관찰연구",
           "page": 15
@@ -349,6 +387,10 @@
           "page": 15
         },
         {
+          "t": "figure",
+          "page": 15
+        },
+        {
           "t": "h3",
           "text": "7. 메타분석",
           "page": 16
@@ -382,6 +424,10 @@
               "level": 0
             }
           ],
+          "page": 16
+        },
+        {
+          "t": "figure",
           "page": 16
         },
         {
@@ -428,6 +474,10 @@
           "page": 18
         },
         {
+          "t": "figure",
+          "page": 18
+        },
+        {
           "t": "h4",
           "text": "3. 이질성(Heterogeneity)",
           "page": 19
@@ -466,6 +516,10 @@
         },
         {
           "t": "figure",
+          "page": 19
+        },
+        {
+          "t": "figure",
           "page": 20
         },
         {
@@ -492,6 +546,10 @@
               "level": 1
             }
           ],
+          "page": 21
+        },
+        {
+          "t": "figure",
           "page": 21
         },
         {
@@ -525,6 +583,10 @@
           "page": 22
         },
         {
+          "t": "figure",
+          "page": 22
+        },
+        {
           "t": "list",
           "items": [
             {
@@ -544,6 +606,10 @@
               "level": 0
             }
           ],
+          "page": 23
+        },
+        {
+          "t": "figure",
           "page": 23
         },
         {
@@ -577,6 +643,10 @@
           "page": 24
         },
         {
+          "t": "figure",
+          "page": 24
+        },
+        {
           "t": "h3",
           "text": "8. 효과의 할인",
           "page": 25
@@ -606,6 +676,10 @@
               "level": 0
             }
           ],
+          "page": 25
+        },
+        {
+          "t": "figure",
           "page": 25
         },
         {
@@ -644,6 +718,10 @@
           "page": 26
         },
         {
+          "t": "figure",
+          "page": 26
+        },
+        {
           "t": "list",
           "items": [
             {
@@ -655,6 +733,10 @@
               "level": 0
             }
           ],
+          "page": 27
+        },
+        {
+          "t": "figure",
           "page": 27
         },
         {
@@ -686,6 +768,10 @@
               "level": 0
             }
           ],
+          "page": 28
+        },
+        {
+          "t": "figure",
           "page": 28
         }
       ]
@@ -720,11 +806,11 @@
               "math": [
                 {
                   "text": "C0/E0",
-                  "tex": "C_0/E_0"
+                  "tex": "\\frac{C_0}{E_0}"
                 },
                 {
                   "text": "C1/E1",
-                  "tex": "C_1/E_1"
+                  "tex": "\\frac{C_1}{E_1}"
                 }
               ]
             },
@@ -738,7 +824,7 @@
               "math": [
                 {
                   "text": "ICER = (C1-C0)/(E1-E0)",
-                  "tex": "\\text{ICER} = (C_1-C_0)/(E_1-E_0)"
+                  "tex": "\\text{ICER} = \\frac{C_1-C_0}{E_1-E_0}"
                 }
               ]
             },
@@ -779,6 +865,10 @@
               "level": 0
             }
           ],
+          "page": 29
+        },
+        {
+          "t": "figure",
           "page": 29
         },
         {
@@ -823,6 +913,10 @@
         },
         {
           "t": "figure",
+          "page": 30
+        },
+        {
+          "t": "figure",
           "page": 31
         },
         {
@@ -843,7 +937,7 @@
               "math": [
                 {
                   "text": "∆C/∆E < NT",
-                  "tex": "\\Delta C/\\Delta E < \\text{NT}"
+                  "tex": "\\frac{\\Delta C}{\\Delta E} < \\text{NT}"
                 }
               ]
             },
@@ -883,7 +977,7 @@
               "math": [
                 {
                   "text": "∆E-(∆C/NT)",
-                  "tex": "\\Delta E-(\\Delta C/\\text{NT})"
+                  "tex": "\\Delta E-\\left(\\frac{\\Delta C}{\\text{NT}}\\right)"
                 }
               ]
             },
@@ -893,11 +987,15 @@
               "math": [
                 {
                   "text": "NHB = ∆E-(∆C/NT)>0",
-                  "tex": "\\text{NHB} = \\Delta E-(\\Delta C/\\text{NT})>0"
+                  "tex": "\\text{NHB} = \\Delta E-\\left(\\frac{\\Delta C}{\\text{NT}}\\right)>0"
                 }
               ]
             }
           ],
+          "page": 33
+        },
+        {
+          "t": "figure",
           "page": 33
         }
       ]
@@ -929,10 +1027,15 @@
           "t": "h4",
           "text": "3. RQ를 작성하세요.",
           "page": 34
+        },
+        {
+          "t": "figure",
+          "page": 34
         }
       ]
     }
   ],
+  "back": [],
   "generated": {
     "by": "converter",
     "date": "2026-12-29",

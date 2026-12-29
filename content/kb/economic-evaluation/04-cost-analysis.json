@@ -10,6 +10,12 @@
     "pdf": "econ-04-slides.pdf",
     "pages": 31
   },
+  "front": [
+    1,
+    2,
+    3,
+    4
+  ],
   "sections": [
     {
       "id": "section-1",
@@ -71,6 +77,10 @@
           "page": 5
         },
         {
+          "t": "figure",
+          "page": 5
+        },
+        {
           "t": "h3",
           "text": "2. 비용 항목의 고려 사항",
           "page": 6
@@ -119,6 +129,10 @@
               "level": 0
             }
           ],
+          "page": 6
+        },
+        {
+          "t": "figure",
           "page": 6
         },
         {
@@ -173,6 +187,10 @@
         },
         {
           "t": "figure",
+          "page": 7
+        },
+        {
+          "t": "figure",
           "page": 8
         },
         {
@@ -219,6 +237,10 @@
               "level": 0
             }
           ],
+          "page": 9
+        },
+        {
+          "t": "figure",
           "page": 9
         }
       ]
@@ -311,6 +333,10 @@
           "page": 10
         },
         {
+          "t": "figure",
+          "page": 10
+        },
+        {
           "t": "h4",
           "text": "4. 비용 자료",
           "page": 11
@@ -331,6 +357,10 @@
               "level": 0
             }
           ],
+          "page": 11
+        },
+        {
+          "t": "figure",
           "page": 11
         },
         {
@@ -373,6 +403,10 @@
           "page": 12
         },
         {
+          "t": "figure",
+          "page": 12
+        },
+        {
           "t": "h3",
           "text": "3. 시장가격의 보정이 필요한 경우",
           "page": 13
@@ -409,6 +443,10 @@
           "page": 13
         },
         {
+          "t": "figure",
+          "page": 13
+        },
+        {
           "t": "h4",
           "text": "2. 보건의료 시장 가격 보정의 필요성",
           "page": 14
@@ -429,6 +467,10 @@
               "level": 0
             }
           ],
+          "page": 14
+        },
+        {
+          "t": "figure",
           "page": 14
         },
         {
@@ -453,7 +495,7 @@
               "math": [
                 {
                   "text": "cost /charges",
-                  "tex": "\\text{cost}/\\text{charges}"
+                  "tex": "\\frac{\\text{cost}}{\\text{charges}}"
                 }
               ]
             },
@@ -466,6 +508,10 @@
               "level": 0
             }
           ],
+          "page": 15
+        },
+        {
+          "t": "figure",
           "page": 15
         },
         {
@@ -508,6 +554,10 @@
           "page": 19
         },
         {
+          "t": "figure",
+          "page": 19
+        },
+        {
           "t": "h3",
           "text": "5. 비교 대안과 관련 없는 보건 의료 비용의 포함 여부",
           "page": 20
@@ -544,6 +594,10 @@
           "page": 20
         },
         {
+          "t": "figure",
+          "page": 20
+        },
+        {
           "t": "h4",
           "text": "2. 후반에 발생하는 unrelated 보건의료비용의 추가 여부를 결정 원칙",
           "page": 21
@@ -575,6 +629,10 @@
           "page": 21
         },
         {
+          "t": "figure",
+          "page": 21
+        },
+        {
           "t": "list",
           "items": [
             {
@@ -590,6 +648,10 @@
               "level": 0
             }
           ],
+          "page": 22
+        },
+        {
+          "t": "figure",
           "page": 22
         },
         {
@@ -617,6 +679,10 @@
               "level": 0
             }
           ],
+          "page": 23
+        },
+        {
+          "t": "figure",
           "page": 23
         },
         {
@@ -653,6 +719,10 @@
               "level": 0
             }
           ],
+          "page": 24
+        },
+        {
+          "t": "figure",
           "page": 24
         },
         {
@@ -703,6 +773,10 @@
         },
         {
           "t": "figure",
+          "page": 25
+        },
+        {
+          "t": "figure",
           "page": 26
         },
         {
@@ -728,6 +802,7 @@
       ]
     }
   ],
+  "back": [],
   "generated": {
     "by": "converter",
     "date": "2026-12-29",

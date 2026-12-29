@@ -10,6 +10,11 @@
     "pdf": "bios-08-slides.pdf",
     "pages": 23
   },
+  "front": [
+    1,
+    2,
+    3
+  ],
   "sections": [
     {
       "id": "section-1",
@@ -23,6 +28,10 @@
       ],
       "basis": "number",
       "body": [
+        {
+          "t": "figure",
+          "page": 4
+        },
         {
           "t": "h3",
           "text": "1. 가설 검정 개념",
@@ -102,6 +111,10 @@
           "page": 5
         },
         {
+          "t": "figure",
+          "page": 5
+        },
+        {
           "t": "h3",
           "text": "2. 1종 오류, 2종 오류",
           "page": 6
@@ -150,6 +163,10 @@
               "level": 0
             }
           ],
+          "page": 6
+        },
+        {
+          "t": "figure",
           "page": 6
         },
         {
@@ -216,6 +233,10 @@
         },
         {
           "t": "figure",
+          "page": 7
+        },
+        {
+          "t": "figure",
           "page": 8
         }
       ]
@@ -263,6 +284,10 @@
           "page": 9
         },
         {
+          "t": "figure",
+          "page": 9
+        },
+        {
           "t": "h4",
           "text": "2. 가정(Assumption)",
           "page": 10
@@ -279,6 +304,10 @@
               "level": 0
             }
           ],
+          "page": 10
+        },
+        {
+          "t": "figure",
           "page": 10
         },
         {
@@ -323,6 +352,10 @@
           "page": 11
         },
         {
+          "t": "figure",
+          "page": 11
+        },
+        {
           "t": "formula",
           "text": "H0 : μ = 50, H1 : μ⧣ 50\\",
           "page": 12,
@@ -355,6 +388,10 @@
           "page": 12
         },
         {
+          "t": "figure",
+          "page": 12
+        },
+        {
           "t": "formula",
           "text": "",
           "tex": "\\text{검정통계량}=\\frac{\\text{관련통계량}-\\text{가설상의모수}}{\\text{관련통계량의 표준오차}}",
@@ -364,14 +401,14 @@
         {
           "t": "formula",
           "text": "",
-          "tex": "z=\\frac{\\bar{x}-\\mu_0}{\\sigma/\\sqrt{n}}",
+          "tex": "z=\\frac{\\bar{x}-\\mu_0}{\\frac{\\sigma}{\\sqrt{n}}}",
           "page": 13,
           "from": "image"
         },
         {
           "t": "formula",
           "text": "",
-          "tex": "(\\bar{x}:\\ \\text{관련통계량},\\quad \\mu_0:\\ \\text{가설상의 모수},\\quad \\sigma/\\sqrt{n}:\\ \\bar{x}\\text{의 표준오차})",
+          "tex": "\\left(\\bar{x}:\\ \\text{관련통계량},\\quad \\mu_0:\\ \\text{가설상의 모수},\\quad \\frac{\\sigma}{\\sqrt{n}}:\\ \\bar{x}\\text{의 표준오차}\\right)",
           "page": 13,
           "from": "image"
         },
@@ -396,6 +433,10 @@
               "level": 0
             }
           ],
+          "page": 14
+        },
+        {
+          "t": "figure",
           "page": 14
         },
         {
@@ -445,6 +486,10 @@
           ]
         },
         {
+          "t": "figure",
+          "page": 15
+        },
+        {
           "t": "h4",
           "text": "7. 검정통계량의 산출",
           "page": 16
@@ -457,6 +502,10 @@
               "level": 0
             }
           ],
+          "page": 16
+        },
+        {
+          "t": "figure",
           "page": 16
         },
         {
@@ -476,6 +525,10 @@
               "level": 0
             }
           ],
+          "page": 17
+        },
+        {
+          "t": "figure",
           "page": 17
         },
         {
@@ -509,6 +562,10 @@
               ]
             }
           ],
+          "page": 18
+        },
+        {
+          "t": "figure",
           "page": 18
         },
         {
@@ -576,6 +633,10 @@
           "page": 20
         },
         {
+          "t": "figure",
+          "page": 20
+        },
+        {
           "t": "h4",
           "text": "3. Matrix(행렬)",
           "page": 21
@@ -618,6 +679,10 @@
           "page": 21
         },
         {
+          "t": "figure",
+          "page": 21
+        },
+        {
           "t": "h4",
           "text": "5. Dataframe",
           "page": 22
@@ -649,6 +714,10 @@
               "level": 0
             }
           ],
+          "page": 22
+        },
+        {
+          "t": "figure",
           "page": 22
         },
         {
@@ -690,10 +759,15 @@
             }
           ],
           "page": 23
+        },
+        {
+          "t": "figure",
+          "page": 23
         }
       ]
     }
   ],
+  "back": [],
   "generated": {
     "by": "converter",
     "date": "2026-12-29",

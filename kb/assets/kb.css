@@ -107,6 +107,7 @@ a { color: var(--primary); }
 .kb-math .katex-display { margin: 0; text-align: left; }
 .kb-math .katex-display > .katex { text-align: left; }
 .kb-main .katex { font-size: 1.08em; }
+.kb-main li:has(.mfrac), .kb-main p:has(.mfrac) { line-height: 2.1; margin: 6px 0; }
 .kb-note { font-size: 0.88rem; color: var(--muted) !important; }
 .kb-figure { margin: 14px 0 20px; }
 .kb-figure img { display: block; width: 100%; max-width: 720px; height: auto; border: 1px solid var(--line); border-radius: 8px; background: #fff; }

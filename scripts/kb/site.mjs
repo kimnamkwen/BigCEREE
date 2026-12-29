@@ -18,7 +18,8 @@ const esc = value => String(value ?? '').replace(/&/g, '&amp;').replace(/</g, '&
 // ---------- math ----------
 // LaTeX is set into HTML when the pages are built (KaTeX); the page only loads the
 // stylesheet and fonts. MathML goes along for screen readers.
-export const texHtml = (tex, displayMode = false) => katex.renderToString(tex, { displayMode, throwOnError: true, output: 'htmlAndMathml', strict: 'ignore' });
+// Fractions inside a line are set at full size (\displaystyle), not KaTeX's small text style.
+export const texHtml = (tex, displayMode = false) => katex.renderToString(!displayMode && tex.includes('\\frac') ? `\\displaystyle ${tex}` : tex, { displayMode, throwOnError: true, output: 'htmlAndMathml', strict: 'ignore' });
 
 // Text with inline formulas: each `math` entry names a piece of the text and its LaTeX.
 // Pieces are found in the original text (a repeated piece takes the next unused place),
@@ -305,6 +306,10 @@ function bookPage(book) {
 function chapterPage(book, chapter, index) {
   const rootPath = '../../../';
   const { body, toc } = sectionsHtml(chapter, rootPath);
+  // Cover and contents slides before the first section, closing slides after the last.
+  const pageFigures = pages => (pages ?? []).map(page => nodeHtml({ t: 'figure', page }, chapter, rootPath, { heading: chapter.title })).join('');
+  const front = chapter.front?.length ? `<div class="kb-front">\n${pageFigures(chapter.front)}</div>\n` : '';
+  const back = chapter.back?.length ? `<div class="kb-back">\n${pageFigures(chapter.back)}</div>\n` : '';
   const practices = chapterPractices(book, chapter);
   if (practices.length) toc.push({ id: 'practice', label: '실습', children: practices.map((practice, i) => ({ id: `practice-${practice.id}`, label: `실습 ${i + 1}. ${practice.title}` })) });
   const practiceHtml = practices.length
@@ -320,7 +325,7 @@ function chapterPage(book, chapter, index) {
 <nav class="kb-crumb" aria-label="위치"><a href="${rootPath}kb/index.html">수업 자료집</a> › <a href="../index.html">${esc(book.course.name)}</a> › ${chapter.week}장</nav>
 <h1>${chapter.week}. ${esc(chapter.title)}</h1>
 ${status}
-${body}${practiceHtml}<footer class="kb-chapter-foot">
+${front}${body}${back}${practiceHtml}<footer class="kb-chapter-foot">
 <p class="kb-foot-links"><a href="${rootPath}lessons/${chapter.source.dir}/${chapter.source.pdf}" target="_blank" rel="noopener">출처 PDF</a><a href="${rootPath}classes/${book.course.id}/${chapter.slug}/present/index.html">${chapter.week}주차 수업 화면</a></p>
 ${pager}
 </footer>

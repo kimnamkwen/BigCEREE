@@ -10,6 +10,11 @@
     "pdf": "bios-06-slides.pdf",
     "pages": 21
   },
+  "front": [
+    1,
+    2,
+    3
+  ],
   "sections": [
     {
       "id": "section-1",
@@ -68,6 +73,10 @@
               "level": 0
             }
           ],
+          "page": 4
+        },
+        {
+          "t": "figure",
           "page": 4
         },
         {
@@ -184,6 +193,10 @@
               "level": 0
             }
           ],
+          "page": 6
+        },
+        {
+          "t": "figure",
           "page": 6
         }
       ]
@@ -318,6 +331,10 @@
           "page": 9
         },
         {
+          "t": "figure",
+          "page": 9
+        },
+        {
           "t": "formula",
           "text": "",
           "tex": "t=\\frac{\\bar{x}-\\mu}{\\frac{s}{\\sqrt{n}}}",
@@ -370,6 +387,10 @@
               "level": 0
             }
           ],
+          "page": 11
+        },
+        {
+          "t": "figure",
           "page": 11
         },
         {
@@ -482,6 +503,10 @@
             }
           ],
           "page": 13
+        },
+        {
+          "t": "figure",
+          "page": 13
         }
       ]
     },
@@ -497,7 +522,7 @@
         {
           "t": "formula",
           "text": "",
-          "tex": "(\\sigma_1^2/n_1)+(\\sigma_2^2/n_2)",
+          "tex": "\\left(\\frac{\\sigma_1^2}{n_1}\\right)+\\left(\\frac{\\sigma_2^2}{n_2}\\right)",
           "page": 14,
           "from": "image"
         },
@@ -544,14 +569,14 @@
         {
           "t": "formula",
           "text": "",
-          "tex": "\\text{SE}=\\sqrt{p(1-p)/n}",
+          "tex": "\\text{SE}=\\sqrt{\\frac{p(1-p)}{n}}",
           "page": 16,
           "from": "image"
         },
         {
           "t": "formula",
           "text": "",
-          "tex": "\\bar{p}\\pm z_{(1-\\alpha/2)}\\sqrt{\\hat{p}(1-\\hat{p})/n}\\quad(\\bar{p}\\pm z_{(1-\\alpha/2)}\\text{SE})",
+          "tex": "\\bar{p}\\pm z_{(1-\\alpha/2)}\\sqrt{\\frac{\\hat{p}(1-\\hat{p})}{n}}\\quad(\\bar{p}\\pm z_{(1-\\alpha/2)}\\text{SE})",
           "page": 16,
           "from": "image"
         },
@@ -562,7 +587,7 @@
         {
           "t": "formula",
           "text": "",
-          "tex": "\\begin{gathered}n=300,\\ n(\\text{구강검사})=123/300,\\ \\hat{p}=0.41,\\ z=1.96\\\\ \\text{SE}=0.028396009\\\\ \\text{CI}=0.354343822,\\ 0.465656\\end{gathered}",
+          "tex": "\\begin{gathered}n=300,\\ n(\\text{구강검사})=\\frac{123}{300},\\ \\hat{p}=0.41,\\ z=1.96\\\\ \\text{SE}=0.028396009\\\\ \\text{CI}=0.354343822,\\ 0.465656\\end{gathered}",
           "page": 17,
           "from": "image"
         },
@@ -607,7 +632,7 @@
         {
           "t": "formula",
           "text": "",
-          "tex": "\\begin{gathered}n_1=78,\\ n_2=90,\\ p_1=(78/100),\\ p_2=(90/100),\\ p_1-p_2=0.12,\\ z=1.96\\\\ \\text{SE}=0.0511468\\\\ \\text{CI}=0.01975,\\ 0.2202\\end{gathered}",
+          "tex": "\\begin{gathered}n_1=78,\\ n_2=90,\\ p_1=\\left(\\frac{78}{100}\\right),\\ p_2=\\left(\\frac{90}{100}\\right),\\ p_1-p_2=0.12,\\ z=1.96\\\\ \\text{SE}=0.0511468\\\\ \\text{CI}=0.01975,\\ 0.2202\\end{gathered}",
           "page": 20,
           "from": "image"
         },
@@ -629,10 +654,15 @@
           "t": "p",
           "text": "R coding",
           "page": 21
+        },
+        {
+          "t": "figure",
+          "page": 21
         }
       ]
     }
   ],
+  "back": [],
   "generated": {
     "by": "converter",
     "date": "2026-12-29",

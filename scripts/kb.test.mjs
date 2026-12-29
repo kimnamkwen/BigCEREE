@@ -19,7 +19,7 @@ test('a chapter reads as headings and text, not a run of slides', async () => {
   const first = sections[0];
   // The week title slide joins the first section instead of making its own.
   assert.equal(first.title, '가설검정 개요');
-  assert.deepEqual(first.body.slice(0, 3).map(node => [node.t, node.text]), [
+  assert.deepEqual(first.body.filter(node => node.t !== 'figure').slice(0, 3).map(node => [node.t, node.text]), [
     ['h3', '1. 가설 검정 개념'],
     ['h4', '1. 가설 종류'],
     ['h5', '1. 연구 가설'],
@@ -27,10 +27,11 @@ test('a chapter reads as headings and text, not a run of slides', async () => {
   // A sub-heading repeated on every slide of a section is written once.
   const process = sections[1].body.filter(node => node.t === 'h3');
   assert.deepEqual(process.map(node => node.text), ['1. 가설 검정의 과정']);
-  // Pages with a picture become figures; text-only pages do not.
+  // Every slide is shown as its page image, after the text taken from it.
   const figures = sections.flatMap(section => section.body.filter(node => node.t === 'figure').map(node => node.page));
-  assert.ok(figures.includes(19));
-  assert.ok(!figures.includes(14));
+  assert.ok(figures.includes(19) && figures.includes(14));
+  const process14 = sections[1].body;
+  assert.ok(process14.findIndex(node => node.t === 'figure' && node.page === 14) > process14.findLastIndex(node => node.page === 14 && node.t !== 'figure'));
   // Lists that go on over a page break stay one list.
   const lists = first.body.filter(node => node.t === 'list');
   assert.ok(lists.every((list, i) => i === 0 || first.body[first.body.indexOf(list) - 1].t !== 'list'));
@@ -87,6 +88,23 @@ test('formulas are typeset and keep their text', async () => {
       if (typeset) assert.match(html, /class="katex"/, name);
       // A formula taken from a slide image has no text of its own and says so.
       for (const node of nodes.filter(item => item.t === 'formula' && !item.text)) assert.equal(node.from, 'image', name);
+    }
+  }
+});
+
+test('divisions are written as fractions', async () => {
+  const { slashToFrac } = await import('./kb/tex.mjs');
+  assert.equal(slashToFrac('\\text{ICER} = (C_1-C_0)/(E_1-E_0)'), '\\text{ICER} = \\frac{C_1-C_0}{E_1-E_0}');
+  assert.equal(slashToFrac('\\Delta C/\\Delta E'), '\\frac{\\Delta C}{\\Delta E}');
+  assert.equal(slashToFrac('h(t) = f(t)/S(t)'), 'h(t) = \\frac{f(t)}{S(t)}');
+  assert.equal(slashToFrac('\\text{SE}=\\sqrt{p(1-p)/n}'), '\\text{SE}=\\sqrt{\\frac{p(1-p)}{n}}');
+  // A slash in a script or a name stays.
+  for (const tex of ['z_{\\alpha/2}', 'e^{-(x-\\mu)/s}', '\\mathit{P/I\\ ratio}']) assert.equal(slashToFrac(tex), tex);
+  for (const course of readJson(join(root, 'content/courses.json'))) {
+    for (const name of readdirSync(join(root, 'content/kb', course.id))) {
+      const chapter = readJson(join(root, 'content/kb', course.id, name));
+      const texts = chapter.sections.flatMap(section => section.body.flatMap(node => [node.tex, ...(node.math ?? []).map(m => m.tex), ...(node.items ?? []).flatMap(item => (item.math ?? []).map(m => m.tex))])).filter(Boolean);
+      for (const tex of texts) assert.equal(slashToFrac(tex), tex, `${name}: ${tex}`);
     }
   }
 });

@@ -10,6 +10,12 @@
     "pdf": "bios-04-slides.pdf",
     "pages": 80
   },
+  "front": [
+    1,
+    2,
+    3,
+    4
+  ],
   "sections": [
     {
       "id": "section-1",
@@ -79,6 +85,10 @@
           "page": 5
         },
         {
+          "t": "figure",
+          "page": 5
+        },
+        {
           "t": "h3",
           "text": "임상연구 정의",
           "page": 6
@@ -111,6 +121,10 @@
         {
           "t": "p",
           "text": "국가법령정보센터, 생명윤리 및 안전에 관한 법률 6",
+          "page": 6
+        },
+        {
+          "t": "figure",
           "page": 6
         },
         {
@@ -179,6 +193,10 @@
           "page": 7
         },
         {
+          "t": "figure",
+          "page": 7
+        },
+        {
           "t": "list",
           "items": [
             {
@@ -236,6 +254,10 @@
               "level": 1
             }
           ],
+          "page": 8
+        },
+        {
+          "t": "figure",
           "page": 8
         },
         {
@@ -360,6 +382,10 @@
           "page": 12
         },
         {
+          "t": "figure",
+          "page": 12
+        },
+        {
           "t": "list",
           "items": [
             {
@@ -377,6 +403,10 @@
         {
           "t": "p",
           "text": "Hulley et al. Designing Clinical research, Wolters Kluwer, 2015 1313",
+          "page": 13
+        },
+        {
+          "t": "figure",
           "page": 13
         },
         {
@@ -441,6 +471,10 @@
           "page": 17
         },
         {
+          "t": "figure",
+          "page": 17
+        },
+        {
           "t": "list",
           "items": [
             {
@@ -467,6 +501,10 @@
               "level": 1
             }
           ],
+          "page": 18
+        },
+        {
+          "t": "figure",
           "page": 18
         },
         {
@@ -602,6 +640,10 @@
         },
         {
           "t": "figure",
+          "page": 24
+        },
+        {
+          "t": "figure",
           "page": 25
         },
         {
@@ -675,6 +717,10 @@
         },
         {
           "t": "figure",
+          "page": 27
+        },
+        {
+          "t": "figure",
           "page": 28
         },
         {
@@ -713,6 +759,10 @@
               "level": 1
             }
           ],
+          "page": 29
+        },
+        {
+          "t": "figure",
           "page": 29
         },
         {
@@ -771,6 +821,10 @@
         },
         {
           "t": "figure",
+          "page": 31
+        },
+        {
+          "t": "figure",
           "page": 32
         },
         {
@@ -823,6 +877,10 @@
         {
           "t": "p",
           "text": "236명은 마약 주사자 로 나타남.",
+          "page": 33
+        },
+        {
+          "t": "figure",
           "page": 33
         },
         {
@@ -892,6 +950,10 @@
               "level": 2
             }
           ],
+          "page": 35
+        },
+        {
+          "t": "figure",
           "page": 35
         },
         {
@@ -984,6 +1046,10 @@
         },
         {
           "t": "figure",
+          "page": 40
+        },
+        {
+          "t": "figure",
           "page": 41
         },
         {
@@ -1061,6 +1127,10 @@
               "level": 2
             }
           ],
+          "page": 46
+        },
+        {
+          "t": "figure",
           "page": 46
         },
         {
@@ -1162,6 +1232,10 @@
           "page": 49
         },
         {
+          "t": "figure",
+          "page": 49
+        },
+        {
           "t": "p",
           "text": "등의 인자들을 기저에서 각 군에 고루 할당함",
           "page": 50
@@ -1174,6 +1248,10 @@
               "level": 2
             }
           ],
+          "page": 50
+        },
+        {
+          "t": "figure",
           "page": 50
         },
         {
@@ -1251,6 +1329,10 @@
         },
         {
           "t": "figure",
+          "page": 53
+        },
+        {
+          "t": "figure",
           "page": 54
         },
         {
@@ -1307,6 +1389,10 @@
         {
           "t": "p",
           "text": "collaborative treatment on chronic LBP : A markov model decision analysis, 2010",
+          "page": 56
+        },
+        {
+          "t": "figure",
           "page": 56
         },
         {
@@ -1388,6 +1474,10 @@
           "page": 62
         },
         {
+          "t": "figure",
+          "page": 62
+        },
+        {
           "t": "h3",
           "text": "2. 연구 질문(Research Question)",
           "page": 63
@@ -1436,6 +1526,10 @@
               "level": 0
             }
           ],
+          "page": 63
+        },
+        {
+          "t": "figure",
           "page": 63
         },
         {
@@ -1498,6 +1592,10 @@
           "page": 64
         },
         {
+          "t": "figure",
+          "page": 64
+        },
+        {
           "t": "h3",
           "text": "4. 연구 디자인",
           "page": 65
@@ -1549,6 +1647,10 @@
           "page": 65
         },
         {
+          "t": "figure",
+          "page": 65
+        },
+        {
           "t": "h4",
           "text": "3. 임상 연구 과정에서의 일반적 연구 디자인 과정",
           "page": 66
@@ -1565,6 +1667,10 @@
               "level": 0
             }
           ],
+          "page": 66
+        },
+        {
+          "t": "figure",
           "page": 66
         },
         {
@@ -1630,6 +1736,10 @@
           "page": 67
         },
         {
+          "t": "figure",
+          "page": 67
+        },
+        {
           "t": "h3",
           "text": "5. 변수들",
           "page": 68
@@ -1677,6 +1787,10 @@
           "page": 68
         },
         {
+          "t": "figure",
+          "page": 68
+        },
+        {
           "t": "h3",
           "text": "6. 통계적 이슈",
           "page": 69
@@ -1721,6 +1835,10 @@
               "level": 0
             }
           ],
+          "page": 69
+        },
+        {
+          "t": "figure",
           "page": 69
         },
         {
@@ -1785,6 +1903,10 @@
         {
           "t": "h4",
           "text": "7. Interpretation",
+          "page": 71
+        },
+        {
+          "t": "figure",
           "page": 71
         },
         {
@@ -1856,6 +1978,10 @@
           "t": "h4",
           "text": "5. Presentation 76",
           "page": 76
+        },
+        {
+          "t": "figure",
+          "page": 76
         }
       ]
     },
@@ -1900,6 +2026,10 @@
         },
         {
           "t": "figure",
+          "page": 77
+        },
+        {
+          "t": "figure",
           "page": 78
         },
         {
@@ -1918,6 +2048,7 @@
       ]
     }
   ],
+  "back": [],
   "generated": {
     "by": "converter",
     "date": "2026-12-29",

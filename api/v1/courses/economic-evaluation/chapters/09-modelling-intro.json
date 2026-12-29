@@ -10,6 +10,12 @@
     "pdf": "econ-09-slides.pdf",
     "pages": 32
   },
+  "front": [
+    1,
+    2,
+    3,
+    4
+  ],
   "sections": [
     {
       "id": "decision-analysis",
@@ -712,6 +718,10 @@
       "basis": "number",
       "body": [
         {
+          "t": "figure",
+          "page": 23
+        },
+        {
           "t": "h3",
           "text": "1. Trade-offs in Model Selection",
           "page": 24
@@ -956,6 +966,7 @@
       ]
     }
   ],
+  "back": [],
   "generated": {
     "by": "converter",
     "date": "2026-12-29",
