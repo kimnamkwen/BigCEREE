@@ -1,0 +1,35 @@
+{
+  "id": "econ-13-1",
+  "course": "economic-evaluation",
+  "chapters": [
+    "13-trial-based-ee"
+  ],
+  "title": "임상시험 병행 경제성평가의 표본수와 비용효과 수용곡선",
+  "intro": "순편익 접근으로, 군당 n명인 시험에서 증분 순편익 ΔNMB = λΔE − ΔC가 0보다 클 확률(정규근사)과, ΔNMB > 0을 보이는 데 필요한 군당 표본수를 계산합니다. 입력값은 수업용 예시 값입니다(비용: 만 원, 효과: QALY, 표준편차는 개인 수준).",
+  "env": "13-trial-based-ee",
+  "packages": [],
+  "starter": {
+    "code": "dC <- 50; dE <- 0.05; sC <- 200; sE <- 0.2; rho <- 0.1; n <- 300   # 예시 값\nlambda <- 3000; power <- 0.8; alpha <- 0.05\nvar_nmb <- lambda^2 * sE^2 + sC^2 - 2 * lambda * rho * sC * sE\ndNMB <- lambda * dE - dC\np_ce <- pnorm(dNMB / sqrt(2 * var_nmb / n))\nn_req <- ceiling(2 * (qnorm(1 - alpha / 2) + qnorm(power))^2 * var_nmb / dNMB^2)\nc(dNMB = dNMB, sd_NMB = round(sqrt(var_nmb), 2), P_cost_effective = round(p_ce, 4), n_per_arm = n_req)\nlam <- seq(0, 6000, 100)\nceac <- pnorm((lam * dE - dC) / sqrt(2 * (lam^2 * sE^2 + sC^2 - 2 * lam * rho * sC * sE) / n))\nplot(lam, ceac, type = \"l\", ylim = c(0, 1), xlab = \"lambda (10,000 KRW/QALY)\", ylab = \"P(cost-effective)\")\n"
+  },
+  "solutionVisible": true,
+  "widget": {
+    "href": "classes/economic-evaluation/13-trial-based-ee/present/index.html#ss-practice"
+  },
+  "checks": [
+    {
+      "type": "no-error"
+    },
+    {
+      "type": "output-includes",
+      "value": "100.0000         613.1900           0.9771         591.0000"
+    }
+  ],
+  "source": {
+    "lesson": "13-trial-based-ee",
+    "cell": 1,
+    "heading": "ss-practice"
+  },
+  "example": {
+    "output": "            dNMB           sd_NMB P_cost_effective        n_per_arm \n        100.0000         613.1900           0.9771         591.0000 "
+  }
+}

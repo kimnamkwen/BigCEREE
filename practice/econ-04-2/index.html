@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>실습 2. 경상비 배분: 직접 배분 vs. 단계 배분 · 수업 자료집 · BigCEREE</title>
+<link rel="stylesheet" href="../../kb/assets/kb.css">
+<script src="../../kb/assets/kb.js" defer></script>
+<script src="../../kb/assets/practice.js" type="module"></script>
+</head>
+<body class="kb kb-practice-page" data-gate="economic-evaluation/04">
+<a class="kb-skip" href="#kb-main">본문 바로가기</a>
+<header class="kb-top">
+<div class="kb-top-inner">
+<a class="kb-home" href="../../index.html" aria-label="BigCEREE 홈">BigCEREE</a>
+<a class="kb-shelf" href="../../kb/index.html">수업 자료집</a>
+<a class="kb-book-link" href="../../kb/economic-evaluation/index.html">경제성평가</a>
+<span class="kb-top-space"></span>
+<div class="kb-search" role="search">
+<label class="kb-visually-hidden" for="kb-search-input">자료집 검색</label>
+<input id="kb-search-input" type="search" placeholder="자료집 검색" autocomplete="off" data-root="../../">
+<div class="kb-search-results" id="kb-search-results" hidden></div>
+</div>
+<a class="kb-top-link" href="../../kb/economic-evaluation/04-cost-analysis/index.html#practice" data-week="04">4장 실습</a>
+
+</div>
+</header>
+<div class="kb-layout kb-layout-wide">
+
+<main class="kb-main" id="kb-main" tabindex="-1">
+<div class="kb-gated">
+<nav class="kb-crumb" aria-label="위치"><a href="../../practice/index.html">실습</a> › 경제성평가 › <a href="../../kb/economic-evaluation/04-cost-analysis/index.html#practice-econ-04-2">4. 비용분석연구</a></nav>
+<section class="kb-practice" id="practice-econ-04-2" data-practice="econ-04-2">
+<h1>실습 2. 경상비 배분: 직접 배분 vs. 단계 배분</h1>
+<p>지원 부서 A(관리, 1,000만 원)와 B(세탁, 600만 원)의 비용을 진료 부서 X(3,000만 원)와 Y(2,000만 원)에 배분합니다. A는 인원(B 10명, X 40명, Y 50명), B는 세탁량(X 60%, Y 40%) 기준입니다. 단계 배분은 A를 B·X·Y에 먼저 나누고, B는 받은 몫까지 합쳐 X·Y에 나눕니다.</p>
+<textarea class="kb-practice-code" spellcheck="false" aria-label="실습 2 R 코드">A &lt;- 1000; B &lt;- 600; direct_cost &lt;- c(X = 3000, Y = 2000)       # 만 원 (예시 값)
+staff &lt;- c(B = 10, X = 40, Y = 50); laundry &lt;- c(X = 60, Y = 40)
+# 직접 배분: 지원 부서끼리 주고받는 몫은 무시
+direct &lt;- direct_cost + A * staff[c(&quot;X&quot;, &quot;Y&quot;)] / sum(staff[c(&quot;X&quot;, &quot;Y&quot;)]) + B * laundry / sum(laundry)
+# 단계 배분: A → (B, X, Y), 그다음 B(받은 몫 포함) → (X, Y)
+a_share &lt;- A * staff / sum(staff)
+step &lt;- direct_cost + a_share[c(&quot;X&quot;, &quot;Y&quot;)] + (B + a_share[&quot;B&quot;]) * laundry / sum(laundry)
+round(rbind(direct_cost, direct, step), 2)
+</textarea>
+<div class="kb-practice-tools"><button class="kb-btn kb-btn-primary" type="button" data-action="run">실행</button><button class="kb-btn" type="button" data-action="check">예시 결과와 비교</button><button class="kb-btn" type="button" data-action="reset">처음으로</button><button class="kb-btn" type="button" data-action="download">.R 내려받기</button><a class="kb-btn" href="../../classes/economic-evaluation/04-cost-analysis/present/index.html#alloc-practice">계산기(발표 화면)</a></div>
+<p class="kb-practice-status" aria-live="polite"></p>
+<pre class="kb-practice-out" hidden></pre>
+<details class="kb-example"><summary>예시 결과</summary><pre>                  X       Y
+direct_cost 3000.00 2000.00
+direct      3804.44 2795.56
+step        3820.00 2780.00</pre></details>
+</section>
+
+</div>
+<script type="application/json" id="kb-practice-data">{"envs":{"04-cost-analysis":{"setup":"","bind":{},"files":[]}},"practices":{"econ-04-2":{"env":"04-cost-analysis","packages":[],"checks":[{"type":"no-error"},{"type":"output-includes","value":"direct_cost 3000.00 2000.00"},{"type":"output-includes","value":"direct      3804.44 2795.56"},{"type":"output-includes","value":"step        3820.00 2780.00"}],"requires":[]}}}</script>
+</main>
+
+</div>
+</body>
+</html>

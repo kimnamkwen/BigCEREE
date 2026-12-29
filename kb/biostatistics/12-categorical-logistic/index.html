@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>12. 범주형자료분석·로짓회귀분석 · 수업 자료집 · BigCEREE</title>
+<link rel="stylesheet" href="../../../kb/assets/kb.css">
+<script src="../../../kb/assets/kb.js" defer></script>
+<script src="../../../kb/assets/practice.js" type="module"></script>
+</head>
+<body class="kb kb-chapter-page" data-gate="biostatistics/12">
+<a class="kb-skip" href="#kb-main">본문 바로가기</a>
+<header class="kb-top">
+<div class="kb-top-inner">
+<a class="kb-home" href="../../../index.html" aria-label="BigCEREE 홈">BigCEREE</a>
+<a class="kb-shelf" href="../../../kb/index.html">수업 자료집</a>
+<a class="kb-book-link" href="../../../kb/biostatistics/index.html">보건의료통계학</a>
+<span class="kb-top-space"></span>
+<div class="kb-search" role="search">
+<label class="kb-visually-hidden" for="kb-search-input">자료집 검색</label>
+<input id="kb-search-input" type="search" placeholder="자료집 검색" autocomplete="off" data-root="../../../">
+<div class="kb-search-results" id="kb-search-results" hidden></div>
+</div>
+<a class="kb-top-link" href="#practice">이 장의 실습 3개</a>
+<button class="kb-toc-toggle" type="button" aria-controls="kb-toc" aria-expanded="false">목차</button>
+</div>
+</header>
+<div class="kb-layout kb-has-aside">
+<nav class="kb-toc" id="kb-toc" aria-label="책 목차"><p class="kb-toc-title"><a href="../../../kb/biostatistics/index.html">보건의료통계학</a></p>
+<ol class="kb-toc-list" data-course="biostatistics">
+<li><a href="../../../kb/biostatistics/01-introduction/index.html" data-week="01">1. 강의개요</a></li>
+<li><a href="../../../kb/biostatistics/02-r-intro/index.html" data-week="02">2. 통계분석 프로그램 소개</a></li>
+<li><a href="../../../kb/biostatistics/03-basic-statistics/index.html" data-week="03">3. 기초통계학</a></li>
+<li><a href="../../../kb/biostatistics/04-medical-research/index.html" data-week="04">4. 통계학과 의학연구</a></li>
+<li><a href="../../../kb/biostatistics/05-descriptive-1/index.html" data-week="05">5. 기술통계 1</a></li>
+<li><a href="../../../kb/biostatistics/06-descriptive-2/index.html" data-week="06">6. 기술통계 2</a></li>
+<li><a href="../../../kb/biostatistics/08-hypothesis-testing/index.html" data-week="08">8. 가설검정 개요</a></li>
+<li><a href="../../../kb/biostatistics/09-mean-comparison/index.html" data-week="09">9. 평균비교</a></li>
+<li><a href="../../../kb/biostatistics/10-anova/index.html" data-week="10">10. ANOVA</a></li>
+<li><a href="../../../kb/biostatistics/11-correlation-regression/index.html" data-week="11">11. 상관분석·회귀분석</a></li>
+<li class="is-current"><a href="../../../kb/biostatistics/12-categorical-logistic/index.html" data-week="12" aria-current="page">12. 범주형자료분석·로짓회귀분석</a><ol><li><a href="#section-1">1. 범주형 자료분석</a></li><li><a href="#section-2">2. 로짓회귀분석</a></li><li><a href="#r-program">3. R program</a></li><li><a href="#practice">실습</a></li></ol></li>
+<li><a href="../../../kb/biostatistics/13-survival/index.html" data-week="13">13. 생존분석</a></li>
+<li><a href="../../../kb/biostatistics/14-nonparametric/index.html" data-week="14">14. 비모수검정·표본수 계산</a></li>
+</ol></nav>
+<main class="kb-main" id="kb-main" tabindex="-1">
+<div class="kb-gated">
+<nav class="kb-crumb" aria-label="위치"><a href="../../../kb/index.html">수업 자료집</a> › <a href="../index.html">보건의료통계학</a> › 12장</nav>
+<h1>12. 범주형자료분석·로짓회귀분석</h1>
+<p class="kb-status">검토 전 초안입니다. 변환기가 원본 PDF의 글을 그대로 옮겼습니다. 내용은 원본 쪽과 함께 확인해 주세요.</p>
+<section class="kb-section" aria-labelledby="section-1">
+<h2 id="section-1">1. 범주형 자료분석</h2>
+<p class="kb-source"><a href="../../../lessons/bios-12/bios-12-slides.pdf#page=5" target="_blank" rel="noopener">원본 5–15쪽</a></p>
+<h3 id="section-1-1" data-page="5">1. 카이제곱 분포</h3>
+<figure class="kb-figure" data-page="5"><img src="../../../lessons/bios-12/original-p05.webp" alt="원본 5쪽" loading="lazy" width="1100" height="825"><figcaption>원본 5쪽</figcaption></figure>
+<figure class="kb-figure" data-page="6"><img src="../../../lessons/bios-12/original-p06.webp" alt="원본 6쪽" loading="lazy" width="1100" height="825"><figcaption>원본 6쪽</figcaption></figure>
+<h3 id="section-1-2" data-page="7">2. 적합도 검정</h3>
+<figure class="kb-figure" data-page="7"><img src="../../../lessons/bios-12/original-p07.webp" alt="원본 7쪽" loading="lazy" width="1100" height="825"><figcaption>원본 7쪽</figcaption></figure>
+<figure class="kb-figure" data-page="8"><img src="../../../lessons/bios-12/original-p08.webp" alt="원본 8쪽" loading="lazy" width="1100" height="825"><figcaption>원본 8쪽</figcaption></figure>
+<figure class="kb-figure" data-page="9"><img src="../../../lessons/bios-12/original-p09.webp" alt="원본 9쪽" loading="lazy" width="1100" height="825"><figcaption>원본 9쪽</figcaption></figure>
+<h3 id="section-1-3" data-page="10">3. 독립성 검정</h3>
+<figure class="kb-figure" data-page="10"><img src="../../../lessons/bios-12/original-p10.webp" alt="원본 10쪽" loading="lazy" width="1100" height="825"><figcaption>원본 10쪽</figcaption></figure>
+<figure class="kb-figure" data-page="11"><img src="../../../lessons/bios-12/original-p11.webp" alt="원본 11쪽" loading="lazy" width="1100" height="825"><figcaption>원본 11쪽</figcaption></figure>
+<figure class="kb-figure" data-page="12"><img src="../../../lessons/bios-12/original-p12.webp" alt="원본 12쪽" loading="lazy" width="1100" height="825"><figcaption>원본 12쪽</figcaption></figure>
+<h3 id="section-1-4" data-page="13">4. McNemar 검정</h3>
+<figure class="kb-figure" data-page="13"><img src="../../../lessons/bios-12/original-p13.webp" alt="원본 13쪽" loading="lazy" width="1100" height="825"><figcaption>원본 13쪽</figcaption></figure>
+<figure class="kb-figure" data-page="14"><img src="../../../lessons/bios-12/original-p14.webp" alt="원본 14쪽" loading="lazy" width="1100" height="825"><figcaption>원본 14쪽</figcaption></figure>
+<h3 id="section-1-5" data-page="15">5. Kappa Statistics</h3>
+<figure class="kb-figure" data-page="15"><img src="../../../lessons/bios-12/original-p15.webp" alt="원본 15쪽" loading="lazy" width="1100" height="825"><figcaption>원본 15쪽</figcaption></figure>
+</section>
+<section class="kb-section" aria-labelledby="section-2">
+<h2 id="section-2">2. 로짓회귀분석</h2>
+<p class="kb-source"><a href="../../../lessons/bios-12/bios-12-slides.pdf#page=16" target="_blank" rel="noopener">원본 16–23쪽</a></p>
+<h3 id="section-2-1" data-page="16">1. 개요</h3>
+<figure class="kb-figure" data-page="16"><img src="../../../lessons/bios-12/original-p16.webp" alt="원본 16쪽" loading="lazy" width="1100" height="825"><figcaption>원본 16쪽</figcaption></figure>
+<figure class="kb-figure" data-page="17"><img src="../../../lessons/bios-12/original-p17.webp" alt="원본 17쪽" loading="lazy" width="1100" height="825"><figcaption>원본 17쪽</figcaption></figure>
+<h3 id="section-2-2" data-page="18">2. 선형확률모형 vs. 비선형확률모형</h3>
+<figure class="kb-figure" data-page="18"><img src="../../../lessons/bios-12/original-p18.webp" alt="원본 18쪽" loading="lazy" width="1100" height="825"><figcaption>원본 18쪽</figcaption></figure>
+<figure class="kb-figure" data-page="19"><img src="../../../lessons/bios-12/original-p19.webp" alt="원본 19쪽" loading="lazy" width="1100" height="825"><figcaption>원본 19쪽</figcaption></figure>
+<figure class="kb-figure" data-page="20"><img src="../../../lessons/bios-12/original-p20.webp" alt="원본 20쪽" loading="lazy" width="1100" height="825"><figcaption>원본 20쪽</figcaption></figure>
+<figure class="kb-figure" data-page="21"><img src="../../../lessons/bios-12/original-p21.webp" alt="원본 21쪽" loading="lazy" width="1100" height="825"><figcaption>원본 21쪽</figcaption></figure>
+<h3 id="section-2-3" data-page="22">3. 비선형확률모형</h3>
+<figure class="kb-figure" data-page="22"><img src="../../../lessons/bios-12/original-p22.webp" alt="원본 22쪽" loading="lazy" width="1100" height="825"><figcaption>원본 22쪽</figcaption></figure>
+<h4 id="section-2-4" data-page="23">1. 모형</h4>
+<ul data-page="23"><li>ln(p/1-p) = b0 + b1*x1</li></ul>
+<h4 id="section-2-5" data-page="23">2. 결과의 해석</h4>
+<ul data-page="23"><li>b1을 exp 하여 x1이 한 단위 증가할 때 종속변수의 승산이 몇 배 증가한다</li></ul>
+<p data-page="23">고 해석</p>
+<ul data-page="23"><li>승산의 확률 변환 = p = odd/(1+odd)</li><li>Ex) b1 = 0.2 -&gt; exp(0.2) = 1.22 (승산 비)</li><li>b1 이 한 단위 증가하면 종속변수의 승산비는 1.22배 증가 = 종속변수의 승산이 22% 증가</li><li>확률로 변환하면 p =1.22/2.22 종속변수의 발생 확률은 0.55 (55%)</li></ul>
+</section>
+<section class="kb-section" aria-labelledby="r-program">
+<h2 id="r-program">3. R program</h2>
+<p class="kb-source"><a href="../../../lessons/bios-12/bios-12-slides.pdf#page=24" target="_blank" rel="noopener">원본 24–25쪽</a></p>
+<ul data-page="24"><li>범주형 자료분석</li><li>로짓회귀분석</li></ul>
+</section>
+<section class="kb-section kb-practices" aria-labelledby="practice">
+<h2 id="practice">실습</h2>
+<p class="kb-practice-help">실행을 누르면 브라우저 안의 R(webR)이 코드를 돌립니다. 처음에는 R을 내려받느라 10~30초 걸립니다. 코드를 고쳐 다시 돌려 보고, 예시 결과와 비교할 수 있습니다. RStudio용 전체 스크립트: <a href="../../../lessons/bios-12/bios-12.R" download>bios-12.R</a></p>
+<section class="kb-practice" id="practice-bios-12-1" data-practice="bios-12-1">
+<h3>실습 1. 적합도 검정</h3>
+<textarea class="kb-practice-code" spellcheck="false" aria-label="실습 1 R 코드">observed &lt;- c(4, 10, 7, 12, 9, 18)
+chisq.test(observed, p = rep(1 / 6, 6))
+hospitals &lt;- c(16, 18, 22, 81, 62, 55, 22, 4)
+mid &lt;- c(19.5, 44.5, 54.5, 64.5, 74.5, 84.5, 94.5, 104.5)
+m &lt;- sum(mid * hospitals) / sum(hospitals)
+s &lt;- sqrt(sum((mid - m)^2 * hospitals) / sum(hospitals))
+c(mean = m, sd = s)
+pr &lt;- pnorm(c(39.5, 49.5, 59.5, 69.5, 79.5, 89.5, 99.5, 109.5), m, s) -
+      pnorm(c(-0.5, 39.5, 49.5, 59.5, 69.5, 79.5, 89.5, 99.5), m, s)
+round(sum(hospitals) * pr, 1)          # 기대도수
+chisq.test(hospitals, p = pr, rescale.p = TRUE)
+</textarea>
+<div class="kb-practice-tools"><button class="kb-btn kb-btn-primary" type="button" data-action="run">실행</button><button class="kb-btn" type="button" data-action="check">예시 결과와 비교</button><button class="kb-btn" type="button" data-action="reset">처음으로</button><button class="kb-btn" type="button" data-action="download">.R 내려받기</button><a class="kb-btn" href="../../../practice/bios-12-1/index.html" target="_blank" rel="noopener">새 창</a></div>
+<p class="kb-practice-status" aria-live="polite"></p>
+<pre class="kb-practice-out" hidden></pre>
+<details class="kb-example"><summary>예시 결과</summary><pre>
+	Chi-squared test for given probabilities
+
+data:  observed
+X-squared = 11.4, df = 5, p-value = 0.044
+
+    mean       sd 
+68.92857 17.99887 
+[1] 14.3 25.0 44.8 59.5 58.5 42.5 22.9  9.1
+
+	Chi-squared test for given probabilities
+
+data:  hospitals
+X-squared = 27.925, df = 7, p-value = 0.0002269
+</pre></details>
+</section>
+<section class="kb-practice" id="practice-bios-12-2" data-practice="bios-12-2">
+<h3>실습 2. 독립성 검정과 Fisher 정확검정</h3>
+<p>실습 자료 vas.csv는 수업용 합성(synthetic) 자료입니다(60명: 대조군 30, 치료군 30 · CSV 내려받기 · 변수 설명). RStudio에서는 작업 폴더에 두고 read.csv(&quot;vas.csv&quot;)로 읽습니다.</p>
+<textarea class="kb-practice-code" spellcheck="false" aria-label="실습 2 R 코드">vas &lt;- read.csv(&quot;vas.csv&quot;)
+ctable &lt;- table(treat = vas$treat, sex = vas$sex)
+ctable
+chi1 &lt;- chisq.test(ctable)
+chi1
+chi1$expected
+fisher.test(ctable)
+</textarea>
+<div class="kb-practice-tools"><button class="kb-btn kb-btn-primary" type="button" data-action="run">실행</button><button class="kb-btn" type="button" data-action="check">예시 결과와 비교</button><button class="kb-btn" type="button" data-action="reset">처음으로</button><button class="kb-btn" type="button" data-action="download">.R 내려받기</button><a class="kb-btn" href="../../../practice/bios-12-2/index.html" target="_blank" rel="noopener">새 창</a></div>
+<p class="kb-practice-status" aria-live="polite"></p>
+<pre class="kb-practice-out" hidden></pre>
+<details class="kb-example"><summary>예시 결과</summary><pre>     sex
+treat  0  1
+    0 13 17
+    1 13 17
+
+	Pearson's Chi-squared test
+
+data:  ctable
+X-squared = 0, df = 1, p-value = 1
+
+     sex
+treat  0  1
+    0 13 17
+    1 13 17
+
+	Fisher's Exact Test for Count Data
+
+data:  ctable
+p-value = 1
+alternative hypothesis: true odds ratio is not equal to 1
+95 percent confidence interval:
+ 0.3193095 3.1317574
+sample estimates:
+odds ratio 
+         1 
+</pre></details>
+</section>
+<section class="kb-practice" id="practice-bios-12-3" data-practice="bios-12-3">
+<h3>실습 3. 로지스틱 회귀</h3>
+<textarea class="kb-practice-code" spellcheck="false" aria-label="실습 3 R 코드">vas &lt;- read.csv(&quot;vas.csv&quot;)
+vasdiff &lt;- vas$vas_1 - vas$vas_2           # 통증 개선량
+vas$recovery &lt;- ifelse(vasdiff &gt; mean(vasdiff), 1, 0)
+table(recovery = vas$recovery, treat = vas$treat)
+logitfit &lt;- glm(recovery ~ treat, family = binomial(link = &quot;logit&quot;), data = vas)
+summary(logitfit)$coefficients
+exp(coef(logitfit)[&quot;treat&quot;])                # 오즈비
+exp(confint(logitfit)[2, ])                 # 오즈비 95% 신뢰구간(프로파일)
+</textarea>
+<div class="kb-practice-tools"><button class="kb-btn kb-btn-primary" type="button" data-action="run">실행</button><button class="kb-btn" type="button" data-action="check">예시 결과와 비교</button><button class="kb-btn" type="button" data-action="reset">처음으로</button><button class="kb-btn" type="button" data-action="download">.R 내려받기</button><a class="kb-btn" href="../../../practice/bios-12-3/index.html" target="_blank" rel="noopener">새 창</a></div>
+<p class="kb-practice-status" aria-live="polite"></p>
+<pre class="kb-practice-out" hidden></pre>
+<details class="kb-example"><summary>예시 결과</summary><pre>        treat
+recovery  0  1
+       0 20 10
+       1 10 20
+              Estimate Std. Error   z value   Pr(&gt;|z|)
+(Intercept) -0.6931472  0.3872983 -1.789699 0.07350237
+treat        1.3862944  0.5477225  2.531016 0.01137326
+treat 
+    4 
+Waiting for profiling to be done...
+    2.5 %    97.5 % 
+ 1.402619 12.167674 </pre></details>
+</section>
+</section>
+<footer class="kb-chapter-foot">
+<p>출처: <a href="../../../lessons/bios-12/bios-12-slides.pdf" target="_blank" rel="noopener">bios-12-slides.pdf</a> (전체 25쪽) · 발표 화면: <a href="../../../classes/biostatistics/12-categorical-logistic/present/index.html">12주차 수업</a> · 고친 날: 2026-12-29</p>
+<nav class="kb-pager" aria-label="이전 장, 다음 장"><a class="kb-prev" href="../11-correlation-regression/index.html" data-week="11"><small>이전 장</small>11. 상관분석·회귀분석</a><a class="kb-next" href="../13-survival/index.html" data-week="13"><small>다음 장</small>13. 생존분석</a></nav>
+</footer>
+</div>
+<script type="application/json" id="kb-practice-data">{"envs":{"12-categorical-logistic":{"setup":"","bind":{},"files":[{"path":"vas.csv","url":"../../../lessons/bios-data/vas.csv"}]}},"practices":{"bios-12-1":{"env":"12-categorical-logistic","packages":[],"checks":[{"type":"no-error"},{"type":"output-includes","value":"68.92857 17.99887"},{"type":"output-includes","value":"[1] 14.3 25.0 44.8 59.5 58.5 42.5 22.9  9.1"},{"type":"output-includes","value":"X-squared = 27.925, df = 7, p-value = 0.0002269"}],"requires":[]},"bios-12-2":{"env":"12-categorical-logistic","packages":[],"checks":[{"type":"no-error"},{"type":"output-includes","value":"alternative hypothesis: true odds ratio is not equal to 1"},{"type":"output-includes","value":"95 percent confidence interval:"},{"type":"output-includes","value":"0.3193095 3.1317574"}],"requires":[]},"bios-12-3":{"env":"12-categorical-logistic","packages":[],"checks":[{"type":"no-error"},{"type":"output-includes","value":"treat        1.3862944  0.5477225  2.531016 0.01137326"},{"type":"output-includes","value":"2.5 %    97.5 %"},{"type":"output-includes","value":"1.402619 12.167674"}],"requires":[]}}}</script>
+</main>
+<aside class="kb-aside" aria-label="이 페이지"><p class="kb-aside-title">이 페이지</p>
+<ol><li><a href="#section-1">1. 범주형 자료분석</a><ol><li><a href="#section-1-1">1. 카이제곱 분포</a></li><li><a href="#section-1-2">2. 적합도 검정</a></li><li><a href="#section-1-3">3. 독립성 검정</a></li><li><a href="#section-1-4">4. McNemar 검정</a></li><li><a href="#section-1-5">5. Kappa Statistics</a></li></ol></li><li><a href="#section-2">2. 로짓회귀분석</a><ol><li><a href="#section-2-1">1. 개요</a></li><li><a href="#section-2-2">2. 선형확률모형 vs. 비선형확률모형</a></li><li><a href="#section-2-3">3. 비선형확률모형</a></li></ol></li><li><a href="#r-program">3. R program</a></li><li><a href="#practice">실습</a><ol><li><a href="#practice-bios-12-1">실습 1. 적합도 검정</a></li><li><a href="#practice-bios-12-2">실습 2. 독립성 검정과 Fisher 정확검정</a></li><li><a href="#practice-bios-12-3">실습 3. 로지스틱 회귀</a></li></ol></li></ol></aside>
+</div>
+</body>
+</html>

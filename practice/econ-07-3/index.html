@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>실습 3. 양분선택형 WTP 추정 · 수업 자료집 · BigCEREE</title>
+<link rel="stylesheet" href="../../kb/assets/kb.css">
+<script src="../../kb/assets/kb.js" defer></script>
+<script src="../../kb/assets/practice.js" type="module"></script>
+</head>
+<body class="kb kb-practice-page" data-gate="economic-evaluation/07">
+<a class="kb-skip" href="#kb-main">본문 바로가기</a>
+<header class="kb-top">
+<div class="kb-top-inner">
+<a class="kb-home" href="../../index.html" aria-label="BigCEREE 홈">BigCEREE</a>
+<a class="kb-shelf" href="../../kb/index.html">수업 자료집</a>
+<a class="kb-book-link" href="../../kb/economic-evaluation/index.html">경제성평가</a>
+<span class="kb-top-space"></span>
+<div class="kb-search" role="search">
+<label class="kb-visually-hidden" for="kb-search-input">자료집 검색</label>
+<input id="kb-search-input" type="search" placeholder="자료집 검색" autocomplete="off" data-root="../../">
+<div class="kb-search-results" id="kb-search-results" hidden></div>
+</div>
+<a class="kb-top-link" href="../../kb/economic-evaluation/07-cost-benefit/index.html#practice" data-week="07">7장 실습</a>
+
+</div>
+</header>
+<div class="kb-layout kb-layout-wide">
+
+<main class="kb-main" id="kb-main" tabindex="-1">
+<div class="kb-gated">
+<nav class="kb-crumb" aria-label="위치"><a href="../../practice/index.html">실습</a> › 경제성평가 › <a href="../../kb/economic-evaluation/07-cost-benefit/index.html#practice-econ-07-3">7. 비용편익분석</a></nav>
+<section class="kb-practice" id="practice-econ-07-3" data-practice="econ-07-3">
+<h1>실습 3. 양분선택형 WTP 추정</h1>
+<p>응답자 200명을 40명씩 다섯 집단으로 나누고, 집단마다 다른 금액(1·3·5·10·20만 원)을 제시해 “이 프로그램에 이 금액을 내시겠습니까?”에 예/아니오로 답하게 했다고 가정합니다(합성 자료, CSV 내려받기). 로지스틱 회귀 P(예) = 1 / (1 + e−(α + β·금액))를 적합하면 평균(=중앙) WTP는 −α/β입니다.</p>
+<textarea class="kb-practice-code" spellcheck="false" aria-label="실습 3 R 코드">dc  &lt;- read.csv(text = wtp_csv)          # bid(만 원), n, yes
+fit &lt;- glm(cbind(yes, n - yes) ~ bid, family = binomial, data = dc)
+round(summary(fit)$coefficients, 4)
+a &lt;- coef(fit)[1]; b &lt;- coef(fit)[2]
+c(mean_WTP = unname(-a / b))             # 만 원
+plot(dc$bid, dc$yes / dc$n, pch = 19, ylim = c(0, 1),
+     xlab = &quot;Bid (10,000 KRW)&quot;, ylab = &quot;P(yes)&quot;)
+curve(plogis(a + b * x), add = TRUE, lwd = 2)
+abline(v = -a / b, lty = 2)
+</textarea>
+<div class="kb-practice-tools"><button class="kb-btn kb-btn-primary" type="button" data-action="run">실행</button><button class="kb-btn" type="button" data-action="check">예시 결과와 비교</button><button class="kb-btn" type="button" data-action="reset">처음으로</button><button class="kb-btn" type="button" data-action="download">.R 내려받기</button><a class="kb-btn" href="../../classes/economic-evaluation/07-cost-benefit/present/index.html#dc-practice">계산기(발표 화면)</a></div>
+<p class="kb-practice-status" aria-live="polite"></p>
+<pre class="kb-practice-out" hidden></pre>
+<details class="kb-example"><summary>예시 결과</summary><pre>            Estimate Std. Error z value Pr(&gt;|z|)
+(Intercept)   1.9722     0.2933  6.7234        0
+bid          -0.2472     0.0375 -6.5950        0
+mean_WTP 
+7.977119 </pre></details>
+</section>
+
+</div>
+<script type="application/json" id="kb-practice-data">{"envs":{"07-cost-benefit":{"setup":"","bind":{"wtp_csv":"../../content/practices/economic-evaluation/data/07-cost-benefit-wtp_csv.csv"},"files":[]}},"practices":{"econ-07-3":{"env":"07-cost-benefit","packages":[],"checks":[{"type":"no-error"},{"type":"output-includes","value":"(Intercept)   1.9722     0.2933  6.7234        0"},{"type":"output-includes","value":"bid          -0.2472     0.0375 -6.5950        0"},{"type":"output-includes","value":"7.977119"}],"requires":[]}}}</script>
+</main>
+
+</div>
+</body>
+</html>

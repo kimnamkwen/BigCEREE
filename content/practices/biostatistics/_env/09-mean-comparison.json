@@ -1,0 +1,10 @@
+{
+  "setup": "",
+  "bind": {},
+  "files": [
+    {
+      "path": "vas.csv",
+      "src": "lessons/bios-data/vas.csv"
+    }
+  ]
+}

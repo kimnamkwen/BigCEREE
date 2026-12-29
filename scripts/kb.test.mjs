@@ -1,0 +1,104 @@
+// node --test scripts/kb.test.mjs
+import assert from 'node:assert/strict';
+import { cpSync, mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import test from 'node:test';
+import { fileURLToPath } from 'node:url';
+import { convertChapter, convertChapters, isEdited, lessonList } from './kb/chapters.mjs';
+import { buildSite } from './kb/site.mjs';
+import { checkContent } from './kb/validate.mjs';
+import { foreignText } from './kb/verbatim.mjs';
+import { readJson, writeJson } from './lib/files.mjs';
+
+const root = fileURLToPath(new URL('..', import.meta.url));
+
+test('a chapter reads as headings and text, not a run of slides', async () => {
+  const lesson = lessonList(root).find(item => item.dir === 'bios-08');
+  const { sections } = await convertChapter(root, lesson);
+  const first = sections[0];
+  // The week title slide joins the first section instead of making its own.
+  assert.equal(first.title, '가설검정 개요');
+  assert.deepEqual(first.body.slice(0, 3).map(node => [node.t, node.text]), [
+    ['h3', '1. 가설 검정 개념'],
+    ['h4', '1. 가설 종류'],
+    ['h5', '1. 연구 가설'],
+  ]);
+  // A sub-heading repeated on every slide of a section is written once.
+  const process = sections[1].body.filter(node => node.t === 'h3');
+  assert.deepEqual(process.map(node => node.text), ['1. 가설 검정의 과정']);
+  // Pages with a picture become figures; text-only pages do not.
+  const figures = sections.flatMap(section => section.body.filter(node => node.t === 'figure').map(node => node.page));
+  assert.ok(figures.includes(19));
+  assert.ok(!figures.includes(14));
+  // Lists that go on over a page break stay one list.
+  const lists = first.body.filter(node => node.t === 'list');
+  assert.ok(lists.every((list, i) => i === 0 || first.body[first.body.indexOf(list) - 1].t !== 'list'));
+});
+
+test('content passes its checks and the pages match it', () => {
+  assert.deepEqual(checkContent(root), []);
+  const stale = buildSite(root, { write: false }).filter(file => !file.same).map(file => file.path);
+  assert.deepEqual(stale, []);
+});
+
+test('every chapter links only its own lecture', () => {
+  for (const course of readJson(join(root, 'content/courses.json'))) {
+    for (const slug of readdirSync(join(root, 'kb', course.id)).filter(name => /^\d\d-/.test(name))) {
+      const week = slug.slice(0, 2);
+      const html = readFileSync(join(root, 'kb', course.id, slug, 'index.html'), 'utf8');
+      const targets = [...html.matchAll(/(?:href|src)="([^"]+)"|"(\.\.\/[^"]+)"/g)].map(match => match[1] ?? match[2]);
+      for (const target of targets) {
+        const asset = /lessons\/([a-z]+)-(\d\d)\//.exec(target);
+        if (asset && asset[1] !== 'bios' && asset[1] !== course.asset) assert.fail(`${slug}: ${target}`);
+        if (asset && asset[2] !== week && !target.includes('bios-data')) assert.fail(`${slug}: ${target}`);
+        const lessonPage = /classes\/([^/]+)\/(\d\d)-/.exec(target);
+        if (lessonPage) assert.deepEqual([lessonPage[1], lessonPage[2]], [course.id, week], `${slug}: ${target}`);
+        const practice = /practice\/([a-z]+)-(\d\d)-\d+\//.exec(target);
+        if (practice) assert.deepEqual([practice[1], practice[2]], [course.asset, week], `${slug}: ${target}`);
+        const data = /content\/practices\/([^/]+)\/data\/(\d\d)-/.exec(target);
+        if (data) assert.deepEqual([data[1], data[2]], [course.id, week], `${slug}: ${target}`);
+      }
+      for (const [, id] of html.matchAll(/data-practice="([^"]+)"/g)) assert.ok(id.startsWith(`${course.asset}-${week}-`), `${slug}: ${id}`);
+    }
+  }
+});
+
+test('edited chapters use only text the converter found in the PDF', async () => {
+  for (const lesson of lessonList(root).filter(item => item.pdf)) {
+    const chapter = readJson(join(root, 'content/kb', lesson.course, `${lesson.slug}.json`));
+    if (!chapter.edited) continue;
+    assert.equal(chapter.mode, 'verbatim');
+    assert.deepEqual(foreignText(chapter, await convertChapter(root, lesson)), [], lesson.dir);
+  }
+});
+
+test('practices keep the lesson code and say which practice must run first', () => {
+  const needs = readJson(join(root, 'content/practices/biostatistics/bios-13-2.json'));
+  assert.deepEqual(needs.requires, ['bios-13-1']);
+  const lesson = readJson(join(root, 'content/lessons/biostatistics/13-survival.json'));
+  const cells = lesson.blocks.filter(block => block.t === 'r');
+  assert.equal(needs.starter.code, cells[1].code);
+  assert.equal(needs.title, 'Kaplan-Meier와 log-rank 검정');
+});
+
+test('an edited chapter is not overwritten by the converter', async () => {
+  const work = mkdtempSync(join(tmpdir(), 'kb-'));
+  try {
+    for (const path of ['content/courses.json', 'content/lessons/index.json', 'lessons/bios-08']) cpSync(join(root, path), join(work, path), { recursive: true });
+    const only = new Set(['biostatistics/08-hypothesis-testing']);
+    await convertChapters(work, { only, date: '2026-01-01' });
+    const path = join(work, 'content/kb/biostatistics/08-hypothesis-testing.json');
+    const chapter = readJson(path);
+    assert.equal(isEdited(chapter), false);
+    chapter.sections[0].title = '가설검정의 개요';
+    writeJson(path, chapter);
+    const [line] = await convertChapters(work, { only, date: '2026-01-02' });
+    assert.match(line, /고친 장/);
+    assert.equal(readJson(path).sections[0].title, '가설검정의 개요');
+    await convertChapters(work, { only, force: true, date: '2026-01-03' });
+    assert.equal(readJson(path).sections[0].title, '가설검정 개요');
+  } finally {
+    rmSync(work, { recursive: true, force: true });
+  }
+});

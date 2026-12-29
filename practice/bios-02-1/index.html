@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>실습 1. 기초 명령어와 벡터 · 수업 자료집 · BigCEREE</title>
+<link rel="stylesheet" href="../../kb/assets/kb.css">
+<script src="../../kb/assets/kb.js" defer></script>
+<script src="../../kb/assets/practice.js" type="module"></script>
+</head>
+<body class="kb kb-practice-page" data-gate="biostatistics/02">
+<a class="kb-skip" href="#kb-main">본문 바로가기</a>
+<header class="kb-top">
+<div class="kb-top-inner">
+<a class="kb-home" href="../../index.html" aria-label="BigCEREE 홈">BigCEREE</a>
+<a class="kb-shelf" href="../../kb/index.html">수업 자료집</a>
+<a class="kb-book-link" href="../../kb/biostatistics/index.html">보건의료통계학</a>
+<span class="kb-top-space"></span>
+<div class="kb-search" role="search">
+<label class="kb-visually-hidden" for="kb-search-input">자료집 검색</label>
+<input id="kb-search-input" type="search" placeholder="자료집 검색" autocomplete="off" data-root="../../">
+<div class="kb-search-results" id="kb-search-results" hidden></div>
+</div>
+<a class="kb-top-link" href="../../kb/biostatistics/02-r-intro/index.html#practice" data-week="02">2장 실습</a>
+
+</div>
+</header>
+<div class="kb-layout kb-layout-wide">
+
+<main class="kb-main" id="kb-main" tabindex="-1">
+<div class="kb-gated">
+<nav class="kb-crumb" aria-label="위치"><a href="../../practice/index.html">실습</a> › 보건의료통계학 › <a href="../../kb/biostatistics/02-r-intro/index.html#practice-bios-02-1">2. 통계분석 프로그램 소개</a></nav>
+<section class="kb-practice" id="practice-bios-02-1" data-practice="bios-02-1">
+<h1>실습 1. 기초 명령어와 벡터</h1>
+<textarea class="kb-practice-code" spellcheck="false" aria-label="실습 1 R 코드">(1 + 2) / 3
+10 &lt; 11
+var1 &lt;- c(1, 2, 5, 7, 8)
+var3 &lt;- seq(1, 5)
+var4 &lt;- seq(1, 10, 2)
+var3 + var4
+x &lt;- c(1, 2, 3)
+c(mean = mean(x), max = max(x), min = min(x))
+paste(c(&quot;a&quot;, &quot;b&quot;, &quot;c&quot;), collapse = &quot; &quot;)
+</textarea>
+<div class="kb-practice-tools"><button class="kb-btn kb-btn-primary" type="button" data-action="run">실행</button><button class="kb-btn" type="button" data-action="check">예시 결과와 비교</button><button class="kb-btn" type="button" data-action="reset">처음으로</button><button class="kb-btn" type="button" data-action="download">.R 내려받기</button></div>
+<p class="kb-practice-status" aria-live="polite"></p>
+<pre class="kb-practice-out" hidden></pre>
+<details class="kb-example"><summary>예시 결과</summary><pre>[1] 1
+[1] TRUE
+[1]  2  5  8 11 14
+mean  max  min 
+   2    3    1 
+[1] &quot;a b c&quot;</pre></details>
+</section>
+
+</div>
+<script type="application/json" id="kb-practice-data">{"envs":{"02-r-intro":{"setup":"","bind":{},"files":[{"path":"vas.csv","url":"../../lessons/bios-data/vas.csv"}]}},"practices":{"bios-02-1":{"env":"02-r-intro","packages":[],"checks":[{"type":"no-error"},{"type":"output-includes","value":"[1]  2  5  8 11 14"},{"type":"output-includes","value":"2    3    1"},{"type":"output-includes","value":"[1] \"a b c\""}],"requires":[]}}}</script>
+</main>
+
+</div>
+</body>
+</html>

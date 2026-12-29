@@ -1,0 +1,597 @@
+{
+  "course": "economic-evaluation",
+  "slug": "06-cost-utility",
+  "week": 6,
+  "title": "비용효용분석",
+  "status": "draft",
+  "mode": "verbatim",
+  "source": {
+    "dir": "econ-06",
+    "pdf": "econ-06-slides.pdf",
+    "pages": 25
+  },
+  "sections": [
+    {
+      "id": "section-1",
+      "title": "개요",
+      "pages": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "basis": "number",
+      "body": [
+        {
+          "t": "h3",
+          "text": "1. CUA vs. CEA",
+          "page": 5
+        },
+        {
+          "t": "h4",
+          "text": "1. CEA와 CUA의 차이",
+          "page": 5
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "건강 개선 효과를 Quality adjusted life years(QALYs), Disability adjusted life years(DALYs)로 측정",
+              "level": 0
+            },
+            {
+              "text": "결과는 cost per QALY gained로 표현",
+              "level": 0
+            },
+            {
+              "text": "CEA와 CUA는 많은 유사점이 있음 : 생산성 손실, 미래 할인 등이 같이 적용됨",
+              "level": 0
+            },
+            {
+              "text": "CEA의 효과는 단일항목이나 프로그램 특이항목으로 가치를 포함하지 않음",
+              "level": 0
+            }
+          ],
+          "page": 5
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "CUA의 효용은 단일 혹은 다측면, 일반적, 가치를 포함",
+              "level": 0
+            },
+            {
+              "text": "두 분석 모두 타당한 효과 추정 데이터(문헌, 시험, 전문가 자문 등) 필요",
+              "level": 0
+            },
+            {
+              "text": "CUA는 최종 효과 결과(lives saved, disability-days averted)만 사용. intermediate outcome은 QALYs로 convert 되지 않으므로 적절하지 않음.",
+              "level": 0
+            },
+            {
+              "text": "QALYs = Quality of life + Quantity of life",
+              "level": 0
+            }
+          ],
+          "page": 6
+        },
+        {
+          "t": "h3",
+          "text": "2. CUA 개발 배경",
+          "page": 7
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "프로그램 마다 주 효과 측정이 다름",
+              "level": 0
+            },
+            {
+              "text": "정책 결정자는 신규 프로그램의 비용-효과성뿐만 아니라 새로운 프로그램 도입을 위한 퇴출 프로그램도 결정해야 함",
+              "level": 0
+            },
+            {
+              "text": "다양한 프로그램 효과의 측정 필요성",
+              "level": 0
+            },
+            {
+              "text": "효용지표가 다른 지표들보다 더 중요하고 가치가 있을 수 있음",
+              "level": 0
+            }
+          ],
+          "page": 7
+        },
+        {
+          "t": "h3",
+          "text": "3. CUA의 차별성",
+          "page": 8
+        },
+        {
+          "t": "h4",
+          "text": "1. 차별성",
+          "page": 8
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "CUA를 CEA의 한 유형으로 보는 경우도 있었음.",
+              "level": 0
+            },
+            {
+              "text": "generic measure of outcome을 사용하여 넓은 범위 프로그램을 비교 가능",
+              "level": 0
+            },
+            {
+              "text": "효과를 가치화하는데 있어 소비자 선호(효용)를 반영",
+              "level": 0
+            }
+          ],
+          "page": 8
+        },
+        {
+          "t": "h4",
+          "text": "2. 이론적 배경",
+          "page": 8
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "von Neumann-Morgenstern utility theorem",
+              "level": 0
+            },
+            {
+              "text": "expected utility theory",
+              "level": 0
+            }
+          ],
+          "page": 8
+        },
+        {
+          "t": "h3",
+          "text": "5. CUA가 필요한 경우",
+          "page": 9
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "HRQOL이 중요한 outcome의 하나일 때",
+              "level": 0
+            },
+            {
+              "text": "프로그램이 morbidity와 mortality 모두에 영향을 미치고, 양 측면의 효과를 모두 통합하는 공통 결과 단위를 원할 때",
+              "level": 0
+            },
+            {
+              "text": "비교 대안들이 서로 다른 유형의 outcome을 가질 때",
+              "level": 0
+            },
+            {
+              "text": "이미 CUA를 이용하여 평가된 프로그램과 비교할 때",
+              "level": 0
+            }
+          ],
+          "page": 9
+        }
+      ]
+    },
+    {
+      "id": "section-2",
+      "title": "효용",
+      "pages": [
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "basis": "number",
+      "body": [
+        {
+          "t": "h3",
+          "text": "1. 효용 이론 개요",
+          "page": 10
+        },
+        {
+          "t": "h4",
+          "text": "1. NM utility",
+          "page": 10
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "넓은 의미에서 선호(preference)와 동일한 의미",
+              "level": 0
+            },
+            {
+              "text": "어떤 결과를 더 선호할수록 그 결과가 주는 효용이 큼",
+              "level": 0
+            },
+            {
+              "text": "von Neumann-Morgenstern utility theory(기대효용이론): How rational individual ‘ought’to make decisions when faced with uncertain outcomes(normative model)",
+              "level": 0
+            },
+            {
+              "text": "Cardinal utilities (vs. Ordinal utilities )",
+              "level": 0
+            },
+            {
+              "text": "다른 효용 개념과 구별하기 위하여 NM utilities",
+              "level": 0
+            }
+          ],
+          "page": 10
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "그러나 이때의 utility는 usefulness를 의미하지는 않는다. (cf. behavioral model, actual situation)",
+              "level": 0
+            },
+            {
+              "text": "또한 19세기, 경제학자(소비자의 만족?)나 철학자들(공리주의 윤리학의 기초)이 사용하던 개념과도 다름.",
+              "level": 0
+            },
+            {
+              "text": "20세기, Pareto, Arrow 등은 소비자이론을 뒷받침하는데 서수적효용 (ordinal utilities)으로 충분하다고 주장",
+              "level": 0
+            }
+          ],
+          "page": 11
+        },
+        {
+          "t": "h4",
+          "text": "2. Axiom of NM utility theory",
+          "page": 12
+        },
+        {
+          "t": "h5",
+          "text": "1. Preferences exist and are transitive",
+          "page": 12
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "y가 y’보다 선호되거나, y’가 y보다 선호되거나 혹은 y와 y’사이에서 indifferent (선호 존재)",
+              "level": 0
+            },
+            {
+              "text": "y가 y’보다 선호되고, y’가 y’’보다 선호되면, y가 y’’보다 선호된다.",
+              "level": 0
+            }
+          ],
+          "page": 12
+        },
+        {
+          "t": "h5",
+          "text": "2. Independence",
+          "page": 12
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "y는 outcome x1을 p1의 확률로, outcome x2를 (1-p1)의 확률로 얻는다.",
+              "level": 0
+            },
+            {
+              "text": "y={p1, x1, x2}y’={p2, x1, x2}",
+              "level": 0
+            },
+            {
+              "text": "Two-stage risky prospect (p, y, y’) = 확률적으로 동등한 one-stage counterpart {pp1+(1-p)p2, x1, x2}",
+              "level": 0
+            }
+          ],
+          "page": 12
+        },
+        {
+          "t": "h5",
+          "text": "3. Continuity of preferences",
+          "page": 13
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "x1이 x2보다 선호되고, x2가 x3보다 선호된다면, 개인이 확실하게 x2를 얻는 것과 p의 확률로 x1을 얻고, 1-p의 확률로 x3를 얻는 risky prospect를 동일하게 평가하는(indifferent한) p가 존재",
+              "level": 0
+            }
+          ],
+          "page": 13
+        },
+        {
+          "t": "h3",
+          "text": "2. Utility, Value, Preference",
+          "page": 14
+        },
+        {
+          "t": "h4",
+          "text": "1. 개념",
+          "page": 14
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "혼용되어 사용되지만 개념의 차이가 있음.",
+              "level": 0
+            },
+            {
+              "text": "Preference : 전체를 포괄하는 총괄적 의미",
+              "level": 0
+            },
+            {
+              "text": "Utility와 Value는 Preference의 각각 다른 형태 : 어떻게 측정하는가에 따름",
+              "level": 0
+            },
+            {
+              "text": "문항 구성적 측면에서 확실성 vs. 불확실성",
+              "level": 1
+            },
+            {
+              "text": "스케일링을 하는가 vs. 고르는가",
+              "level": 1
+            }
+          ],
+          "page": 14
+        },
+        {
+          "t": "figure",
+          "page": 15
+        },
+        {
+          "t": "figure",
+          "page": 16
+        },
+        {
+          "t": "h3",
+          "text": "3. Measuring Preference",
+          "page": 17
+        },
+        {
+          "t": "h4",
+          "text": "1. Rating scale, category scaling, visual analogue scale",
+          "page": 17
+        },
+        {
+          "t": "h5",
+          "text": "1. 종류",
+          "page": 17
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "0-100까지의 숫자(rating scale)",
+              "level": 0
+            },
+            {
+              "text": "0-10의 카테고리(category scaling)",
+              "level": 0
+            },
+            {
+              "text": "10cm의 선(visual analogue scale)",
+              "level": 0
+            },
+            {
+              "text": "Feeling thermometer (VAS + 0-100 rating scale)",
+              "level": 0
+            }
+          ],
+          "page": 17
+        },
+        {
+          "t": "h5",
+          "text": "2. 측정 방법",
+          "page": 18
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "죽음(d)이 최악의 상황이 아닌 경우, 다른 건강상태(x)에 대한 선호점수는 (x-d)/(1-d)",
+              "level": 0
+            },
+            {
+              "text": "측정이 쉬우나 bias의 가능성도 높음 : end-of-scale bias, spacing out bias",
+              "level": 0
+            },
+            {
+              "text": "관계식을 이용하여 TTO 점수나, SG 점수로 전환시키거나, 설문 대상자를 warming up 시키는 수단으로 이용",
+              "level": 0
+            }
+          ],
+          "page": 18
+        },
+        {
+          "t": "figure",
+          "page": 19
+        },
+        {
+          "t": "figure",
+          "page": 20
+        }
+      ]
+    },
+    {
+      "id": "maui",
+      "title": "다속성건강측정도구(MAUI)",
+      "pages": [
+        21,
+        22
+      ],
+      "basis": "number",
+      "body": [
+        {
+          "t": "h3",
+          "text": "1. 개요",
+          "page": 21
+        },
+        {
+          "t": "h4",
+          "text": "1. 종류",
+          "page": 21
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "Quality of Well-Being",
+              "level": 0
+            },
+            {
+              "text": "EQ-5D",
+              "level": 0
+            },
+            {
+              "text": "Short Form 6D",
+              "level": 0
+            },
+            {
+              "text": "Health Utilities Index(2,3)",
+              "level": 0
+            }
+          ],
+          "page": 21
+        },
+        {
+          "t": "h4",
+          "text": "2. National Tariff",
+          "page": 22
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "EQ-5D (3L)",
+              "level": 0
+            },
+            {
+              "text": "EQ-5D (5L)",
+              "level": 0
+            }
+          ],
+          "page": 22
+        }
+      ]
+    },
+    {
+      "id": "quality-adjusted-life-years-qalys",
+      "title": "Quality-adjusted life-years(QALYs)",
+      "pages": [
+        23,
+        24,
+        25
+      ],
+      "basis": "number",
+      "body": [
+        {
+          "t": "h3",
+          "text": "1. 개요",
+          "page": 23
+        },
+        {
+          "t": "h4",
+          "text": "1. 기본 개념",
+          "page": 23
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "삶의 질과 양을 함께 반영하는 지표",
+              "level": 0
+            },
+            {
+              "text": "계산: Life Years Saved(삶의 양) quality weight(삶의 질)",
+              "level": 0
+            }
+          ],
+          "page": 23
+        },
+        {
+          "t": "h4",
+          "text": "2. Quality weight",
+          "page": 23
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "선호에 기초",
+              "level": 0
+            },
+            {
+              "text": "완전한 건강과 죽음을 기준으로",
+              "level": 0
+            },
+            {
+              "text": "구간척도로측정",
+              "level": 0
+            }
+          ],
+          "page": 23
+        },
+        {
+          "t": "h4",
+          "text": "3. Quality weight 측정 방법",
+          "page": 24
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "직접 측정: rating scale, standard gamble, time trade-off",
+              "level": 0
+            },
+            {
+              "text": "기개발도구활용: HUI, EQ-5D, SF-6D",
+              "level": 0
+            },
+            {
+              "text": "도구마다 선호 점수가 조금씩 달라짐",
+              "level": 0
+            }
+          ],
+          "page": 24
+        },
+        {
+          "t": "figure",
+          "page": 25
+        }
+      ]
+    }
+  ],
+  "generated": {
+    "by": "converter",
+    "date": "2026-12-29",
+    "digest": "5662d6416d3413ad"
+  },
+  "updated": "2026-12-29",
+  "edited": {
+    "by": "Claude Code (편집 시안)",
+    "date": "2026-12-29",
+    "rules": "verbatim"
+  },
+  "practices": [
+    "econ-06-1",
+    "econ-06-2",
+    "econ-06-3",
+    "econ-06-4"
+  ]
+}

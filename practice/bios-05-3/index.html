@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>실습 3. 표본분포 확률 계산(stat5_1 ~ stat5_5) · 수업 자료집 · BigCEREE</title>
+<link rel="stylesheet" href="../../kb/assets/kb.css">
+<script src="../../kb/assets/kb.js" defer></script>
+<script src="../../kb/assets/practice.js" type="module"></script>
+</head>
+<body class="kb kb-practice-page" data-gate="biostatistics/05">
+<a class="kb-skip" href="#kb-main">본문 바로가기</a>
+<header class="kb-top">
+<div class="kb-top-inner">
+<a class="kb-home" href="../../index.html" aria-label="BigCEREE 홈">BigCEREE</a>
+<a class="kb-shelf" href="../../kb/index.html">수업 자료집</a>
+<a class="kb-book-link" href="../../kb/biostatistics/index.html">보건의료통계학</a>
+<span class="kb-top-space"></span>
+<div class="kb-search" role="search">
+<label class="kb-visually-hidden" for="kb-search-input">자료집 검색</label>
+<input id="kb-search-input" type="search" placeholder="자료집 검색" autocomplete="off" data-root="../../">
+<div class="kb-search-results" id="kb-search-results" hidden></div>
+</div>
+<a class="kb-top-link" href="../../kb/biostatistics/05-descriptive-1/index.html#practice" data-week="05">5장 실습</a>
+
+</div>
+</header>
+<div class="kb-layout kb-layout-wide">
+
+<main class="kb-main" id="kb-main" tabindex="-1">
+<div class="kb-gated">
+<nav class="kb-crumb" aria-label="위치"><a href="../../practice/index.html">실습</a> › 보건의료통계학 › <a href="../../kb/biostatistics/05-descriptive-1/index.html#practice-bios-05-3">5. 기술통계 1</a></nav>
+<section class="kb-practice" id="practice-bios-05-3" data-practice="bios-05-3">
+<h1>실습 3. 표본분포 확률 계산(stat5_1 ~ stat5_5)</h1>
+<textarea class="kb-practice-code" spellcheck="false" aria-label="실습 3 R 코드">stat5_1 &lt;- function(mu, sigma, n, a, b) pnorm(a, mu, sigma / sqrt(n)) - pnorm(b, mu, sigma / sqrt(n))
+stat5_2 &lt;- function(n1, n2, sd1, sd2, dif, x1, x2) {
+  z &lt;- ((x1 - x2) - dif) / sqrt(sd1^2 / n1 + sd2^2 / n2); c(z = z, p = 1 - pnorm(z)) }
+stat5_3 &lt;- function(phat, p, n) { z &lt;- (phat - p) / sqrt(p * (1 - p) / n); c(z = z, p = 1 - pnorm(z)) }
+stat5_4 &lt;- function(p1, p2, n1, n2, diff) {
+  d &lt;- p1 - p2; z &lt;- (diff - d) / sqrt(p1 * (1 - p1) / n1 + p2 * (1 - p2) / n2)
+  c(d = d, z = z, p = 1 - pnorm(z)) }
+stat5_5 &lt;- function(n, x, p) choose(n, x) * p^x * (1 - p)^(n - x)
+stat5_1(120, 10, 100, 122, 118)    # 혈청 철분치
+stat5_2(15, 15, 20, 20, 0, 105, 92) # 지능점수 차이
+stat5_3(0.15, 0.08, 150)            # 색맹 비율
+stat5_4(0.5, 0.33, 100, 100, 0.3)   # 두 비율 차이
+stat5_5(5, 3, 0.52)                 # 이항분포
+</textarea>
+<div class="kb-practice-tools"><button class="kb-btn kb-btn-primary" type="button" data-action="run">실행</button><button class="kb-btn" type="button" data-action="check">예시 결과와 비교</button><button class="kb-btn" type="button" data-action="reset">처음으로</button><button class="kb-btn" type="button" data-action="download">.R 내려받기</button></div>
+<p class="kb-practice-status" aria-live="polite"></p>
+<pre class="kb-practice-out" hidden></pre>
+<details class="kb-example"><summary>예시 결과</summary><pre>[1] 0.9544997
+         z          p 
+1.78009831 0.03752994 
+           z            p 
+3.1601286435 0.0007884975 
+         d          z          p 
+0.17000000 1.89402977 0.02911053 
+[1] 0.3239608</pre></details>
+</section>
+
+</div>
+<script type="application/json" id="kb-practice-data">{"envs":{"05-descriptive-1":{"setup":"","bind":{},"files":[{"path":"vas.csv","url":"../../lessons/bios-data/vas.csv"}]}},"practices":{"bios-05-3":{"env":"05-descriptive-1","packages":[],"checks":[{"type":"no-error"},{"type":"output-includes","value":"3.1601286435 0.0007884975"},{"type":"output-includes","value":"0.17000000 1.89402977 0.02911053"},{"type":"output-includes","value":"[1] 0.3239608"}],"requires":[]}}}</script>
+</main>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,50 @@
+{
+  "id": "bios-04-2",
+  "course": "biostatistics",
+  "chapters": [
+    "04-medical-research"
+  ],
+  "title": "군별 기저 특성(범주형 변수)",
+  "intro": "각 치료군의 비율 합이 100%가 되도록 margin = 2를 씁니다.",
+  "env": {
+    "setup": "",
+    "bind": {},
+    "files": [
+      {
+        "path": "vas.csv",
+        "src": "lessons/bios-data/vas.csv"
+      }
+    ]
+  },
+  "packages": [],
+  "starter": {
+    "code": "vas <- read.csv(\"vas.csv\")\nt_sex <- table(sex = vas$sex, treat = vas$treat)\nt_sex\nround(prop.table(t_sex, margin = 2) * 100, 1)\nt_ses <- table(ses = vas$ses, treat = vas$treat)\nround(prop.table(t_ses, margin = 2) * 100, 1)\n"
+  },
+  "solutionVisible": true,
+  "script": "lessons/bios-04/bios-04.R",
+  "checks": [
+    {
+      "type": "no-error"
+    },
+    {
+      "type": "output-includes",
+      "value": "1 20.0 46.7"
+    },
+    {
+      "type": "output-includes",
+      "value": "2 50.0 33.3"
+    },
+    {
+      "type": "output-includes",
+      "value": "3 30.0 20.0"
+    }
+  ],
+  "source": {
+    "lesson": "04-medical-research",
+    "cell": 2,
+    "heading": "table1-practice"
+  },
+  "example": {
+    "output": "   treat\nsex  0  1\n  0 13 13\n  1 17 17\n   treat\nsex    0    1\n  0 43.3 43.3\n  1 56.7 56.7\n   treat\nses    0    1\n  1 20.0 46.7\n  2 50.0 33.3\n  3 30.0 20.0"
+  }
+}

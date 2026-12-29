@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>실습 3. Kruskal-Wallis와 Spearman 상관 · 수업 자료집 · BigCEREE</title>
+<link rel="stylesheet" href="../../kb/assets/kb.css">
+<script src="../../kb/assets/kb.js" defer></script>
+<script src="../../kb/assets/practice.js" type="module"></script>
+</head>
+<body class="kb kb-practice-page" data-gate="biostatistics/14">
+<a class="kb-skip" href="#kb-main">본문 바로가기</a>
+<header class="kb-top">
+<div class="kb-top-inner">
+<a class="kb-home" href="../../index.html" aria-label="BigCEREE 홈">BigCEREE</a>
+<a class="kb-shelf" href="../../kb/index.html">수업 자료집</a>
+<a class="kb-book-link" href="../../kb/biostatistics/index.html">보건의료통계학</a>
+<span class="kb-top-space"></span>
+<div class="kb-search" role="search">
+<label class="kb-visually-hidden" for="kb-search-input">자료집 검색</label>
+<input id="kb-search-input" type="search" placeholder="자료집 검색" autocomplete="off" data-root="../../">
+<div class="kb-search-results" id="kb-search-results" hidden></div>
+</div>
+<a class="kb-top-link" href="../../kb/biostatistics/14-nonparametric/index.html#practice" data-week="14">14장 실습</a>
+
+</div>
+</header>
+<div class="kb-layout kb-layout-wide">
+
+<main class="kb-main" id="kb-main" tabindex="-1">
+<div class="kb-gated">
+<nav class="kb-crumb" aria-label="위치"><a href="../../practice/index.html">실습</a> › 보건의료통계학 › <a href="../../kb/biostatistics/14-nonparametric/index.html#practice-bios-14-3">14. 비모수검정·표본수 계산</a></nav>
+<section class="kb-practice" id="practice-bios-14-3" data-practice="bios-14-3">
+<h1>실습 3. Kruskal-Wallis와 Spearman 상관</h1>
+<textarea class="kb-practice-code" spellcheck="false" aria-label="실습 3 R 코드">vas &lt;- read.csv(&quot;vas.csv&quot;)
+set.seed(123)
+nparvas &lt;- vas[sample(nrow(vas), 20), ]
+nparvas$diff &lt;- nparvas$vas_1 - nparvas$vas_2
+table(nparvas$ses)
+kruskal.test(diff ~ ses, data = nparvas)
+cor.test(nparvas$qol, nparvas$vas_1)                              # Pearson
+cor.test(nparvas$qol, nparvas$vas_1, method = &quot;spearman&quot;, exact = FALSE)
+</textarea>
+<div class="kb-practice-tools"><button class="kb-btn kb-btn-primary" type="button" data-action="run">실행</button><button class="kb-btn" type="button" data-action="check">예시 결과와 비교</button><button class="kb-btn" type="button" data-action="reset">처음으로</button><button class="kb-btn" type="button" data-action="download">.R 내려받기</button></div>
+<p class="kb-practice-status" aria-live="polite"></p>
+<pre class="kb-practice-out" hidden></pre>
+<details class="kb-example"><summary>예시 결과</summary><pre>
+ 1  2  3 
+ 5 12  3 
+
+	Kruskal-Wallis rank sum test
+
+data:  diff by ses
+Kruskal-Wallis chi-squared = 2.479, df = 2, p-value = 0.2895
+
+
+	Pearson's product-moment correlation
+
+data:  nparvas$qol and nparvas$vas_1
+t = -2.2853, df = 18, p-value = 0.03465
+alternative hypothesis: true correlation is not equal to 0
+95 percent confidence interval:
+ -0.75773060 -0.04012052
+sample estimates:
+       cor 
+-0.4742219 
+
+
+	Spearman's rank correlation rho
+
+data:  nparvas$qol and nparvas$vas_1
+S = 1868, p-value = 0.07689
+alternative hypothesis: true rho is not equal to 0
+sample estimates:
+       rho 
+-0.4045036 
+</pre></details>
+</section>
+
+</div>
+<script type="application/json" id="kb-practice-data">{"envs":{"14-nonparametric":{"setup":"","bind":{},"files":[{"path":"vas.csv","url":"../../lessons/bios-data/vas.csv"}]}},"practices":{"bios-14-3":{"env":"14-nonparametric","packages":[],"checks":[{"type":"no-error"},{"type":"output-includes","value":"S = 1868, p-value = 0.07689"},{"type":"output-includes","value":"alternative hypothesis: true rho is not equal to 0"},{"type":"output-includes","value":"-0.4045036"}],"requires":[]}}}</script>
+</main>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,50 @@
+{
+  "id": "bios-06-1",
+  "course": "biostatistics",
+  "chapters": [
+    "06-descriptive-2"
+  ],
+  "title": "정규분포 함수",
+  "intro": "d(밀도), p(누적확률), q(분위수), r(난수) 함수입니다. t 분포는 dt, pt, qt, rt를 씁니다.",
+  "env": {
+    "setup": "",
+    "bind": {},
+    "files": [
+      {
+        "path": "vas.csv",
+        "src": "lessons/bios-data/vas.csv"
+      }
+    ]
+  },
+  "packages": [],
+  "starter": {
+    "code": "dnorm(0)\npnorm(-1.96)\nqnorm(c(0.5, 0.95, 0.975, 0.025))\nset.seed(1); rnorm(5)\n"
+  },
+  "solutionVisible": true,
+  "script": "lessons/bios-06/bios-06.R",
+  "checks": [
+    {
+      "type": "no-error"
+    },
+    {
+      "type": "output-includes",
+      "value": "[1] 0.0249979"
+    },
+    {
+      "type": "output-includes",
+      "value": "[1]  0.000000  1.644854  1.959964 -1.959964"
+    },
+    {
+      "type": "output-includes",
+      "value": "[1] -0.6264538  0.1836433 -0.8356286  1.5952808  0.3295078"
+    }
+  ],
+  "source": {
+    "lesson": "06-descriptive-2",
+    "cell": 1,
+    "heading": "norm-practice"
+  },
+  "example": {
+    "output": "[1] 0.3989423\n[1] 0.0249979\n[1]  0.000000  1.644854  1.959964 -1.959964\n[1] -0.6264538  0.1836433 -0.8356286  1.5952808  0.3295078"
+  }
+}

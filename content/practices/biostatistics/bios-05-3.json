@@ -1,0 +1,40 @@
+{
+  "id": "bios-05-3",
+  "course": "biostatistics",
+  "chapters": [
+    "05-descriptive-1"
+  ],
+  "title": "표본분포 확률 계산(stat5_1 ~ stat5_5)",
+  "env": "05-descriptive-1",
+  "packages": [],
+  "starter": {
+    "code": "stat5_1 <- function(mu, sigma, n, a, b) pnorm(a, mu, sigma / sqrt(n)) - pnorm(b, mu, sigma / sqrt(n))\nstat5_2 <- function(n1, n2, sd1, sd2, dif, x1, x2) {\n  z <- ((x1 - x2) - dif) / sqrt(sd1^2 / n1 + sd2^2 / n2); c(z = z, p = 1 - pnorm(z)) }\nstat5_3 <- function(phat, p, n) { z <- (phat - p) / sqrt(p * (1 - p) / n); c(z = z, p = 1 - pnorm(z)) }\nstat5_4 <- function(p1, p2, n1, n2, diff) {\n  d <- p1 - p2; z <- (diff - d) / sqrt(p1 * (1 - p1) / n1 + p2 * (1 - p2) / n2)\n  c(d = d, z = z, p = 1 - pnorm(z)) }\nstat5_5 <- function(n, x, p) choose(n, x) * p^x * (1 - p)^(n - x)\nstat5_1(120, 10, 100, 122, 118)    # 혈청 철분치\nstat5_2(15, 15, 20, 20, 0, 105, 92) # 지능점수 차이\nstat5_3(0.15, 0.08, 150)            # 색맹 비율\nstat5_4(0.5, 0.33, 100, 100, 0.3)   # 두 비율 차이\nstat5_5(5, 3, 0.52)                 # 이항분포\n"
+  },
+  "solutionVisible": true,
+  "script": "lessons/bios-05/bios-05.R",
+  "checks": [
+    {
+      "type": "no-error"
+    },
+    {
+      "type": "output-includes",
+      "value": "3.1601286435 0.0007884975"
+    },
+    {
+      "type": "output-includes",
+      "value": "0.17000000 1.89402977 0.02911053"
+    },
+    {
+      "type": "output-includes",
+      "value": "[1] 0.3239608"
+    }
+  ],
+  "source": {
+    "lesson": "05-descriptive-1",
+    "cell": 3,
+    "heading": "prob-practice"
+  },
+  "example": {
+    "output": "[1] 0.9544997\n         z          p \n1.78009831 0.03752994 \n           z            p \n3.1601286435 0.0007884975 \n         d          z          p \n0.17000000 1.89402977 0.02911053 \n[1] 0.3239608"
+  }
+}

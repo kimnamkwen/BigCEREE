@@ -1,0 +1,32 @@
+{
+  "id": "bios-11-3",
+  "course": "biostatistics",
+  "chapters": [
+    "11-correlation-regression"
+  ],
+  "title": "회귀진단 그래프",
+  "env": "11-correlation-regression",
+  "packages": [],
+  "starter": {
+    "code": "vas <- read.csv(\"vas.csv\")\nfit <- lm(cost ~ qol, data = vas)\nc(rmse = sqrt(mean(residuals(fit)^2)))\npar(mfrow = c(2, 2)); plot(fit, las = 1); par(mfrow = c(1, 1))\n"
+  },
+  "solutionVisible": true,
+  "script": "lessons/bios-11/bios-11.R",
+  "checks": [
+    {
+      "type": "no-error"
+    },
+    {
+      "type": "output-includes",
+      "value": "107553.2"
+    }
+  ],
+  "source": {
+    "lesson": "11-correlation-regression",
+    "cell": 3,
+    "heading": "diag-practice"
+  },
+  "example": {
+    "output": "    rmse \n107553.2 "
+  }
+}

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>실습 2. 생명연수 기준 vs. QALY 기준 · 수업 자료집 · BigCEREE</title>
+<link rel="stylesheet" href="../../kb/assets/kb.css">
+<script src="../../kb/assets/kb.js" defer></script>
+<script src="../../kb/assets/practice.js" type="module"></script>
+</head>
+<body class="kb kb-practice-page" data-gate="economic-evaluation/02">
+<a class="kb-skip" href="#kb-main">본문 바로가기</a>
+<header class="kb-top">
+<div class="kb-top-inner">
+<a class="kb-home" href="../../index.html" aria-label="BigCEREE 홈">BigCEREE</a>
+<a class="kb-shelf" href="../../kb/index.html">수업 자료집</a>
+<a class="kb-book-link" href="../../kb/economic-evaluation/index.html">경제성평가</a>
+<span class="kb-top-space"></span>
+<div class="kb-search" role="search">
+<label class="kb-visually-hidden" for="kb-search-input">자료집 검색</label>
+<input id="kb-search-input" type="search" placeholder="자료집 검색" autocomplete="off" data-root="../../">
+<div class="kb-search-results" id="kb-search-results" hidden></div>
+</div>
+<a class="kb-top-link" href="../../kb/economic-evaluation/02-types/index.html#practice" data-week="02">2장 실습</a>
+
+</div>
+</header>
+<div class="kb-layout kb-layout-wide">
+
+<main class="kb-main" id="kb-main" tabindex="-1">
+<div class="kb-gated">
+<nav class="kb-crumb" aria-label="위치"><a href="../../practice/index.html">실습</a> › 경제성평가 › <a href="../../kb/economic-evaluation/02-types/index.html#practice-econ-02-2">2. 경제성평가 연구 종류</a></nav>
+<section class="kb-practice" id="practice-econ-02-2" data-practice="econ-02-2">
+<h1>실습 2. 생명연수 기준 vs. QALY 기준</h1>
+<p>Witt(KIOM 강의) 예시의 비용·생존·효용으로 두 기준의 결론을 비교합니다. 효용값을 바꿔 결론이 언제 뒤바뀌는지 확인해 보세요.</p>
+<textarea class="kb-practice-code" spellcheck="false" aria-label="실습 2 R 코드">d &lt;- data.frame(arm = c(&quot;BSC&quot;, &quot;Chemo&quot;), cost = c(7133, 8204),
+                life_years = c(0.37, 0.56), utility = c(0.61, 0.34))   # Witt(KIOM 강의) 예시
+d$qaly &lt;- d$utility * d$life_years
+d$cost_per_ly   &lt;- round(d$cost / d$life_years)
+d$cost_per_qaly &lt;- round(d$cost / d$qaly)
+d
+dC &lt;- diff(d$cost); dLY &lt;- diff(d$life_years); dQ &lt;- diff(d$qaly)
+c(ICER_per_LY = round(dC / dLY), delta_QALY = round(dQ, 4))   # ΔQALY &lt; 0 이고 ΔC &gt; 0 이면 화학요법은 열등(dominated)
+</textarea>
+<div class="kb-practice-tools"><button class="kb-btn kb-btn-primary" type="button" data-action="run">실행</button><button class="kb-btn" type="button" data-action="check">예시 결과와 비교</button><button class="kb-btn" type="button" data-action="reset">처음으로</button><button class="kb-btn" type="button" data-action="download">.R 내려받기</button><a class="kb-btn" href="../../classes/economic-evaluation/02-types/present/index.html#ly-qaly-practice">계산기(발표 화면)</a></div>
+<p class="kb-practice-status" aria-live="polite"></p>
+<pre class="kb-practice-out" hidden></pre>
+<details class="kb-example"><summary>예시 결과</summary><pre>    arm cost life_years utility   qaly cost_per_ly cost_per_qaly
+1   BSC 7133       0.37    0.61 0.2257       19278         31604
+2 Chemo 8204       0.56    0.34 0.1904       14650         43088
+ICER_per_LY  delta_QALY 
+  5637.0000     -0.0353 </pre></details>
+</section>
+
+</div>
+<script type="application/json" id="kb-practice-data">{"envs":{"02-types":{"setup":"","bind":{},"files":[]}},"practices":{"econ-02-2":{"env":"02-types","packages":[],"checks":[{"type":"no-error"},{"type":"output-includes","value":"1   BSC 7133       0.37    0.61 0.2257       19278         31604"},{"type":"output-includes","value":"2 Chemo 8204       0.56    0.34 0.1904       14650         43088"},{"type":"output-includes","value":"5637.0000     -0.0353"}],"requires":[]}}}</script>
+</main>
+
+</div>
+</body>
+</html>

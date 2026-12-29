@@ -1,0 +1,50 @@
+{
+  "id": "bios-13-4",
+  "course": "biostatistics",
+  "chapters": [
+    "13-survival"
+  ],
+  "title": "survminer 그래프(선택)",
+  "intro": "survminer는 의존 패키지가 많아 처음 실행할 때 1분 이상 걸릴 수 있습니다.",
+  "env": {
+    "setup": "",
+    "bind": {},
+    "files": [
+      {
+        "path": "vas.csv",
+        "src": "lessons/bios-data/vas.csv"
+      }
+    ]
+  },
+  "packages": [
+    "survival",
+    "survminer"
+  ],
+  "starter": {
+    "code": "library(survival); library(survminer)\nleukemia <- readRDS(\"leukemia.rds\")\nkm_fit <- survfit(Surv(survt, status) ~ rx, data = leukemia)\nggsurvplot(km_fit, data = leukemia, pval = TRUE, risk.table = TRUE,\n           legend.labs = c(\"Tx=0\", \"Tx=1\"), palette = c(\"#E7B800\", \"#2E9FDF\"))\n"
+  },
+  "solutionVisible": true,
+  "script": "lessons/bios-13/bios-13.R",
+  "checks": [
+    {
+      "type": "no-error"
+    },
+    {
+      "type": "output-includes",
+      "value": "Ignoring unknown labels:"
+    },
+    {
+      "type": "output-includes",
+      "value": "• colour : \"Strata\""
+    }
+  ],
+  "source": {
+    "lesson": "13-survival",
+    "cell": 4,
+    "heading": "survminer-practice"
+  },
+  "example": {
+    "output": "Loading required package: ggpubr\n\nAttaching package: ‘survminer’\n\nThe following object is masked from ‘package:survival’:\n\n    myeloma\n\nIgnoring unknown labels:\n• colour : \"Strata\"",
+    "varies": true
+  }
+}

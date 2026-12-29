@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>실습 2. 평균의 신뢰구간(stat6_1 ~ stat6_3) · 수업 자료집 · BigCEREE</title>
+<link rel="stylesheet" href="../../kb/assets/kb.css">
+<script src="../../kb/assets/kb.js" defer></script>
+<script src="../../kb/assets/practice.js" type="module"></script>
+</head>
+<body class="kb kb-practice-page" data-gate="biostatistics/06">
+<a class="kb-skip" href="#kb-main">본문 바로가기</a>
+<header class="kb-top">
+<div class="kb-top-inner">
+<a class="kb-home" href="../../index.html" aria-label="BigCEREE 홈">BigCEREE</a>
+<a class="kb-shelf" href="../../kb/index.html">수업 자료집</a>
+<a class="kb-book-link" href="../../kb/biostatistics/index.html">보건의료통계학</a>
+<span class="kb-top-space"></span>
+<div class="kb-search" role="search">
+<label class="kb-visually-hidden" for="kb-search-input">자료집 검색</label>
+<input id="kb-search-input" type="search" placeholder="자료집 검색" autocomplete="off" data-root="../../">
+<div class="kb-search-results" id="kb-search-results" hidden></div>
+</div>
+<a class="kb-top-link" href="../../kb/biostatistics/06-descriptive-2/index.html#practice" data-week="06">6장 실습</a>
+
+</div>
+</header>
+<div class="kb-layout kb-layout-wide">
+
+<main class="kb-main" id="kb-main" tabindex="-1">
+<div class="kb-gated">
+<nav class="kb-crumb" aria-label="위치"><a href="../../practice/index.html">실습</a> › 보건의료통계학 › <a href="../../kb/biostatistics/06-descriptive-2/index.html#practice-bios-06-2">6. 기술통계 2</a></nav>
+<section class="kb-practice" id="practice-bios-06-2" data-practice="bios-06-2">
+<h1>실습 2. 평균의 신뢰구간(stat6_1 ~ stat6_3)</h1>
+<textarea class="kb-practice-code" spellcheck="false" aria-label="실습 2 R 코드">stat6_1 &lt;- function(n, mean, sigma, cipct) {
+  z &lt;- qnorm(cipct / 100 + (100 - cipct) / 200)
+  c(z = z, lower = mean - z * sigma / sqrt(n), upper = mean + z * sigma / sqrt(n)) }
+stat6_2 &lt;- function(n, mean, s, cipct) {
+  t &lt;- qt(cipct / 100 + (100 - cipct) / 200, n - 1)
+  c(t = t, lower = mean - t * s / sqrt(n), upper = mean + t * s / sqrt(n)) }
+stat6_3 &lt;- function(x1, n1, v1, x2, n2, v2, cipct = 95) {
+  z &lt;- qnorm(cipct / 100 + (100 - cipct) / 200); se &lt;- sqrt(v1 / n1 + v2 / n2)
+  c(lower = (x1 - x2) - z * se, upper = (x1 - x2) + z * se) }
+stat6_1(35, 17.2, 8, 90)     # 예약 지체 시간 90% CI
+stat6_2(15, 96, 35, 95)      # 혈청 아밀라아제 95% CI
+stat6_3(4.5, 12, 1, 3.4, 15, 1)  # 혈청 요산 차이 95% CI
+</textarea>
+<div class="kb-practice-tools"><button class="kb-btn kb-btn-primary" type="button" data-action="run">실행</button><button class="kb-btn" type="button" data-action="check">예시 결과와 비교</button><button class="kb-btn" type="button" data-action="reset">처음으로</button><button class="kb-btn" type="button" data-action="download">.R 내려받기</button></div>
+<p class="kb-practice-status" aria-live="polite"></p>
+<pre class="kb-practice-out" hidden></pre>
+<details class="kb-example"><summary>예시 결과</summary><pre>        z     lower     upper 
+ 1.644854 14.975752 19.424248 
+         t      lower      upper 
+  2.144787  76.617646 115.382354 
+    lower     upper 
+0.3409092 1.8590908 </pre></details>
+</section>
+
+</div>
+<script type="application/json" id="kb-practice-data">{"envs":{"06-descriptive-2":{"setup":"","bind":{},"files":[{"path":"vas.csv","url":"../../lessons/bios-data/vas.csv"}]}},"practices":{"bios-06-2":{"env":"06-descriptive-2","packages":[],"checks":[{"type":"no-error"},{"type":"output-includes","value":"1.644854 14.975752 19.424248"},{"type":"output-includes","value":"2.144787  76.617646 115.382354"},{"type":"output-includes","value":"0.3409092 1.8590908"}],"requires":[]}}}</script>
+</main>
+
+</div>
+</body>
+</html>

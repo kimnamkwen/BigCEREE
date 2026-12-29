@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>6. 기술통계 2 · 수업 자료집 · BigCEREE</title>
+<link rel="stylesheet" href="../../../kb/assets/kb.css">
+<script src="../../../kb/assets/kb.js" defer></script>
+<script src="../../../kb/assets/practice.js" type="module"></script>
+</head>
+<body class="kb kb-chapter-page" data-gate="biostatistics/06">
+<a class="kb-skip" href="#kb-main">본문 바로가기</a>
+<header class="kb-top">
+<div class="kb-top-inner">
+<a class="kb-home" href="../../../index.html" aria-label="BigCEREE 홈">BigCEREE</a>
+<a class="kb-shelf" href="../../../kb/index.html">수업 자료집</a>
+<a class="kb-book-link" href="../../../kb/biostatistics/index.html">보건의료통계학</a>
+<span class="kb-top-space"></span>
+<div class="kb-search" role="search">
+<label class="kb-visually-hidden" for="kb-search-input">자료집 검색</label>
+<input id="kb-search-input" type="search" placeholder="자료집 검색" autocomplete="off" data-root="../../../">
+<div class="kb-search-results" id="kb-search-results" hidden></div>
+</div>
+<a class="kb-top-link" href="#practice">이 장의 실습 4개</a>
+<button class="kb-toc-toggle" type="button" aria-controls="kb-toc" aria-expanded="false">목차</button>
+</div>
+</header>
+<div class="kb-layout kb-has-aside">
+<nav class="kb-toc" id="kb-toc" aria-label="책 목차"><p class="kb-toc-title"><a href="../../../kb/biostatistics/index.html">보건의료통계학</a></p>
+<ol class="kb-toc-list" data-course="biostatistics">
+<li><a href="../../../kb/biostatistics/01-introduction/index.html" data-week="01">1. 강의개요</a></li>
+<li><a href="../../../kb/biostatistics/02-r-intro/index.html" data-week="02">2. 통계분석 프로그램 소개</a></li>
+<li><a href="../../../kb/biostatistics/03-basic-statistics/index.html" data-week="03">3. 기초통계학</a></li>
+<li><a href="../../../kb/biostatistics/04-medical-research/index.html" data-week="04">4. 통계학과 의학연구</a></li>
+<li><a href="../../../kb/biostatistics/05-descriptive-1/index.html" data-week="05">5. 기술통계 1</a></li>
+<li class="is-current"><a href="../../../kb/biostatistics/06-descriptive-2/index.html" data-week="06" aria-current="page">6. 기술통계 2</a><ol><li><a href="#section-1">1. 추정</a></li><li><a href="#section-2">2. 모집단평균의 신뢰구간 : t 분포</a></li><li><a href="#section-3">3. 두 모 평균 차이의 신뢰구간 – 정규분포 모집단, 분산앎</a></li><li><a href="#section-4">4. 단일 모집단 비율의 신뢰구간</a></li><li><a href="#section-5">5. 모집단 비율의 차이의 신뢰구간</a></li><li><a href="#r-program">6. R program</a></li><li><a href="#practice">실습</a></li></ol></li>
+<li><a href="../../../kb/biostatistics/08-hypothesis-testing/index.html" data-week="08">8. 가설검정 개요</a></li>
+<li><a href="../../../kb/biostatistics/09-mean-comparison/index.html" data-week="09">9. 평균비교</a></li>
+<li><a href="../../../kb/biostatistics/10-anova/index.html" data-week="10">10. ANOVA</a></li>
+<li><a href="../../../kb/biostatistics/11-correlation-regression/index.html" data-week="11">11. 상관분석·회귀분석</a></li>
+<li><a href="../../../kb/biostatistics/12-categorical-logistic/index.html" data-week="12">12. 범주형자료분석·로짓회귀분석</a></li>
+<li><a href="../../../kb/biostatistics/13-survival/index.html" data-week="13">13. 생존분석</a></li>
+<li><a href="../../../kb/biostatistics/14-nonparametric/index.html" data-week="14">14. 비모수검정·표본수 계산</a></li>
+</ol></nav>
+<main class="kb-main" id="kb-main" tabindex="-1">
+<div class="kb-gated">
+<nav class="kb-crumb" aria-label="위치"><a href="../../../kb/index.html">수업 자료집</a> › <a href="../index.html">보건의료통계학</a> › 6장</nav>
+<h1>6. 기술통계 2</h1>
+<p class="kb-status">검토 전 초안입니다. 변환기가 원본 PDF의 글을 그대로 옮겼습니다. 내용은 원본 쪽과 함께 확인해 주세요.</p>
+<section class="kb-section" aria-labelledby="section-1">
+<h2 id="section-1">1. 추정</h2>
+<p class="kb-source"><a href="../../../lessons/bios-06/bios-06-slides.pdf#page=4" target="_blank" rel="noopener">원본 4–6쪽</a></p>
+<h3 id="section-1-1" data-page="4">1. 통계적 추측(Inferential)의 종류</h3>
+<h4 id="section-1-2" data-page="4">1. 추정(Estimation)</h4>
+<h4 id="section-1-3" data-page="4">2. 가설검정(Hypothesis testing)</h4>
+<h4 id="section-1-4" data-page="4">2. 추정의 정의</h4>
+<ul data-page="4"><li>어느 모집단으로부터 구한 표본에서 얻어진 결과를 기초로 그 모집단에 관하여 추측을 하는 과정을 통계적 추측이라고 함.</li></ul>
+<h4 id="section-1-5" data-page="4">3. 추정을 해야 하는 이유</h4>
+<ul data-page="4"><li>무한한 모집단인 경우에는 이를 완전히 관찰하는 것이 불가능함.</li><li>비록 유한하다고 해도 연구의 대상이 되는 모집단들이 너무 크기 때문에 100% 이들을 관찰하는 데는 경비가 너무 많이 들어 불가능함.</li></ul>
+<h3 id="section-1-6" data-page="5">4. 추정값</h3>
+<h4 id="section-1-7" data-page="5">1. 점추정</h4>
+<ul data-page="5"><li>대응하는 모집단의 모수를 추정하는 데 사용되는 단일 수치</li></ul>
+<h4 id="section-1-8" data-page="5">2. 구간추정</h4>
+<ul data-page="5"><li>신뢰의 정도와 함께 제시되며, 연구하는 대상인 모집단의 모수를 포함하 는 구간을 나타내는 두 개의 수치로 되어 있음.</li></ul>
+<h4 id="section-1-9" data-page="5">3. 추정식 : 점추정치를 구하는 식</h4>
+<h4 id="section-1-10" data-page="5">4. 불편이성(unbiasedness)</h4>
+<ul data-page="5"><li>주어진 모수를 추정하는데 있어 어느 추정식을 택할 것인가? 이 기준에따라 어떤 추정식 들은 다른 추정식보다 낫다고 판단함.</li></ul>
+<figure class="kb-figure" data-page="5"><img src="../../../lessons/bios-06/original-p05.webp" alt="원본 5쪽" loading="lazy" width="1100" height="825"><figcaption>원본 5쪽</figcaption></figure>
+<h3 id="section-1-11" data-page="6">5. Sample populations(표본추출모집단) Target populations(대상모집단)</h3>
+<h4 id="section-1-12" data-page="6">1. 표본추출모집단</h4>
+<ul data-page="6"><li>실제 표본이 뽑히게 되는 모집단.</li></ul>
+<h4 id="section-1-13" data-page="6">2. 대상모집단</h4>
+<ul data-page="6"><li>추측하려고 하는 모집단.</li></ul>
+<h4 id="section-1-14" data-page="6">3. 사례</h4>
+<ul data-page="6"><li>모든 류마티즘 환자(대상모집단), 어느 특정 병원을 찾은 환자들(표본추출 모집단)</li></ul>
+</section>
+<section class="kb-section" aria-labelledby="section-2">
+<h2 id="section-2">2. 모집단평균의 신뢰구간 : t 분포</h2>
+<p class="kb-source"><a href="../../../lessons/bios-06/bios-06-slides.pdf#page=7" target="_blank" rel="noopener">원본 7–13쪽</a></p>
+<figure class="kb-figure" data-page="7"><img src="../../../lessons/bios-06/original-p07.webp" alt="원본 7쪽" loading="lazy" width="1100" height="825"><figcaption>원본 7쪽</figcaption></figure>
+<figure class="kb-figure" data-page="8"><img src="../../../lessons/bios-06/original-p08.webp" alt="원본 8쪽" loading="lazy" width="1100" height="825"><figcaption>원본 8쪽</figcaption></figure>
+<h3 id="section-2-1" data-page="9">1. 개요</h3>
+<ul data-page="9"><li>표본수가 30이상으로 클 때 σ의 추정치로 s를 대체하고, 모평균이나 모평 균차이의 신뢰구간을 설정하는데 정규분포이론을 사용하는 것은 타당 한 것으로 알려져 있음.</li><li>표본수가 작을 때는 신뢰구간을 설정하는데 약간 다른 방법을 사용함. “Student t분포”</li><li>평균은 0이다.</li><li>평균을 중심으로 좌우 대칭이다.</li><li>일반적으로 분산은 1보다 크나 표본수가 커질수록 1에 접근한다.</li><li>변수 t는 -∞에서 +∞까지의 범위를 갖는다.</li><li>을 계산할 때 분모로 사용되는 n-1의 수치가 달라질 때마다 다른 분포를 갖게 되므로 t-분포는 여러 분포의 군이다. n-1을 자유도라고 부름.</li><li>n-1이 무한대로 접근 할수록 t분포는 정규분포로 접근한다.</li><li>t 분포를 이용하려면 신뢰계수와 자유도를 알아야 함.</li><li>통계량 :</li><li>신뢰구간 : 추정평균 (신뢰도 계수) (표준오차)</li></ul>
+<figure class="kb-figure" data-page="10"><img src="../../../lessons/bios-06/original-p10.webp" alt="원본 10쪽" loading="lazy" width="1100" height="825"><figcaption>원본 10쪽</figcaption></figure>
+<h3 id="section-2-2" data-page="11">2. z와 t의 선택</h3>
+<p data-page="11">어느 모집단의 평균치에 대한 신뢰구간을 구하고자 할 때 신뢰도 요인으로</p>
+<p data-page="11">서 z의 값을 택할 것인지 t의 값을 구할 것인지를 결정하여야 함. 적절한 선택을 하기 위해서는</p>
+<ul data-page="11"><li>표본이 추출된 모집단의 정규분포 여부</li><li>표본의 수</li><li>모집단의 분산이 알려져 있는지 여부</li><li>t 분포는 표본수가 30보다 적어서 중심극한정의를 사용할 수 없으나, 정규 분포 할 때</li></ul>
+<h3 id="section-2-3" data-page="12">3. 예제</h3>
+<p data-page="12">건강한 사람 15명으로 구성된 표본을 대상으로 혈청 아밀라아제 측정함. 평</p>
+<p data-page="12">균 96단위/100ml이고 표준편차 35단위/100ml 인 정규분포 함. 모집단의 분산이 알려져 있지 않을 때 95% 신뢰구간은?</p>
+<h4 id="section-2-4" data-page="12">4. 계산</h4>
+<h5 id="section-2-5" data-page="12">1. 조건</h5>
+<ul data-page="12"><li>정규분포 모집단,</li><li>표본의 수가 작음(30이하)</li><li>표준편차(모집단의 분산)가 알려져 있지 않음,</li><li>표본을 취할 때 모집단 평균 의 100(1-α)%의 신뢰구간은</li></ul>
+<figure class="kb-figure" data-page="12"><img src="../../../lessons/bios-06/original-p12.webp" alt="원본 12쪽" loading="lazy" width="1100" height="825"><figcaption>원본 12쪽</figcaption></figure>
+<h3 id="section-2-6" data-page="13">2. 계산</h3>
+<p class="kb-formula" data-page="13">① u=96, n=15, df=14, s=35 t(14,0.025)=2.144</p>
+<ul data-page="13"><li>CI=96 2.144(9.04) = 76.617, 115.382</li></ul>
+</section>
+<section class="kb-section" aria-labelledby="section-3">
+<h2 id="section-3">3. 두 모 평균 차이의 신뢰구간 – 정규분포 모집단, 분산앎</h2>
+<p class="kb-source"><a href="../../../lessons/bios-06/bios-06-slides.pdf#page=14" target="_blank" rel="noopener">원본 14–15쪽</a></p>
+<figure class="kb-figure" data-page="14"><img src="../../../lessons/bios-06/original-p14.webp" alt="원본 14쪽" loading="lazy" width="1100" height="825"><figcaption>원본 14쪽</figcaption></figure>
+<figure class="kb-figure" data-page="15"><img src="../../../lessons/bios-06/original-p15.webp" alt="원본 15쪽" loading="lazy" width="1100" height="825"><figcaption>원본 15쪽</figcaption></figure>
+</section>
+<section class="kb-section" aria-labelledby="section-4">
+<h2 id="section-4">4. 단일 모집단 비율의 신뢰구간</h2>
+<p class="kb-source"><a href="../../../lessons/bios-06/bios-06-slides.pdf#page=16" target="_blank" rel="noopener">원본 16–17쪽</a></p>
+<figure class="kb-figure" data-page="16"><img src="../../../lessons/bios-06/original-p16.webp" alt="원본 16쪽" loading="lazy" width="1100" height="825"><figcaption>원본 16쪽</figcaption></figure>
+<figure class="kb-figure" data-page="17"><img src="../../../lessons/bios-06/original-p17.webp" alt="원본 17쪽" loading="lazy" width="1100" height="825"><figcaption>원본 17쪽</figcaption></figure>
+</section>
+<section class="kb-section" aria-labelledby="section-5">
+<h2 id="section-5">5. 모집단 비율의 차이의 신뢰구간</h2>
+<p class="kb-source"><a href="../../../lessons/bios-06/bios-06-slides.pdf#page=18" target="_blank" rel="noopener">원본 18–20쪽</a></p>
+<figure class="kb-figure" data-page="18"><img src="../../../lessons/bios-06/original-p18.webp" alt="원본 18쪽" loading="lazy" width="1100" height="825"><figcaption>원본 18쪽</figcaption></figure>
+<figure class="kb-figure" data-page="19"><img src="../../../lessons/bios-06/original-p19.webp" alt="원본 19쪽" loading="lazy" width="1100" height="825"><figcaption>원본 19쪽</figcaption></figure>
+<figure class="kb-figure" data-page="20"><img src="../../../lessons/bios-06/original-p20.webp" alt="원본 20쪽" loading="lazy" width="1100" height="825"><figcaption>원본 20쪽</figcaption></figure>
+</section>
+<section class="kb-section" aria-labelledby="r-program">
+<h2 id="r-program">6. R program</h2>
+<p class="kb-source"><a href="../../../lessons/bios-06/bios-06-slides.pdf#page=21" target="_blank" rel="noopener">원본 21쪽</a></p>
+<p data-page="21">R coding</p>
+</section>
+<section class="kb-section kb-practices" aria-labelledby="practice">
+<h2 id="practice">실습</h2>
+<p class="kb-practice-help">실행을 누르면 브라우저 안의 R(webR)이 코드를 돌립니다. 처음에는 R을 내려받느라 10~30초 걸립니다. 코드를 고쳐 다시 돌려 보고, 예시 결과와 비교할 수 있습니다. RStudio용 전체 스크립트: <a href="../../../lessons/bios-06/bios-06.R" download>bios-06.R</a></p>
+<section class="kb-practice" id="practice-bios-06-1" data-practice="bios-06-1">
+<h3>실습 1. 정규분포 함수</h3>
+<p>d(밀도), p(누적확률), q(분위수), r(난수) 함수입니다. t 분포는 dt, pt, qt, rt를 씁니다.</p>
+<textarea class="kb-practice-code" spellcheck="false" aria-label="실습 1 R 코드">dnorm(0)
+pnorm(-1.96)
+qnorm(c(0.5, 0.95, 0.975, 0.025))
+set.seed(1); rnorm(5)
+</textarea>
+<div class="kb-practice-tools"><button class="kb-btn kb-btn-primary" type="button" data-action="run">실행</button><button class="kb-btn" type="button" data-action="check">예시 결과와 비교</button><button class="kb-btn" type="button" data-action="reset">처음으로</button><button class="kb-btn" type="button" data-action="download">.R 내려받기</button><a class="kb-btn" href="../../../practice/bios-06-1/index.html" target="_blank" rel="noopener">새 창</a></div>
+<p class="kb-practice-status" aria-live="polite"></p>
+<pre class="kb-practice-out" hidden></pre>
+<details class="kb-example"><summary>예시 결과</summary><pre>[1] 0.3989423
+[1] 0.0249979
+[1]  0.000000  1.644854  1.959964 -1.959964
+[1] -0.6264538  0.1836433 -0.8356286  1.5952808  0.3295078</pre></details>
+</section>
+<section class="kb-practice" id="practice-bios-06-2" data-practice="bios-06-2">
+<h3>실습 2. 평균의 신뢰구간(stat6_1 ~ stat6_3)</h3>
+<textarea class="kb-practice-code" spellcheck="false" aria-label="실습 2 R 코드">stat6_1 &lt;- function(n, mean, sigma, cipct) {
+  z &lt;- qnorm(cipct / 100 + (100 - cipct) / 200)
+  c(z = z, lower = mean - z * sigma / sqrt(n), upper = mean + z * sigma / sqrt(n)) }
+stat6_2 &lt;- function(n, mean, s, cipct) {
+  t &lt;- qt(cipct / 100 + (100 - cipct) / 200, n - 1)
+  c(t = t, lower = mean - t * s / sqrt(n), upper = mean + t * s / sqrt(n)) }
+stat6_3 &lt;- function(x1, n1, v1, x2, n2, v2, cipct = 95) {
+  z &lt;- qnorm(cipct / 100 + (100 - cipct) / 200); se &lt;- sqrt(v1 / n1 + v2 / n2)
+  c(lower = (x1 - x2) - z * se, upper = (x1 - x2) + z * se) }
+stat6_1(35, 17.2, 8, 90)     # 예약 지체 시간 90% CI
+stat6_2(15, 96, 35, 95)      # 혈청 아밀라아제 95% CI
+stat6_3(4.5, 12, 1, 3.4, 15, 1)  # 혈청 요산 차이 95% CI
+</textarea>
+<div class="kb-practice-tools"><button class="kb-btn kb-btn-primary" type="button" data-action="run">실행</button><button class="kb-btn" type="button" data-action="check">예시 결과와 비교</button><button class="kb-btn" type="button" data-action="reset">처음으로</button><button class="kb-btn" type="button" data-action="download">.R 내려받기</button><a class="kb-btn" href="../../../practice/bios-06-2/index.html" target="_blank" rel="noopener">새 창</a></div>
+<p class="kb-practice-status" aria-live="polite"></p>
+<pre class="kb-practice-out" hidden></pre>
+<details class="kb-example"><summary>예시 결과</summary><pre>        z     lower     upper 
+ 1.644854 14.975752 19.424248 
+         t      lower      upper 
+  2.144787  76.617646 115.382354 
+    lower     upper 
+0.3409092 1.8590908 </pre></details>
+</section>
+<section class="kb-practice" id="practice-bios-06-3" data-practice="bios-06-3">
+<h3>실습 3. 비율의 신뢰구간</h3>
+<textarea class="kb-practice-code" spellcheck="false" aria-label="실습 3 R 코드">z &lt;- qnorm(0.975)
+p &lt;- 123 / 300; se &lt;- sqrt(p * (1 - p) / 300)
+c(p = p, se = se, lower = p - z * se, upper = p + z * se)
+p1 &lt;- 90 / 100; p2 &lt;- 78 / 100
+se2 &lt;- sqrt(p1 * (1 - p1) / 100 + p2 * (1 - p2) / 100)
+c(diff = p1 - p2, se = se2, lower = p1 - p2 - z * se2, upper = p1 - p2 + z * se2)
+</textarea>
+<div class="kb-practice-tools"><button class="kb-btn kb-btn-primary" type="button" data-action="run">실행</button><button class="kb-btn" type="button" data-action="check">예시 결과와 비교</button><button class="kb-btn" type="button" data-action="reset">처음으로</button><button class="kb-btn" type="button" data-action="download">.R 내려받기</button><a class="kb-btn" href="../../../practice/bios-06-3/index.html" target="_blank" rel="noopener">새 창</a></div>
+<p class="kb-practice-status" aria-live="polite"></p>
+<pre class="kb-practice-out" hidden></pre>
+<details class="kb-example"><summary>예시 결과</summary><pre>         p         se      lower      upper 
+0.41000000 0.02839601 0.35434484 0.46565516 
+      diff         se      lower      upper 
+0.12000000 0.05114685 0.01975402 0.22024598 </pre></details>
+</section>
+<section class="kb-practice" id="practice-bios-06-4" data-practice="bios-06-4">
+<h3>실습 4. 기본 그래프(vas.csv)</h3>
+<p>실습 자료 vas.csv는 수업용 합성(synthetic) 자료입니다(60명: 대조군 30, 치료군 30 · CSV 내려받기 · 변수 설명). RStudio에서는 작업 폴더에 두고 read.csv(&quot;vas.csv&quot;)로 읽습니다.</p>
+<textarea class="kb-practice-code" spellcheck="false" aria-label="실습 4 R 코드">vas &lt;- read.csv(&quot;vas.csv&quot;)
+hist(vas$cost, main = &quot;Cost Histogram&quot;, xlab = &quot;비용&quot;, col = &quot;skyblue&quot;)
+boxplot(vas_1 ~ treat, data = vas, names = c(&quot;Control&quot;, &quot;Treatment&quot;),
+        main = &quot;vas1 for Treatment&quot;, col = c(&quot;skyblue&quot;, &quot;lightgreen&quot;))
+fit &lt;- lm(qol ~ cost, data = vas)
+plot(qol ~ cost, data = vas, main = &quot;QOL vs Cost&quot;); abline(fit, col = &quot;blue&quot;, lwd = 2)
+round(coef(fit), 8)
+</textarea>
+<div class="kb-practice-tools"><button class="kb-btn kb-btn-primary" type="button" data-action="run">실행</button><button class="kb-btn" type="button" data-action="check">예시 결과와 비교</button><button class="kb-btn" type="button" data-action="reset">처음으로</button><button class="kb-btn" type="button" data-action="download">.R 내려받기</button><a class="kb-btn" href="../../../practice/bios-06-4/index.html" target="_blank" rel="noopener">새 창</a></div>
+<p class="kb-practice-status" aria-live="polite"></p>
+<pre class="kb-practice-out" hidden></pre>
+<details class="kb-example"><summary>예시 결과</summary><pre>(Intercept)        cost 
+ 0.68570938  0.00000025 </pre></details>
+</section>
+</section>
+<footer class="kb-chapter-foot">
+<p>출처: <a href="../../../lessons/bios-06/bios-06-slides.pdf" target="_blank" rel="noopener">bios-06-slides.pdf</a> (전체 21쪽) · 발표 화면: <a href="../../../classes/biostatistics/06-descriptive-2/present/index.html">6주차 수업</a> · 고친 날: 2026-12-29</p>
+<nav class="kb-pager" aria-label="이전 장, 다음 장"><a class="kb-prev" href="../05-descriptive-1/index.html" data-week="05"><small>이전 장</small>5. 기술통계 1</a><a class="kb-next" href="../08-hypothesis-testing/index.html" data-week="08"><small>다음 장</small>8. 가설검정 개요</a></nav>
+</footer>
+</div>
+<script type="application/json" id="kb-practice-data">{"envs":{"06-descriptive-2":{"setup":"","bind":{},"files":[{"path":"vas.csv","url":"../../../lessons/bios-data/vas.csv"}]}},"practices":{"bios-06-1":{"env":"06-descriptive-2","packages":[],"checks":[{"type":"no-error"},{"type":"output-includes","value":"[1] 0.0249979"},{"type":"output-includes","value":"[1]  0.000000  1.644854  1.959964 -1.959964"},{"type":"output-includes","value":"[1] -0.6264538  0.1836433 -0.8356286  1.5952808  0.3295078"}],"requires":[]},"bios-06-2":{"env":"06-descriptive-2","packages":[],"checks":[{"type":"no-error"},{"type":"output-includes","value":"1.644854 14.975752 19.424248"},{"type":"output-includes","value":"2.144787  76.617646 115.382354"},{"type":"output-includes","value":"0.3409092 1.8590908"}],"requires":[]},"bios-06-3":{"env":"06-descriptive-2","packages":[],"checks":[{"type":"no-error"},{"type":"output-includes","value":"0.41000000 0.02839601 0.35434484 0.46565516"},{"type":"output-includes","value":"0.12000000 0.05114685 0.01975402 0.22024598"}],"requires":[]},"bios-06-4":{"env":"06-descriptive-2","packages":[],"checks":[{"type":"no-error"},{"type":"output-includes","value":"0.68570938  0.00000025"}],"requires":[]}}}</script>
+</main>
+<aside class="kb-aside" aria-label="이 페이지"><p class="kb-aside-title">이 페이지</p>
+<ol><li><a href="#section-1">1. 추정</a><ol><li><a href="#section-1-1">1. 통계적 추측(Inferential)의 종류</a></li><li><a href="#section-1-6">4. 추정값</a></li><li><a href="#section-1-11">5. Sample populations(표본추출모집단) Target populations(대상모집단)</a></li></ol></li><li><a href="#section-2">2. 모집단평균의 신뢰구간 : t 분포</a><ol><li><a href="#section-2-1">1. 개요</a></li><li><a href="#section-2-2">2. z와 t의 선택</a></li><li><a href="#section-2-3">3. 예제</a></li><li><a href="#section-2-6">2. 계산</a></li></ol></li><li><a href="#section-3">3. 두 모 평균 차이의 신뢰구간 – 정규분포 모집단, 분산앎</a></li><li><a href="#section-4">4. 단일 모집단 비율의 신뢰구간</a></li><li><a href="#section-5">5. 모집단 비율의 차이의 신뢰구간</a></li><li><a href="#r-program">6. R program</a></li><li><a href="#practice">실습</a><ol><li><a href="#practice-bios-06-1">실습 1. 정규분포 함수</a></li><li><a href="#practice-bios-06-2">실습 2. 평균의 신뢰구간(stat6_1 ~ stat6_3)</a></li><li><a href="#practice-bios-06-3">실습 3. 비율의 신뢰구간</a></li><li><a href="#practice-bios-06-4">실습 4. 기본 그래프(vas.csv)</a></li></ol></li></ol></aside>
+</div>
+</body>
+</html>

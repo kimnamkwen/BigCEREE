@@ -1,0 +1,43 @@
+{
+  "id": "econ-06-3",
+  "course": "economic-evaluation",
+  "chapters": [
+    "06-cost-utility"
+  ],
+  "title": "비용과 효과 비교",
+  "intro": "환자별 QALY를 계산한 뒤 각 군의 평균 비용과 평균 QALY를 비교합니다.",
+  "env": "06-cost-utility",
+  "packages": [],
+  "starter": {
+    "code": "aggregate(cbind(cost, qaly) ~ group, data = dat, FUN = mean)\nc(delta_cost = dC, delta_qaly = dE, ICER = dC/dE)\n"
+  },
+  "solutionVisible": true,
+  "widget": {
+    "href": "classes/economic-evaluation/06-cost-utility/present/index.html#compare"
+  },
+  "checks": [
+    {
+      "type": "no-error"
+    },
+    {
+      "type": "output-includes",
+      "value": "1   Control 1975000 0.6778594"
+    },
+    {
+      "type": "output-includes",
+      "value": "2 Treatment 4787500 0.7615938"
+    },
+    {
+      "type": "output-includes",
+      "value": "2.812500e+06 8.373438e-02 3.358836e+07"
+    }
+  ],
+  "source": {
+    "lesson": "06-cost-utility",
+    "cell": 3,
+    "heading": "compare"
+  },
+  "example": {
+    "output": "      group    cost      qaly\n1   Control 1975000 0.6778594\n2 Treatment 4787500 0.7615938\n  delta_cost   delta_qaly         ICER \n2.812500e+06 8.373438e-02 3.358836e+07 "
+  }
+}

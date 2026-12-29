@@ -1,0 +1,35 @@
+{
+  "id": "econ-09-1",
+  "course": "economic-evaluation",
+  "chapters": [
+    "09-modelling-intro"
+  ],
+  "title": "기댓값으로 고르기",
+  "intro": "치료 A는 성공 확률 p, 치료 B는 성공 확률 0.6입니다. 성공하면 1.0 QALY, 실패하면 0.4 QALY를 얻습니다.",
+  "env": "09-modelling-intro",
+  "packages": [],
+  "starter": {
+    "code": "ev <- function(p_success, u_success = 1.0, u_fail = 0.4) p_success * u_success + (1 - p_success) * u_fail\nc(A = ev(0.7), B = ev(0.6))\n"
+  },
+  "solutionVisible": true,
+  "widget": {
+    "href": "classes/economic-evaluation/09-modelling-intro/present/index.html#ev-practice"
+  },
+  "checks": [
+    {
+      "type": "no-error"
+    },
+    {
+      "type": "output-includes",
+      "value": "0.82 0.76"
+    }
+  ],
+  "source": {
+    "lesson": "09-modelling-intro",
+    "cell": 1,
+    "heading": "ev-practice"
+  },
+  "example": {
+    "output": "   A    B \n0.82 0.76 "
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "id": "econ-06-4",
+  "course": "economic-evaluation",
+  "chapters": [
+    "06-cost-utility"
+  ],
+  "title": "임계값 적용",
+  "intro": "임계값(λ)은 QALY 한 단위를 더 얻는 데 지불할 수 있는 비용의 기준입니다. 효용 환산에 쓰는 가치세트(national tariff)와는 다른 개념입니다. 이 자료처럼 비용과 효과가 모두 늘면 ICER와 λ를 비교하며, ICER ≤ λ이면 그 λ에서 비용효과적입니다.",
+  "env": "06-cost-utility",
+  "packages": [],
+  "starter": {
+    "code": "ICER <- dC / dE\nlambda <- c(25000000, 50000000)\ndata.frame(lambda, ICER, cost_effective = ICER <= lambda)\n"
+  },
+  "solutionVisible": true,
+  "widget": {
+    "href": "classes/economic-evaluation/06-cost-utility/present/index.html#threshold"
+  },
+  "checks": [
+    {
+      "type": "no-error"
+    },
+    {
+      "type": "output-includes",
+      "value": "1 2.5e+07 33588356          FALSE"
+    },
+    {
+      "type": "output-includes",
+      "value": "2 5.0e+07 33588356           TRUE"
+    }
+  ],
+  "source": {
+    "lesson": "06-cost-utility",
+    "cell": 4,
+    "heading": "threshold"
+  },
+  "example": {
+    "output": "   lambda     ICER cost_effective\n1 2.5e+07 33588356          FALSE\n2 5.0e+07 33588356           TRUE"
+  }
+}

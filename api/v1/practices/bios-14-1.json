@@ -1,0 +1,49 @@
+{
+  "id": "bios-14-1",
+  "course": "biostatistics",
+  "chapters": [
+    "14-nonparametric"
+  ],
+  "title": "표본 수 계산",
+  "env": {
+    "setup": "",
+    "bind": {},
+    "files": [
+      {
+        "path": "vas.csv",
+        "src": "lessons/bios-data/vas.csv"
+      }
+    ]
+  },
+  "packages": [],
+  "starter": {
+    "code": "u1 <- 7.1; u2 <- 13.93; sd1 <- 11.24; sd2 <- 11.6\nsdp <- sqrt((sd1^2 + sd2^2) / 2)\nn1 <- 2 * (qnorm(0.975) + qnorm(0.8))^2 * sdp^2 / (u1 - u2)^2\nc(sd_pooled = sdp, n_per_group = n1, n_round = ceiling(n1), with_dropout_10pct = ceiling(ceiling(n1) / 0.9))\npower.t.test(delta = u2 - u1, sd = sdp, sig.level = 0.05, power = 0.8)   # t 분포 기준(약간 큼)\n"
+  },
+  "solutionVisible": true,
+  "script": "lessons/bios-14/bios-14.R",
+  "checks": [
+    {
+      "type": "no-error"
+    },
+    {
+      "type": "output-includes",
+      "value": "sd = 11.42142"
+    },
+    {
+      "type": "output-includes",
+      "value": "sig.level = 0.05"
+    },
+    {
+      "type": "output-includes",
+      "value": "power = 0.8"
+    }
+  ],
+  "source": {
+    "lesson": "14-nonparametric",
+    "cell": 1,
+    "heading": "ss-practice"
+  },
+  "example": {
+    "output": "         sd_pooled        n_per_group            n_round with_dropout_10pct \n          11.42142           43.89715           44.00000           49.00000 \n\n     Two-sample t test power calculation \n\n              n = 44.87802\n          delta = 6.83\n             sd = 11.42142\n      sig.level = 0.05\n          power = 0.8\n    alternative = two.sided\n\nNOTE: n is number in *each* group\n"
+  }
+}

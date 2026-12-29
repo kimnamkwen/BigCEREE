@@ -1,0 +1,30 @@
+{
+  "id": "bios-08-3",
+  "course": "biostatistics",
+  "chapters": [
+    "08-hypothesis-testing"
+  ],
+  "title": "ggplot2 그래프",
+  "env": "08-hypothesis-testing",
+  "packages": [
+    "ggplot2"
+  ],
+  "starter": {
+    "code": "library(ggplot2)\nvas <- read.csv(\"vas.csv\")\nggplot(vas, aes(x = age, fill = as.factor(treat))) +\n  geom_histogram(position = \"identity\", alpha = 0.5, bins = 15) + labs(fill = \"Treatment\")\nggplot(vas, aes(x = as.factor(treat), fill = as.factor(sex))) + geom_bar() +\n  scale_x_discrete(labels = c(\"0\" = \"Control\", \"1\" = \"Treatment\")) + labs(x = \"Treatment\", fill = \"Sex\")\n"
+  },
+  "solutionVisible": true,
+  "script": "lessons/bios-08/bios-08.R",
+  "checks": [
+    {
+      "type": "no-error"
+    }
+  ],
+  "source": {
+    "lesson": "08-hypothesis-testing",
+    "cell": 3,
+    "heading": "ggplot-practice"
+  },
+  "example": {
+    "output": ""
+  }
+}

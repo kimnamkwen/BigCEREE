@@ -1,0 +1,41 @@
+{
+  "id": "bios-11-1",
+  "course": "biostatistics",
+  "chapters": [
+    "11-correlation-regression"
+  ],
+  "title": "공분산으로 상관계수 직접 계산",
+  "intro": "실습 자료 vas.csv는 수업용 합성(synthetic) 자료입니다(60명: 대조군 30, 치료군 30 · CSV 내려받기 · 변수 설명). RStudio에서는 작업 폴더에 두고 read.csv(\"vas.csv\")로 읽습니다.",
+  "env": "11-correlation-regression",
+  "packages": [],
+  "starter": {
+    "code": "vas <- read.csv(\"vas.csv\")\nr <- cov(vas$qol, vas$cost) / sqrt(var(vas$qol) * var(vas$cost))\nn <- nrow(vas)\nt <- r * sqrt((n - 2) / (1 - r^2))\nc(r = r, t = t, p = 2 * (1 - pt(abs(t), df = n - 2)))\ncor.test(vas$qol, vas$cost)\nc(spearman = cor(vas$qol, vas$cost, method = \"spearman\"), kendall = cor(vas$qol, vas$cost, method = \"kendall\"))\n"
+  },
+  "solutionVisible": true,
+  "script": "lessons/bios-11/bios-11.R",
+  "checks": [
+    {
+      "type": "no-error"
+    },
+    {
+      "type": "output-includes",
+      "value": "0.08923855 0.54319987"
+    },
+    {
+      "type": "output-includes",
+      "value": "0.3355595"
+    },
+    {
+      "type": "output-includes",
+      "value": "0.3449847 0.2564972"
+    }
+  ],
+  "source": {
+    "lesson": "11-correlation-regression",
+    "cell": 1,
+    "heading": "cor-practice"
+  },
+  "example": {
+    "output": "          r           t           p \n0.335559515 2.712838173 0.008766525 \n\n\tPearson's product-moment correlation\n\ndata:  vas$qol and vas$cost\nt = 2.7128, df = 58, p-value = 0.008767\nalternative hypothesis: true correlation is not equal to 0\n95 percent confidence interval:\n 0.08923855 0.54319987\nsample estimates:\n      cor \n0.3355595 \n\n spearman   kendall \n0.3449847 0.2564972 "
+  }
+}

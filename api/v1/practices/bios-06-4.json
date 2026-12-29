@@ -1,0 +1,42 @@
+{
+  "id": "bios-06-4",
+  "course": "biostatistics",
+  "chapters": [
+    "06-descriptive-2"
+  ],
+  "title": "기본 그래프(vas.csv)",
+  "intro": "실습 자료 vas.csv는 수업용 합성(synthetic) 자료입니다(60명: 대조군 30, 치료군 30 · CSV 내려받기 · 변수 설명). RStudio에서는 작업 폴더에 두고 read.csv(\"vas.csv\")로 읽습니다.",
+  "env": {
+    "setup": "",
+    "bind": {},
+    "files": [
+      {
+        "path": "vas.csv",
+        "src": "lessons/bios-data/vas.csv"
+      }
+    ]
+  },
+  "packages": [],
+  "starter": {
+    "code": "vas <- read.csv(\"vas.csv\")\nhist(vas$cost, main = \"Cost Histogram\", xlab = \"비용\", col = \"skyblue\")\nboxplot(vas_1 ~ treat, data = vas, names = c(\"Control\", \"Treatment\"),\n        main = \"vas1 for Treatment\", col = c(\"skyblue\", \"lightgreen\"))\nfit <- lm(qol ~ cost, data = vas)\nplot(qol ~ cost, data = vas, main = \"QOL vs Cost\"); abline(fit, col = \"blue\", lwd = 2)\nround(coef(fit), 8)\n"
+  },
+  "solutionVisible": true,
+  "script": "lessons/bios-06/bios-06.R",
+  "checks": [
+    {
+      "type": "no-error"
+    },
+    {
+      "type": "output-includes",
+      "value": "0.68570938  0.00000025"
+    }
+  ],
+  "source": {
+    "lesson": "06-descriptive-2",
+    "cell": 4,
+    "heading": "plot-practice"
+  },
+  "example": {
+    "output": "(Intercept)        cost \n 0.68570938  0.00000025 "
+  }
+}

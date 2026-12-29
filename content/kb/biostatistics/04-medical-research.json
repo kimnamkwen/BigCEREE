@@ -1,0 +1,1927 @@
+{
+  "course": "biostatistics",
+  "slug": "04-medical-research",
+  "week": 4,
+  "title": "통계학과 의학연구",
+  "status": "draft",
+  "mode": "verbatim",
+  "source": {
+    "dir": "bios-04",
+    "pdf": "bios-04-slides.pdf",
+    "pages": 80
+  },
+  "sections": [
+    {
+      "id": "section-1",
+      "title": "임상 연구 개요",
+      "pages": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "basis": "number",
+      "body": [
+        {
+          "t": "h3",
+          "text": "임상연구 정의",
+          "page": 5
+        },
+        {
+          "t": "h3",
+          "text": "1. 임상연구 (NIH)",
+          "page": 5
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "임상연구는, 특정 개인이나 인구집단, 인체 유래의 조직이나 검체, 행동현상들에 대하여, 연구자가 직접 살아있는 사람과 접촉하여 시행하는 연구임.",
+              "level": 1
+            },
+            {
+              "text": "임상연구는 다음의 세 경우를 모두 포함한다",
+              "level": 1
+            },
+            {
+              "text": "Patient oriented research (질환기전, 치료, 임상시험 등)",
+              "level": 2
+            },
+            {
+              "text": "Epidemiologic and behavioral studies (역학, 행동과학)",
+              "level": 2
+            },
+            {
+              "text": "Outcome and health service research (비교효과연구)",
+              "level": 2
+            }
+          ],
+          "page": 5
+        },
+        {
+          "t": "p",
+          "text": "http://www.nichd.nih.gov/health/clinicalresearch/clinical-researchers/Pages/index.aspx5",
+          "page": 5
+        },
+        {
+          "t": "h3",
+          "text": "임상연구 정의",
+          "page": 6
+        },
+        {
+          "t": "p",
+          "text": "2. 인간대상연구 (생명윤리법)",
+          "page": 6
+        },
+        {
+          "t": "p",
+          "text": "\"인간대상연구\"란 사람을 대상으로 물리적으로 개입하거나 의사소통, 대",
+          "page": 6
+        },
+        {
+          "t": "p",
+          "text": "인 접촉 등의 상호작용을 통하여 수행하는 연구 또는 개인을 식별할 수",
+          "page": 6
+        },
+        {
+          "t": "p",
+          "text": "있는 정보를 이용하는 연구로서 보건복지부령으로 정하는 연구를 말한",
+          "page": 6
+        },
+        {
+          "t": "p",
+          "text": "다.",
+          "page": 6
+        },
+        {
+          "t": "p",
+          "text": "국가법령정보센터, 생명윤리 및 안전에 관한 법률 6",
+          "page": 6
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "임상연구의 목적",
+              "level": 0
+            }
+          ],
+          "page": 7
+        },
+        {
+          "t": "h4",
+          "text": "1. 원칙의 발견",
+          "page": 7
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "계통적 질서의 발견을 통한 '건강-질병'에 대한 이해를 높임",
+              "level": 1
+            }
+          ],
+          "page": 7
+        },
+        {
+          "t": "h4",
+          "text": "2. 이론의 도출",
+          "page": 7
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "'건강-질병'을 설명할 수 있는 일반 원칙을 확립하고 이를 통",
+              "level": 1
+            }
+          ],
+          "page": 7
+        },
+        {
+          "t": "p",
+          "text": "한 예측을 시행함 3. 건강의 향상",
+          "page": 7
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "새로 발견된 지식을 통해 '건강-질병'을 다룰 수 있는 의술을",
+              "level": 1
+            }
+          ],
+          "page": 7
+        },
+        {
+          "t": "p",
+          "text": "개발함.",
+          "page": 7
+        },
+        {
+          "t": "p",
+          "text": "신영수 등 : 의학연구방법론, 서울대학교출판문화원 7",
+          "page": 7
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "임상연구의 윤리성",
+              "level": 0
+            }
+          ],
+          "page": 8
+        },
+        {
+          "t": "h5",
+          "text": "1. 대표적인 비 윤리적 연구들",
+          "page": 8
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "2차 대전 Nazi 의사들 연구",
+              "level": 1
+            },
+            {
+              "text": "일본 731부대 실험",
+              "level": 1
+            },
+            {
+              "text": "The Tuskegee Study",
+              "level": 1
+            }
+          ],
+          "page": 8
+        },
+        {
+          "t": "h5",
+          "text": "2. 임상연구의 윤리적 장치들",
+          "page": 8
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "헬싱키선언",
+              "level": 1
+            },
+            {
+              "text": "IRB",
+              "level": 1
+            },
+            {
+              "text": "ICH - GCP",
+              "level": 1
+            },
+            {
+              "text": "기타 임상연구 관련 법령들 : 생명윤리법, 개인정보보호법",
+              "level": 1
+            }
+          ],
+          "page": 8
+        },
+        {
+          "t": "figure",
+          "page": 9
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "임상연구의 윤리성",
+              "level": 0
+            }
+          ],
+          "page": 10
+        },
+        {
+          "t": "figure",
+          "page": 10
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "임상연구의 과학성",
+              "level": 0
+            }
+          ],
+          "page": 11
+        },
+        {
+          "t": "p",
+          "text": "1. 인과관계 추론의 유의 사항들",
+          "page": 11
+        },
+        {
+          "t": "p",
+          "text": "의자에 오 래 앉아 있 비만",
+          "page": 11
+        },
+        {
+          "t": "p",
+          "text": "는 습관 11",
+          "page": 11
+        },
+        {
+          "t": "figure",
+          "page": 11
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "임상연구의 과학성",
+              "level": 0
+            },
+            {
+              "text": "에러(Error) : 개인들에서 발생하는 참 값과의 차이 (키, 몸",
+              "level": 1
+            }
+          ],
+          "page": 12
+        },
+        {
+          "t": "p",
+          "text": "무게 등)",
+          "page": 12
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "바이어스(Bias) : 연구 설계와 수행 과정의 오류에 의해 발",
+              "level": 1
+            }
+          ],
+          "page": 12
+        },
+        {
+          "t": "p",
+          "text": "생하는 경우 (비만 측정 -> 체중계)",
+          "page": 12
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "혼란변수(Confounding factor) : 인과관계에서 원인 변수와",
+              "level": 1
+            }
+          ],
+          "page": 12
+        },
+        {
+          "t": "p",
+          "text": "연관성이 있으면서 그 영향으로 결과변수에 영향을 미침. (커 피 -> 심근경색)",
+          "page": 12
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "역 인과관계(Reverse Causality) : 원인과 결과가 바뀌어 해",
+              "level": 1
+            }
+          ],
+          "page": 12
+        },
+        {
+          "t": "p",
+          "text": "석됨 (의자에 앉아 있는 시간 -> 비만 ?)",
+          "page": 12
+        },
+        {
+          "t": "p",
+          "text": "의자에 오 래 앉아 있 비만",
+          "page": 12
+        },
+        {
+          "t": "p",
+          "text": "는 습관 12",
+          "page": 12
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "임상연구의 과학성",
+              "level": 0
+            }
+          ],
+          "page": 13
+        },
+        {
+          "t": "p",
+          "text": "커피 심근경색",
+          "page": 13
+        },
+        {
+          "t": "p",
+          "text": "Hulley et al. Designing Clinical research, Wolters Kluwer, 2015 1313",
+          "page": 13
+        },
+        {
+          "t": "figure",
+          "page": 14
+        },
+        {
+          "t": "figure",
+          "page": 15
+        },
+        {
+          "t": "figure",
+          "page": 16
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "임상연구의 과학성",
+              "level": 0
+            }
+          ],
+          "page": 17
+        },
+        {
+          "t": "h4",
+          "text": "2. 해결방법",
+          "page": 17
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "인과관계 규명과 관련성이 적인 연구 : 기술연구",
+              "level": 1
+            }
+          ],
+          "page": 17
+        },
+        {
+          "t": "p",
+          "text": "(descriptive study- 환자증례보고, 환자군 연구)",
+          "page": 17
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "연구설계 : RCT, 관찰연구 (제한, 매칭), 질적연구",
+              "level": 1
+            },
+            {
+              "text": "결과해석 : 층화분석, 다변수보정, 매칭(Propensity score",
+              "level": 1
+            }
+          ],
+          "page": 17
+        },
+        {
+          "t": "p",
+          "text": "matching 등)",
+          "page": 17
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "임상연구의 사회성, 역사성",
+              "level": 0
+            }
+          ],
+          "page": 18
+        },
+        {
+          "t": "p",
+          "text": "연구주제 및 연구 수행 등이 사회적, 역사적 영향을 받음",
+          "page": 18
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "Samuel A. Cartwright(1793) : Drapetomania",
+              "level": 1
+            },
+            {
+              "text": "Oh et al.(2017) : 한약재의 간 손상 영향 역학 연구",
+              "level": 1
+            }
+          ],
+          "page": 18
+        },
+        {
+          "t": "figure",
+          "page": 19
+        },
+        {
+          "t": "figure",
+          "page": 20
+        },
+        {
+          "t": "figure",
+          "page": 21
+        },
+        {
+          "t": "figure",
+          "page": 22
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "임상연구의 사회성, 역사성",
+              "level": 0
+            }
+          ],
+          "page": 23
+        },
+        {
+          "t": "figure",
+          "page": 23
+        }
+      ]
+    },
+    {
+      "id": "section-2",
+      "title": "임상 연구 종류",
+      "pages": [
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61
+      ],
+      "basis": "number",
+      "body": [
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "연구 방식과 데이터 처리에 따른 분류",
+              "level": 0
+            }
+          ],
+          "page": 24
+        },
+        {
+          "t": "h3",
+          "text": "1. 질적 연구",
+          "page": 24
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "참여관찰, 포커스 그룹 인터뷰, 심층 인터뷰, 사례연구, 민속",
+              "level": 1
+            }
+          ],
+          "page": 24
+        },
+        {
+          "t": "p",
+          "text": "지학연구",
+          "page": 24
+        },
+        {
+          "t": "h4",
+          "text": "2. 양적 연구",
+          "page": 24
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "기술 연구(Descriptive study) : 환자 사례 보고, 환자군 연구",
+              "level": 1
+            },
+            {
+              "text": "분석 연구(Analytic study) : 단면조사연구, 환자 대조군 연구",
+              "level": 1
+            }
+          ],
+          "page": 24
+        },
+        {
+          "t": "p",
+          "text": ", 코호트 연구, 임상시험 등",
+          "page": 24
+        },
+        {
+          "t": "figure",
+          "page": 25
+        },
+        {
+          "t": "figure",
+          "page": 26
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "연구 방식과 데이터 처리에 따른 분류",
+              "level": 0
+            }
+          ],
+          "page": 27
+        },
+        {
+          "t": "h4",
+          "text": "3. 양적 연구의 종류",
+          "page": 27
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "환자 사례 보고(Case report)",
+              "level": 1
+            },
+            {
+              "text": "환자(사례)군 연구(Case series study)",
+              "level": 1
+            },
+            {
+              "text": "단면조사연구(Cross sectional study)",
+              "level": 1
+            },
+            {
+              "text": "환자 대조군 연구(Case control study)",
+              "level": 1
+            },
+            {
+              "text": "코호트 연구(Cohrot study)",
+              "level": 1
+            },
+            {
+              "text": "임상시험 (Clinical trials)",
+              "level": 1
+            },
+            {
+              "text": "2차 자료 원 연구 – 공공 데이터(빅데이터) 분석 연구",
+              "level": 1
+            },
+            {
+              "text": "진단 검사법 연구",
+              "level": 1
+            },
+            {
+              "text": "중개연구 (임상연구)",
+              "level": 1
+            },
+            {
+              "text": "비교효과연구",
+              "level": 1
+            },
+            {
+              "text": "경제성평가 연구 (임상시험 병행 경제성평가)",
+              "level": 1
+            }
+          ],
+          "page": 27
+        },
+        {
+          "t": "figure",
+          "page": 28
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "임상연구와 근거 수준",
+              "level": 0
+            },
+            {
+              "text": "환자 사례 보고(Case report)",
+              "level": 1
+            },
+            {
+              "text": "환자군 연구(Case series study) 근거수준 낮음",
+              "level": 1
+            },
+            {
+              "text": "단면조사연구(Cross sectional study)",
+              "level": 1
+            },
+            {
+              "text": "환자 대조군 연구(Case control study)",
+              "level": 1
+            },
+            {
+              "text": "코호트 연구(Cohrot study)",
+              "level": 1
+            },
+            {
+              "text": "무작위배정 임상시험 (RCT)",
+              "level": 1
+            },
+            {
+              "text": "체계적 문헌고찰, Meta 분석 근거수준 높음",
+              "level": 1
+            }
+          ],
+          "page": 29
+        },
+        {
+          "t": "figure",
+          "page": 30
+        },
+        {
+          "t": "h3",
+          "text": "환자사례보고",
+          "page": 31
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "정의",
+              "level": 1
+            },
+            {
+              "text": "한 환자 또는 소수의 환자의 드문 의학적 현상을 기술하는 연구로서,",
+              "level": 2
+            }
+          ],
+          "page": 31
+        },
+        {
+          "t": "p",
+          "text": "특이한 질병의 보고, 특정 요인의 연관 가능성, 치료법의 발전 가능성 등을 보고함",
+          "page": 31
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "장단점",
+              "level": 1
+            },
+            {
+              "text": "장점 : 단순한 분석 및 결과 보고",
+              "level": 2
+            },
+            {
+              "text": "단점 : 기술통계, 분석통계 (추정, 검정)연구를 모두 할 수 없음",
+              "level": 2
+            },
+            {
+              "text": "연구사례",
+              "level": 1
+            },
+            {
+              "text": "마비성 사시에 대한 외안근 전침요법 치료 사례",
+              "level": 2
+            }
+          ],
+          "page": 31
+        },
+        {
+          "t": "figure",
+          "page": 32
+        },
+        {
+          "t": "h3",
+          "text": "환자 사례군 연구",
+          "page": 33
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "정의",
+              "level": 1
+            },
+            {
+              "text": "동일 환자군 에서의 관심 변수들의 빈도 등을 분석함",
+              "level": 2
+            },
+            {
+              "text": "대조군 없이 시행하는 환자들 대상의 연구임.",
+              "level": 2
+            },
+            {
+              "text": "질환 인지 초기의 기술(descriptive) 연구에 적합",
+              "level": 2
+            },
+            {
+              "text": "장단점",
+              "level": 1
+            },
+            {
+              "text": "장점 : 대조군 없이 일정한 샘플링을 거친 후 바로 시행 가능함.",
+              "level": 2
+            },
+            {
+              "text": "기술 통계만 나타냄. 연관성, 인과관계, 유병률, 발병률 연구 불가능.",
+              "level": 2
+            },
+            {
+              "text": "연구 사례",
+              "level": 1
+            },
+            {
+              "text": "1000명의 AIDS 환자군 에서 727명은 동성애 혹은 양성애자 였으며,",
+              "level": 2
+            }
+          ],
+          "page": 33
+        },
+        {
+          "t": "p",
+          "text": "236명은 마약 주사자 로 나타남.",
+          "page": 33
+        },
+        {
+          "t": "figure",
+          "page": 34
+        },
+        {
+          "t": "h3",
+          "text": "단면조사연구",
+          "page": 35
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "정의",
+              "level": 1
+            },
+            {
+              "text": "표본을 대상으로 단기간에 개개인의 위험요인 노출 여부와 질병",
+              "level": 2
+            }
+          ],
+          "page": 35
+        },
+        {
+          "t": "p",
+          "text": "유무를 동시에 조사하는 연구",
+          "page": 35
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "Prevalence 를 확인하는 연구, 인과관계 보다는 연관성을 확인",
+              "level": 2
+            },
+            {
+              "text": "장단점",
+              "level": 1
+            },
+            {
+              "text": "장점 : 비용이 적게 들고, 단기간에 시행할 수 있음.",
+              "level": 2
+            },
+            {
+              "text": "단점 : 질병 발생과 요인과의 시간적 선후 관계를 알 수 없음,",
+              "level": 2
+            }
+          ],
+          "page": 35
+        },
+        {
+          "t": "p",
+          "text": "confounding factor에 의한 해석의 오류 가능성",
+          "page": 35
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "연구 사례",
+              "level": 1
+            },
+            {
+              "text": "국민건강영양조사 (https://knhanes.cdc.go.kr/knhanes/index.do)",
+              "level": 2
+            }
+          ],
+          "page": 35
+        },
+        {
+          "t": "figure",
+          "page": 36
+        },
+        {
+          "t": "figure",
+          "page": 37
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "단면조사연구",
+              "level": 0
+            }
+          ],
+          "page": 38
+        },
+        {
+          "t": "figure",
+          "page": 38
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "단면조사연구",
+              "level": 0
+            }
+          ],
+          "page": 39
+        },
+        {
+          "t": "figure",
+          "page": 39
+        },
+        {
+          "t": "h3",
+          "text": "코호트 연구",
+          "page": 40
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "정의",
+              "level": 1
+            },
+            {
+              "text": "로마시대의 군대, 함께 행진하는 그룹이라는 뜻",
+              "level": 2
+            },
+            {
+              "text": "Outcome이 나타나기 전에 샘플링을 해서 Predictor 변수를 측정함",
+              "level": 2
+            },
+            {
+              "text": "일정 기간 동안 follow up 한 후에 Outcome을 확인하여 분석함",
+              "level": 2
+            },
+            {
+              "text": "장단점",
+              "level": 1
+            },
+            {
+              "text": "장점 : 인과관계 확인이 가능함. 발생률.(incidence rate) 산출.",
+              "level": 2
+            },
+            {
+              "text": "단점 : 비용이 많이 듦. rare한 질환에 대해서는 연구가 어려움.",
+              "level": 2
+            },
+            {
+              "text": "연구 사례",
+              "level": 1
+            },
+            {
+              "text": "미 국 Framingham Heart study (1948 년 , 5209 명 )",
+              "level": 2
+            }
+          ],
+          "page": 40
+        },
+        {
+          "t": "p",
+          "text": "http://www.framinghamheartstudy.org/",
+          "page": 40
+        },
+        {
+          "t": "figure",
+          "page": 41
+        },
+        {
+          "t": "figure",
+          "page": 42
+        },
+        {
+          "t": "figure",
+          "page": 43
+        },
+        {
+          "t": "figure",
+          "page": 44
+        },
+        {
+          "t": "figure",
+          "page": 45
+        },
+        {
+          "t": "h3",
+          "text": "환자대조군연구",
+          "page": 46
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "정의",
+              "level": 1
+            },
+            {
+              "text": "질병(outcome)이 있는 집단(case)과 없는 집단(control)을 선정하여",
+              "level": 2
+            }
+          ],
+          "page": 46
+        },
+        {
+          "t": "p",
+          "text": "질병에 영향을 주었을 것으로 추정되는 예측변수들과 outcome의 연관성을 연구함.",
+          "page": 46
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "장단점",
+              "level": 1
+            },
+            {
+              "text": "장점 : 비용이 적게 듦. 발생률이 낮은 질환에 적용 가능함.",
+              "level": 2
+            },
+            {
+              "text": "단 점 : 한가 지 outcome만 연 구 가 능 함. 정보 의 한 계 가 있 음.",
+              "level": 2
+            }
+          ],
+          "page": 46
+        },
+        {
+          "t": "p",
+          "text": "incidence, prevalence를 구할 수 없음. bias에 취약함",
+          "page": 46
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "연구 사례",
+              "level": 1
+            },
+            {
+              "text": "임신 중 DES 복용과 생식기 기형암 발생 연구",
+              "level": 2
+            }
+          ],
+          "page": 46
+        },
+        {
+          "t": "figure",
+          "page": 47
+        },
+        {
+          "t": "figure",
+          "page": 48
+        },
+        {
+          "t": "h3",
+          "text": "임상시험 (Clinical trial)",
+          "page": 49
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "정의",
+              "level": 1
+            },
+            {
+              "text": "A prospective study comparing the effect and value of",
+              "level": 2
+            }
+          ],
+          "page": 49
+        },
+        {
+          "t": "p",
+          "text": "interventions and/or interactions against a control in human beings.",
+          "page": 49
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "연구 주체 별 분류",
+              "level": 1
+            },
+            {
+              "text": "SIT : 회사 주도 임상시험, IIT : 연구자 주도 임상시험",
+              "level": 2
+            },
+            {
+              "text": "IND, NDA 단계별 분류",
+              "level": 1
+            },
+            {
+              "text": "Phase 1 : Clinical pharmacology",
+              "level": 2
+            },
+            {
+              "text": "Phase 2 : Clinical investigation",
+              "level": 2
+            },
+            {
+              "text": "Phase 3 : Clinical trials",
+              "level": 2
+            },
+            {
+              "text": "Phase 4 : Post-marketing surveillance",
+              "level": 2
+            },
+            {
+              "text": "임상 시험 수행 과정",
+              "level": 1
+            },
+            {
+              "text": "연구참여자의 모집 : 피험자 동의, 선정 제외 기준 평가",
+              "level": 2
+            },
+            {
+              "text": "기저 조사",
+              "level": 2
+            },
+            {
+              "text": "확률 할당",
+              "level": 2
+            },
+            {
+              "text": "처치 및 추적 관찰",
+              "level": 2
+            },
+            {
+              "text": "결과 분석 및 보고",
+              "level": 2
+            },
+            {
+              "text": "Randomization과 Blinding",
+              "level": 1
+            },
+            {
+              "text": "Randomization : 관찰연구에서 confounding 을 일으키는 성별, 연령",
+              "level": 2
+            }
+          ],
+          "page": 49
+        },
+        {
+          "t": "p",
+          "text": "등의 인자들을 기저에서 각 군에 고루 할당함",
+          "page": 50
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "Blinding : 각 군에서 나타나는 outcome의 bias를 없앰.",
+              "level": 2
+            }
+          ],
+          "page": 50
+        },
+        {
+          "t": "figure",
+          "page": 51
+        },
+        {
+          "t": "figure",
+          "page": 52
+        },
+        {
+          "t": "h3",
+          "text": "2차 자료 원을 이용한 연구",
+          "page": 53
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "정의",
+              "level": 1
+            },
+            {
+              "text": "정부에서 제공하는 단면 조사 , 코호트, 비용 자료, 사망 자료 등의",
+              "level": 2
+            }
+          ],
+          "page": 53
+        },
+        {
+          "t": "p",
+          "text": "원시 데이터를 이용한 연구",
+          "page": 53
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "장단점",
+              "level": 1
+            },
+            {
+              "text": "장점 : 저비용, 짧은 시간에 연구 가능, 대표성",
+              "level": 2
+            },
+            {
+              "text": "단점 : 자료 원의 특성에 따라 단면연구, 코호트 연구의 단점들을",
+              "level": 2
+            }
+          ],
+          "page": 53
+        },
+        {
+          "t": "p",
+          "text": "가짐. 본인 연구와 데이터와의 적합성 떨어짐.",
+          "page": 53
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "연구 사례",
+              "level": 1
+            },
+            {
+              "text": "이명증의 중증도와 삶의 질 상관연구",
+              "level": 1
+            },
+            {
+              "text": "뇌졸중환자의 기대여명과 삶의 질, QALY에 대한 연구",
+              "level": 2
+            }
+          ],
+          "page": 53
+        },
+        {
+          "t": "figure",
+          "page": 54
+        },
+        {
+          "t": "figure",
+          "page": 55
+        },
+        {
+          "t": "h3",
+          "text": "경제성평가 연구",
+          "page": 56
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "정의",
+              "level": 1
+            },
+            {
+              "text": "각 대안(치료법)들을 비용과 효과의 관점에서 비교 분석하는 연구)",
+              "level": 2
+            },
+            {
+              "text": "의료기술평가(HTA), 임상진료지침(CPG), 건강보험, 복지예산",
+              "level": 2
+            },
+            {
+              "text": "NICE(영국) NIH(미국)은 국가가 주관하는 임상시험의 의무사항",
+              "level": 2
+            },
+            {
+              "text": "장단점",
+              "level": 1
+            },
+            {
+              "text": "장점 : 새로운 치료법 개발로 인한 의료비 상승에 대한 효과 검증",
+              "level": 2
+            },
+            {
+              "text": "단점 : 신 연구분야 이므로 연구진 부족",
+              "level": 2
+            },
+            {
+              "text": "연구사례",
+              "level": 1
+            },
+            {
+              "text": "Kim NK : An economic analysis of usual care and acupuncture",
+              "level": 2
+            }
+          ],
+          "page": 56
+        },
+        {
+          "t": "p",
+          "text": "collaborative treatment on chronic LBP : A markov model decision analysis, 2010",
+          "page": 56
+        },
+        {
+          "t": "figure",
+          "page": 57
+        },
+        {
+          "t": "figure",
+          "page": 58
+        },
+        {
+          "t": "figure",
+          "page": 59
+        },
+        {
+          "t": "figure",
+          "page": 60
+        },
+        {
+          "t": "figure",
+          "page": 61
+        }
+      ]
+    },
+    {
+      "id": "section-3",
+      "title": "임상 연구 구조",
+      "pages": [
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70
+      ],
+      "basis": "number",
+      "body": [
+        {
+          "t": "h3",
+          "text": "1. 임상연구 구조 목록(Research Plan)",
+          "page": 62
+        },
+        {
+          "t": "p",
+          "text": "Design Component Purpose",
+          "page": 62
+        },
+        {
+          "t": "table",
+          "rows": [
+            [
+              "연구 질문",
+              "어떤 연구 질문을 다룰 것인가?"
+            ],
+            [
+              "연구배경 및 의의",
+              "연구 주제가 왜 중요한가?"
+            ],
+            [
+              "연구 디자인",
+              "언구는 어떻게 구성되는가?"
+            ],
+            [
+              "연구대상",
+              "연구 대상자들은 누구이며, 어떻게 선택할 것인가?"
+            ],
+            [
+              "변수들",
+              "무엇을 측정(measurement)할 것인가?"
+            ],
+            [
+              "통계적 이슈",
+              "연구가설(귀무, 대립), 표본 수, 분석 방법은 어떻게 할 것인가?"
+            ]
+          ],
+          "page": 62
+        },
+        {
+          "t": "h3",
+          "text": "2. 연구 질문(Research Question)",
+          "page": 63
+        },
+        {
+          "t": "h4",
+          "text": "1. 일반적인 관심 주제(Research Interest)",
+          "page": 63
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "사람들은 건강을 위해 생선을 자주 먹어야 하나?",
+              "level": 0
+            }
+          ],
+          "page": 63
+        },
+        {
+          "t": "h4",
+          "text": "2. 연구 질문의 도출",
+          "page": 63
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "한국인은 얼마나 자주 생선을 먹는가?",
+              "level": 0
+            },
+            {
+              "text": "생선을 먹으면 심혈관 질환 위험이 감소하는가?",
+              "level": 0
+            },
+            {
+              "text": "생선을 많이 먹게 되면 노인들은 수은 중독의 위험은 없는가?",
+              "level": 0
+            },
+            {
+              "text": "Omega3 보조제와 생선 섭취는 같은 효과가 있는가?",
+              "level": 0
+            },
+            {
+              "text": "어떤 보조제에서 섭취 후에 어취가 나지 않는가?",
+              "level": 0
+            }
+          ],
+          "page": 63
+        },
+        {
+          "t": "h3",
+          "text": "3. 연구 배경 및 의의",
+          "page": 64
+        },
+        {
+          "t": "h4",
+          "text": "1. 연구 배경(Background) 및 의의(Significance)의 기술",
+          "page": 64
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "임상연구 논문에서 Introduction 기술 항목",
+              "level": 0
+            },
+            {
+              "text": "체계적 문헌고찰 등을 통해 확인",
+              "level": 0
+            }
+          ],
+          "page": 64
+        },
+        {
+          "t": "h4",
+          "text": "2. Introduction의 구성",
+          "page": 64
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "연구 핵심 주제에 대한 개념 : 질환, 치료 등",
+              "level": 0
+            },
+            {
+              "text": "연구 주제의 중요성",
+              "level": 0
+            },
+            {
+              "text": "연구 주제의 결론이 주는 의미",
+              "level": 0
+            },
+            {
+              "text": "선행 연구 현황과 밝혀지지 않은 부분",
+              "level": 0
+            },
+            {
+              "text": "밝혀지지 않는 부분에 현재 연구가 어떻게 기여할 것인가?",
+              "level": 0
+            },
+            {
+              "text": "연구 결과는 어떻게 사용될 것인가? : 새로운 의학 지식, CPG, 보건정책",
+              "level": 0
+            }
+          ],
+          "page": 64
+        },
+        {
+          "t": "h3",
+          "text": "4. 연구 디자인",
+          "page": 65
+        },
+        {
+          "t": "h4",
+          "text": "1. 연구 디자인의 기술",
+          "page": 65
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "임상연구 논문에서 연구 방법(Method)의 첫 번째 기술 항목",
+              "level": 0
+            }
+          ],
+          "page": 65
+        },
+        {
+          "t": "h4",
+          "text": "2. 연구 디자인 결정",
+          "page": 65
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "Top down 방식으로 결정 : 연구 목적과 전체 연구( 혹은 개발)과정에서의 맥락이 중요",
+              "level": 0
+            },
+            {
+              "text": "질적 연구 vs. 양적 연구",
+              "level": 0
+            },
+            {
+              "text": "관찰 연구 vs. 시험 연구",
+              "level": 0
+            },
+            {
+              "text": "기술 연구 vs. 가설 검정",
+              "level": 0
+            },
+            {
+              "text": "> 연구 디자인 결정 이후 연구 수행 과정에서 디자인 요소 결정 (randomization, blinding, measuring process 등)",
+              "level": 0
+            }
+          ],
+          "page": 65
+        },
+        {
+          "t": "h4",
+          "text": "3. 임상 연구 과정에서의 일반적 연구 디자인 과정",
+          "page": 66
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "질적 연구 -> 관찰연구(증례, 환자군 연구 등의 기술연구) -> 관찰연구(가 설 검정 연구)",
+              "level": 0
+            },
+            {
+              "text": "> 임상시험 -> 체계적 문헌고찰, 경제성평가",
+              "level": 0
+            }
+          ],
+          "page": 66
+        },
+        {
+          "t": "h3",
+          "text": "5. 연구 대상",
+          "page": 67
+        },
+        {
+          "t": "h4",
+          "text": "1. 연구 대상의 기술",
+          "page": 67
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "임상연구 논문에서 Participant, Inclusion criteria, Exclusion criteria 등에 기 술",
+              "level": 0
+            }
+          ],
+          "page": 67
+        },
+        {
+          "t": "h4",
+          "text": "2. 연구 대상의 결정",
+          "page": 67
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "연구 주제의 적합성 : population vs. sampling, external validity",
+              "level": 0
+            },
+            {
+              "text": "연구 디자인 연계성 : Internal validity",
+              "level": 0
+            },
+            {
+              "text": "연구 수행의 용이성 : Feasibility, Target sampling no., sampling site",
+              "level": 0
+            }
+          ],
+          "page": 67
+        },
+        {
+          "t": "h4",
+          "text": "3. 탈락 기준의 결정",
+          "page": 67
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "내적 타당성 vs. 외적 타당성(연구 결과의 일반화)",
+              "level": 0
+            },
+            {
+              "text": "연구 결과 분석의 연계",
+              "level": 0
+            }
+          ],
+          "page": 67
+        },
+        {
+          "t": "h3",
+          "text": "5. 변수들",
+          "page": 68
+        },
+        {
+          "t": "h4",
+          "text": "1. 변수들의 기술",
+          "page": 68
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "임상연구 논문에서 Primary outcome, Secondary outcome, Baseline characteristics 등에 기술",
+              "level": 0
+            }
+          ],
+          "page": 68
+        },
+        {
+          "t": "h4",
+          "text": "2. 변수들의 결정",
+          "page": 68
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "연구 대상의 조사 항목 : 성별, 연령 등 인구 사회학적 요소",
+              "level": 0
+            },
+            {
+              "text": "연구 대상 기술 관련 항목 : 치료기술, 치료제, 노출(Exposure) 등",
+              "level": 0
+            },
+            {
+              "text": "연구 결과(Outcome) 항목 : Primary outcome, secondary outcome",
+              "level": 0
+            },
+            {
+              "text": "Confounding(Time dependent, time independent), Effect modifier항목",
+              "level": 0
+            }
+          ],
+          "page": 68
+        },
+        {
+          "t": "h3",
+          "text": "6. 통계적 이슈",
+          "page": 69
+        },
+        {
+          "t": "h4",
+          "text": "1. 통계적 이슈의 기술",
+          "page": 69
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "통계 분석을 별도 기술(Statistic analysis)",
+              "level": 0
+            },
+            {
+              "text": "통계분석 계획(Statistic analysis plan)을 별도 논문으로 발표",
+              "level": 0
+            }
+          ],
+          "page": 69
+        },
+        {
+          "t": "h4",
+          "text": "2. 통계적 이슈 항목",
+          "page": 69
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "기술 통계 : 기술 통계의 수용 가능한 신뢰 구간(Confidence interval)",
+              "level": 0
+            },
+            {
+              "text": "분석 통계 : 귀무가설, 대립가설, 1종 오류, 2종 오류, 검정력, 표본 수, Effect size",
+              "level": 0
+            },
+            {
+              "text": "통계 프로그램 : Stata, Sas, R, Python 등",
+              "level": 0
+            }
+          ],
+          "page": 69
+        },
+        {
+          "t": "h3",
+          "text": "7. 임상연구 계획서",
+          "page": 70
+        },
+        {
+          "t": "figure",
+          "page": 70
+        }
+      ]
+    },
+    {
+      "id": "section-4",
+      "title": "임상연구와 통계분석",
+      "pages": [
+        71,
+        72,
+        73,
+        74,
+        75,
+        76
+      ],
+      "basis": "number",
+      "body": [
+        {
+          "t": "h3",
+          "text": "1. 임상연구 과정",
+          "page": 71
+        },
+        {
+          "t": "h4",
+          "text": "1. Research gap / question",
+          "page": 71
+        },
+        {
+          "t": "p",
+          "text": "2. Hypothesis(가설) : Null hypothesis, Alternative hypothesis",
+          "page": 71
+        },
+        {
+          "t": "p",
+          "text": "3. Research design : Research type, Site, Measurement, Sample size etc. (FINER)",
+          "page": 71
+        },
+        {
+          "t": "h4",
+          "text": "4. Research approval – IRB, FDA etc.",
+          "page": 71
+        },
+        {
+          "t": "h4",
+          "text": "5. Conducting research : Sampling & Data collection",
+          "page": 71
+        },
+        {
+          "t": "h4",
+          "text": "6. Data analysis",
+          "page": 71
+        },
+        {
+          "t": "h4",
+          "text": "7. Interpretation",
+          "page": 71
+        },
+        {
+          "t": "figure",
+          "page": 72
+        },
+        {
+          "t": "figure",
+          "page": 73
+        },
+        {
+          "t": "figure",
+          "page": 74
+        },
+        {
+          "t": "figure",
+          "page": 75
+        },
+        {
+          "t": "h3",
+          "text": "2. 임상연구 통계학",
+          "page": 76
+        },
+        {
+          "t": "h4",
+          "text": "1. 임상연구 계획",
+          "page": 76
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "Sample size calculation (학기말) : G power program",
+              "level": 0
+            },
+            {
+              "text": "Statistical analysis plan : 연구계획서",
+              "level": 0
+            }
+          ],
+          "page": 76
+        },
+        {
+          "t": "h4",
+          "text": "2. 임상연구 분석",
+          "page": 76
+        },
+        {
+          "t": "p",
+          "text": "1. Descriptive statistics",
+          "page": 76
+        },
+        {
+          "t": "p",
+          "text": "2. Hypothesis testing : Baseline characteristics, correlation",
+          "page": 76
+        },
+        {
+          "t": "p",
+          "text": "3. Missing mechanism diagnosis and handling missing data : Outcome",
+          "page": 76
+        },
+        {
+          "t": "h4",
+          "text": "4. Outcome analysis",
+          "page": 76
+        },
+        {
+          "t": "h4",
+          "text": "5. Presentation 76",
+          "page": 76
+        }
+      ]
+    },
+    {
+      "id": "mmpi",
+      "title": "임상연구계획 : MMPI",
+      "pages": [
+        77,
+        78,
+        79,
+        80
+      ],
+      "basis": "number",
+      "body": [
+        {
+          "t": "h3",
+          "text": "1. Statistical analysis plan",
+          "page": 77
+        },
+        {
+          "t": "h4",
+          "text": "1. 분석 목표",
+          "page": 77
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "임상시험 피험자 기저분석",
+              "level": 0
+            },
+            {
+              "text": "주요 연속형 변수 간의 상관관계 분석",
+              "level": 0
+            },
+            {
+              "text": "mmpi1과 mmpi2로 측정된 변화에 대한 두 치료군의 차이 분석",
+              "level": 0
+            }
+          ],
+          "page": 77
+        },
+        {
+          "t": "figure",
+          "page": 78
+        },
+        {
+          "t": "figure",
+          "page": 79
+        },
+        {
+          "t": "h3",
+          "text": "2. Flow diagram",
+          "page": 80
+        },
+        {
+          "t": "figure",
+          "page": 80
+        }
+      ]
+    }
+  ],
+  "generated": {
+    "by": "converter",
+    "date": "2026-12-29",
+    "digest": "8866e72f7d37ffd6"
+  },
+  "updated": "2026-12-29"
+}

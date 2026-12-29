@@ -1,0 +1,504 @@
+{
+  "course": "economic-evaluation",
+  "slug": "10-decision-tree",
+  "week": 10,
+  "title": "Decision tree model",
+  "status": "draft",
+  "mode": "verbatim",
+  "source": {
+    "dir": "econ-10",
+    "pdf": "econ-10-slides.pdf",
+    "pages": 24
+  },
+  "sections": [
+    {
+      "id": "decision-tree",
+      "title": "Decision Tree 개요",
+      "pages": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "basis": "number",
+      "body": [
+        {
+          "t": "h3",
+          "text": "1. Decision tree의 주요 특징",
+          "page": 5
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "Decision node",
+              "level": 0
+            },
+            {
+              "text": "Chance node",
+              "level": 0
+            },
+            {
+              "text": "Terminal node",
+              "level": 0
+            },
+            {
+              "text": "Mutually exclusive pathways(branches)",
+              "level": 0
+            },
+            {
+              "text": "Pathway probability estimated by multiplying probabilities along pathway",
+              "level": 0
+            }
+          ],
+          "page": 5
+        },
+        {
+          "t": "figure",
+          "page": 6
+        },
+        {
+          "t": "h3",
+          "text": "2. Decision tree의 사례",
+          "page": 7
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "Treeage program",
+              "level": 0
+            }
+          ],
+          "page": 7
+        },
+        {
+          "t": "figure",
+          "page": 7
+        },
+        {
+          "t": "h3",
+          "text": "3. Decision Tree Modeling analysis process",
+          "page": 8
+        },
+        {
+          "t": "h4",
+          "text": "1. Structure the problem",
+          "page": 8
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "Describe the decision problem and starting point",
+              "level": 0
+            },
+            {
+              "text": "Choose a time horizon",
+              "level": 0
+            },
+            {
+              "text": "Identify the decision alternatives",
+              "level": 0
+            },
+            {
+              "text": "Identify the probabilities",
+              "level": 0
+            },
+            {
+              "text": "Specify the valued outcomes",
+              "level": 0
+            }
+          ],
+          "page": 8
+        },
+        {
+          "t": "h4",
+          "text": "2. Build the tree",
+          "page": 8
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "Represent the sequence of events leading to outcomes",
+              "level": 0
+            },
+            {
+              "text": "Estimate probability of each event at each chance node",
+              "level": 0
+            },
+            {
+              "text": "Assign a value to each outcome",
+              "level": 0
+            }
+          ],
+          "page": 8
+        },
+        {
+          "t": "h4",
+          "text": "3. Conduct the base case analysis",
+          "page": 9
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "Calculate the expected value of each alternative",
+              "level": 0
+            },
+            {
+              "text": "Assess the value of information (gross and net)",
+              "level": 0
+            }
+          ],
+          "page": 9
+        },
+        {
+          "t": "h4",
+          "text": "4. Conduct the sensitivity analysis",
+          "page": 9
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "One-way sensitivity analysis",
+              "level": 0
+            },
+            {
+              "text": "Two-way sensitivity analysis",
+              "level": 0
+            },
+            {
+              "text": "Threshold analysis",
+              "level": 0
+            }
+          ],
+          "page": 9
+        }
+      ]
+    },
+    {
+      "id": "decision-tree-2",
+      "title": "Decision Tree 사례",
+      "pages": [
+        11,
+        12,
+        13
+      ],
+      "basis": "number",
+      "body": [
+        {
+          "t": "figure",
+          "page": 10
+        },
+        {
+          "t": "h3",
+          "text": "2. Intervention",
+          "page": 11
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "뇌염 유행 예상 지역의 살충제 살포",
+              "level": 0
+            }
+          ],
+          "page": 11
+        },
+        {
+          "t": "h3",
+          "text": "3. Decision problem",
+          "page": 12
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "뇌염모기에 의한 질병 유행이 보고되었음. 정부 당국은 인구 100,000명이 거주하는 도시에 살충제를 살포할지에 대한 의사결정이 필요한 상황",
+              "level": 0
+            },
+            {
+              "text": "선행 역학 연구에 의하면 이 지역의 뇌염 유행 확률은 20%로 예상되며, 뇌염이 유행하면 2주 동안 도시인구 중 2%가 뇌염에 걸릴 것으로 예상되며, 이 중 30%는 사망하고 나머지 70%는 장기간의 후유증을 겪으며 회복될 것으로 예상됨.",
+              "level": 0
+            },
+            {
+              "text": "살충제를 살포하면 뇌염이 유행하더라도 2주 동안 0.1%의 인구만 발병할 것으로 예상되지만, 살충제 독성으로 노출된 사람의 0.1%가 치명적일 것으로 예상됨(뇌염에 걸려 생존한 사람들은 살충제 독성으로 사망하지는 않을 것으로 전제함)",
+              "level": 0
+            }
+          ],
+          "page": 12
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "만일 당국이 뇌염 유행 여부에 대한 검사를 시행한다면 뇌염 유행 여부가 확실해 질 것이지만, 검사하는데 1주일이 소요되며, 이후에 살충제를 살포하더라도 이 기간 동안 1%의 인구가 뇌염에 걸릴 것으로 예상됨.",
+              "level": 0
+            },
+            {
+              "text": "당국은 유행을 예방하기 위해 바로 살충제를 살포할 것인지 결정해야 하지만, 뇌염 유행이 없다면 살충제 살포에 의한 부정적 결과를 감수해야 함.",
+              "level": 0
+            }
+          ],
+          "page": 13
+        }
+      ]
+    },
+    {
+      "id": "decision-tree-modelling-analysis",
+      "title": "Decision Tree modelling analysis",
+      "pages": [
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24
+      ],
+      "basis": "number",
+      "body": [
+        {
+          "t": "h3",
+          "text": "1. Structure the problem",
+          "page": 14
+        },
+        {
+          "t": "h4",
+          "text": "1. Starting point",
+          "page": 14
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "도시의 뇌염 유행 가능성",
+              "level": 0
+            }
+          ],
+          "page": 14
+        },
+        {
+          "t": "h4",
+          "text": "2. Time horizon",
+          "page": 14
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "2주",
+              "level": 0
+            }
+          ],
+          "page": 14
+        },
+        {
+          "t": "h4",
+          "text": "3. Alternative strategies",
+          "page": 14
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "Action : 살충제 투여 vs. 살충제 투여 안 함",
+              "level": 0
+            },
+            {
+              "text": "Information : 테스트 vs. 테스트 안 함.",
+              "level": 0
+            }
+          ],
+          "page": 14
+        },
+        {
+          "t": "h4",
+          "text": "4. Probabilities",
+          "page": 15
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "뇌염 유행 확률 : 0.2",
+              "level": 0
+            },
+            {
+              "text": "살충제 투여 시 뇌염 발생 확률 : 0.001",
+              "level": 0
+            },
+            {
+              "text": "살충제 투여 안 하는 경우 뇌염 발생 확률 : 0.2",
+              "level": 0
+            },
+            {
+              "text": "살충제 투여 결정 전 유행 여부 검사를 시행하는 경우 뇌염 발생 확률 : 0.01",
+              "level": 0
+            }
+          ],
+          "page": 15
+        },
+        {
+          "t": "h4",
+          "text": "5. Outcomes : 사망확률",
+          "page": 15
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "살충제 투여 시 뇌염 사망확률 : 0.3",
+              "level": 0
+            },
+            {
+              "text": "살충제 투여 안 했을 때 뇌염 사망확률 : 0.3",
+              "level": 0
+            },
+            {
+              "text": "정상인의 살충제 살포에 의한 사망확률 : 0.001",
+              "level": 0
+            },
+            {
+              "text": "정상인의 살충제 살포 안 한 경우의 사망확률 : 0",
+              "level": 0
+            }
+          ],
+          "page": 15
+        },
+        {
+          "t": "h3",
+          "text": "2. Building a Tree",
+          "page": 16
+        },
+        {
+          "t": "h4",
+          "text": "1. Develop structure",
+          "page": 16
+        },
+        {
+          "t": "figure",
+          "page": 16
+        },
+        {
+          "t": "figure",
+          "page": 17
+        },
+        {
+          "t": "h4",
+          "text": "2. Assign probability and outcome",
+          "page": 18
+        },
+        {
+          "t": "figure",
+          "page": 18
+        },
+        {
+          "t": "h3",
+          "text": "3. Conduct the base case analysis",
+          "page": 19
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "대푯값들을 투여하여 분석을 시행",
+              "level": 0
+            }
+          ],
+          "page": 19
+        },
+        {
+          "t": "figure",
+          "page": 19
+        },
+        {
+          "t": "h3",
+          "text": "4. Conduct the sensitivity analysis",
+          "page": 20
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "추정값에 대한 결과의 민감도를 확인하는 분석을 시행",
+              "level": 0
+            },
+            {
+              "text": "살충제 투여로 인한 사망 확률이 50% 감소한다면?",
+              "level": 0
+            },
+            {
+              "text": "살충제 투여 사망 확률의 신뢰구간에 대한 분석은?",
+              "level": 0
+            },
+            {
+              "text": "살충제 시행과 살충제 비시행 대안의 사망자 숫자(성과)가 같은 살충제 투여 사망확률은?",
+              "level": 0
+            }
+          ],
+          "page": 20
+        },
+        {
+          "t": "figure",
+          "page": 21
+        },
+        {
+          "t": "figure",
+          "page": 22
+        },
+        {
+          "t": "h3",
+          "text": "5. Value of information",
+          "page": 23
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "테스트 정보가 정확하다면 테스트에 의한 정보의 가치는?",
+              "level": 0
+            },
+            {
+              "text": "106명 – 80명 = 26명",
+              "level": 0
+            }
+          ],
+          "page": 23
+        },
+        {
+          "t": "figure",
+          "page": 23
+        },
+        {
+          "t": "figure",
+          "page": 24
+        }
+      ]
+    }
+  ],
+  "generated": {
+    "by": "converter",
+    "date": "2026-12-29",
+    "digest": "63249fb27f39a5d6"
+  },
+  "updated": "2026-12-29",
+  "edited": {
+    "by": "Claude Code (편집 시안)",
+    "date": "2026-12-29",
+    "rules": "verbatim"
+  },
+  "practices": [
+    "econ-10-1",
+    "econ-10-2"
+  ]
+}

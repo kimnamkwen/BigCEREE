@@ -1,0 +1,40 @@
+{
+  "id": "bios-01-1",
+  "course": "biostatistics",
+  "chapters": [
+    "01-introduction"
+  ],
+  "title": "실습 자료 처음 열어 보기",
+  "intro": "실습 자료 vas.csv는 수업용 합성(synthetic) 자료입니다(60명: 대조군 30, 치료군 30 · CSV 내려받기 · 변수 설명). RStudio에서는 작업 폴더에 두고 read.csv(\"vas.csv\")로 읽습니다.",
+  "env": "01-introduction",
+  "packages": [],
+  "starter": {
+    "code": "vas <- read.csv(\"vas.csv\")\ndim(vas)\nhead(vas)\ntable(vas$treat)\n"
+  },
+  "solutionVisible": true,
+  "checks": [
+    {
+      "type": "no-error"
+    },
+    {
+      "type": "output-includes",
+      "value": "6  6     0   1  47   3 229993 0.7927738     4     3"
+    },
+    {
+      "type": "output-includes",
+      "value": "0  1"
+    },
+    {
+      "type": "output-includes",
+      "value": "30 30"
+    }
+  ],
+  "source": {
+    "lesson": "01-introduction",
+    "cell": 1,
+    "heading": "data-practice"
+  },
+  "example": {
+    "output": "[1] 60  9\n  id treat sex age ses   cost       qol vas_1 vas_2\n1  1     0   1  31   3 170106 0.8260117     3     3\n2  2     0   1  61   3 493286 0.8410034     6     4\n3  3     0   0  51   1 273414 0.7124478     8     5\n4  4     0   0  48   3 191630 0.7306422     7     8\n5  5     0   1  25   2 487047 0.8451878     6     3\n6  6     0   1  47   3 229993 0.7927738     4     3\n\n 0  1 \n30 30 "
+  }
+}

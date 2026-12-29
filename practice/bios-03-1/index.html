@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>실습 1. dplyr로 자료 정리하기 · 수업 자료집 · BigCEREE</title>
+<link rel="stylesheet" href="../../kb/assets/kb.css">
+<script src="../../kb/assets/kb.js" defer></script>
+<script src="../../kb/assets/practice.js" type="module"></script>
+</head>
+<body class="kb kb-practice-page" data-gate="biostatistics/03">
+<a class="kb-skip" href="#kb-main">본문 바로가기</a>
+<header class="kb-top">
+<div class="kb-top-inner">
+<a class="kb-home" href="../../index.html" aria-label="BigCEREE 홈">BigCEREE</a>
+<a class="kb-shelf" href="../../kb/index.html">수업 자료집</a>
+<a class="kb-book-link" href="../../kb/biostatistics/index.html">보건의료통계학</a>
+<span class="kb-top-space"></span>
+<div class="kb-search" role="search">
+<label class="kb-visually-hidden" for="kb-search-input">자료집 검색</label>
+<input id="kb-search-input" type="search" placeholder="자료집 검색" autocomplete="off" data-root="../../">
+<div class="kb-search-results" id="kb-search-results" hidden></div>
+</div>
+<a class="kb-top-link" href="../../kb/biostatistics/03-basic-statistics/index.html#practice" data-week="03">3장 실습</a>
+
+</div>
+</header>
+<div class="kb-layout kb-layout-wide">
+
+<main class="kb-main" id="kb-main" tabindex="-1">
+<div class="kb-gated">
+<nav class="kb-crumb" aria-label="위치"><a href="../../practice/index.html">실습</a> › 보건의료통계학 › <a href="../../kb/biostatistics/03-basic-statistics/index.html#practice-bios-03-1">3. 기초통계학</a></nav>
+<section class="kb-practice" id="practice-bios-03-1" data-practice="bios-03-1">
+<h1>실습 1. dplyr로 자료 정리하기</h1>
+<p>RStudio 스크립트는 library(tidyverse)와 lessR의 details()를 씁니다. 브라우저에서는 가벼운 dplyr만 불러옵니다.</p>
+<p class="kb-practice-meta">패키지: dplyr · 처음 실행할 때 내려받습니다</p><textarea class="kb-practice-code" spellcheck="false" aria-label="실습 1 R 코드">library(dplyr)
+vas &lt;- read.csv(&quot;vas.csv&quot;)
+df &lt;- filter(vas, ses == 1 | ses == 2)      # 사회경제적 수준 1, 2만
+df &lt;- slice(df, 1:30)
+df &lt;- arrange(df, age, desc(cost))
+df &lt;- select(df, id, treat, age, vas_1)
+df &lt;- rename(df, age2 = age)
+df &lt;- mutate(df, agegrp = ifelse(age2 &gt; 25, 1, 0))
+df &lt;- relocate(df, treat, .before = 1)
+head(df)
+summarise(df, meanage = mean(age2, na.rm = TRUE))
+</textarea>
+<div class="kb-practice-tools"><button class="kb-btn kb-btn-primary" type="button" data-action="run">실행</button><button class="kb-btn" type="button" data-action="check">예시 결과와 비교</button><button class="kb-btn" type="button" data-action="reset">처음으로</button><button class="kb-btn" type="button" data-action="download">.R 내려받기</button></div>
+<p class="kb-practice-status" aria-live="polite"></p>
+<pre class="kb-practice-out" hidden></pre>
+<details class="kb-example"><summary>예시 결과 (난수 때문에 실행마다 조금 다릅니다)</summary><pre>
+Attaching package: ‘dplyr’
+
+The following object is masked from ‘package:ggplot2’:
+
+    vars
+
+The following objects are masked from ‘package:stats’:
+
+    filter, lag
+
+The following objects are masked from ‘package:base’:
+
+    intersect, setdiff, setequal, union
+
+  treat id age2 vas_1 agegrp
+1     0 19   22     6      0
+2     0 16   23     6      0
+3     0 22   24     5      0
+4     0 10   24     5      0
+5     0  5   25     6      0
+6     1 32   25     6      0
+   meanage
+1 39.93333</pre></details>
+</section>
+
+</div>
+<script type="application/json" id="kb-practice-data">{"envs":{"03-basic-statistics":{"setup":"","bind":{},"files":[{"path":"vas.csv","url":"../../lessons/bios-data/vas.csv"}]}},"practices":{"bios-03-1":{"env":"03-basic-statistics","packages":["dplyr"],"checks":[{"type":"no-error"},{"type":"output-includes","value":"5     0  5   25     6      0"},{"type":"output-includes","value":"6     1 32   25     6      0"},{"type":"output-includes","value":"1 39.93333"}],"requires":[]}}}</script>
+</main>
+
+</div>
+</body>
+</html>

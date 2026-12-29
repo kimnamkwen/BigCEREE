@@ -1,0 +1,47 @@
+{
+  "id": "econ-02-2",
+  "course": "economic-evaluation",
+  "chapters": [
+    "02-types"
+  ],
+  "title": "생명연수 기준 vs. QALY 기준",
+  "intro": "Witt(KIOM 강의) 예시의 비용·생존·효용으로 두 기준의 결론을 비교합니다. 효용값을 바꿔 결론이 언제 뒤바뀌는지 확인해 보세요.",
+  "env": {
+    "setup": "",
+    "bind": {},
+    "files": []
+  },
+  "packages": [],
+  "starter": {
+    "code": "d <- data.frame(arm = c(\"BSC\", \"Chemo\"), cost = c(7133, 8204),\n                life_years = c(0.37, 0.56), utility = c(0.61, 0.34))   # Witt(KIOM 강의) 예시\nd$qaly <- d$utility * d$life_years\nd$cost_per_ly   <- round(d$cost / d$life_years)\nd$cost_per_qaly <- round(d$cost / d$qaly)\nd\ndC <- diff(d$cost); dLY <- diff(d$life_years); dQ <- diff(d$qaly)\nc(ICER_per_LY = round(dC / dLY), delta_QALY = round(dQ, 4))   # ΔQALY < 0 이고 ΔC > 0 이면 화학요법은 열등(dominated)\n"
+  },
+  "solutionVisible": true,
+  "widget": {
+    "href": "classes/economic-evaluation/02-types/present/index.html#ly-qaly-practice"
+  },
+  "checks": [
+    {
+      "type": "no-error"
+    },
+    {
+      "type": "output-includes",
+      "value": "1   BSC 7133       0.37    0.61 0.2257       19278         31604"
+    },
+    {
+      "type": "output-includes",
+      "value": "2 Chemo 8204       0.56    0.34 0.1904       14650         43088"
+    },
+    {
+      "type": "output-includes",
+      "value": "5637.0000     -0.0353"
+    }
+  ],
+  "source": {
+    "lesson": "02-types",
+    "cell": 2,
+    "heading": "ly-qaly-practice"
+  },
+  "example": {
+    "output": "    arm cost life_years utility   qaly cost_per_ly cost_per_qaly\n1   BSC 7133       0.37    0.61 0.2257       19278         31604\n2 Chemo 8204       0.56    0.34 0.1904       14650         43088\nICER_per_LY  delta_QALY \n  5637.0000     -0.0353 "
+  }
+}

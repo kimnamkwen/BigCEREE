@@ -1,0 +1,55 @@
+{
+  "id": "bios-13-2",
+  "course": "biostatistics",
+  "chapters": [
+    "13-survival"
+  ],
+  "title": "Kaplan-Meier와 log-rank 검정",
+  "intro": "실습 1을 먼저 실행하세요.",
+  "requires": [
+    "bios-13-1"
+  ],
+  "env": {
+    "setup": "",
+    "bind": {},
+    "files": [
+      {
+        "path": "vas.csv",
+        "src": "lessons/bios-data/vas.csv"
+      }
+    ]
+  },
+  "packages": [
+    "survival"
+  ],
+  "starter": {
+    "code": "library(survival)\nleukemia <- readRDS(\"leukemia.rds\")\nkm_fit <- survfit(Surv(survt, status) ~ rx, data = leukemia)\nkm_fit                                   # 군별 중앙 생존시간\nsurvdiff(Surv(survt, status) ~ rx, data = leukemia)\nplot(km_fit, col = c(\"blue\", \"red\"), xlab = \"Time (weeks)\", ylab = \"Survival probability\")\nlegend(\"topright\", legend = c(\"Rx0\", \"Rx1\"), col = c(\"blue\", \"red\"), lty = 1)\n"
+  },
+  "solutionVisible": true,
+  "script": "lessons/bios-13/bios-13.R",
+  "checks": [
+    {
+      "type": "no-error"
+    },
+    {
+      "type": "output-includes",
+      "value": "rx=0 21       21       11      9.14      15.7"
+    },
+    {
+      "type": "output-includes",
+      "value": "rx=1 21       11       21      4.78      15.7"
+    },
+    {
+      "type": "output-includes",
+      "value": "Chisq= 15.7  on 1 degrees of freedom, p= 8e-05"
+    }
+  ],
+  "source": {
+    "lesson": "13-survival",
+    "cell": 2,
+    "heading": "km-practice"
+  },
+  "example": {
+    "output": "Call: survfit(formula = Surv(survt, status) ~ rx, data = leukemia)\n\n      n events median 0.95LCL 0.95UCL\nrx=0 21     21      8       4      12\nrx=1 21     11     22      16      NA\nCall:\nsurvdiff(formula = Surv(survt, status) ~ rx, data = leukemia)\n\n      N Observed Expected (O-E)^2/E (O-E)^2/V\nrx=0 21       21       11      9.14      15.7\nrx=1 21       11       21      4.78      15.7\n\n Chisq= 15.7  on 1 degrees of freedom, p= 8e-05 "
+  }
+}

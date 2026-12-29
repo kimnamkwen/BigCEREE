@@ -1,0 +1,558 @@
+{
+  "course": "economic-evaluation",
+  "slug": "01-introduction",
+  "week": 1,
+  "title": "경제성평가 연구 개요",
+  "status": "draft",
+  "mode": "verbatim",
+  "source": {
+    "dir": "econ-01",
+    "pdf": "econ-01-slides.pdf",
+    "pages": 28
+  },
+  "sections": [
+    {
+      "id": "section-1",
+      "title": "강의 개요",
+      "pages": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "basis": "number",
+      "body": [
+        {
+          "t": "h3",
+          "text": "경제성평가 연구 Roadmap",
+          "page": 5
+        },
+        {
+          "t": "p",
+          "text": "Edwards R.T. et al., Economic evaluation alongside pragmatic randomized trials : developing a standard operating procedure for clinical trials units, trials, 2008.",
+          "page": 5
+        },
+        {
+          "t": "figure",
+          "page": 5
+        },
+        {
+          "t": "h3",
+          "text": "경제성평가 연구 Roadmap – Namkwen Kim",
+          "page": 6
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "1. Research topic : FIN(G)ER",
+              "level": 0
+            },
+            {
+              "text": "2. Research group",
+              "level": 0
+            },
+            {
+              "text": "3. Funding approval and research role",
+              "level": 0
+            },
+            {
+              "text": "4. Systematic Review",
+              "level": 0
+            },
+            {
+              "text": "5. Economic evaluation alongside clinical trial protocol developing",
+              "level": 0
+            },
+            {
+              "text": "6. Develop medelling analyses",
+              "level": 0
+            },
+            {
+              "text": "7. Big data analyses",
+              "level": 0
+            },
+            {
+              "text": "8. Update systematic review and policy, BM analysis, Interim analysis",
+              "level": 0
+            },
+            {
+              "text": "9. EE alongside Clinical trial, Modeling analysis",
+              "level": 0
+            },
+            {
+              "text": "10. Documentation for reimbursement",
+              "level": 0
+            }
+          ],
+          "page": 6
+        },
+        {
+          "t": "figure",
+          "page": 7
+        },
+        {
+          "t": "h3",
+          "text": "경제성평가 연구 수행",
+          "page": 8
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "수행 완료 연구",
+              "level": 0
+            },
+            {
+              "text": "한의표준임상진료지침 개발사업",
+              "level": 1
+            },
+            {
+              "text": "수행 중 연구",
+              "level": 0
+            },
+            {
+              "text": "한의혁신기술개발사업 경제 제성평가 연구",
+              "level": 1
+            },
+            {
+              "text": "의한 협진 시범사업 경제성평가 연구",
+              "level": 1
+            },
+            {
+              "text": "디지털 헬스케어 개발사업 경제성평가 연구",
+              "level": 1
+            },
+            {
+              "text": "기타 의과 등 외부 의뢰 경제성평가",
+              "level": 1
+            }
+          ],
+          "page": 8
+        },
+        {
+          "t": "figure",
+          "page": 8
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "어깨, 무릎 수술 후 한의 재활 치료 경제성평가(가천대)",
+              "level": 0
+            },
+            {
+              "text": "PTSD 환자 VR 치료기술 경제성평가(원광대)",
+              "level": 0
+            },
+            {
+              "text": "화병 환자 VR 치료기술 경제성평가(대전대)",
+              "level": 0
+            },
+            {
+              "text": "교통사고 환자 의한 협진 경제성평가(부산대)",
+              "level": 0
+            },
+            {
+              "text": "아토피피부염 플라스마, 마이크로니들링 경제성평가(동신대)",
+              "level": 0
+            },
+            {
+              "text": "안구건조증 치료기술 경제성평가(동신대)",
+              "level": 0
+            },
+            {
+              "text": "의한 협진 시범사업 경제성평가(만성요통, 두통, 암증상, 슬통, 견비통)",
+              "level": 0
+            },
+            {
+              "text": "관상동맥경화증 환자의 PCI+RA vs. PCI+IVL 치료술 경제성평가(영국 SHOCKWAVE, https://shockwavemedical.com/en-eu/disease- states/cad-ivl/)",
+              "level": 0
+            },
+            {
+              "text": "견비통 도인운동 경제성평가(동국대)",
+              "level": 0
+            },
+            {
+              "text": "파킨슨 EFT, MARS 경제성평가(대전대)",
+              "level": 0
+            }
+          ],
+          "page": 9
+        },
+        {
+          "t": "figure",
+          "page": 10
+        },
+        {
+          "t": "figure",
+          "page": 11
+        },
+        {
+          "t": "figure",
+          "page": 12
+        }
+      ]
+    },
+    {
+      "id": "section-2",
+      "title": "경제성평가의 개요",
+      "pages": [
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28
+      ],
+      "basis": "number",
+      "body": [
+        {
+          "t": "h3",
+          "text": "Definition and Research areas",
+          "page": 13
+        },
+        {
+          "t": "h4",
+          "text": "Definition of Economic Evaluation in Healthcare",
+          "page": 13
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "Comparison of alternative options in terms of their cost and consequences (Drummond et al. 2005)",
+              "level": 0
+            }
+          ],
+          "page": 13
+        },
+        {
+          "t": "h4",
+          "text": "Research Areas",
+          "page": 13
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "Environment and Construction : SOC investment",
+              "level": 0
+            },
+            {
+              "text": "Healthcare : National Health Insurance, Welfare Budget",
+              "level": 0
+            },
+            {
+              "text": "Others : Individual, Hospital Administrator, Private Health Insurance company and all other areas that they want to decide considering budget constrain",
+              "level": 0
+            }
+          ],
+          "page": 13
+        },
+        {
+          "t": "h3",
+          "text": "Economic Evaluation in Healthcare Area",
+          "page": 14
+        },
+        {
+          "t": "h4",
+          "text": "Healthcare projects of National government",
+          "page": 14
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "Resource allocation to the health promotion projects",
+              "level": 0
+            },
+            {
+              "text": "Smoking cessation patch vs. Smoking cessation acupuncture",
+              "level": 0
+            }
+          ],
+          "page": 14
+        },
+        {
+          "t": "h4",
+          "text": "Health Technology Assessment of new drugs and procedures",
+          "page": 14
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "National Health Insurance coverage listing : Positive list",
+              "level": 0
+            },
+            {
+              "text": "Conventional intervention vs. New intervention",
+              "level": 0
+            }
+          ],
+          "page": 14
+        },
+        {
+          "t": "h4",
+          "text": "Developing Clinical Practice Guideline",
+          "page": 14
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "Researches for deciding treatment priority and public recommendation",
+              "level": 0
+            },
+            {
+              "text": "Steroid therapy vs. acupuncture for chronic Atopic dermatitis patients",
+              "level": 0
+            }
+          ],
+          "page": 14
+        },
+        {
+          "t": "h3",
+          "text": "Purposes",
+          "page": 15
+        },
+        {
+          "t": "h4",
+          "text": "Choosing the best option (Alternative goods)",
+          "page": 15
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "Individual Ex : Coffee or Tea?",
+              "level": 0
+            },
+            {
+              "text": "Social Ex : Kidney transplantation or Dialysis?",
+              "level": 0
+            },
+            {
+              "text": "Economic Evaluation : Competing choice method",
+              "level": 0
+            }
+          ],
+          "page": 15
+        },
+        {
+          "t": "h4",
+          "text": "Deciding option list according to budget (Complementary goods)",
+          "page": 15
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "Individual Ex : Coffee and Cream and Sugar and…",
+              "level": 0
+            },
+            {
+              "text": "Social Ex : Nursing home and Acupuncture tx and …",
+              "level": 0
+            },
+            {
+              "text": "Economic Evaluation : Shopping spree method",
+              "level": 0
+            }
+          ],
+          "page": 15
+        },
+        {
+          "t": "figure",
+          "page": 16
+        },
+        {
+          "t": "figure",
+          "page": 17
+        },
+        {
+          "t": "figure",
+          "page": 18
+        },
+        {
+          "t": "h3",
+          "text": "경제성평가의 종류",
+          "page": 19
+        },
+        {
+          "t": "h4",
+          "text": "Types according to the analytic objectives",
+          "page": 19
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "Cost Analysis : cost comparison",
+              "level": 0
+            },
+            {
+              "text": "Cost Effectiveness Analysis : natural unit effectiveness",
+              "level": 0
+            },
+            {
+              "text": "Cost Utility Analysis : QALY",
+              "level": 0
+            },
+            {
+              "text": "Cost Benefit Analysis : monetary benefit",
+              "level": 0
+            }
+          ],
+          "page": 19
+        },
+        {
+          "t": "h4",
+          "text": "Types according to the analytic methods",
+          "page": 19
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "Analysis using patient level data and survey : RCT piggyback, pragmatic RCT",
+              "level": 0
+            },
+            {
+              "text": "Analysis using decision analytic modelling : Decision tree, Markov modelling",
+              "level": 0
+            }
+          ],
+          "page": 19
+        },
+        {
+          "t": "figure",
+          "page": 20
+        },
+        {
+          "t": "h3",
+          "text": "General Research Question",
+          "page": 21
+        },
+        {
+          "t": "h4",
+          "text": "임상연구 질문에 대한 일반적인 타당성",
+          "page": 21
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "Feasibility",
+              "level": 0
+            },
+            {
+              "text": "Interesting",
+              "level": 0
+            },
+            {
+              "text": "Novel",
+              "level": 0
+            },
+            {
+              "text": "Ethical",
+              "level": 0
+            },
+            {
+              "text": "Relevant",
+              "level": 0
+            }
+          ],
+          "page": 21
+        },
+        {
+          "t": "h4",
+          "text": "임상연구 병행 경제성평가 연구 질문의 타당성",
+          "page": 21
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "Disease and patient state",
+              "level": 0
+            },
+            {
+              "text": "Efficacy study or effectiveness study",
+              "level": 0
+            },
+            {
+              "text": "Complementary good or Alternative good : Moxa vs. Anti-hypertension pill ?",
+              "level": 0
+            }
+          ],
+          "page": 21
+        },
+        {
+          "t": "h3",
+          "text": "EE Research Question to Study plan",
+          "page": 22
+        },
+        {
+          "t": "figure",
+          "page": 22
+        },
+        {
+          "t": "figure",
+          "page": 23
+        },
+        {
+          "t": "figure",
+          "page": 24
+        },
+        {
+          "t": "figure",
+          "page": 25
+        },
+        {
+          "t": "figure",
+          "page": 26
+        },
+        {
+          "t": "h3",
+          "text": "EE Research papers",
+          "page": 27
+        },
+        {
+          "t": "figure",
+          "page": 27
+        },
+        {
+          "t": "figure",
+          "page": 28
+        }
+      ]
+    }
+  ],
+  "generated": {
+    "by": "converter",
+    "date": "2026-12-29",
+    "digest": "6c2061e1e43d7287"
+  },
+  "updated": "2026-12-29",
+  "edited": {
+    "by": "Claude Code (편집 시안)",
+    "date": "2026-12-29",
+    "rules": "verbatim"
+  }
+}

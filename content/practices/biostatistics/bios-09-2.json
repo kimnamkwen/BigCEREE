@@ -1,0 +1,40 @@
+{
+  "id": "bios-09-2",
+  "course": "biostatistics",
+  "chapters": [
+    "09-mean-comparison"
+  ],
+  "title": "두 독립집단 t 검정",
+  "env": "09-mean-comparison",
+  "packages": [],
+  "starter": {
+    "code": "vas <- read.csv(\"vas.csv\")\nby(vas$age, vas$treat, shapiro.test)\nvar.test(age ~ treat, data = vas)\nt.test(age ~ treat, data = vas, var.equal = TRUE)\nboxplot(age ~ treat, data = vas, names = c(\"Control\", \"Treatment\"))\n"
+  },
+  "solutionVisible": true,
+  "script": "lessons/bios-09/bios-09.R",
+  "checks": [
+    {
+      "type": "no-error"
+    },
+    {
+      "type": "output-includes",
+      "value": "-6.237229  7.103896"
+    },
+    {
+      "type": "output-includes",
+      "value": "mean in group 0 mean in group 1"
+    },
+    {
+      "type": "output-includes",
+      "value": "42.00000        41.56667"
+    }
+  ],
+  "source": {
+    "lesson": "09-mean-comparison",
+    "cell": 2,
+    "heading": "two-practice"
+  },
+  "example": {
+    "output": "vas$treat: 0\n\n\tShapiro-Wilk normality test\n\ndata:  dd[x, ]\nW = 0.95205, p-value = 0.1918\n\n------------------------------------------------------------ \nvas$treat: 1\n\n\tShapiro-Wilk normality test\n\ndata:  dd[x, ]\nW = 0.94484, p-value = 0.1229\n\n\n\tF test to compare two variances\n\ndata:  age by treat\nF = 1.0924, num df = 29, denom df = 29, p-value = 0.8135\nalternative hypothesis: true ratio of variances is not equal to 1\n95 percent confidence interval:\n 0.5199427 2.2951227\nsample estimates:\nratio of variances \n          1.092398 \n\n\n\tTwo Sample t-test\n\ndata:  age by treat\nt = 0.13004, df = 58, p-value = 0.897\nalternative hypothesis: true difference in means between group 0 and group 1 is not equal to 0\n95 percent confidence interval:\n -6.237229  7.103896\nsample estimates:\nmean in group 0 mean in group 1 \n       42.00000        41.56667 \n"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "id": "econ-07-2",
+  "course": "economic-evaluation",
+  "chapters": [
+    "07-cost-benefit"
+  ],
+  "title": "통계적 생명가치(VSL)",
+  "intro": "작은 사망위험 감소에 대한 지불의사(또는 위험 증가에 대한 보상 요구액)를 위험 변화량으로 나누면 통계적 생명 1명의 가치가 됩니다.",
+  "env": {
+    "setup": "",
+    "bind": {
+      "wtp_csv": "content/practices/economic-evaluation/data/07-cost-benefit-wtp_csv.csv"
+    },
+    "files": []
+  },
+  "packages": [],
+  "starter": {
+    "code": "vsl <- function(pay, deaths, per) pay / (deaths / per)\nv <- c(road_safety_GBP = vsl(50, 5, 1e5),     # 원본 슬라이드 35쪽 예제\n       wage_risk_USD   = vsl(500, 1, 1e4))    # 원본 슬라이드 30쪽 예제\nformat(v, big.mark = \",\", scientific = FALSE)\n"
+  },
+  "solutionVisible": true,
+  "widget": {
+    "href": "classes/economic-evaluation/07-cost-benefit/present/index.html#vsl-practice"
+  },
+  "checks": [
+    {
+      "type": "no-error"
+    },
+    {
+      "type": "output-includes",
+      "value": "\"1,000,000\"     \"5,000,000\""
+    }
+  ],
+  "source": {
+    "lesson": "07-cost-benefit",
+    "cell": 2,
+    "heading": "vsl-practice"
+  },
+  "example": {
+    "output": "road_safety_GBP   wage_risk_USD \n    \"1,000,000\"     \"5,000,000\" "
+  }
+}

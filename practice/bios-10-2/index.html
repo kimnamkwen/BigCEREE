@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>실습 2. 사후검정(Bonferroni, Tukey) · 수업 자료집 · BigCEREE</title>
+<link rel="stylesheet" href="../../kb/assets/kb.css">
+<script src="../../kb/assets/kb.js" defer></script>
+<script src="../../kb/assets/practice.js" type="module"></script>
+</head>
+<body class="kb kb-practice-page" data-gate="biostatistics/10">
+<a class="kb-skip" href="#kb-main">본문 바로가기</a>
+<header class="kb-top">
+<div class="kb-top-inner">
+<a class="kb-home" href="../../index.html" aria-label="BigCEREE 홈">BigCEREE</a>
+<a class="kb-shelf" href="../../kb/index.html">수업 자료집</a>
+<a class="kb-book-link" href="../../kb/biostatistics/index.html">보건의료통계학</a>
+<span class="kb-top-space"></span>
+<div class="kb-search" role="search">
+<label class="kb-visually-hidden" for="kb-search-input">자료집 검색</label>
+<input id="kb-search-input" type="search" placeholder="자료집 검색" autocomplete="off" data-root="../../">
+<div class="kb-search-results" id="kb-search-results" hidden></div>
+</div>
+<a class="kb-top-link" href="../../kb/biostatistics/10-anova/index.html#practice" data-week="10">10장 실습</a>
+
+</div>
+</header>
+<div class="kb-layout kb-layout-wide">
+
+<main class="kb-main" id="kb-main" tabindex="-1">
+<div class="kb-gated">
+<nav class="kb-crumb" aria-label="위치"><a href="../../practice/index.html">실습</a> › 보건의료통계학 › <a href="../../kb/biostatistics/10-anova/index.html#practice-bios-10-2">10. ANOVA</a></nav>
+<section class="kb-practice" id="practice-bios-10-2" data-practice="bios-10-2">
+<h1>실습 2. 사후검정(Bonferroni, Tukey)</h1>
+<textarea class="kb-practice-code" spellcheck="false" aria-label="실습 2 R 코드">aov_df &lt;- data.frame(treatment = factor(c(1, 1, 1, 2, 2, 2, 3, 3, 4, 4)),
+                     weight = c(117.5, 113.8, 104.4, 48.9, 50.4, 58.9, 70.4, 86.9, 87.7, 67.3))
+pairwise.t.test(aov_df$weight, aov_df$treatment, p.adj = &quot;bonf&quot;)
+TukeyHSD(aov(weight ~ treatment, data = aov_df))
+</textarea>
+<div class="kb-practice-tools"><button class="kb-btn kb-btn-primary" type="button" data-action="run">실행</button><button class="kb-btn" type="button" data-action="check">예시 결과와 비교</button><button class="kb-btn" type="button" data-action="reset">처음으로</button><button class="kb-btn" type="button" data-action="download">.R 내려받기</button></div>
+<p class="kb-practice-status" aria-live="polite"></p>
+<pre class="kb-practice-out" hidden></pre>
+<details class="kb-example"><summary>예시 결과</summary><pre>
+	Pairwise comparisons using t tests with pooled SD 
+
+data:  aov_df$weight and aov_df$treatment 
+
+  1      2      3     
+2 0.0012 -      -     
+3 0.0420 0.1219 -     
+4 0.0359 0.1457 1.0000
+
+P value adjustment method: bonferroni 
+  Tukey multiple comparisons of means
+    95% family-wise confidence level
+
+Fit: aov(formula = weight ~ treatment, data = aov_df)
+
+$treatment
+         diff        lwr        upr     p adj
+2-1 -59.16667 -84.802858 -33.530475 0.0008486
+3-1 -33.25000 -61.912134  -4.587866 0.0268406
+4-1 -34.40000 -63.062134  -5.737866 0.0230968
+3-2  25.91667  -2.745467  54.578800 0.0736977
+4-2  24.76667  -3.895467  53.428800 0.0869430
+4-3  -1.15000 -32.547794  30.247794 0.9991879
+</pre></details>
+</section>
+
+</div>
+<script type="application/json" id="kb-practice-data">{"envs":{"10-anova":{"setup":"","bind":{},"files":[{"path":"vas.csv","url":"../../lessons/bios-data/vas.csv"}]}},"practices":{"bios-10-2":{"env":"10-anova","packages":[],"checks":[{"type":"no-error"},{"type":"output-includes","value":"3-2  25.91667  -2.745467  54.578800 0.0736977"},{"type":"output-includes","value":"4-2  24.76667  -3.895467  53.428800 0.0869430"},{"type":"output-includes","value":"4-3  -1.15000 -32.547794  30.247794 0.9991879"}],"requires":[]}}}</script>
+</main>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>실습 2. 평균·분산·변동계수 · 수업 자료집 · BigCEREE</title>
+<link rel="stylesheet" href="../../kb/assets/kb.css">
+<script src="../../kb/assets/kb.js" defer></script>
+<script src="../../kb/assets/practice.js" type="module"></script>
+</head>
+<body class="kb kb-practice-page" data-gate="biostatistics/03">
+<a class="kb-skip" href="#kb-main">본문 바로가기</a>
+<header class="kb-top">
+<div class="kb-top-inner">
+<a class="kb-home" href="../../index.html" aria-label="BigCEREE 홈">BigCEREE</a>
+<a class="kb-shelf" href="../../kb/index.html">수업 자료집</a>
+<a class="kb-book-link" href="../../kb/biostatistics/index.html">보건의료통계학</a>
+<span class="kb-top-space"></span>
+<div class="kb-search" role="search">
+<label class="kb-visually-hidden" for="kb-search-input">자료집 검색</label>
+<input id="kb-search-input" type="search" placeholder="자료집 검색" autocomplete="off" data-root="../../">
+<div class="kb-search-results" id="kb-search-results" hidden></div>
+</div>
+<a class="kb-top-link" href="../../kb/biostatistics/03-basic-statistics/index.html#practice" data-week="03">3장 실습</a>
+
+</div>
+</header>
+<div class="kb-layout kb-layout-wide">
+
+<main class="kb-main" id="kb-main" tabindex="-1">
+<div class="kb-gated">
+<nav class="kb-crumb" aria-label="위치"><a href="../../practice/index.html">실습</a> › 보건의료통계학 › <a href="../../kb/biostatistics/03-basic-statistics/index.html#practice-bios-03-2">3. 기초통계학</a></nav>
+<section class="kb-practice" id="practice-bios-03-2" data-practice="bios-03-2">
+<h1>실습 2. 평균·분산·변동계수</h1>
+<textarea class="kb-practice-code" spellcheck="false" aria-label="실습 2 R 코드">A &lt;- c(2, 3, 4); B &lt;- c(1, 3, 5)
+popvar &lt;- function(x) mean((x - mean(x))^2)     # N으로 나눈 모분산
+rbind(mean = c(A = mean(A), B = mean(B)),
+      popvar = c(popvar(A), popvar(B)),
+      var_n1 = c(var(A), var(B)))               # R의 var()는 n-1로 나눔
+vas &lt;- read.csv(&quot;vas.csv&quot;)
+c(cv_cost = sd(vas$cost) / mean(vas$cost) * 100)
+hist(vas$vas_1 - vas$vas_2, main = &quot;통증 개선량(vas_1 - vas_2)&quot;, border = &quot;blue&quot;)
+</textarea>
+<div class="kb-practice-tools"><button class="kb-btn kb-btn-primary" type="button" data-action="run">실행</button><button class="kb-btn" type="button" data-action="check">예시 결과와 비교</button><button class="kb-btn" type="button" data-action="reset">처음으로</button><button class="kb-btn" type="button" data-action="download">.R 내려받기</button></div>
+<p class="kb-practice-status" aria-live="polite"></p>
+<pre class="kb-practice-out" hidden></pre>
+<details class="kb-example"><summary>예시 결과</summary><pre>               A        B
+mean   3.0000000 3.000000
+popvar 0.6666667 2.666667
+var_n1 1.0000000 4.000000
+ cv_cost 
+35.30537 </pre></details>
+</section>
+
+</div>
+<script type="application/json" id="kb-practice-data">{"envs":{"03-basic-statistics":{"setup":"","bind":{},"files":[{"path":"vas.csv","url":"../../lessons/bios-data/vas.csv"}]}},"practices":{"bios-03-2":{"env":"03-basic-statistics","packages":[],"checks":[{"type":"no-error"},{"type":"output-includes","value":"popvar 0.6666667 2.666667"},{"type":"output-includes","value":"var_n1 1.0000000 4.000000"},{"type":"output-includes","value":"35.30537"}],"requires":[]}}}</script>
+</main>
+
+</div>
+</body>
+</html>

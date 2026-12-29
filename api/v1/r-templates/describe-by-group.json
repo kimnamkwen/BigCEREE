@@ -1,0 +1,43 @@
+{
+  "id": "describe-by-group",
+  "title": "집단별 기술통계",
+  "description": "vas.csv의 연속형 변수를 요약하고 집단별 평균과 표준편차, 상자그림을 봅니다.",
+  "courses": [
+    "biostatistics"
+  ],
+  "tags": [
+    "descriptive"
+  ],
+  "keywords": [
+    "기술통계",
+    "평균",
+    "표준편차",
+    "요약",
+    "summary",
+    "상자그림",
+    "boxplot"
+  ],
+  "params": [
+    {
+      "name": "var",
+      "label": "변수",
+      "default": "cost"
+    },
+    {
+      "name": "group",
+      "label": "집단 변수",
+      "default": "treat"
+    }
+  ],
+  "code": "vas <- read.csv(\"vas.csv\")\nsummary(vas$cost)\nsd(vas$cost)\naggregate(cost ~ treat, data = vas, FUN = function(x) c(mean = mean(x), sd = sd(x)))\nboxplot(cost ~ treat, data = vas, main = \"cost by treat\")\n",
+  "lessons": [
+    "biostatistics/04-medical-research",
+    "biostatistics/08-hypothesis-testing"
+  ],
+  "example": {
+    "expect": [
+      "286024.63",
+      "366207.77"
+    ]
+  }
+}

@@ -1,0 +1,410 @@
+[
+  {
+    "id": "bios-baseline-characteristics",
+    "title": "군별 기저 특성표",
+    "courses": [
+      "biostatistics"
+    ],
+    "href": "r-templates/bios-baseline-characteristics.json"
+  },
+  {
+    "id": "bios-basic-plots",
+    "title": "기본 그래프와 ggplot2",
+    "courses": [
+      "biostatistics"
+    ],
+    "href": "r-templates/bios-basic-plots.json"
+  },
+  {
+    "id": "bios-ci-mean",
+    "title": "평균의 신뢰구간",
+    "courses": [
+      "biostatistics"
+    ],
+    "href": "r-templates/bios-ci-mean.json"
+  },
+  {
+    "id": "bios-ci-proportion",
+    "title": "비율의 신뢰구간",
+    "courses": [
+      "biostatistics"
+    ],
+    "href": "r-templates/bios-ci-proportion.json"
+  },
+  {
+    "id": "bios-correlation",
+    "title": "상관계수 계산",
+    "courses": [
+      "biostatistics"
+    ],
+    "href": "r-templates/bios-correlation.json"
+  },
+  {
+    "id": "bios-cox-model",
+    "title": "Cox 비례위험모형",
+    "courses": [
+      "biostatistics"
+    ],
+    "href": "r-templates/bios-cox-model.json"
+  },
+  {
+    "id": "bios-crosstable",
+    "title": "교차표(CrossTable)",
+    "courses": [
+      "biostatistics"
+    ],
+    "href": "r-templates/bios-crosstable.json"
+  },
+  {
+    "id": "bios-diagnostic-test",
+    "title": "진단검사 사후확률",
+    "courses": [
+      "biostatistics"
+    ],
+    "href": "r-templates/bios-diagnostic-test.json"
+  },
+  {
+    "id": "bios-dplyr-wrangling",
+    "title": "dplyr로 자료 정리",
+    "courses": [
+      "biostatistics"
+    ],
+    "href": "r-templates/bios-dplyr-wrangling.json"
+  },
+  {
+    "id": "bios-explore-data",
+    "title": "자료 처음 열어 보기",
+    "courses": [
+      "biostatistics"
+    ],
+    "href": "r-templates/bios-explore-data.json"
+  },
+  {
+    "id": "bios-goodness-of-fit",
+    "title": "적합도 검정",
+    "courses": [
+      "biostatistics"
+    ],
+    "href": "r-templates/bios-goodness-of-fit.json"
+  },
+  {
+    "id": "bios-kaplan-meier",
+    "title": "Kaplan-Meier와 log-rank 검정",
+    "courses": [
+      "biostatistics"
+    ],
+    "href": "r-templates/bios-kaplan-meier.json"
+  },
+  {
+    "id": "bios-logistic-regression",
+    "title": "로지스틱 회귀와 오즈비",
+    "courses": [
+      "biostatistics"
+    ],
+    "href": "r-templates/bios-logistic-regression.json"
+  },
+  {
+    "id": "bios-nonparametric-tests",
+    "title": "비모수 검정",
+    "courses": [
+      "biostatistics"
+    ],
+    "href": "r-templates/bios-nonparametric-tests.json"
+  },
+  {
+    "id": "bios-one-sample-t-test",
+    "title": "단일집단 t 검정",
+    "courses": [
+      "biostatistics"
+    ],
+    "href": "r-templates/bios-one-sample-t-test.json"
+  },
+  {
+    "id": "bios-one-way-anova",
+    "title": "일원분산분석과 사후검정",
+    "courses": [
+      "biostatistics"
+    ],
+    "href": "r-templates/bios-one-way-anova.json"
+  },
+  {
+    "id": "bios-paired-t-test",
+    "title": "짝비교 t 검정",
+    "courses": [
+      "biostatistics"
+    ],
+    "href": "r-templates/bios-paired-t-test.json"
+  },
+  {
+    "id": "bios-probability-distributions",
+    "title": "이항·포아송·정규분포",
+    "courses": [
+      "biostatistics"
+    ],
+    "href": "r-templates/bios-probability-distributions.json"
+  },
+  {
+    "id": "bios-r-basics",
+    "title": "R 기초: 벡터와 자료 구조",
+    "courses": [
+      "biostatistics"
+    ],
+    "href": "r-templates/bios-r-basics.json"
+  },
+  {
+    "id": "bios-regression-diagnostics",
+    "title": "회귀진단",
+    "courses": [
+      "biostatistics"
+    ],
+    "href": "r-templates/bios-regression-diagnostics.json"
+  },
+  {
+    "id": "bios-sample-size",
+    "title": "두 평균 비교 표본 수",
+    "courses": [
+      "biostatistics"
+    ],
+    "href": "r-templates/bios-sample-size.json"
+  },
+  {
+    "id": "bios-sampling-distribution",
+    "title": "표본평균의 분포",
+    "courses": [
+      "biostatistics"
+    ],
+    "href": "r-templates/bios-sampling-distribution.json"
+  },
+  {
+    "id": "bios-sampling-probability",
+    "title": "표본평균·표본비율의 확률",
+    "courses": [
+      "biostatistics"
+    ],
+    "href": "r-templates/bios-sampling-probability.json"
+  },
+  {
+    "id": "bios-variance-cv",
+    "title": "분산·표준편차·변동계수",
+    "courses": [
+      "biostatistics"
+    ],
+    "href": "r-templates/bios-variance-cv.json"
+  },
+  {
+    "id": "chi-square-test",
+    "title": "교차표와 카이제곱검정",
+    "courses": [
+      "biostatistics"
+    ],
+    "href": "r-templates/chi-square-test.json"
+  },
+  {
+    "id": "describe-by-group",
+    "title": "집단별 기술통계",
+    "courses": [
+      "biostatistics"
+    ],
+    "href": "r-templates/describe-by-group.json"
+  },
+  {
+    "id": "econ-budget-allocation",
+    "title": "예산 배분(Shopping spree)",
+    "courses": [
+      "economic-evaluation"
+    ],
+    "href": "r-templates/econ-budget-allocation.json"
+  },
+  {
+    "id": "econ-cost-benefit",
+    "title": "비용편익분석(현재가치·B/C·IRR)",
+    "courses": [
+      "economic-evaluation"
+    ],
+    "href": "r-templates/econ-cost-benefit.json"
+  },
+  {
+    "id": "econ-cost-per-outcome",
+    "title": "생존년당·QALY당 비용",
+    "courses": [
+      "economic-evaluation"
+    ],
+    "href": "r-templates/econ-cost-per-outcome.json"
+  },
+  {
+    "id": "econ-decision-tree",
+    "title": "의사결정나무와 임계값",
+    "courses": [
+      "economic-evaluation"
+    ],
+    "href": "r-templates/econ-decision-tree.json"
+  },
+  {
+    "id": "econ-efficiency-frontier",
+    "title": "효율 경계와 열등 대안",
+    "courses": [
+      "economic-evaluation"
+    ],
+    "href": "r-templates/econ-efficiency-frontier.json"
+  },
+  {
+    "id": "econ-eq5d-qaly",
+    "title": "EQ-5D-5L 효용과 QALY",
+    "courses": [
+      "economic-evaluation"
+    ],
+    "href": "r-templates/econ-eq5d-qaly.json"
+  },
+  {
+    "id": "econ-equivalent-annual-cost",
+    "title": "연간등가비용(자본비용)",
+    "courses": [
+      "economic-evaluation"
+    ],
+    "href": "r-templates/econ-equivalent-annual-cost.json"
+  },
+  {
+    "id": "econ-evpi",
+    "title": "완전정보의 기대가치(EVPI)",
+    "courses": [
+      "economic-evaluation"
+    ],
+    "href": "r-templates/econ-evpi.json"
+  },
+  {
+    "id": "econ-expected-value",
+    "title": "기대값 비교",
+    "courses": [
+      "economic-evaluation"
+    ],
+    "href": "r-templates/econ-expected-value.json"
+  },
+  {
+    "id": "econ-markov-cost-qaly",
+    "title": "마코프 모형 비용·QALY",
+    "courses": [
+      "economic-evaluation"
+    ],
+    "href": "r-templates/econ-markov-cost-qaly.json"
+  },
+  {
+    "id": "econ-markov-trace",
+    "title": "마코프 코호트 추적",
+    "courses": [
+      "economic-evaluation"
+    ],
+    "href": "r-templates/econ-markov-trace.json"
+  },
+  {
+    "id": "econ-net-benefit",
+    "title": "순화폐편익·순건강편익",
+    "courses": [
+      "economic-evaluation"
+    ],
+    "href": "r-templates/econ-net-benefit.json"
+  },
+  {
+    "id": "econ-overhead-allocation",
+    "title": "간접비 배분(직접·단계 배분)",
+    "courses": [
+      "economic-evaluation"
+    ],
+    "href": "r-templates/econ-overhead-allocation.json"
+  },
+  {
+    "id": "econ-pubmed-search",
+    "title": "PubMed 경제성평가 검색식",
+    "courses": [
+      "economic-evaluation"
+    ],
+    "href": "r-templates/econ-pubmed-search.json"
+  },
+  {
+    "id": "econ-sir-vaccination",
+    "title": "감염병 동적 모형(SIR)과 백신",
+    "courses": [
+      "economic-evaluation"
+    ],
+    "href": "r-templates/econ-sir-vaccination.json"
+  },
+  {
+    "id": "econ-trial-ceac",
+    "title": "임상시험 병행 순편익과 CEAC",
+    "courses": [
+      "economic-evaluation"
+    ],
+    "href": "r-templates/econ-trial-ceac.json"
+  },
+  {
+    "id": "econ-utility-elicitation",
+    "title": "효용 측정(VAS·TTO·SG)",
+    "courses": [
+      "economic-evaluation"
+    ],
+    "href": "r-templates/econ-utility-elicitation.json"
+  },
+  {
+    "id": "econ-value-of-life",
+    "title": "통계적 생명가치(VSL)",
+    "courses": [
+      "economic-evaluation"
+    ],
+    "href": "r-templates/econ-value-of-life.json"
+  },
+  {
+    "id": "econ-wtp-dichotomous",
+    "title": "이분형 지불의사(로지스틱)",
+    "courses": [
+      "economic-evaluation"
+    ],
+    "href": "r-templates/econ-wtp-dichotomous.json"
+  },
+  {
+    "id": "icer-nmb",
+    "title": "ICER와 순편익",
+    "courses": [
+      "economic-evaluation"
+    ],
+    "href": "r-templates/icer-nmb.json"
+  },
+  {
+    "id": "odds-ratio-to-relative-risk",
+    "title": "오즈비를 상대위험으로 변환",
+    "courses": [
+      "economic-evaluation"
+    ],
+    "href": "r-templates/odds-ratio-to-relative-risk.json"
+  },
+  {
+    "id": "rate-probability",
+    "title": "율과 확률 변환",
+    "courses": [
+      "economic-evaluation"
+    ],
+    "href": "r-templates/rate-probability.json"
+  },
+  {
+    "id": "simple-regression",
+    "title": "단순선형회귀",
+    "courses": [
+      "biostatistics"
+    ],
+    "href": "r-templates/simple-regression.json"
+  },
+  {
+    "id": "two-sample-t-test",
+    "title": "두 집단 평균 비교(t검정)",
+    "courses": [
+      "biostatistics"
+    ],
+    "href": "r-templates/two-sample-t-test.json"
+  },
+  {
+    "id": "weibull-transition",
+    "title": "지수·Weibull 전이확률",
+    "courses": [
+      "economic-evaluation"
+    ],
+    "href": "r-templates/weibull-transition.json"
+  }
+]

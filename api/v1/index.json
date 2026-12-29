@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "updated": "2026-12-29",
+  "links": {
+    "courses": "courses.json",
+    "practices": "practices.json",
+    "rTemplates": "r-templates.json",
+    "search": "search-index.json"
+  }
+}

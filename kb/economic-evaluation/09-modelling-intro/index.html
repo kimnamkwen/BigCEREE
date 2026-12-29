@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>9. 경제성평가 모델링 개요 및 프로그램 소개 · 수업 자료집 · BigCEREE</title>
+<link rel="stylesheet" href="../../../kb/assets/kb.css">
+<script src="../../../kb/assets/kb.js" defer></script>
+<script src="../../../kb/assets/practice.js" type="module"></script>
+</head>
+<body class="kb kb-chapter-page" data-gate="economic-evaluation/09">
+<a class="kb-skip" href="#kb-main">본문 바로가기</a>
+<header class="kb-top">
+<div class="kb-top-inner">
+<a class="kb-home" href="../../../index.html" aria-label="BigCEREE 홈">BigCEREE</a>
+<a class="kb-shelf" href="../../../kb/index.html">수업 자료집</a>
+<a class="kb-book-link" href="../../../kb/economic-evaluation/index.html">경제성평가</a>
+<span class="kb-top-space"></span>
+<div class="kb-search" role="search">
+<label class="kb-visually-hidden" for="kb-search-input">자료집 검색</label>
+<input id="kb-search-input" type="search" placeholder="자료집 검색" autocomplete="off" data-root="../../../">
+<div class="kb-search-results" id="kb-search-results" hidden></div>
+</div>
+<a class="kb-top-link" href="#practice">이 장의 실습 2개</a>
+<button class="kb-toc-toggle" type="button" aria-controls="kb-toc" aria-expanded="false">목차</button>
+</div>
+</header>
+<div class="kb-layout kb-has-aside">
+<nav class="kb-toc" id="kb-toc" aria-label="책 목차"><p class="kb-toc-title"><a href="../../../kb/economic-evaluation/index.html">경제성평가</a></p>
+<ol class="kb-toc-list" data-course="economic-evaluation">
+<li><a href="../../../kb/economic-evaluation/01-introduction/index.html" data-week="01">1. 경제성평가 연구 개요</a></li>
+<li><a href="../../../kb/economic-evaluation/02-types/index.html" data-week="02">2. 경제성평가 연구 종류</a></li>
+<li><a href="../../../kb/economic-evaluation/03-literature-search/index.html" data-week="03">3. 경제성평가 논문 검색</a></li>
+<li><a href="../../../kb/economic-evaluation/04-cost-analysis/index.html" data-week="04">4. 비용분석연구</a></li>
+<li><a href="../../../kb/economic-evaluation/05-cost-effectiveness/index.html" data-week="05">5. 비용효과분석</a></li>
+<li><a href="../../../kb/economic-evaluation/06-cost-utility/index.html" data-week="06">6. 비용효용분석</a></li>
+<li><a href="../../../kb/economic-evaluation/07-cost-benefit/index.html" data-week="07">7. 비용편익분석</a></li>
+<li><a href="../../../kb/economic-evaluation/08-paper-review/index.html" data-week="08">8. 논문리뷰 및 토론</a></li>
+<li class="is-current"><a href="../../../kb/economic-evaluation/09-modelling-intro/index.html" data-week="09" aria-current="page">9. 경제성평가 모델링 개요 및 프로그램 소개</a><ol><li><a href="#decision-analysis">1. Decision analysis</a></li><li><a href="#section-2">2. 경제성평가 모델의 종류</a></li><li><a href="#dynamic-models">3. Dynamic Models</a></li><li><a href="#model-selection">4. Model Selection</a></li><li><a href="#decision-tree">5. Decision Tree 개요</a></li><li><a href="#practice">실습</a></li></ol></li>
+<li><a href="../../../kb/economic-evaluation/10-decision-tree/index.html" data-week="10">10. Decision tree model</a></li>
+<li><a href="../../../kb/economic-evaluation/11-markov-1/index.html" data-week="11">11. Markov model 1</a></li>
+<li><a href="../../../kb/economic-evaluation/12-markov-2/index.html" data-week="12">12. Markov model 2</a></li>
+<li><a href="../../../kb/economic-evaluation/13-trial-based-ee/index.html" data-week="13">13. 임상연구 병행 경제성평가</a></li>
+</ol></nav>
+<main class="kb-main" id="kb-main" tabindex="-1">
+<div class="kb-gated">
+<nav class="kb-crumb" aria-label="위치"><a href="../../../kb/index.html">수업 자료집</a> › <a href="../index.html">경제성평가</a> › 9장</nav>
+<h1>9. 경제성평가 모델링 개요 및 프로그램 소개</h1>
+<p class="kb-status">검토 전 초안입니다. 변환기 결과를 원본 글만으로 다시 배치한 편집 시안입니다(Claude Code). 내용은 원본 쪽과 함께 확인해 주세요.</p>
+<section class="kb-section" aria-labelledby="decision-analysis">
+<h2 id="decision-analysis">1. Decision analysis</h2>
+<p class="kb-source"><a href="../../../lessons/econ-09/econ-09-slides.pdf#page=5" target="_blank" rel="noopener">원본 5–9쪽</a></p>
+<h3 id="decision-analysis-1" data-page="5">1. 자원 할당(allocation)과 의사결정(Decision)</h3>
+<ul data-page="5"><li>알츠하이머 신약 치료를 위한 펀딩</li><li>암환자 스크리닝을 위한 다양한 전략</li><li>새로운 치료기술에 대한 경제성 평가 수행 여부</li></ul>
+<figure class="kb-figure" data-page="5"><img src="../../../lessons/econ-09/original-p05.webp" alt="원본 5쪽" loading="lazy" width="1100" height="825"><figcaption>원본 5쪽</figcaption></figure>
+<ul data-page="6"><li>불확실성 상황에서 의사결정을 위한 체계적 접근방식</li><li>1960년 초 비즈니스에서 사용되기 시작</li><li>1970년대 공공분야에 응용 시작 : 멕시코시티의 신공항 건설, 민간 초음속 비행기</li></ul>
+<figure class="kb-figure" data-page="6"><img src="../../../lessons/econ-09/original-p06.webp" alt="원본 6쪽" loading="lazy" width="1100" height="825"><figcaption>원본 6쪽</figcaption></figure>
+<h3 id="decision-analysis-2" data-page="7">3. Key building blocks</h3>
+<h4 id="decision-analysis-3" data-page="7">1. Probability</h4>
+<ul data-page="7"><li>미래 사건이 발생할 가능성(likelihood)의 수치</li><li>Joint probability : A와 B의 결합 확률 = P(A and B)</li><li>조건부 확률 : P(A/B), P(A and B) = P(A/B) * P(B)</li><li>독립 조건 : P(A and B) = P(A) * P(B) 이고, P(A/B) = P(A)</li></ul>
+<h4 id="decision-analysis-4" data-page="7">2. Payoffs</h4>
+<ul data-page="7"><li>각각의 선택에 따른 확률과 결합할 결과들</li><li>Cost or outcome</li></ul>
+<h4 id="decision-analysis-5" data-page="7">3. Expected values</h4>
+<ul data-page="7"><li>불확실 상황에서 비교 대안들 중 선호 옵션을 확인하기 위한 decision analytic approach</li><li>각 예후에 대한 예상되는 발생 확률과 비용을 곱하여 전체를 합친 기댓값</li></ul>
+<figure class="kb-figure" data-page="7"><img src="../../../lessons/econ-09/original-p07.webp" alt="원본 7쪽" loading="lazy" width="1100" height="825"><figcaption>원본 7쪽</figcaption></figure>
+<h3 id="decision-analysis-6" data-page="8">4. Expected value에 의한 의사결정</h3>
+<ul data-page="8"><li>가장 높은 기댓값에 따른 치료 대안을 결정하는 것이, 반드시 개별 환자들에서 다른 치료 대안을 선택한 환자들보다 치료 효과가 더 좋을 것이라는 것은 아님</li><li>기대 가치는 A 치료를 받은 환자가 B 치료를 받은 환자보다 높게 추정되었더라도 실제 A 치료를 받고 먼저 죽을 수 있음.</li><li>다만 expected value가 가장 높은 치료 대안이 선택된다면, 다수의 환자들에 대한 평균 성과는 가장 좋게 나올 것임.</li></ul>
+<figure class="kb-figure" data-page="8"><img src="../../../lessons/econ-09/original-p08.webp" alt="원본 8쪽" loading="lazy" width="1100" height="825"><figcaption>원본 8쪽</figcaption></figure>
+<h3 id="decision-analysis-7" data-page="9">5. Cohort model</h3>
+<h4 id="decision-analysis-8" data-page="9">1. Decision modeling에 대한 다른 접근 방법</h4>
+<ul data-page="9"><li>average patient vs. individual patient(다양성의 허용)</li><li>대부분의 decision model은 환자의 평균 경험에 초점</li></ul>
+<h4 id="decision-analysis-9" data-page="9">2. 경제성평가를 위한 Decision analysis에 사용되는 Cohort model</h4>
+<ul data-page="9"><li>Decision tree</li><li>Markov model</li></ul>
+<figure class="kb-figure" data-page="9"><img src="../../../lessons/econ-09/original-p09.webp" alt="원본 9쪽" loading="lazy" width="1100" height="825"><figcaption>원본 9쪽</figcaption></figure>
+</section>
+<section class="kb-section" aria-labelledby="section-2">
+<h2 id="section-2">2. 경제성평가 모델의 종류</h2>
+<p class="kb-source"><a href="../../../lessons/econ-09/econ-09-slides.pdf#page=10" target="_blank" rel="noopener">원본 10–15쪽</a></p>
+<h3 id="section-2-1" data-page="10">1. 모델의 정의</h3>
+<ul data-page="10"><li>복잡한 Real-world의 상황들을 단순화 한 것</li><li>Static vs. Dynamic</li><li>Aggregate level vs. Individual level</li><li>Discrete vs. Continuous</li><li>Closed vs. Open</li><li>Linear vs. Non linear</li></ul>
+<figure class="kb-figure" data-page="10"><img src="../../../lessons/econ-09/original-p10.webp" alt="원본 10쪽" loading="lazy" width="1100" height="825"><figcaption>원본 10쪽</figcaption></figure>
+<h3 id="section-2-2" data-page="11">2. 모델의 광의적 구분</h3>
+<h4 id="section-2-3" data-page="11">1. Empirical model : EE alongside clinical trial</h4>
+<h4 id="section-2-4" data-page="11">2. Theoretical model</h4>
+<h5 id="section-2-5" data-page="11">1. Non simulation model</h5>
+<ul data-page="11"><li>Simple calculation of incidence</li><li>Regression model</li></ul>
+<h5 id="section-2-6" data-page="11">2. Simulation(주로 사용)</h5>
+<ul data-page="11"><li>Deterministic, aggregation level, Static model</li><li>Deterministic, aggregation level, Dynamic model</li><li>Stochastic Individual level, Static model</li><li>Stochastic Individual level, Dynamic model</li></ul>
+<figure class="kb-figure" data-page="11"><img src="../../../lessons/econ-09/original-p11.webp" alt="원본 11쪽" loading="lazy" width="1100" height="825"><figcaption>원본 11쪽</figcaption></figure>
+<figure class="kb-figure" data-page="12"><img src="../../../lessons/econ-09/original-p12.webp" alt="원본 12쪽" loading="lazy" width="1100" height="825"><figcaption>원본 12쪽</figcaption></figure>
+<h3 id="section-2-7" data-page="13">3. Simulation Model의 주요 속성(Attribute)</h3>
+<h4 id="section-2-8" data-page="13">1. Static vs. Dynamic</h4>
+<ul data-page="13"><li>비 전염성 질환 vs. 전염성 질환</li></ul>
+<h4 id="section-2-9" data-page="13">2. Deterministic vs. Stochastic(Probabilistic)</h4>
+<ul data-page="13"><li>상태 전이가 고정되어 있는가 vs. 확률적으로 나타나는가</li></ul>
+<h4 id="section-2-10" data-page="13">3. Aggregate-level vs. Individual level</h4>
+<ul data-page="13"><li>집단수준 simulation인가 vs. 개인수준 simulation인가</li><li>Decision tree, Markov vs. 1st order Monte Carlo simulation</li></ul>
+<figure class="kb-figure" data-page="13"><img src="../../../lessons/econ-09/original-p13.webp" alt="원본 13쪽" loading="lazy" width="1100" height="825"><figcaption>원본 13쪽</figcaption></figure>
+<h4 id="section-2-11" data-page="14">4. Continuous vs. Discrete</h4>
+<ul data-page="14"><li>시뮬레이션 시간을 연속적으로 할 것인가? 1분 1분 따로따로 볼 것인가?</li></ul>
+<h4 id="section-2-12" data-page="14">5. Closed vs. Open</h4>
+<ul data-page="14"><li>모집단이 닫혀있는가?(단기간, 1년, 고정 상수) vs. 열려있는가?(장기간)</li></ul>
+<h4 id="section-2-13" data-page="14">6. Linear vs. Non-linear</h4>
+<figure class="kb-figure" data-page="14"><img src="../../../lessons/econ-09/original-p14.webp" alt="원본 14쪽" loading="lazy" width="1100" height="825"><figcaption>원본 14쪽</figcaption></figure>
+<h3 id="section-2-14" data-page="15">4. Simulation Model의 분류</h3>
+<figure class="kb-figure" data-page="15"><img src="../../../lessons/econ-09/original-p15.webp" alt="원본 15쪽" loading="lazy" width="1100" height="825"><figcaption>원본 15쪽</figcaption></figure>
+</section>
+<section class="kb-section" aria-labelledby="dynamic-models">
+<h2 id="dynamic-models">3. Dynamic Models</h2>
+<p class="kb-source"><a href="../../../lessons/econ-09/econ-09-slides.pdf#page=16" target="_blank" rel="noopener">원본 16–22쪽</a></p>
+<h3 id="dynamic-models-1" data-page="16">1. 모델 개요</h3>
+<ul data-page="16"><li>Interaction이 중요(전염성에 대한 모델링)</li><li>감염성질환(전염병)의 경제성평가는 감염성질환의 간접 효과를 포함시킬 수 있어야 함</li><li>보건의료체계에서 interaction을 고려한 상황에서 포괄적으로 사용</li></ul>
+<figure class="kb-figure" data-page="16"><img src="../../../lessons/econ-09/original-p16.webp" alt="원본 16쪽" loading="lazy" width="1100" height="825"><figcaption>원본 16쪽</figcaption></figure>
+<h3 id="dynamic-models-2" data-page="17">2. 주요 Sub-types</h3>
+<ul data-page="17"><li>Dynamic Transmission Model (System dynamic model, 산업공학) : 역학분야</li><li>Discrete event simulation (DES)</li><li>Agent-based Modelling (ABM)</li></ul>
+<figure class="kb-figure" data-page="17"><img src="../../../lessons/econ-09/original-p17.webp" alt="원본 17쪽" loading="lazy" width="1100" height="825"><figcaption>원본 17쪽</figcaption></figure>
+<h3 id="dynamic-models-3" data-page="18">3. Dynamic Transmission Models</h3>
+<h4 id="dynamic-models-4" data-page="18">1. 이명</h4>
+<ul data-page="18"><li>Transmission dynamic models</li><li>Compartmental models</li><li>SI, SIR, SEIR, SIRS models : 병인(pathogen)의 자연사에 따른 모델 사용</li><li>수리 모델 Mathematical models (ODE : Ordinary differential equation, PDE : Partial)</li></ul>
+<figure class="kb-figure" data-page="18"><img src="../../../lessons/econ-09/original-p18.webp" alt="원본 18쪽" loading="lazy" width="1100" height="825"><figcaption>원본 18쪽</figcaption></figure>
+<h4 id="dynamic-models-5" data-page="19">2. 특성</h4>
+<ul data-page="19"><li>개인 간의 상호작용(interaction, 감염 등에 의한 상호작용)을 허용</li><li>감염성질환에 대한 건강 중재술(vaccine, 격리 등)의 간접 집단면역 효과 (indirect herd immunity effect)를 포괄</li><li>전염성 질환에서 중재술의 비용-효과 등을 좀 더 명확하게 평균 환자 모형에 사용</li></ul>
+<figure class="kb-figure" data-page="19"><img src="../../../lessons/econ-09/original-p19.webp" alt="원본 19쪽" loading="lazy" width="1100" height="825"><figcaption>원본 19쪽</figcaption></figure>
+<h4 id="dynamic-models-6" data-page="20">3. State transmission model과의 차이점</h4>
+<ul data-page="20"><li>백신의 직접 효과와 간접 효과(집단면역에 의한) 등을 모형에 포함시켜 분석</li><li>Markov model에서는 간접 효과를 잡아낼 수 없음</li><li>집단면역에 의해 간접효과가 높으면 1-2명이 백신을 안 맞더라도 발병이 안 생김</li></ul>
+<figure class="kb-figure" data-page="20"><img src="../../../lessons/econ-09/original-p20.webp" alt="원본 20쪽" loading="lazy" width="1100" height="825"><figcaption>원본 20쪽</figcaption></figure>
+<h3 id="dynamic-models-7" data-page="21">4. Discrete Event Simulation(DES) Models</h3>
+<ul data-page="21"><li>개인, 인구집단, 환경 내에서와 각각의 사이에서의 복잡한 상호작용을 표현할 수 있는 유연한 모델</li><li>Discrete 용어는 DES이 discrete interval에서 전진 이동하고 사건들이 이산적으로 발생한다는 것을 말함(상호 배타적으로 발생).</li><li>보건의료체계에서 매우 광범위하게 사용됨 : process redesign, 최적화, 자원의 지리적 할당, 정책 평가</li></ul>
+<figure class="kb-figure" data-page="21"><img src="../../../lessons/econ-09/original-p21.webp" alt="원본 21쪽" loading="lazy" width="1100" height="825"><figcaption>원본 21쪽</figcaption></figure>
+<h3 id="dynamic-models-8" data-page="22">5. Agent-based Models(ABM)</h3>
+<ul data-page="22"><li>특정 환경에서 agent(행위자) 들의 상호작용을 실험하는 것으로서 컴퓨터 프로그램을 통하여 생성, 분석하는 연구 방법론</li><li>ABM 내에서 이산적인 주체들로 구성된 행위자들이 각각의 목적과 행위들이 있으며, 행위자들이 각각 상호작용하고 자율성을 갖고 가상 세계에서 전진 행동하도록 프로그램됨.</li><li>보건의료, 마케팅 등에서 복잡계를 시뮬레이션하기 위한 사회과학적 방법론으로, 거의 모든 분야에 사용</li><li>조직 수준에서 행위자들이 조직을 형성, 수용, 학습하는 것이 중요한 경우에 활용</li><li>조류 인플루엔자 바이러스 -&gt; 감염 -&gt; 가축(번호 라벨링) -&gt; 접촉했을 때 각 agent 마다 얼마나 확률적으로 발병하는지 시뮬레이션</li></ul>
+<figure class="kb-figure" data-page="22"><img src="../../../lessons/econ-09/original-p22.webp" alt="원본 22쪽" loading="lazy" width="1100" height="825"><figcaption>원본 22쪽</figcaption></figure>
+</section>
+<section class="kb-section" aria-labelledby="model-selection">
+<h2 id="model-selection">4. Model Selection</h2>
+<p class="kb-source"><a href="../../../lessons/econ-09/econ-09-slides.pdf#page=23" target="_blank" rel="noopener">원본 23–27쪽</a></p>
+<h3 id="model-selection-1" data-page="24">1. Trade-offs in Model Selection</h3>
+<figure class="kb-figure" data-page="24"><img src="../../../lessons/econ-09/original-p24.webp" alt="원본 24쪽" loading="lazy" width="1100" height="825"><figcaption>원본 24쪽</figcaption></figure>
+<h3 id="model-selection-2" data-page="25">2. 모델 타입과 구조 결정 요인</h3>
+<ul data-page="25"><li>Decision problem의 특성과 연구 질문</li><li>관심 질환의 특성과 자연사</li><li>모수화 나 모델 검증을 위한 데이터 사용 가능성 여부</li><li>다른 모델링 테크닉을 가진 분석 연구자 여부</li><li>모델 개발을 위해 필요한 시간</li><li>시뮬레이션의 용이성과 속도(하드웨어)</li></ul>
+<figure class="kb-figure" data-page="25"><img src="../../../lessons/econ-09/original-p25.webp" alt="원본 25쪽" loading="lazy" width="1100" height="825"><figcaption>원본 25쪽</figcaption></figure>
+<figure class="kb-figure" data-page="26"><img src="../../../lessons/econ-09/original-p26.webp" alt="원본 26쪽" loading="lazy" width="1100" height="825"><figcaption>원본 26쪽</figcaption></figure>
+<h3 id="model-selection-3" data-page="27">3. 모델의 선택</h3>
+<figure class="kb-figure" data-page="27"><img src="../../../lessons/econ-09/original-p27.webp" alt="원본 27쪽" loading="lazy" width="1100" height="825"><figcaption>원본 27쪽</figcaption></figure>
+</section>
+<section class="kb-section" aria-labelledby="decision-tree">
+<h2 id="decision-tree">5. Decision Tree 개요</h2>
+<p class="kb-source"><a href="../../../lessons/econ-09/econ-09-slides.pdf#page=28" target="_blank" rel="noopener">원본 28–32쪽</a></p>
+<h3 id="decision-tree-1" data-page="28">1. Decision tree의 주요 특징</h3>
+<ul data-page="28"><li>Decision node</li><li>Chance node</li><li>Terminal node</li><li>Mutually exclusive pathways(branches)</li><li>Pathway probability estimated by multiplying probabilities along pathway</li></ul>
+<figure class="kb-figure" data-page="28"><img src="../../../lessons/econ-09/original-p28.webp" alt="원본 28쪽" loading="lazy" width="1100" height="825"><figcaption>원본 28쪽</figcaption></figure>
+<figure class="kb-figure" data-page="29"><img src="../../../lessons/econ-09/original-p29.webp" alt="원본 29쪽" loading="lazy" width="1100" height="825"><figcaption>원본 29쪽</figcaption></figure>
+<h3 id="decision-tree-2" data-page="30">2. Decision tree의 사례</h3>
+<ul data-page="30"><li>Treeage program</li></ul>
+<figure class="kb-figure" data-page="30"><img src="../../../lessons/econ-09/original-p30.webp" alt="원본 30쪽" loading="lazy" width="1100" height="825"><figcaption>원본 30쪽</figcaption></figure>
+<h3 id="decision-tree-3" data-page="31">3. Decision Tree Modeling analysis process</h3>
+<h4 id="decision-tree-4" data-page="31">1. Structure the problem</h4>
+<ul data-page="31"><li>Describe the decision problem and starting point</li><li>Choose a time horizon</li><li>Identify the decision alternatives</li><li>Identify the probabilities</li><li>Specify the valued outcomes</li></ul>
+<h4 id="decision-tree-5" data-page="31">2. Build the tree</h4>
+<ul data-page="31"><li>Represent the sequence of events leading to outcomes</li><li>Estimate probability of each event at each chance node</li><li>Assign a value to each outcome</li></ul>
+<figure class="kb-figure" data-page="31"><img src="../../../lessons/econ-09/original-p31.webp" alt="원본 31쪽" loading="lazy" width="1100" height="825"><figcaption>원본 31쪽</figcaption></figure>
+<h4 id="decision-tree-6" data-page="32">3. Conduct the base case analysis</h4>
+<ul data-page="32"><li>Calculate the expected value of each alternative</li><li>Assess the value of information (gross and net)</li></ul>
+<h4 id="decision-tree-7" data-page="32">4. Conduct the sensitivity analysis</h4>
+<ul data-page="32"><li>One-way sensitivity analysis</li><li>Two-way sensitivity analysis</li><li>Threshold analysis</li></ul>
+<figure class="kb-figure" data-page="32"><img src="../../../lessons/econ-09/original-p32.webp" alt="원본 32쪽" loading="lazy" width="1100" height="825"><figcaption>원본 32쪽</figcaption></figure>
+</section>
+<section class="kb-section kb-practices" aria-labelledby="practice">
+<h2 id="practice">실습</h2>
+<p class="kb-practice-help">실행을 누르면 브라우저 안의 R(webR)이 코드를 돌립니다. 처음에는 R을 내려받느라 10~30초 걸립니다. 코드를 고쳐 다시 돌려 보고, 예시 결과와 비교할 수 있습니다.</p>
+<section class="kb-practice" id="practice-econ-09-1" data-practice="econ-09-1">
+<h3>실습 1. 기댓값으로 고르기</h3>
+<p>치료 A는 성공 확률 p, 치료 B는 성공 확률 0.6입니다. 성공하면 1.0 QALY, 실패하면 0.4 QALY를 얻습니다.</p>
+<textarea class="kb-practice-code" spellcheck="false" aria-label="실습 1 R 코드">ev &lt;- function(p_success, u_success = 1.0, u_fail = 0.4) p_success * u_success + (1 - p_success) * u_fail
+c(A = ev(0.7), B = ev(0.6))
+</textarea>
+<div class="kb-practice-tools"><button class="kb-btn kb-btn-primary" type="button" data-action="run">실행</button><button class="kb-btn" type="button" data-action="check">예시 결과와 비교</button><button class="kb-btn" type="button" data-action="reset">처음으로</button><button class="kb-btn" type="button" data-action="download">.R 내려받기</button><a class="kb-btn" href="../../../practice/econ-09-1/index.html" target="_blank" rel="noopener">새 창</a><a class="kb-btn" href="../../../classes/economic-evaluation/09-modelling-intro/present/index.html#ev-practice">계산기(발표 화면)</a></div>
+<p class="kb-practice-status" aria-live="polite"></p>
+<pre class="kb-practice-out" hidden></pre>
+<details class="kb-example"><summary>예시 결과</summary><pre>   A    B 
+0.82 0.76 </pre></details>
+</section>
+<section class="kb-practice" id="practice-econ-09-2" data-practice="econ-09-2">
+<h3>실습 2. 정적 모형 vs. 동적 모형: 집단면역</h3>
+<p>인구 10,000명, 첫 감염자 10명, 전파율 β = 0.3/일, 회복률 γ = 0.1/일(기초감염재생산수 R0 = 3)인 SIR 모형을 하루 단위로 300일 계산합니다. 정적 모형은 “백신 접종률만큼 감염이 줄어든다”고 보지만, 동적 모형에서는 비접종자도 보호되는 간접효과가 생깁니다.</p>
+<textarea class="kb-practice-code" spellcheck="false" aria-label="실습 2 R 코드">sir &lt;- function(v, N = 10000, I0 = 10, beta = 0.3, gamma = 0.1, days = 300) {
+  S &lt;- (N - I0) * (1 - v); I &lt;- I0; cum &lt;- I0; It &lt;- numeric(days)
+  for (t in 1:days) {
+    new &lt;- beta * S * I / N
+    S &lt;- S - new; I &lt;- I + new - gamma * I; cum &lt;- cum + new; It[t] &lt;- I
+  }
+  list(total = cum, I = It)
+}
+base &lt;- sir(0)$total; dyn &lt;- sir(0.3)$total
+c(no_vaccine = round(base), dynamic = round(dyn),
+  averted_dynamic = round(base - dyn), averted_static = round(base * 0.3))
+</textarea>
+<div class="kb-practice-tools"><button class="kb-btn kb-btn-primary" type="button" data-action="run">실행</button><button class="kb-btn" type="button" data-action="check">예시 결과와 비교</button><button class="kb-btn" type="button" data-action="reset">처음으로</button><button class="kb-btn" type="button" data-action="download">.R 내려받기</button><a class="kb-btn" href="../../../practice/econ-09-2/index.html" target="_blank" rel="noopener">새 창</a><a class="kb-btn" href="../../../classes/economic-evaluation/09-modelling-intro/present/index.html#sir-practice">계산기(발표 화면)</a></div>
+<p class="kb-practice-status" aria-live="polite"></p>
+<pre class="kb-practice-out" hidden></pre>
+<details class="kb-example"><summary>예시 결과</summary><pre>     no_vaccine         dynamic averted_dynamic  averted_static 
+           9467            5803            3664            2840 </pre></details>
+</section>
+</section>
+<footer class="kb-chapter-foot">
+<p>출처: <a href="../../../lessons/econ-09/econ-09-slides.pdf" target="_blank" rel="noopener">econ-09-slides.pdf</a> (전체 32쪽) · 발표 화면: <a href="../../../classes/economic-evaluation/09-modelling-intro/present/index.html">9주차 수업</a> · 고친 날: 2026-12-29</p>
+<nav class="kb-pager" aria-label="이전 장, 다음 장"><a class="kb-prev" href="../08-paper-review/index.html" data-week="08"><small>이전 장</small>8. 논문리뷰 및 토론</a><a class="kb-next" href="../10-decision-tree/index.html" data-week="10"><small>다음 장</small>10. Decision tree model</a></nav>
+</footer>
+</div>
+<script type="application/json" id="kb-practice-data">{"envs":{"09-modelling-intro":{"setup":"","bind":{},"files":[]}},"practices":{"econ-09-1":{"env":"09-modelling-intro","packages":[],"checks":[{"type":"no-error"},{"type":"output-includes","value":"0.82 0.76"}],"requires":[]},"econ-09-2":{"env":"09-modelling-intro","packages":[],"checks":[{"type":"no-error"},{"type":"output-includes","value":"9467            5803            3664            2840"}],"requires":[]}}}</script>
+</main>
+<aside class="kb-aside" aria-label="이 페이지"><p class="kb-aside-title">이 페이지</p>
+<ol><li><a href="#decision-analysis">1. Decision analysis</a><ol><li><a href="#decision-analysis-1">1. 자원 할당(allocation)과 의사결정(Decision)</a></li><li><a href="#decision-analysis-2">3. Key building blocks</a></li><li><a href="#decision-analysis-6">4. Expected value에 의한 의사결정</a></li><li><a href="#decision-analysis-7">5. Cohort model</a></li></ol></li><li><a href="#section-2">2. 경제성평가 모델의 종류</a><ol><li><a href="#section-2-1">1. 모델의 정의</a></li><li><a href="#section-2-2">2. 모델의 광의적 구분</a></li><li><a href="#section-2-7">3. Simulation Model의 주요 속성(Attribute)</a></li><li><a href="#section-2-14">4. Simulation Model의 분류</a></li></ol></li><li><a href="#dynamic-models">3. Dynamic Models</a><ol><li><a href="#dynamic-models-1">1. 모델 개요</a></li><li><a href="#dynamic-models-2">2. 주요 Sub-types</a></li><li><a href="#dynamic-models-3">3. Dynamic Transmission Models</a></li><li><a href="#dynamic-models-7">4. Discrete Event Simulation(DES) Models</a></li><li><a href="#dynamic-models-8">5. Agent-based Models(ABM)</a></li></ol></li><li><a href="#model-selection">4. Model Selection</a><ol><li><a href="#model-selection-1">1. Trade-offs in Model Selection</a></li><li><a href="#model-selection-2">2. 모델 타입과 구조 결정 요인</a></li><li><a href="#model-selection-3">3. 모델의 선택</a></li></ol></li><li><a href="#decision-tree">5. Decision Tree 개요</a><ol><li><a href="#decision-tree-1">1. Decision tree의 주요 특징</a></li><li><a href="#decision-tree-2">2. Decision tree의 사례</a></li><li><a href="#decision-tree-3">3. Decision Tree Modeling analysis process</a></li></ol></li><li><a href="#practice">실습</a><ol><li><a href="#practice-econ-09-1">실습 1. 기댓값으로 고르기</a></li><li><a href="#practice-econ-09-2">실습 2. 정적 모형 vs. 동적 모형: 집단면역</a></li></ol></li></ol></aside>
+</div>
+</body>
+</html>

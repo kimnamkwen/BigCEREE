@@ -1,0 +1,43 @@
+{
+  "id": "econ-06-2",
+  "course": "economic-evaluation",
+  "chapters": [
+    "06-cost-utility"
+  ],
+  "title": "QALY 계산",
+  "intro": "측정 시점 사이의 효용이 직선으로 변한다고 가정하고 사다리꼴 면적을 더합니다. 시간 단위는 년입니다.",
+  "env": "06-cost-utility",
+  "packages": [],
+  "starter": {
+    "code": "time <- c(0, 3, 6, 12)/12\nu <- eq5d_kr(c(\"33333\", \"32323\", \"22222\", \"11111\"))   # T01\ndata.frame(month = time * 12, utility = u)\nqaly(u, time)\n"
+  },
+  "solutionVisible": true,
+  "widget": {
+    "href": "classes/economic-evaluation/06-cost-utility/present/index.html#qaly-practice"
+  },
+  "checks": [
+    {
+      "type": "no-error"
+    },
+    {
+      "type": "output-includes",
+      "value": "3     6   0.730"
+    },
+    {
+      "type": "output-includes",
+      "value": "4    12   1.000"
+    },
+    {
+      "type": "output-includes",
+      "value": "[1] 0.77325"
+    }
+  ],
+  "source": {
+    "lesson": "06-cost-utility",
+    "cell": 2,
+    "heading": "qaly-practice"
+  },
+  "example": {
+    "output": "  month utility\n1     0   0.646\n2     3   0.675\n3     6   0.730\n4    12   1.000\n[1] 0.77325"
+  }
+}

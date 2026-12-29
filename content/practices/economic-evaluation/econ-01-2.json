@@ -1,0 +1,43 @@
+{
+  "id": "econ-01-2",
+  "course": "economic-evaluation",
+  "chapters": [
+    "01-introduction"
+  ],
+  "title": "Competing choice: 우월·확장우월과 효율적 경계",
+  "intro": "다섯 가지 전략 A–E의 1인당 비용(만 원)과 효과(QALY)를 예시 값으로 정했습니다. ① 우월 대안 제거 → ② 확장우월 대안 제거 → ③ 남은 대안의 ICER 계산 → ④ 임계값 이하에서 가장 효과가 큰 전략 선택 순서로 진행합니다.",
+  "env": "01-introduction",
+  "packages": [],
+  "starter": {
+    "code": "st <- data.frame(strategy = c(\"A\", \"B\", \"C\", \"D\", \"E\"),\n                 cost = c(200, 350, 400, 500, 900),        # 만 원 (예시 값)\n                 qaly = c(1.00, 1.05, 1.04, 1.15, 1.25))\nfrontier <- function(st) {\n  st <- st[order(st$cost, -st$qaly), ]\n  st$status <- \"\"\n  for (i in seq_len(nrow(st)))                         # 1) 우월: 더 싸거나 같고 효과는 같거나 큰 대안이 있으면 제외\n    if (any(st$cost[-i] <= st$cost[i] & st$qaly[-i] >= st$qaly[i] &\n            (st$cost[-i] < st$cost[i] | st$qaly[-i] > st$qaly[i]))) st$status[i] <- \"D\"\n  repeat {                                             # 2) 확장우월: ICER가 다음 대안보다 크면 제외\n    k <- which(st$status == \"\")\n    icer <- c(NA, diff(st$cost[k]) / diff(st$qaly[k]))\n    bad <- which(head(icer, -1) > tail(icer, -1))\n    if (length(bad) == 0) break\n    st$status[k[bad[1]]] <- \"ED\"\n  }\n  st$icer <- NA\n  k <- which(st$status == \"\")\n  st$icer[k] <- c(NA, diff(st$cost[k]) / diff(st$qaly[k]))\n  st\n}\nres <- frontier(st); res\nlambda <- 3000\nok <- res[res$status == \"\" & (is.na(res$icer) | res$icer <= lambda), ]\nok$strategy[which.max(ok$qaly)]     # λ에서 선택할 전략\n"
+  },
+  "solutionVisible": true,
+  "widget": {
+    "href": "classes/economic-evaluation/01-introduction/present/index.html#choice-practice"
+  },
+  "checks": [
+    {
+      "type": "no-error"
+    },
+    {
+      "type": "output-includes",
+      "value": "4        D  500 1.15        2000"
+    },
+    {
+      "type": "output-includes",
+      "value": "5        E  900 1.25        4000"
+    },
+    {
+      "type": "output-includes",
+      "value": "[1] \"D\""
+    }
+  ],
+  "source": {
+    "lesson": "01-introduction",
+    "cell": 2,
+    "heading": "choice-practice"
+  },
+  "example": {
+    "output": "  strategy cost qaly status icer\n1        A  200 1.00          NA\n2        B  350 1.05     ED   NA\n3        C  400 1.04      D   NA\n4        D  500 1.15        2000\n5        E  900 1.25        4000\n[1] \"D\""
+  }
+}

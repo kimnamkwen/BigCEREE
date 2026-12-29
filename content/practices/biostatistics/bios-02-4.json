@@ -1,0 +1,31 @@
+{
+  "id": "bios-02-4",
+  "course": "biostatistics",
+  "chapters": [
+    "02-r-intro"
+  ],
+  "title": "간단한 그래프",
+  "intro": "ggplot2 그래프는 처음 실행할 때 패키지를 내려받아 시간이 조금 더 걸립니다.",
+  "env": "02-r-intro",
+  "packages": [
+    "ggplot2"
+  ],
+  "starter": {
+    "code": "library(ggplot2)\nvas <- read.csv(\"vas.csv\")\nhist(vas$cost)\nscatter.smooth(y = vas$qol, x = vas$cost)\nggplot(vas, aes(x = age, y = cost)) + geom_point()\n"
+  },
+  "solutionVisible": true,
+  "script": "lessons/bios-02/bios-02.R",
+  "checks": [
+    {
+      "type": "no-error"
+    }
+  ],
+  "source": {
+    "lesson": "02-r-intro",
+    "cell": 4,
+    "heading": "plot-practice"
+  },
+  "example": {
+    "output": ""
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": "econ-04-2",
+  "course": "economic-evaluation",
+  "chapters": [
+    "04-cost-analysis"
+  ],
+  "title": "경상비 배분: 직접 배분 vs. 단계 배분",
+  "intro": "지원 부서 A(관리, 1,000만 원)와 B(세탁, 600만 원)의 비용을 진료 부서 X(3,000만 원)와 Y(2,000만 원)에 배분합니다. A는 인원(B 10명, X 40명, Y 50명), B는 세탁량(X 60%, Y 40%) 기준입니다. 단계 배분은 A를 B·X·Y에 먼저 나누고, B는 받은 몫까지 합쳐 X·Y에 나눕니다.",
+  "env": {
+    "setup": "",
+    "bind": {},
+    "files": []
+  },
+  "packages": [],
+  "starter": {
+    "code": "A <- 1000; B <- 600; direct_cost <- c(X = 3000, Y = 2000)       # 만 원 (예시 값)\nstaff <- c(B = 10, X = 40, Y = 50); laundry <- c(X = 60, Y = 40)\n# 직접 배분: 지원 부서끼리 주고받는 몫은 무시\ndirect <- direct_cost + A * staff[c(\"X\", \"Y\")] / sum(staff[c(\"X\", \"Y\")]) + B * laundry / sum(laundry)\n# 단계 배분: A → (B, X, Y), 그다음 B(받은 몫 포함) → (X, Y)\na_share <- A * staff / sum(staff)\nstep <- direct_cost + a_share[c(\"X\", \"Y\")] + (B + a_share[\"B\"]) * laundry / sum(laundry)\nround(rbind(direct_cost, direct, step), 2)\n"
+  },
+  "solutionVisible": true,
+  "widget": {
+    "href": "classes/economic-evaluation/04-cost-analysis/present/index.html#alloc-practice"
+  },
+  "checks": [
+    {
+      "type": "no-error"
+    },
+    {
+      "type": "output-includes",
+      "value": "direct_cost 3000.00 2000.00"
+    },
+    {
+      "type": "output-includes",
+      "value": "direct      3804.44 2795.56"
+    },
+    {
+      "type": "output-includes",
+      "value": "step        3820.00 2780.00"
+    }
+  ],
+  "source": {
+    "lesson": "04-cost-analysis",
+    "cell": 2,
+    "heading": "alloc-practice"
+  },
+  "example": {
+    "output": "                  X       Y\ndirect_cost 3000.00 2000.00\ndirect      3804.44 2795.56\nstep        3820.00 2780.00"
+  }
+}

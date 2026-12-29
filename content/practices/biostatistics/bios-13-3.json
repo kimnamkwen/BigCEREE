@@ -1,0 +1,46 @@
+{
+  "id": "bios-13-3",
+  "course": "biostatistics",
+  "chapters": [
+    "13-survival"
+  ],
+  "title": "Cox 비례위험모형",
+  "intro": "실습 1을 먼저 실행하세요.",
+  "requires": [
+    "bios-13-1"
+  ],
+  "env": "13-survival",
+  "packages": [
+    "survival"
+  ],
+  "starter": {
+    "code": "library(survival)\nleukemia <- readRDS(\"leukemia.rds\")\ncox_fit <- coxph(Surv(survt, status) ~ rx + sex + logwbc, data = leukemia)\nsummary(cox_fit)\ncox.zph(cox_fit)                         # 비례위험 가정 확인\nplot(cox.zph(cox_fit), var = \"sex\")\n"
+  },
+  "solutionVisible": true,
+  "script": "lessons/bios-13/bios-13.R",
+  "checks": [
+    {
+      "type": "no-error"
+    },
+    {
+      "type": "output-includes",
+      "value": "sex    11.838  1 0.00058"
+    },
+    {
+      "type": "output-includes",
+      "value": "logwbc  0.133  1 0.71505"
+    },
+    {
+      "type": "output-includes",
+      "value": "GLOBAL 12.651  3 0.00545"
+    }
+  ],
+  "source": {
+    "lesson": "13-survival",
+    "cell": 3,
+    "heading": "cox-practice"
+  },
+  "example": {
+    "output": "Call:\ncoxph(formula = Surv(survt, status) ~ rx + sex + logwbc, data = leukemia)\n\n  n= 42, number of events= 32 \n\n           coef exp(coef) se(coef)      z Pr(>|z|)    \nrx     -1.24215   0.28876  0.42807 -2.902  0.00371 ** \nsex    -0.07012   0.93229  0.43436 -0.161  0.87176    \nlogwbc  1.60502   4.97796  0.32251  4.977 6.47e-07 ***\n---\nSignif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1\n\n       exp(coef) exp(-coef) lower .95 upper .95\nrx        0.2888     3.4630    0.1248    0.6682\nsex       0.9323     1.0726    0.3979    2.1841\nlogwbc    4.9780     0.2009    2.6456    9.3664\n\nConcordance= 0.843  (se = 0.039 )\nLikelihood ratio test= 44.16  on 3 df,   p=1e-09\nWald test            = 33.42  on 3 df,   p=3e-07\nScore (logrank) test = 44.21  on 3 df,   p=1e-09\n\n        chisq df       p\nrx      0.104  1 0.74681\nsex    11.838  1 0.00058\nlogwbc  0.133  1 0.71505\nGLOBAL 12.651  3 0.00545"
+  }
+}

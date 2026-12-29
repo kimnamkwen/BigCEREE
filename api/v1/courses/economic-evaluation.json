@@ -1,0 +1,867 @@
+{
+  "id": "economic-evaluation",
+  "name": "경제성평가",
+  "chapters": [
+    {
+      "slug": "01-introduction",
+      "week": 1,
+      "title": "경제성평가 연구 개요",
+      "status": "draft",
+      "sections": [
+        {
+          "id": "section-1",
+          "title": "강의 개요",
+          "pages": [
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ]
+        },
+        {
+          "id": "section-2",
+          "title": "경제성평가의 개요",
+          "pages": [
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28
+          ]
+        }
+      ],
+      "practices": [
+        "econ-01-1",
+        "econ-01-2"
+      ],
+      "href": "economic-evaluation/chapters/01-introduction.json"
+    },
+    {
+      "slug": "02-types",
+      "week": 2,
+      "title": "경제성평가 연구 종류",
+      "status": "draft",
+      "sections": [
+        {
+          "id": "section-1",
+          "title": "연구 가설",
+          "pages": [
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "id": "section-2",
+          "title": "경제성평가 종류",
+          "pages": [
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44
+          ]
+        },
+        {
+          "id": "section-3",
+          "title": "논문 검색 및 리뷰 주제",
+          "pages": [
+            45
+          ]
+        }
+      ],
+      "practices": [
+        "econ-02-1",
+        "econ-02-2"
+      ],
+      "href": "economic-evaluation/chapters/02-types.json"
+    },
+    {
+      "slug": "03-literature-search",
+      "week": 3,
+      "title": "경제성평가 논문 검색",
+      "status": "draft",
+      "sections": [
+        {
+          "id": "section-1",
+          "title": "경제성평가 연구의 평가",
+          "pages": [
+            5
+          ]
+        },
+        {
+          "id": "section-2",
+          "title": "경제성평가 연구 평가 체크리스트",
+          "pages": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27
+          ]
+        },
+        {
+          "id": "section-3",
+          "title": "경제성평가 연구 검색 전략",
+          "pages": [
+            28,
+            29,
+            30,
+            31,
+            32,
+            33
+          ]
+        },
+        {
+          "id": "section-4",
+          "title": "논문검색 결과의 활용",
+          "pages": [
+            34,
+            35
+          ]
+        }
+      ],
+      "practices": [
+        "econ-03-1"
+      ],
+      "href": "economic-evaluation/chapters/03-literature-search.json"
+    },
+    {
+      "slug": "04-cost-analysis",
+      "week": 4,
+      "title": "비용분석연구",
+      "status": "draft",
+      "sections": [
+        {
+          "id": "section-1",
+          "title": "비용 분석 개념",
+          "pages": [
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "id": "section-2",
+          "title": "비용 추정 방법",
+          "pages": [
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31
+          ]
+        }
+      ],
+      "practices": [
+        "econ-04-1",
+        "econ-04-2"
+      ],
+      "href": "economic-evaluation/chapters/04-cost-analysis.json"
+    },
+    {
+      "slug": "05-cost-effectiveness",
+      "week": 5,
+      "title": "비용효과분석",
+      "status": "draft",
+      "sections": [
+        {
+          "id": "section-1",
+          "title": "비용효과분석 개요",
+          "pages": [
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "id": "section-2",
+          "title": "효과분석",
+          "pages": [
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28
+          ]
+        },
+        {
+          "id": "section-3",
+          "title": "비용효과분석 결과 제시",
+          "pages": [
+            29,
+            30,
+            31,
+            32,
+            33
+          ]
+        },
+        {
+          "id": "section-4",
+          "title": "논문 추출",
+          "pages": [
+            34
+          ]
+        }
+      ],
+      "practices": [
+        "econ-05-1",
+        "econ-05-2"
+      ],
+      "href": "economic-evaluation/chapters/05-cost-effectiveness.json"
+    },
+    {
+      "slug": "06-cost-utility",
+      "week": 6,
+      "title": "비용효용분석",
+      "status": "draft",
+      "sections": [
+        {
+          "id": "section-1",
+          "title": "개요",
+          "pages": [
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "id": "section-2",
+          "title": "효용",
+          "pages": [
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ]
+        },
+        {
+          "id": "maui",
+          "title": "다속성건강측정도구(MAUI)",
+          "pages": [
+            21,
+            22
+          ]
+        },
+        {
+          "id": "quality-adjusted-life-years-qalys",
+          "title": "Quality-adjusted life-years(QALYs)",
+          "pages": [
+            23,
+            24,
+            25
+          ]
+        }
+      ],
+      "practices": [
+        "econ-06-1",
+        "econ-06-2",
+        "econ-06-3",
+        "econ-06-4"
+      ],
+      "href": "economic-evaluation/chapters/06-cost-utility.json"
+    },
+    {
+      "slug": "07-cost-benefit",
+      "week": 7,
+      "title": "비용편익분석",
+      "status": "draft",
+      "sections": [
+        {
+          "id": "section-1",
+          "title": "개요",
+          "pages": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ]
+        },
+        {
+          "id": "section-2",
+          "title": "건강에 대한 화폐 가치 측정",
+          "pages": [
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41
+          ]
+        },
+        {
+          "id": "willingness-to-pay",
+          "title": "Willingness to pay",
+          "pages": [
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57
+          ]
+        },
+        {
+          "id": "conjoint-analysis-and-discrete-choice",
+          "title": "Conjoint analysis and Discrete choice",
+          "pages": [
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68
+          ]
+        }
+      ],
+      "practices": [
+        "econ-07-1",
+        "econ-07-2",
+        "econ-07-3"
+      ],
+      "href": "economic-evaluation/chapters/07-cost-benefit.json"
+    },
+    {
+      "slug": "08-paper-review",
+      "week": 8,
+      "title": "논문리뷰 및 토론",
+      "status": "draft",
+      "sections": [
+        {
+          "id": "section-1",
+          "title": "논문 주제 발표",
+          "pages": [
+            6
+          ]
+        },
+        {
+          "id": "picot-sd",
+          "title": "PICOT-SD",
+          "pages": [
+            7
+          ]
+        },
+        {
+          "id": "sketching-the-model",
+          "title": "Sketching the model",
+          "pages": [
+            8,
+            9
+          ]
+        }
+      ],
+      "practices": [],
+      "href": "economic-evaluation/chapters/08-paper-review.json"
+    },
+    {
+      "slug": "09-modelling-intro",
+      "week": 9,
+      "title": "경제성평가 모델링 개요 및 프로그램 소개",
+      "status": "draft",
+      "sections": [
+        {
+          "id": "decision-analysis",
+          "title": "Decision analysis",
+          "pages": [
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "id": "section-2",
+          "title": "경제성평가 모델의 종류",
+          "pages": [
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ]
+        },
+        {
+          "id": "dynamic-models",
+          "title": "Dynamic Models",
+          "pages": [
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22
+          ]
+        },
+        {
+          "id": "model-selection",
+          "title": "Model Selection",
+          "pages": [
+            23,
+            24,
+            25,
+            26,
+            27
+          ]
+        },
+        {
+          "id": "decision-tree",
+          "title": "Decision Tree 개요",
+          "pages": [
+            28,
+            29,
+            30,
+            31,
+            32
+          ]
+        }
+      ],
+      "practices": [
+        "econ-09-1",
+        "econ-09-2"
+      ],
+      "href": "economic-evaluation/chapters/09-modelling-intro.json"
+    },
+    {
+      "slug": "10-decision-tree",
+      "week": 10,
+      "title": "Decision tree model",
+      "status": "draft",
+      "sections": [
+        {
+          "id": "decision-tree",
+          "title": "Decision Tree 개요",
+          "pages": [
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ]
+        },
+        {
+          "id": "decision-tree-2",
+          "title": "Decision Tree 사례",
+          "pages": [
+            11,
+            12,
+            13
+          ]
+        },
+        {
+          "id": "decision-tree-modelling-analysis",
+          "title": "Decision Tree modelling analysis",
+          "pages": [
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24
+          ]
+        }
+      ],
+      "practices": [
+        "econ-10-1",
+        "econ-10-2"
+      ],
+      "href": "economic-evaluation/chapters/10-decision-tree.json"
+    },
+    {
+      "slug": "11-markov-1",
+      "week": 11,
+      "title": "Markov model 1",
+      "status": "draft",
+      "sections": [
+        {
+          "id": "introduction",
+          "title": "Introduction",
+          "pages": [
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "id": "markov-model-building",
+          "title": "Markov model building",
+          "pages": [
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26
+          ]
+        },
+        {
+          "id": "markov-model",
+          "title": "Markov model 해결점",
+          "pages": [
+            27,
+            28,
+            29,
+            30,
+            31
+          ]
+        },
+        {
+          "id": "markov-model-example-basic",
+          "title": "Markov model example : Basic",
+          "pages": [
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38
+          ]
+        }
+      ],
+      "practices": [
+        "econ-11-1",
+        "econ-11-2"
+      ],
+      "href": "economic-evaluation/chapters/11-markov-1.json"
+    },
+    {
+      "slug": "12-markov-2",
+      "week": 12,
+      "title": "Markov model 2",
+      "status": "draft",
+      "sections": [
+        {
+          "id": "transition-probabilities",
+          "title": "Transition Probabilities",
+          "pages": [
+            5
+          ]
+        },
+        {
+          "id": "rates-vs-probabilities",
+          "title": "Rates vs. Probabilities",
+          "pages": [
+            6,
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "id": "reduction-parameters",
+          "title": "Reduction parameters",
+          "pages": [
+            10,
+            11,
+            12,
+            13
+          ]
+        },
+        {
+          "id": "parametric-survival-function",
+          "title": "Parametric survival function",
+          "pages": [
+            14,
+            15,
+            16,
+            17,
+            18
+          ]
+        },
+        {
+          "id": "exponential",
+          "title": "Exponential 함수 모형",
+          "pages": [
+            19,
+            20
+          ]
+        },
+        {
+          "id": "weibull",
+          "title": "Weibull 함수 모형",
+          "pages": [
+            21,
+            22,
+            23,
+            24,
+            25
+          ]
+        },
+        {
+          "id": "markov-assumption",
+          "title": "Markov assumption 제약의 완화",
+          "pages": [
+            26
+          ]
+        }
+      ],
+      "practices": [
+        "econ-12-1",
+        "econ-12-2"
+      ],
+      "href": "economic-evaluation/chapters/12-markov-2.json"
+    },
+    {
+      "slug": "13-trial-based-ee",
+      "week": 13,
+      "title": "임상연구 병행 경제성평가",
+      "status": "draft",
+      "sections": [
+        {
+          "id": "the-gold-standard-gold-standard",
+          "title": "The gold standard",
+          "pages": [
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ]
+        },
+        {
+          "id": "six-study-design-issues",
+          "title": "Six study design issues",
+          "pages": [
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54
+          ]
+        },
+        {
+          "id": "inappropriate-to-perform-an-e-e-within-a",
+          "title": "Inappropriate to perform an E.E within a trial",
+          "pages": [
+            55
+          ]
+        },
+        {
+          "id": "contributes-to-a-successful-ee-within-tr",
+          "title": "Contributes to a successful EE within trial",
+          "pages": [
+            56,
+            57,
+            58
+          ]
+        }
+      ],
+      "practices": [
+        "econ-13-1"
+      ],
+      "href": "economic-evaluation/chapters/13-trial-based-ee.json"
+    }
+  ]
+}

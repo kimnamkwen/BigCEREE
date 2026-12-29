@@ -1,0 +1,49 @@
+{
+  "id": "bios-03-4",
+  "course": "biostatistics",
+  "chapters": [
+    "03-basic-statistics"
+  ],
+  "title": "확률분포 계산",
+  "env": {
+    "setup": "",
+    "bind": {},
+    "files": [
+      {
+        "path": "vas.csv",
+        "src": "lessons/bios-data/vas.csv"
+      }
+    ]
+  },
+  "packages": [],
+  "starter": {
+    "code": "kids <- c(15, 25, 5, 3, 2)               # 자녀 1~5명인 가구 수\nc(p5 = kids[5] / sum(kids), p_lt5 = sum(kids[1:4]) / sum(kids))\ndbinom(3, size = 5, prob = 0.52)         # 이항분포: 5명 중 남아 3명\ndpois(2, lambda = 3)                     # 포아송분포: 평균 3명일 때 2명\npnorm(c(1, 2, 3)) - pnorm(c(-1, -2, -3)) # 정규분포 68-95-99.7 규칙\n"
+  },
+  "solutionVisible": true,
+  "script": "lessons/bios-03/bios-03.R",
+  "checks": [
+    {
+      "type": "no-error"
+    },
+    {
+      "type": "output-includes",
+      "value": "[1] 0.3239608"
+    },
+    {
+      "type": "output-includes",
+      "value": "[1] 0.2240418"
+    },
+    {
+      "type": "output-includes",
+      "value": "[1] 0.6826895 0.9544997 0.9973002"
+    }
+  ],
+  "source": {
+    "lesson": "03-basic-statistics",
+    "cell": 4,
+    "heading": "dist-practice"
+  },
+  "example": {
+    "output": "   p5 p_lt5 \n 0.04  0.96 \n[1] 0.3239608\n[1] 0.2240418\n[1] 0.6826895 0.9544997 0.9973002"
+  }
+}

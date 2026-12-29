@@ -1,0 +1,39 @@
+{
+  "id": "econ-11-2",
+  "course": "economic-evaluation",
+  "chapters": [
+    "11-markov-1"
+  ],
+  "title": "마코프 코호트 분석 (Basic model)",
+  "intro": "원본 슬라이드 35–37쪽의 예제입니다. 기본 설정(할인 0%, 반주기 보정 없음)이 슬라이드 계산과 같습니다. 할인율과 반주기 보정을 바꿔 결과가 어떻게 달라지는지 보세요.",
+  "env": {
+    "setup": "",
+    "bind": {},
+    "files": []
+  },
+  "packages": [],
+  "starter": {
+    "code": "P <- matrix(c(0.6, 0.3, 0.1,\n              0,   0.8, 0.2,\n              0,   0,   1), 3, byrow = TRUE)\ncost <- c(0, 100000, 0); util <- c(1, 0.6, 0)\nmarkov <- function(cycles = 10, r = 0, hcc = FALSE) {\n  s <- c(1000, 0, 0); tr <- matrix(NA, cycles + 1, 3); tr[1, ] <- s\n  for (t in 1:cycles) { s <- s %*% P; tr[t + 1, ] <- s }\n  w <- rep(1, cycles + 1); if (hcc) w[c(1, cycles + 1)] <- 0.5     # 반주기 보정\n  d <- 1 / (1 + r)^(0:cycles)\n  c_t <- tr %*% cost; c_t[1] <- 0                                  # 비용은 1주기부터\n  c(LY = sum(w * d * (tr[, 1] + tr[, 2])), Cost = sum(w * d * c_t),\n    QALY = sum(w * d * (tr %*% util)))\n}\nres <- markov()\nround(c(res, cost_per_LY = res[[\"Cost\"]] / res[[\"LY\"]], cost_per_QALY = res[[\"Cost\"]] / res[[\"QALY\"]]), 3)\n"
+  },
+  "solutionVisible": true,
+  "widget": {
+    "href": "classes/economic-evaluation/11-markov-1/present/index.html#cohort-practice"
+  },
+  "checks": [
+    {
+      "type": "no-error"
+    },
+    {
+      "type": "output-includes",
+      "value": "5.610290e+03  3.119360e+08  4.362546e+03  5.560069e+04  7.150320e+04"
+    }
+  ],
+  "source": {
+    "lesson": "11-markov-1",
+    "cell": 2,
+    "heading": "cohort-practice"
+  },
+  "example": {
+    "output": "           LY          Cost          QALY   cost_per_LY cost_per_QALY \n 5.610290e+03  3.119360e+08  4.362546e+03  5.560069e+04  7.150320e+04 "
+  }
+}

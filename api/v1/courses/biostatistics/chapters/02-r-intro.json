@@ -1,0 +1,334 @@
+{
+  "course": "biostatistics",
+  "slug": "02-r-intro",
+  "week": 2,
+  "title": "통계분석 프로그램 소개",
+  "status": "draft",
+  "mode": "verbatim",
+  "source": {
+    "dir": "bios-02",
+    "pdf": "bios-02-slides.pdf",
+    "pages": 14
+  },
+  "sections": [
+    {
+      "id": "excel",
+      "title": "Excel",
+      "pages": [
+        4,
+        5
+      ],
+      "basis": "number",
+      "body": [
+        {
+          "t": "h3",
+          "text": "1. 프로그램 소개",
+          "page": 4
+        },
+        {
+          "t": "figure",
+          "page": 4
+        },
+        {
+          "t": "h3",
+          "text": "2. 난수 생성을 통한 분석데이터 생성",
+          "page": 5
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "Excel Data generation",
+              "level": 0
+            },
+            {
+              "text": "randbetween()",
+              "level": 0
+            },
+            {
+              "text": "rand() : ROUND(0.5 + (RAND() * (1 - 0.5)), 3)",
+              "level": 0
+            }
+          ],
+          "page": 5
+        },
+        {
+          "t": "figure",
+          "page": 5
+        }
+      ]
+    },
+    {
+      "id": "r-program",
+      "title": "R program",
+      "pages": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "basis": "number",
+      "body": [
+        {
+          "t": "h3",
+          "text": "1. 의학분야 통계분석 프로그램",
+          "page": 6
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "Excel",
+              "level": 0
+            },
+            {
+              "text": "SPSS",
+              "level": 0
+            },
+            {
+              "text": "SAS",
+              "level": 0
+            },
+            {
+              "text": "STATA",
+              "level": 0
+            },
+            {
+              "text": "R",
+              "level": 0
+            },
+            {
+              "text": "Python",
+              "level": 0
+            }
+          ],
+          "page": 6
+        },
+        {
+          "t": "h3",
+          "text": "1. R program 소개",
+          "page": 7
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "1. 데이터에 대한 효율적인 조작과 저장 방법 제공",
+              "level": 0
+            },
+            {
+              "text": "2. 배열 및 행렬에 대한 연산 기능 제공",
+              "level": 0
+            },
+            {
+              "text": "3. 데이터 분석을 위한 다양한 도구들을 제공",
+              "level": 0
+            },
+            {
+              "text": "4. 데이터 분석과 표현을 위한 다양한 그래픽 도구들을 제공",
+              "level": 0
+            },
+            {
+              "text": "5. 프로그램 개발 및 조작을 위한 프로그래밍 언어로서 S지원",
+              "level": 0
+            },
+            {
+              "text": "두 명의 저자(Robert Gentleman과 Ross Ihaka) 이름 맨 앞 철자, 1976년 Bell Lab에서 개발된 ‘S’ 언어의 이름에서",
+              "level": 0
+            },
+            {
+              "text": "R is a language and environment for statistical computing and graphics",
+              "level": 0
+            },
+            {
+              "text": "R is available as Free Software under the terms of the Free Software",
+              "level": 0
+            },
+            {
+              "text": "Foundation's GNU General Public License in source code form",
+              "level": 0
+            },
+            {
+              "text": "“GNU”라는 이름은 “GNU's Not Unix!”라는 문장의 재귀적 약어",
+              "level": 0
+            },
+            {
+              "text": "GNU는 자유 소프트웨어를 뜻함",
+              "level": 0
+            },
+            {
+              "text": "프로그램을 어떠한 목적으로도 실행할 수 있는 자유",
+              "level": 0
+            },
+            {
+              "text": "자신의 필요에 맞게 개작할 수 있는 자유",
+              "level": 0
+            },
+            {
+              "text": "복제물을 재 배포할 수 있는 자유",
+              "level": 0
+            }
+          ],
+          "page": 7
+        },
+        {
+          "t": "p",
+          "text": "1.",
+          "page": 9
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "R studio",
+              "level": 0
+            }
+          ],
+          "page": 9
+        },
+        {
+          "t": "p",
+          "text": "스크립트",
+          "page": 9
+        },
+        {
+          "t": "p",
+          "text": "콘솔",
+          "page": 9
+        },
+        {
+          "t": "figure",
+          "page": 9
+        },
+        {
+          "t": "figure",
+          "page": 10
+        },
+        {
+          "t": "h3",
+          "text": "1. Data type",
+          "page": 11
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "Vector : 1차원 자료, 숫자형, 문자형, 논리형(logical)",
+              "level": 0
+            },
+            {
+              "text": "Factor : 범주형 자료(남성=1, 여성=0)",
+              "level": 0
+            },
+            {
+              "text": "Matrix : 2차원 자료, 행렬 연산을 위한 행렬",
+              "level": 0
+            },
+            {
+              "text": "Array : 3차원 이상, 배열 연산을 위한 구조(Python의 Tensor)",
+              "level": 0
+            },
+            {
+              "text": "List : 여러 타입이 혼합된 리스트",
+              "level": 0
+            },
+            {
+              "text": "Data Frame : 통계 분석 등에 주로 사용되는 다변량 데이터 구조",
+              "level": 0
+            }
+          ],
+          "page": 11
+        },
+        {
+          "t": "h3",
+          "text": "2. Library",
+          "page": 12
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "기본 내장 라이브러리 + 설치한 라이브러리 확인",
+              "level": 0
+            },
+            {
+              "text": "Search()",
+              "level": 1
+            },
+            {
+              "text": "추가 라이브러리 설치",
+              "level": 0
+            },
+            {
+              "text": "Install.packages()",
+              "level": 1
+            },
+            {
+              "text": "Tidyverse",
+              "level": 0
+            },
+            {
+              "text": "dplyr : data manipulation.",
+              "level": 1
+            },
+            {
+              "text": "ggplot2 : data visualization.",
+              "level": 1
+            },
+            {
+              "text": "readr, for data import.",
+              "level": 1
+            },
+            {
+              "text": "tidyr : data tidying.",
+              "level": 1
+            },
+            {
+              "text": "purrr : functional programming.",
+              "level": 1
+            },
+            {
+              "text": "tibble : tibbles, a modern re-imagining of data frames.",
+              "level": 1
+            },
+            {
+              "text": "stringr : for strings.",
+              "level": 1
+            },
+            {
+              "text": "forcats : for factors.",
+              "level": 1
+            },
+            {
+              "text": "lubridate : for date/times.",
+              "level": 1
+            }
+          ],
+          "page": 12
+        },
+        {
+          "t": "h3",
+          "text": "3. R program 실습",
+          "page": 14
+        }
+      ]
+    }
+  ],
+  "generated": {
+    "by": "converter",
+    "date": "2026-12-29",
+    "digest": "b2687bd4b520417a"
+  },
+  "updated": "2026-12-29",
+  "practices": [
+    "bios-02-1",
+    "bios-02-2",
+    "bios-02-3",
+    "bios-02-4"
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "id": "econ-01-1",
+  "course": "economic-evaluation",
+  "chapters": [
+    "01-introduction"
+  ],
+  "title": "Shopping spree: 예산 안에서 중재 고르기",
+  "intro": "Russell 표의 생명연수당 비용(달러)으로 9개 중재를 줄 세우고, 비용효과비가 좋은 것부터 예산이 다할 때까지 채웁니다. 각 중재에 쓸 수 있는 최대 금액(규모)은 원본에 없어 예시 값으로 정했습니다.",
+  "env": {
+    "setup": "",
+    "bind": {},
+    "files": []
+  },
+  "packages": [],
+  "starter": {
+    "code": "iv <- data.frame(\n  name = c(\"Propranolol\", \"Pap smear 3y\", \"Bypass left main\", \"Lovastatin low-risk\",\n           \"Influenza vaccine 65+\", \"CCU low-risk\", \"Thyroid screening 5y\",\n           \"Hip arthroplasty 85\", \"Tetanus booster 10y\"),\n  cost_per_ly = c(19700, 27500, 10800, 1084000, 130, 435372, 10300, 6064, 275247),\n  max_spend   = c(300000, 400000, 500000, 200000, 200000, 300000, 250000, 300000, 200000))  # 예시 값\niv$ly_per_1M <- round(1e6 / iv$cost_per_ly)\nspree <- function(budget) {\n  d <- iv[order(iv$cost_per_ly), ]\n  d$spend <- 0\n  for (i in seq_len(nrow(d))) {\n    d$spend[i] <- min(d$max_spend[i], budget)\n    budget <- budget - d$spend[i]\n  }\n  d$life_years <- round(d$spend / d$cost_per_ly, 1)\n  d\n}\nres <- spree(1000000)\nres[, c(\"name\", \"cost_per_ly\", \"ly_per_1M\", \"spend\", \"life_years\")]\nsum(res$life_years)\n"
+  },
+  "solutionVisible": true,
+  "widget": {
+    "href": "classes/economic-evaluation/01-introduction/present/index.html#spree-practice"
+  },
+  "checks": [
+    {
+      "type": "no-error"
+    },
+    {
+      "type": "output-includes",
+      "value": "6          CCU low-risk      435372         2      0        0.0"
+    },
+    {
+      "type": "output-includes",
+      "value": "4   Lovastatin low-risk     1084000         1      0        0.0"
+    },
+    {
+      "type": "output-includes",
+      "value": "[1] 1635.4"
+    }
+  ],
+  "source": {
+    "lesson": "01-introduction",
+    "cell": 1,
+    "heading": "spree-practice"
+  },
+  "example": {
+    "output": "                   name cost_per_ly ly_per_1M  spend life_years\n5 Influenza vaccine 65+         130      7692 200000     1538.5\n8   Hip arthroplasty 85        6064       165 300000       49.5\n7  Thyroid screening 5y       10300        97 250000       24.3\n3      Bypass left main       10800        93 250000       23.1\n1           Propranolol       19700        51      0        0.0\n2          Pap smear 3y       27500        36      0        0.0\n9   Tetanus booster 10y      275247         4      0        0.0\n6          CCU low-risk      435372         2      0        0.0\n4   Lovastatin low-risk     1084000         1      0        0.0\n[1] 1635.4"
+  }
+}

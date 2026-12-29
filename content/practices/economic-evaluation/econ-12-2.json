@@ -1,0 +1,43 @@
+{
+  "id": "econ-12-2",
+  "course": "economic-evaluation",
+  "chapters": [
+    "12-markov-2"
+  ],
+  "title": "지수 vs. Weibull 연간 전이확률",
+  "intro": "원본 슬라이드의 추정값(지수: 일간 위험 4.9119×10−5, Weibull: λ = 0.000316275, γ = 0.7378419, 시간 단위 일)으로 10년간 연간 전이확률을 계산합니다.",
+  "env": "12-markov-2",
+  "packages": [],
+  "starter": {
+    "code": "lambda <- 0.000316275; gamma <- 0.7378419; daily <- 4.9119e-5\nt <- (1:10) * 365; u <- 365\ntp_exp <- 1 - exp(-daily * u)\ntp_wb  <- 1 - exp(lambda * (t - u)^gamma - lambda * t^gamma)\ndata.frame(year = 1:10, exponential = round(100 * tp_exp, 2), weibull = round(100 * tp_wb, 2))   # %\n"
+  },
+  "solutionVisible": true,
+  "widget": {
+    "href": "classes/economic-evaluation/12-markov-2/present/index.html#weibull-practice"
+  },
+  "checks": [
+    {
+      "type": "no-error"
+    },
+    {
+      "type": "output-includes",
+      "value": "8     8        1.78    1.06"
+    },
+    {
+      "type": "output-includes",
+      "value": "9     9        1.78    1.03"
+    },
+    {
+      "type": "output-includes",
+      "value": "10   10        1.78    1.00"
+    }
+  ],
+  "source": {
+    "lesson": "12-markov-2",
+    "cell": 2,
+    "heading": "weibull-practice"
+  },
+  "example": {
+    "output": "   year exponential weibull\n1     1        1.78    2.43\n2     2        1.78    1.63\n3     3        1.78    1.42\n4     4        1.78    1.30\n5     5        1.78    1.22\n6     6        1.78    1.15\n7     7        1.78    1.10\n8     8        1.78    1.06\n9     9        1.78    1.03\n10   10        1.78    1.00"
+  }
+}

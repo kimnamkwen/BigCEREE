@@ -1,0 +1,42 @@
+{
+  "id": "econ-04-1",
+  "course": "economic-evaluation",
+  "chapters": [
+    "04-cost-analysis"
+  ],
+  "title": "자본비용의 연간등가비용",
+  "env": {
+    "setup": "",
+    "bind": {},
+    "files": []
+  },
+  "packages": [],
+  "starter": {
+    "code": "annuity <- function(n, r) (1 - (1 + r)^(-n)) / r\neac <- function(K, S, n, r) (K - S / (1 + r)^n) / annuity(n, r)\nc(annuity_factor = annuity(5, 0.05), EAC = eac(5000, 0, 5, 0.05))   # 만 원\nc(straight_line_depreciation = 5000 / 5)                             # 기회비용을 뺀 단순 감가상각과 비교\n"
+  },
+  "solutionVisible": true,
+  "widget": {
+    "href": "classes/economic-evaluation/04-cost-analysis/present/index.html#eac-practice"
+  },
+  "checks": [
+    {
+      "type": "no-error"
+    },
+    {
+      "type": "output-includes",
+      "value": "4.329477    1154.873991"
+    },
+    {
+      "type": "output-includes",
+      "value": "1000"
+    }
+  ],
+  "source": {
+    "lesson": "04-cost-analysis",
+    "cell": 1,
+    "heading": "eac-practice"
+  },
+  "example": {
+    "output": "annuity_factor            EAC \n      4.329477    1154.873991 \nstraight_line_depreciation \n                      1000 "
+  }
+}

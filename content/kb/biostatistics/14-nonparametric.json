@@ -1,0 +1,662 @@
+{
+  "course": "biostatistics",
+  "slug": "14-nonparametric",
+  "week": 14,
+  "title": "비모수검정·표본수 계산",
+  "status": "draft",
+  "mode": "verbatim",
+  "source": {
+    "dir": "bios-14",
+    "pdf": "bios-14-slides.pdf",
+    "pages": 20
+  },
+  "sections": [
+    {
+      "id": "section-1",
+      "title": "비모수검정",
+      "pages": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "basis": "number",
+      "body": [
+        {
+          "t": "h3",
+          "text": "개요",
+          "page": 4
+        },
+        {
+          "t": "h4",
+          "text": "1. 비모수통계학",
+          "page": 4
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "가설검정 통계학은 모수적 통계학, 비모수적 통계학으로 분류",
+              "level": 0
+            },
+            {
+              "text": "모수적 통계학은 표본이 속한 모집단에 대한 가정을 전제로 분석하는 통계",
+              "level": 0
+            }
+          ],
+          "page": 4
+        },
+        {
+          "t": "p",
+          "text": "학",
+          "page": 4
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "비모수 통계학은 모집단들의 분포를 가정할 수 없는 경우에 사용됨",
+              "level": 0
+            },
+            {
+              "text": "t-test의 경우 sample size가 30 이상이거나, 표본의 분포가 정규분포 한다는",
+              "level": 0
+            }
+          ],
+          "page": 4
+        },
+        {
+          "t": "p",
+          "text": "가정에 위배되는 경우",
+          "page": 4
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "모수적 추론이 가능한 경우에는 비모수적 방법을 사용하는 것은 바람직 하",
+              "level": 0
+            }
+          ],
+          "page": 4
+        },
+        {
+          "t": "p",
+          "text": "지 않음.",
+          "page": 4
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "단순히 서열을 취급하거나 분류하는 것이 목적이면 비모수적 계산법을 사",
+              "level": 0
+            }
+          ],
+          "page": 4
+        },
+        {
+          "t": "p",
+          "text": "용하는 것이 좋음.",
+          "page": 4
+        },
+        {
+          "t": "h4",
+          "text": "2. 검정 방법",
+          "page": 5
+        },
+        {
+          "t": "h5",
+          "text": "1. 순위검정(Rank test)",
+          "page": 5
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "중위수에 대한 통계적 검정 방법",
+              "level": 0
+            },
+            {
+              "text": "원 데이터 대신 순위 데이터로 변환하여 분석",
+              "level": 0
+            }
+          ],
+          "page": 5
+        },
+        {
+          "t": "h5",
+          "text": "2. 순열 검정(Permutation test)",
+          "page": 5
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "정규성, 공분산, 분포 등의 가정 없이 두 독립 표본이 평균이 같은 모집단에",
+              "level": 0
+            }
+          ],
+          "page": 5
+        },
+        {
+          "t": "p",
+          "text": "서 추출되었는지를 검정하는 방법",
+          "page": 5
+        },
+        {
+          "t": "h5",
+          "text": "3. 부트스트래핑(Bootstrapping)",
+          "page": 5
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "반복된 샘플링을 통해서 얻어진 값들을 일렬로 배열해서 오차 범위를 파악",
+              "level": 0
+            }
+          ],
+          "page": 5
+        },
+        {
+          "t": "p",
+          "text": "하기 위한 기법",
+          "page": 5
+        },
+        {
+          "t": "h3",
+          "text": "Sign test",
+          "page": 6
+        },
+        {
+          "t": "h4",
+          "text": "1. 개요",
+          "page": 6
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "데이터의 중위수가 특정 값인지를 검정하는 분석",
+              "level": 0
+            },
+            {
+              "text": "H0 : 중위수는 특정 값이다. HA : 중위수는 특정 값이 아니다",
+              "level": 0
+            },
+            {
+              "text": "데이터 수가 20 미만이면 이항분포를 이용 p-value 확인",
+              "level": 0
+            },
+            {
+              "text": "데이터 수가 20 이상이면 z 값을 산출해서 정규분포에서 확인",
+              "level": 0
+            }
+          ],
+          "page": 6
+        },
+        {
+          "t": "h4",
+          "text": "2. 공식",
+          "page": 6
+        },
+        {
+          "t": "figure",
+          "page": 6
+        },
+        {
+          "t": "p",
+          "text": "k= 8 n= 20 Z= -0.67082 p= 0.251167",
+          "page": 7
+        },
+        {
+          "t": "figure",
+          "page": 7
+        },
+        {
+          "t": "h3",
+          "text": "Signed rank test",
+          "page": 8
+        },
+        {
+          "t": "h4",
+          "text": "1. 개요",
+          "page": 8
+        },
+        {
+          "t": "h5",
+          "text": "1. 개념",
+          "page": 8
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "두개의 매칭이 되었거나 반복 측정된 변수들을 대상으로 함.",
+              "level": 0
+            },
+            {
+              "text": "두 군의 population mean rank가 서로 다른지를 검정하는 분석",
+              "level": 0
+            },
+            {
+              "text": "Paired t test의 비모수적 방법",
+              "level": 0
+            }
+          ],
+          "page": 8
+        },
+        {
+          "t": "h5",
+          "text": "2. 가정",
+          "page": 8
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "Data가 paired 되어 있으며, 같은 모집단에서 추출됨",
+              "level": 0
+            },
+            {
+              "text": "각 pair는 무작위 추출되었으며 독립임",
+              "level": 0
+            },
+            {
+              "text": "변수는 최소 구간척도(interval scale)로 되어 있어야 함.",
+              "level": 0
+            },
+            {
+              "text": "Signed rank test",
+              "level": 0
+            }
+          ],
+          "page": 8
+        },
+        {
+          "t": "figure",
+          "page": 9
+        },
+        {
+          "t": "p",
+          "text": "W= 7 ExpW= 39 Xbar-U= 32 sigw = 12.73447 z= 2.512865 z= -2.51287",
+          "page": 10
+        },
+        {
+          "t": "p",
+          "text": "p value= 0.011976",
+          "page": 10
+        },
+        {
+          "t": "figure",
+          "page": 10
+        },
+        {
+          "t": "h3",
+          "text": "3. Rank sum test",
+          "page": 11
+        },
+        {
+          "t": "table",
+          "rows": [
+            [
+              "U1=",
+              "6"
+            ],
+            [
+              "U2=",
+              "10"
+            ],
+            [
+              "U =",
+              "6"
+            ],
+            [
+              "n1=",
+              "4"
+            ],
+            [
+              "n2=",
+              "4"
+            ],
+            [
+              "muU=",
+              "8"
+            ]
+          ],
+          "page": 11
+        },
+        {
+          "t": "p",
+          "text": "sigmaU= 3.464102",
+          "page": 11
+        },
+        {
+          "t": "p",
+          "text": "z= -0.57735",
+          "page": 11
+        },
+        {
+          "t": "h4",
+          "text": "0.324605",
+          "page": 11
+        },
+        {
+          "t": "figure",
+          "page": 11
+        },
+        {
+          "t": "p",
+          "text": "모수적 검정 vs. 비모수 검정",
+          "page": 12
+        },
+        {
+          "t": "p",
+          "text": "모수적 검정 비모수 검정",
+          "page": 12
+        },
+        {
+          "t": "p",
+          "text": "Paired t test Signed rank test",
+          "page": 12
+        },
+        {
+          "t": "p",
+          "text": "Independent t test Wilcoxon rank sum test",
+          "page": 12
+        },
+        {
+          "t": "p",
+          "text": "ANOVA Kruskal-Wallis",
+          "page": 12
+        },
+        {
+          "t": "p",
+          "text": "Pearson correlation Spearman correlation",
+          "page": 12
+        }
+      ]
+    },
+    {
+      "id": "section-2",
+      "title": "표본 수 계산",
+      "pages": [
+        13,
+        14,
+        15,
+        16
+      ],
+      "basis": "number",
+      "body": [
+        {
+          "t": "h3",
+          "text": "개요",
+          "page": 13
+        },
+        {
+          "t": "p",
+          "text": "독립된 두 그룹의 평균 차이를 검정하기 위한 임상시험 표본 수",
+          "page": 13
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "표본 수 계산을 위한 결정 사항",
+              "level": 0
+            },
+            {
+              "text": "1종 오류 : 0.05",
+              "level": 1
+            },
+            {
+              "text": "2종 오류 : 0.2",
+              "level": 1
+            },
+            {
+              "text": "필요한 정보",
+              "level": 0
+            },
+            {
+              "text": "두 그룹의 추정 평균",
+              "level": 1
+            },
+            {
+              "text": "두 그룹의 표준편차",
+              "level": 1
+            },
+            {
+              "text": "정보의 소스 : 선행연구 (논문, Pilot study)",
+              "level": 1
+            },
+            {
+              "text": "개요",
+              "level": 0
+            }
+          ],
+          "page": 13
+        },
+        {
+          "t": "p",
+          "text": "독립된 두 그룹의 평균 차이를 검정하기 위한 임상시험 표본 수",
+          "page": 14
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "표본 수 계산 식",
+              "level": 0
+            }
+          ],
+          "page": 14
+        },
+        {
+          "t": "figure",
+          "page": 14
+        },
+        {
+          "t": "h3",
+          "text": "표본 수 계산 실습",
+          "page": 15
+        },
+        {
+          "t": "p",
+          "text": "독립된 두 그룹의 평균 차이를 검정하기 위한 임상시험 표본 수",
+          "page": 15
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "표본 수 계산",
+              "level": 0
+            }
+          ],
+          "page": 15
+        },
+        {
+          "t": "p",
+          "text": "alpha alpha/2 beta 0.05 0.025 0.200",
+          "page": 15
+        },
+        {
+          "t": "table",
+          "rows": [
+            [
+              "mean group1=",
+              "u1",
+              "7.1"
+            ],
+            [
+              "mean group2=",
+              "u2",
+              "13.93"
+            ],
+            [
+              "SD group1=",
+              "sd1",
+              "11.24"
+            ],
+            [
+              "SD group2=",
+              "sd2",
+              "11.6"
+            ]
+          ],
+          "page": 15
+        },
+        {
+          "t": "figure",
+          "page": 15
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "표본 수 계산 실습",
+              "level": 0
+            }
+          ],
+          "page": 16
+        },
+        {
+          "t": "p",
+          "text": "독립된 두 그룹의 평균 차이를 검정하기 위한 임상시험 표본 수",
+          "page": 16
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "표본 수 계산",
+              "level": 0
+            }
+          ],
+          "page": 16
+        },
+        {
+          "t": "figure",
+          "page": 16
+        }
+      ]
+    },
+    {
+      "id": "section-3",
+      "title": "프로그램 실습",
+      "pages": [
+        17,
+        18,
+        19,
+        20
+      ],
+      "basis": "number",
+      "body": [
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "임상시험 통계 분석 실습",
+              "level": 0
+            }
+          ],
+          "page": 17
+        },
+        {
+          "t": "h3",
+          "text": "1. Baseline characteristics",
+          "page": 17
+        },
+        {
+          "t": "figure",
+          "page": 17
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "임상시험 통계 분석 실습",
+              "level": 0
+            }
+          ],
+          "page": 18
+        },
+        {
+          "t": "p",
+          "text": "Table 2. Correlation between quality of life, Treatment cost, MMPI",
+          "page": 18
+        },
+        {
+          "t": "figure",
+          "page": 18
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "임상시험 통계 분석 실습",
+              "level": 0
+            }
+          ],
+          "page": 19
+        },
+        {
+          "t": "p",
+          "text": "Table 3. MMPI score improvement for both groups",
+          "page": 19
+        },
+        {
+          "t": "figure",
+          "page": 19
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "임상시험 통계 분석 실습",
+              "level": 0
+            }
+          ],
+          "page": 20
+        },
+        {
+          "t": "p",
+          "text": "Table 4. Sample size calculation using G-power program",
+          "page": 20
+        },
+        {
+          "t": "p",
+          "text": "Primary endpoint : MMPI difference",
+          "page": 20
+        },
+        {
+          "t": "p",
+          "text": "Alpha = 0.05",
+          "page": 20
+        },
+        {
+          "t": "p",
+          "text": "Beta = 0.2",
+          "page": 20
+        },
+        {
+          "t": "p",
+          "text": "Drop out rate = 0.1",
+          "page": 20
+        }
+      ]
+    }
+  ],
+  "generated": {
+    "by": "converter",
+    "date": "2026-12-29",
+    "digest": "d2640bcc2ad8d13c"
+  },
+  "updated": "2026-12-29"
+}

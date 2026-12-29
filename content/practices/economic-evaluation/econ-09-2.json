@@ -1,0 +1,35 @@
+{
+  "id": "econ-09-2",
+  "course": "economic-evaluation",
+  "chapters": [
+    "09-modelling-intro"
+  ],
+  "title": "정적 모형 vs. 동적 모형: 집단면역",
+  "intro": "인구 10,000명, 첫 감염자 10명, 전파율 β = 0.3/일, 회복률 γ = 0.1/일(기초감염재생산수 R0 = 3)인 SIR 모형을 하루 단위로 300일 계산합니다. 정적 모형은 “백신 접종률만큼 감염이 줄어든다”고 보지만, 동적 모형에서는 비접종자도 보호되는 간접효과가 생깁니다.",
+  "env": "09-modelling-intro",
+  "packages": [],
+  "starter": {
+    "code": "sir <- function(v, N = 10000, I0 = 10, beta = 0.3, gamma = 0.1, days = 300) {\n  S <- (N - I0) * (1 - v); I <- I0; cum <- I0; It <- numeric(days)\n  for (t in 1:days) {\n    new <- beta * S * I / N\n    S <- S - new; I <- I + new - gamma * I; cum <- cum + new; It[t] <- I\n  }\n  list(total = cum, I = It)\n}\nbase <- sir(0)$total; dyn <- sir(0.3)$total\nc(no_vaccine = round(base), dynamic = round(dyn),\n  averted_dynamic = round(base - dyn), averted_static = round(base * 0.3))\n"
+  },
+  "solutionVisible": true,
+  "widget": {
+    "href": "classes/economic-evaluation/09-modelling-intro/present/index.html#sir-practice"
+  },
+  "checks": [
+    {
+      "type": "no-error"
+    },
+    {
+      "type": "output-includes",
+      "value": "9467            5803            3664            2840"
+    }
+  ],
+  "source": {
+    "lesson": "09-modelling-intro",
+    "cell": 2,
+    "heading": "sir-practice"
+  },
+  "example": {
+    "output": "     no_vaccine         dynamic averted_dynamic  averted_static \n           9467            5803            3664            2840 "
+  }
+}

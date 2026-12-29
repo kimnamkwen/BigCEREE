@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>12. Markov model 2 · 수업 자료집 · BigCEREE</title>
+<link rel="stylesheet" href="../../../kb/assets/kb.css">
+<script src="../../../kb/assets/kb.js" defer></script>
+<script src="../../../kb/assets/practice.js" type="module"></script>
+</head>
+<body class="kb kb-chapter-page" data-gate="economic-evaluation/12">
+<a class="kb-skip" href="#kb-main">본문 바로가기</a>
+<header class="kb-top">
+<div class="kb-top-inner">
+<a class="kb-home" href="../../../index.html" aria-label="BigCEREE 홈">BigCEREE</a>
+<a class="kb-shelf" href="../../../kb/index.html">수업 자료집</a>
+<a class="kb-book-link" href="../../../kb/economic-evaluation/index.html">경제성평가</a>
+<span class="kb-top-space"></span>
+<div class="kb-search" role="search">
+<label class="kb-visually-hidden" for="kb-search-input">자료집 검색</label>
+<input id="kb-search-input" type="search" placeholder="자료집 검색" autocomplete="off" data-root="../../../">
+<div class="kb-search-results" id="kb-search-results" hidden></div>
+</div>
+<a class="kb-top-link" href="#practice">이 장의 실습 2개</a>
+<button class="kb-toc-toggle" type="button" aria-controls="kb-toc" aria-expanded="false">목차</button>
+</div>
+</header>
+<div class="kb-layout kb-has-aside">
+<nav class="kb-toc" id="kb-toc" aria-label="책 목차"><p class="kb-toc-title"><a href="../../../kb/economic-evaluation/index.html">경제성평가</a></p>
+<ol class="kb-toc-list" data-course="economic-evaluation">
+<li><a href="../../../kb/economic-evaluation/01-introduction/index.html" data-week="01">1. 경제성평가 연구 개요</a></li>
+<li><a href="../../../kb/economic-evaluation/02-types/index.html" data-week="02">2. 경제성평가 연구 종류</a></li>
+<li><a href="../../../kb/economic-evaluation/03-literature-search/index.html" data-week="03">3. 경제성평가 논문 검색</a></li>
+<li><a href="../../../kb/economic-evaluation/04-cost-analysis/index.html" data-week="04">4. 비용분석연구</a></li>
+<li><a href="../../../kb/economic-evaluation/05-cost-effectiveness/index.html" data-week="05">5. 비용효과분석</a></li>
+<li><a href="../../../kb/economic-evaluation/06-cost-utility/index.html" data-week="06">6. 비용효용분석</a></li>
+<li><a href="../../../kb/economic-evaluation/07-cost-benefit/index.html" data-week="07">7. 비용편익분석</a></li>
+<li><a href="../../../kb/economic-evaluation/08-paper-review/index.html" data-week="08">8. 논문리뷰 및 토론</a></li>
+<li><a href="../../../kb/economic-evaluation/09-modelling-intro/index.html" data-week="09">9. 경제성평가 모델링 개요 및 프로그램 소개</a></li>
+<li><a href="../../../kb/economic-evaluation/10-decision-tree/index.html" data-week="10">10. Decision tree model</a></li>
+<li><a href="../../../kb/economic-evaluation/11-markov-1/index.html" data-week="11">11. Markov model 1</a></li>
+<li class="is-current"><a href="../../../kb/economic-evaluation/12-markov-2/index.html" data-week="12" aria-current="page">12. Markov model 2</a><ol><li><a href="#transition-probabilities">1. Transition Probabilities</a></li><li><a href="#rates-vs-probabilities">2. Rates vs. Probabilities</a></li><li><a href="#reduction-parameters">3. Reduction parameters</a></li><li><a href="#parametric-survival-function">4. Parametric survival function</a></li><li><a href="#exponential">5. Exponential 함수 모형</a></li><li><a href="#weibull">6. Weibull 함수 모형</a></li><li><a href="#markov-assumption">7. Markov assumption 제약의 완화</a></li><li><a href="#practice">실습</a></li></ol></li>
+<li><a href="../../../kb/economic-evaluation/13-trial-based-ee/index.html" data-week="13">13. 임상연구 병행 경제성평가</a></li>
+</ol></nav>
+<main class="kb-main" id="kb-main" tabindex="-1">
+<div class="kb-gated">
+<nav class="kb-crumb" aria-label="위치"><a href="../../../kb/index.html">수업 자료집</a> › <a href="../index.html">경제성평가</a> › 12장</nav>
+<h1>12. Markov model 2</h1>
+<p class="kb-status">검토 전 초안입니다. 변환기 결과를 원본 글만으로 다시 배치한 편집 시안입니다(Claude Code). 내용은 원본 쪽과 함께 확인해 주세요.</p>
+<section class="kb-section" aria-labelledby="transition-probabilities">
+<h2 id="transition-probabilities">1. Transition Probabilities</h2>
+<p class="kb-source"><a href="../../../lessons/econ-12/econ-12-slides.pdf#page=5" target="_blank" rel="noopener">원본 5쪽</a></p>
+<h3 id="transition-probabilities-1" data-page="5">Transition Matrix</h3>
+<ul data-page="5"><li>Well to Well : 질병 예방 – 역학 연구</li><li>Well to Disease : 질병 유병 – 코호트, 레지스트리, 임상시험</li><li>Disease to Dead : 사망 – 임상시험, 코호트, 레지스트리, 사망통계</li></ul>
+<figure class="kb-figure" data-page="5"><img src="../../../lessons/econ-12/original-p05.webp" alt="원본 5쪽" loading="lazy" width="1100" height="825"><figcaption>원본 5쪽</figcaption></figure>
+</section>
+<section class="kb-section" aria-labelledby="rates-vs-probabilities">
+<h2 id="rates-vs-probabilities">2. Rates vs. Probabilities</h2>
+<p class="kb-source"><a href="../../../lessons/econ-12/econ-12-slides.pdf#page=6" target="_blank" rel="noopener">원본 6–9쪽</a></p>
+<h3 id="rates-vs-probabilities-1" data-page="6">1. Rates</h3>
+<ul data-page="6"><li>시간 내에서 이벤트가 어느 지점이고 발생할 가능성</li><li>단위 시간 당, 단위 환자들에서 발생하는 이벤트의 수</li><li>0에서 무한대의 값, 순간 값</li><li>주어진 시간 구간(time interval)에서 덧셈, 뺄셈이 가능하고 단위 환자나 단위 시간으로 나눌 수도 있음.</li></ul>
+<h3 id="rates-vs-probabilities-2" data-page="7">2. Probabilities</h3>
+<ul data-page="7"><li>주어진 기간(time period)에서 이벤트가 발생할 Likelihood</li><li>0에서 1 사이의 값</li><li>기간의 변동에 따라 그 값을 단순히 곱하거나 나누어서 사용할 수 없음.</li><li>경제성평가 전이확률 probability는 Cycle length에 따라 단순 계산하면 안됨</li><li>예 : 100명의 환자를 추적했을 때 5년 동안의 사건 발생 건이 10건 발생했다면 발생 확률(probability)은 0.1임. 이에 대한 1년 동안 발생한 전이확률을 계산한다면? 0.02가 아님.</li></ul>
+<h3 id="rates-vs-probabilities-3" data-page="8">3. Rate probability calculation</h3>
+<h4 id="rates-vs-probabilities-4" data-page="8">1. 개념</h4>
+<figure class="kb-figure" data-page="8"><img src="../../../lessons/econ-12/original-p08.webp" alt="원본 8쪽" loading="lazy" width="1100" height="825"><figcaption>원본 8쪽</figcaption></figure>
+<h4 id="rates-vs-probabilities-5" data-page="9">2. 계산식</h4>
+<p class="kb-formula" data-page="9">p = 1 – exp(-rt) p = probability, r = rate, t = time</p>
+<p class="kb-formula" data-page="9">r = -[ln (1-p)]/t p = probability, r = rate, t = time</p>
+<ul data-page="9"><li>100명의 환자를 추적했을 때 5년 동안의 사건 발생 확률은 20건이 발생했다고 하면 1년 동안 발생 건은?</li><li>1년 간의 rate로 바꿈</li><li>1년 간의 probability로 전환</li></ul>
+<figure class="kb-figure" data-page="9"><img src="../../../lessons/econ-12/original-p09.webp" alt="원본 9쪽" loading="lazy" width="1100" height="825"><figcaption>원본 9쪽</figcaption></figure>
+</section>
+<section class="kb-section" aria-labelledby="reduction-parameters">
+<h2 id="reduction-parameters">3. Reduction parameters</h2>
+<p class="kb-source"><a href="../../../lessons/econ-12/econ-12-slides.pdf#page=10" target="_blank" rel="noopener">원본 10–13쪽</a></p>
+<h3 id="reduction-parameters-1" data-page="10">1. Hazard ratio</h3>
+<ul data-page="10"><li>코호트 연구, 레지스트리 연구의 결과로 추정값을 도출</li><li>생존분석 (Survivial analysis)을 통해 분석</li><li>rate 값이므로 transition probability에 투입하기 위해서는 분석 결과에서 추정된 값을 직접 공식에 넣어서 각 시점의 값들을 테이블로 도출해서 사용,</li></ul>
+<figure class="kb-figure" data-page="10"><img src="../../../lessons/econ-12/original-p10.webp" alt="원본 10쪽" loading="lazy" width="1100" height="825"><figcaption>원본 10쪽</figcaption></figure>
+<h3 id="reduction-parameters-2" data-page="11">2. Odds ratio</h3>
+<ul data-page="11"><li>환자 대조군 연구 결과로 추정값을 도출</li><li>로짓회귀분석(Logistic regression)의 결과에 Exponential 해서 추정</li><li>Odds ratio를 RR로 변환해서 사용</li></ul>
+<figure class="kb-figure" data-page="11"><img src="../../../lessons/econ-12/original-p11.webp" alt="원본 11쪽" loading="lazy" width="1100" height="825"><figcaption>원본 11쪽</figcaption></figure>
+<h3 id="reduction-parameters-3" data-page="12">3. Relative risk</h3>
+<ul data-page="12"><li>단면조사, 레지스트리연구, 코호트 연구의 결과로 추정값을 도출,</li><li>생존분석 회귀계수에 Exp(b) 해서 추정</li><li>transition matrix의 개별 probability의 값에 곱해서 활용</li></ul>
+<figure class="kb-figure" data-page="12"><img src="../../../lessons/econ-12/original-p12.webp" alt="원본 12쪽" loading="lazy" width="1100" height="825"><figcaption>원본 12쪽</figcaption></figure>
+<h3 id="reduction-parameters-4" data-page="13">4. OR vs. RR 공식</h3>
+<figure class="kb-figure" data-page="13"><img src="../../../lessons/econ-12/original-p13.webp" alt="원본 13쪽" loading="lazy" width="1100" height="825"><figcaption>원본 13쪽</figcaption></figure>
+</section>
+<section class="kb-section" aria-labelledby="parametric-survival-function">
+<h2 id="parametric-survival-function">4. Parametric survival function</h2>
+<p class="kb-source"><a href="../../../lessons/econ-12/econ-12-slides.pdf#page=14" target="_blank" rel="noopener">원본 14–18쪽</a></p>
+<h3 id="parametric-survival-function-1" data-page="14">1. Survival function(생존함수) : S(t)</h3>
+<ul data-page="14"><li>time 0부터 생존하고 있는 개체가 특정 시점(t)를 넘어 생존할 확률</li></ul>
+<figure class="kb-figure" data-page="14"><img src="../../../lessons/econ-12/original-p14.webp" alt="원본 14쪽" loading="lazy" width="1100" height="825"><figcaption>원본 14쪽</figcaption></figure>
+<h3 id="parametric-survival-function-2" data-page="15">2. Hazard function(위험함수) : h(t)</h3>
+<ul data-page="15"><li>개체가 특정 시점 t까지 생존했다고 하는 가정하에서 이벤트가 발생할 순간 가능성</li><li>rate의 개념</li></ul>
+<figure class="kb-figure" data-page="15"><img src="../../../lessons/econ-12/original-p15.webp" alt="원본 15쪽" loading="lazy" width="1100" height="825"><figcaption>원본 15쪽</figcaption></figure>
+<h3 id="parametric-survival-function-3" data-page="16">3. Cumulative hazard function(누적위험함수) : H(t)</h3>
+<ul data-page="16"><li>특정 시점 t까지 위험함수의 누적 값</li><li>시간의 함수로 되어 있는 위험함수를 적분해서 계산</li></ul>
+<figure class="kb-figure" data-page="16"><img src="../../../lessons/econ-12/original-p16.webp" alt="원본 16쪽" loading="lazy" width="1100" height="825"><figcaption>원본 16쪽</figcaption></figure>
+<h3 id="parametric-survival-function-4" data-page="17">4. 생존 분석 함수들 간의 연관성</h3>
+<h4 id="parametric-survival-function-5" data-page="17">1. 함수 정리</h4>
+<ul data-page="17"><li>확률밀도함수 f(t) : 특정 시점 t에서 event가 발생할 확률</li><li>누적확률함수 F(t) : 특정 시점 t까지 event가 발생할 누적 확률</li><li>생존함수 S(t) : 특정 시점 t에 살아있을 확률 S(t) = 1-F(t)</li><li>위험함수 h(t) : t까지 살았을 때, 직후에 바로 event가 일어날 조건부 확률 h(t) = f(t)/S(t)</li><li>누적위험함수 H(t) : h(t)의 누적 확률(적분), 살아있는 사람들중에서 event가 발생한 사람들의 숫자를 적분</li></ul>
+<figure class="kb-figure" data-page="17"><img src="../../../lessons/econ-12/original-p17.webp" alt="원본 17쪽" loading="lazy" width="1100" height="825"><figcaption>원본 17쪽</figcaption></figure>
+<h4 id="parametric-survival-function-6" data-page="18">1. 함수들 간 연관성</h4>
+<ul data-page="18"><li>한 함수만 알면 다른 함수들을 모두 구할 수 있음.</li><li>Exponential model, Weibull model 등의 주로 사용됨</li><li>f(t) = h(t) S(t)</li></ul>
+<figure class="kb-figure" data-page="18"><img src="../../../lessons/econ-12/original-p18.webp" alt="원본 18쪽" loading="lazy" width="1100" height="825"><figcaption>원본 18쪽</figcaption></figure>
+</section>
+<section class="kb-section" aria-labelledby="exponential">
+<h2 id="exponential">5. Exponential 함수 모형</h2>
+<p class="kb-source"><a href="../../../lessons/econ-12/econ-12-slides.pdf#page=19" target="_blank" rel="noopener">원본 19–20쪽</a></p>
+<h3 id="exponential-1" data-page="19">1. 개요</h3>
+<ul data-page="19"><li>Hazard function : 위혐(람다)이 항상 일정(=상수)하다는 모형</li><li>Probability density function(PDF) :</li></ul>
+<figure class="kb-figure" data-page="19"><img src="../../../lessons/econ-12/original-p19.webp" alt="원본 19쪽" loading="lazy" width="1100" height="825"><figcaption>원본 19쪽</figcaption></figure>
+<h3 id="exponential-2" data-page="20">2. Transition probability 계산</h3>
+<ul data-page="20"><li>일 간 위험(daily hazard)으로부터 연간 transition probability 계산</li><li>급성 심근경색의 일간 위험 : γ = 4.9119 10^-5</li><li>계산 결과 : 1.78%</li></ul>
+<figure class="kb-figure" data-page="20"><img src="../../../lessons/econ-12/original-p20.webp" alt="원본 20쪽" loading="lazy" width="1100" height="825"><figcaption>원본 20쪽</figcaption></figure>
+</section>
+<section class="kb-section" aria-labelledby="weibull">
+<h2 id="weibull">6. Weibull 함수 모형</h2>
+<p class="kb-source"><a href="../../../lessons/econ-12/econ-12-slides.pdf#page=21" target="_blank" rel="noopener">원본 21–25쪽</a></p>
+<h3 id="weibull-1" data-page="21">1. 개요</h3>
+<ul data-page="21"><li>Hazard function : 다양한 위험 모형을 적용</li><li>함수 모형 :<ul><li>r (감마) : shape parameter</li><li>r (람다) : scale parameter</li></ul></li></ul>
+<figure class="kb-figure" data-page="21"><img src="../../../lessons/econ-12/original-p21.webp" alt="원본 21쪽" loading="lazy" width="1100" height="825"><figcaption>원본 21쪽</figcaption></figure>
+<h3 id="weibull-2" data-page="22">2. Transition probability 계산</h3>
+<h4 id="weibull-3" data-page="22">1. 자료 설명</h4>
+<ul data-page="22"><li>Weibull 모형을 통한 생존분석을 시행</li><li>단위는 일 단위이며, 916명을 대상으로 시행, Failure(Event)는 52명 발생, 추적 시간은 일수단위(day)이며 Time at risk는 1058651 임</li></ul>
+<h4 id="weibull-4" data-page="22">2. 분석 결과(Stata)</h4>
+<ul data-page="22"><li>국외 역학 논문의 결과를 활용한 전이확률 추정 결과</li></ul>
+<figure class="kb-figure" data-page="22"><img src="../../../lessons/econ-12/original-p22.webp" alt="원본 22쪽" loading="lazy" width="1100" height="825"><figcaption>원본 22쪽</figcaption></figure>
+<figure class="kb-figure" data-page="23"><img src="../../../lessons/econ-12/original-p23.webp" alt="원본 23쪽" loading="lazy" width="1100" height="825"><figcaption>원본 23쪽</figcaption></figure>
+<figure class="kb-figure" data-page="24"><img src="../../../lessons/econ-12/original-p24.webp" alt="원본 24쪽" loading="lazy" width="1100" height="825"><figcaption>원본 24쪽</figcaption></figure>
+<figure class="kb-figure" data-page="25"><img src="../../../lessons/econ-12/original-p25.webp" alt="원본 25쪽" loading="lazy" width="1100" height="825"><figcaption>원본 25쪽</figcaption></figure>
+</section>
+<section class="kb-section" aria-labelledby="markov-assumption">
+<h2 id="markov-assumption">7. Markov assumption 제약의 완화</h2>
+<p class="kb-source"><a href="../../../lessons/econ-12/econ-12-slides.pdf#page=26" target="_blank" rel="noopener">원본 26쪽</a></p>
+<h3 id="markov-assumption-1" data-page="26">3. Micro-simulation</h3>
+<ul data-page="26"><li>Individual patient simulation(1st order Monte-Carlo simulation)을 시행하여 Markov assumption을 완화</li><li>환자가 코호트로 움직이는 것이 아니라 개별 단위로 model을 통과</li><li>State 사이를 이동하면서 history를 축적함</li><li>구축된 history는 future event(예 : remission)를 결정하는 데 부분적 역할</li><li>많은 수의 개별 단위의 환자를 모델로 투입</li></ul>
+</section>
+<section class="kb-section kb-practices" aria-labelledby="practice">
+<h2 id="practice">실습</h2>
+<p class="kb-practice-help">실행을 누르면 브라우저 안의 R(webR)이 코드를 돌립니다. 처음에는 R을 내려받느라 10~30초 걸립니다. 코드를 고쳐 다시 돌려 보고, 예시 결과와 비교할 수 있습니다.</p>
+<section class="kb-practice" id="practice-econ-12-1" data-practice="econ-12-1">
+<h3>실습 1. 율·확률·주기 변환과 OR → RR</h3>
+<textarea class="kb-practice-code" spellcheck="false" aria-label="실습 1 R 코드">p_t &lt;- 0.2; t &lt;- 5
+r &lt;- -log(1 - p_t) / t                       # 연간 율
+p1 &lt;- 1 - exp(-r)                            # 연간 확률 (= 1 - (1 - p_t)^(1/t))
+or_to_rr &lt;- function(or, p0) or / ((1 - p0) + p0 * or)
+round(c(rate = r, annual_prob = p1, naive = p_t / t, RR = or_to_rr(0.5, 0.2)), 4)
+</textarea>
+<div class="kb-practice-tools"><button class="kb-btn kb-btn-primary" type="button" data-action="run">실행</button><button class="kb-btn" type="button" data-action="check">예시 결과와 비교</button><button class="kb-btn" type="button" data-action="reset">처음으로</button><button class="kb-btn" type="button" data-action="download">.R 내려받기</button><a class="kb-btn" href="../../../practice/econ-12-1/index.html" target="_blank" rel="noopener">새 창</a><a class="kb-btn" href="../../../classes/economic-evaluation/12-markov-2/present/index.html#conv-practice">계산기(발표 화면)</a></div>
+<p class="kb-practice-status" aria-live="polite"></p>
+<pre class="kb-practice-out" hidden></pre>
+<details class="kb-example"><summary>예시 결과</summary><pre>       rate annual_prob       naive          RR 
+     0.0446      0.0436      0.0400      0.5556 </pre></details>
+</section>
+<section class="kb-practice" id="practice-econ-12-2" data-practice="econ-12-2">
+<h3>실습 2. 지수 vs. Weibull 연간 전이확률</h3>
+<p>원본 슬라이드의 추정값(지수: 일간 위험 4.9119×10−5, Weibull: λ = 0.000316275, γ = 0.7378419, 시간 단위 일)으로 10년간 연간 전이확률을 계산합니다.</p>
+<textarea class="kb-practice-code" spellcheck="false" aria-label="실습 2 R 코드">lambda &lt;- 0.000316275; gamma &lt;- 0.7378419; daily &lt;- 4.9119e-5
+t &lt;- (1:10) * 365; u &lt;- 365
+tp_exp &lt;- 1 - exp(-daily * u)
+tp_wb  &lt;- 1 - exp(lambda * (t - u)^gamma - lambda * t^gamma)
+data.frame(year = 1:10, exponential = round(100 * tp_exp, 2), weibull = round(100 * tp_wb, 2))   # %
+</textarea>
+<div class="kb-practice-tools"><button class="kb-btn kb-btn-primary" type="button" data-action="run">실행</button><button class="kb-btn" type="button" data-action="check">예시 결과와 비교</button><button class="kb-btn" type="button" data-action="reset">처음으로</button><button class="kb-btn" type="button" data-action="download">.R 내려받기</button><a class="kb-btn" href="../../../practice/econ-12-2/index.html" target="_blank" rel="noopener">새 창</a><a class="kb-btn" href="../../../classes/economic-evaluation/12-markov-2/present/index.html#weibull-practice">계산기(발표 화면)</a></div>
+<p class="kb-practice-status" aria-live="polite"></p>
+<pre class="kb-practice-out" hidden></pre>
+<details class="kb-example"><summary>예시 결과</summary><pre>   year exponential weibull
+1     1        1.78    2.43
+2     2        1.78    1.63
+3     3        1.78    1.42
+4     4        1.78    1.30
+5     5        1.78    1.22
+6     6        1.78    1.15
+7     7        1.78    1.10
+8     8        1.78    1.06
+9     9        1.78    1.03
+10   10        1.78    1.00</pre></details>
+</section>
+</section>
+<footer class="kb-chapter-foot">
+<p>출처: <a href="../../../lessons/econ-12/econ-12-slides.pdf" target="_blank" rel="noopener">econ-12-slides.pdf</a> (전체 26쪽) · 발표 화면: <a href="../../../classes/economic-evaluation/12-markov-2/present/index.html">12주차 수업</a> · 고친 날: 2026-12-29</p>
+<nav class="kb-pager" aria-label="이전 장, 다음 장"><a class="kb-prev" href="../11-markov-1/index.html" data-week="11"><small>이전 장</small>11. Markov model 1</a><a class="kb-next" href="../13-trial-based-ee/index.html" data-week="13"><small>다음 장</small>13. 임상연구 병행 경제성평가</a></nav>
+</footer>
+</div>
+<script type="application/json" id="kb-practice-data">{"envs":{"12-markov-2":{"setup":"","bind":{},"files":[]}},"practices":{"econ-12-1":{"env":"12-markov-2","packages":[],"checks":[{"type":"no-error"},{"type":"output-includes","value":"0.0446      0.0436      0.0400      0.5556"}],"requires":[]},"econ-12-2":{"env":"12-markov-2","packages":[],"checks":[{"type":"no-error"},{"type":"output-includes","value":"8     8        1.78    1.06"},{"type":"output-includes","value":"9     9        1.78    1.03"},{"type":"output-includes","value":"10   10        1.78    1.00"}],"requires":[]}}}</script>
+</main>
+<aside class="kb-aside" aria-label="이 페이지"><p class="kb-aside-title">이 페이지</p>
+<ol><li><a href="#transition-probabilities">1. Transition Probabilities</a><ol><li><a href="#transition-probabilities-1">Transition Matrix</a></li></ol></li><li><a href="#rates-vs-probabilities">2. Rates vs. Probabilities</a><ol><li><a href="#rates-vs-probabilities-1">1. Rates</a></li><li><a href="#rates-vs-probabilities-2">2. Probabilities</a></li><li><a href="#rates-vs-probabilities-3">3. Rate probability calculation</a></li></ol></li><li><a href="#reduction-parameters">3. Reduction parameters</a><ol><li><a href="#reduction-parameters-1">1. Hazard ratio</a></li><li><a href="#reduction-parameters-2">2. Odds ratio</a></li><li><a href="#reduction-parameters-3">3. Relative risk</a></li><li><a href="#reduction-parameters-4">4. OR vs. RR 공식</a></li></ol></li><li><a href="#parametric-survival-function">4. Parametric survival function</a><ol><li><a href="#parametric-survival-function-1">1. Survival function(생존함수) : S(t)</a></li><li><a href="#parametric-survival-function-2">2. Hazard function(위험함수) : h(t)</a></li><li><a href="#parametric-survival-function-3">3. Cumulative hazard function(누적위험함수) : H(t)</a></li><li><a href="#parametric-survival-function-4">4. 생존 분석 함수들 간의 연관성</a></li></ol></li><li><a href="#exponential">5. Exponential 함수 모형</a><ol><li><a href="#exponential-1">1. 개요</a></li><li><a href="#exponential-2">2. Transition probability 계산</a></li></ol></li><li><a href="#weibull">6. Weibull 함수 모형</a><ol><li><a href="#weibull-1">1. 개요</a></li><li><a href="#weibull-2">2. Transition probability 계산</a></li></ol></li><li><a href="#markov-assumption">7. Markov assumption 제약의 완화</a><ol><li><a href="#markov-assumption-1">3. Micro-simulation</a></li></ol></li><li><a href="#practice">실습</a><ol><li><a href="#practice-econ-12-1">실습 1. 율·확률·주기 변환과 OR → RR</a></li><li><a href="#practice-econ-12-2">실습 2. 지수 vs. Weibull 연간 전이확률</a></li></ol></li></ol></aside>
+</div>
+</body>
+</html>

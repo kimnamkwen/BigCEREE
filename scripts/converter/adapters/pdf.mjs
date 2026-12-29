@@ -1,5 +1,6 @@
 // PDF -> document IR: positioned text lines with font size and the gaps
-// between text runs (for tables). Page images come from `prepare`.
+// between text runs (for tables), and the number of pictures drawn on each
+// page (charts, diagrams pasted as images). Page images come from `prepare`.
 const round = value => Math.round(value * 10000) / 10000;
 
 async function openPdf(bytes) {
@@ -68,7 +69,14 @@ function pageLines(content, viewport, n) {
   }).filter(line => line.text);
 }
 
-// Returns { pages: [{ n, items }] }.
+async function imageCount(page) {
+  const { OPS } = await import('pdfjs-dist/legacy/build/pdf.mjs');
+  const paint = new Set([OPS.paintImageXObject, OPS.paintInlineImageXObject, OPS.paintImageXObjectRepeat, OPS.paintImageMaskXObject]);
+  const { fnArray } = await page.getOperatorList();
+  return fnArray.filter(fn => paint.has(fn)).length;
+}
+
+// Returns { pages: [{ n, items, images }] }.
 export async function readPdf(bytes) {
   const task = await openPdf(bytes);
   try {
@@ -77,7 +85,7 @@ export async function readPdf(bytes) {
     for (let n = 1; n <= pdf.numPages; n++) {
       const page = await pdf.getPage(n);
       const viewport = page.getViewport({ scale: 1 });
-      pages.push({ n, items: pageLines(await page.getTextContent(), viewport, n) });
+      pages.push({ n, items: pageLines(await page.getTextContent(), viewport, n), images: await imageCount(page) });
       page.cleanup();
     }
     return { pages };

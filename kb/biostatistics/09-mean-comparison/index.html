@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>9. 평균비교 · 수업 자료집 · BigCEREE</title>
+<link rel="stylesheet" href="../../../kb/assets/kb.css">
+<script src="../../../kb/assets/kb.js" defer></script>
+<script src="../../../kb/assets/practice.js" type="module"></script>
+</head>
+<body class="kb kb-chapter-page" data-gate="biostatistics/09">
+<a class="kb-skip" href="#kb-main">본문 바로가기</a>
+<header class="kb-top">
+<div class="kb-top-inner">
+<a class="kb-home" href="../../../index.html" aria-label="BigCEREE 홈">BigCEREE</a>
+<a class="kb-shelf" href="../../../kb/index.html">수업 자료집</a>
+<a class="kb-book-link" href="../../../kb/biostatistics/index.html">보건의료통계학</a>
+<span class="kb-top-space"></span>
+<div class="kb-search" role="search">
+<label class="kb-visually-hidden" for="kb-search-input">자료집 검색</label>
+<input id="kb-search-input" type="search" placeholder="자료집 검색" autocomplete="off" data-root="../../../">
+<div class="kb-search-results" id="kb-search-results" hidden></div>
+</div>
+<a class="kb-top-link" href="#practice">이 장의 실습 3개</a>
+<button class="kb-toc-toggle" type="button" aria-controls="kb-toc" aria-expanded="false">목차</button>
+</div>
+</header>
+<div class="kb-layout kb-has-aside">
+<nav class="kb-toc" id="kb-toc" aria-label="책 목차"><p class="kb-toc-title"><a href="../../../kb/biostatistics/index.html">보건의료통계학</a></p>
+<ol class="kb-toc-list" data-course="biostatistics">
+<li><a href="../../../kb/biostatistics/01-introduction/index.html" data-week="01">1. 강의개요</a></li>
+<li><a href="../../../kb/biostatistics/02-r-intro/index.html" data-week="02">2. 통계분석 프로그램 소개</a></li>
+<li><a href="../../../kb/biostatistics/03-basic-statistics/index.html" data-week="03">3. 기초통계학</a></li>
+<li><a href="../../../kb/biostatistics/04-medical-research/index.html" data-week="04">4. 통계학과 의학연구</a></li>
+<li><a href="../../../kb/biostatistics/05-descriptive-1/index.html" data-week="05">5. 기술통계 1</a></li>
+<li><a href="../../../kb/biostatistics/06-descriptive-2/index.html" data-week="06">6. 기술통계 2</a></li>
+<li><a href="../../../kb/biostatistics/08-hypothesis-testing/index.html" data-week="08">8. 가설검정 개요</a></li>
+<li class="is-current"><a href="../../../kb/biostatistics/09-mean-comparison/index.html" data-week="09" aria-current="page">9. 평균비교</a><ol><li><a href="#section-1">1. 단일집단 평균 검정</a></li><li><a href="#section-2">2. 두 독립 집단 평균 차이 검정</a></li><li><a href="#section-3">3. 짝 비교 검정</a></li><li><a href="#practice">실습</a></li></ol></li>
+<li><a href="../../../kb/biostatistics/10-anova/index.html" data-week="10">10. ANOVA</a></li>
+<li><a href="../../../kb/biostatistics/11-correlation-regression/index.html" data-week="11">11. 상관분석·회귀분석</a></li>
+<li><a href="../../../kb/biostatistics/12-categorical-logistic/index.html" data-week="12">12. 범주형자료분석·로짓회귀분석</a></li>
+<li><a href="../../../kb/biostatistics/13-survival/index.html" data-week="13">13. 생존분석</a></li>
+<li><a href="../../../kb/biostatistics/14-nonparametric/index.html" data-week="14">14. 비모수검정·표본수 계산</a></li>
+</ol></nav>
+<main class="kb-main" id="kb-main" tabindex="-1">
+<div class="kb-gated">
+<nav class="kb-crumb" aria-label="위치"><a href="../../../kb/index.html">수업 자료집</a> › <a href="../index.html">보건의료통계학</a> › 9장</nav>
+<h1>9. 평균비교</h1>
+<p class="kb-status">검토 전 초안입니다. 변환기가 원본 PDF의 글을 그대로 옮겼습니다. 내용은 원본 쪽과 함께 확인해 주세요.</p>
+<section class="kb-section" aria-labelledby="section-1">
+<h2 id="section-1">1. 단일집단 평균 검정</h2>
+<p class="kb-source"><a href="../../../lessons/bios-09/bios-09-slides.pdf#page=5" target="_blank" rel="noopener">원본 5–16쪽</a></p>
+<h3 id="section-1-1" data-page="5">1. 개요</h3>
+<ul data-page="5"><li>T검정, Z검정</li><li>단일집단의 평균이 특정 값인지를 검정함</li><li>모집단의 정규분포 여부, 표본수의 크기, 모집단 분산을 아는지의 여부에따라 분석 방법이 결정</li><li>정규분포 모집단 혹은 표본수 30 이상, 모분산을 알고 있는 경우 : z 검정</li><li>표본수 30 미만, 정규분포, 모분산을 알고 있음 : t 검정</li><li>표본수 30 미만, 정규분포 아님, 모분산 모름 : 비모수 검정</li></ul>
+<figure class="kb-figure" data-page="6"><img src="../../../lessons/bios-09/original-p06.webp" alt="원본 6쪽" loading="lazy" width="1100" height="825"><figcaption>원본 6쪽</figcaption></figure>
+<h3 id="section-1-2" data-page="7">2. 공식</h3>
+<figure class="kb-figure" data-page="7"><img src="../../../lessons/bios-09/original-p07.webp" alt="원본 7쪽" loading="lazy" width="1100" height="825"><figcaption>원본 7쪽</figcaption></figure>
+<h3 id="section-1-3" data-page="8">3. 예제</h3>
+<p data-page="8">MMPI 임상시험 연구 참여 집단의 평균 연령이 25살과 유의한 차이가 난다</p>
+<p data-page="8">고 할 수 있는지 검정</p>
+<h3 id="section-1-4" data-page="9">4. 검정</h3>
+<h4 id="section-1-5" data-page="9">1. 자료(Data)</h4>
+<ul data-page="9"><li>검정의 대상이 되는 자료의 특성을 잘 이해해야 함. 처리할 방법을 결정함.</li><li>자료가 개수로 되어 있는가, 측정치인지를 파악해야 함.</li></ul>
+<h4 id="section-1-6" data-page="9">2. 가정(Assumption)</h4>
+<ul data-page="9"><li>추정의 경우와 마찬가지로 가정이 달라지면 신뢰구간 설정 방법을 조절해 야 함.</li><li>예를 들면 모집단 분포의 정규성, 분산의 동일성, 표본의 독립성 같은 것들임.</li></ul>
+<figure class="kb-figure" data-page="10"><img src="../../../lessons/bios-09/original-p10.webp" alt="원본 10쪽" loading="lazy" width="1100" height="825"><figcaption>원본 10쪽</figcaption></figure>
+<figure class="kb-figure" data-page="11"><img src="../../../lessons/bios-09/original-p11.webp" alt="원본 11쪽" loading="lazy" width="1100" height="825"><figcaption>원본 11쪽</figcaption></figure>
+<h4 id="section-1-7" data-page="12">6. 결정원칙</h4>
+<ul data-page="12"><li>검정통계량에 의한 분포상의 구역 : 기각역, 수용역</li><li>유의수준 : α - 기각역을 이루는 수평축의 값의 윗부분과 검정통계량 곡 선 아래의 면적, 확률로서 옳은 귀무가설을 기각할 확률, 당연히 적게 해 야 함.(1종 오류)</li><li>1종오류 - 읋은 귀무가설을 기각할 확률 (α = Type 1 error)</li></ul>
+<p data-page="12">2종오류 - 틀린 귀무가설을 받아들일 확률 (β = Type 2 error)</p>
+<h4 id="section-1-8" data-page="12">7. 검정통계량의 산출</h4>
+<ul data-page="12"><li>표본의 자료로 부터 검정통계량의 값을 산출하고 이를 이미 설정된 수용 역 기각역과 비교</li></ul>
+<h4 id="section-1-9" data-page="13">8. 통계적 결정(Statistical Decision)</h4>
+<ul data-page="13"><li>통계적 결정이란 귀무가설을 기각할 것이냐 기각하지 않을 것이냐를 통계 적으로 결정함.</li><li>산출된 검정통계량의 값이 기각역에 포함되면 귀무가설을 기각하고, 기각 역에 포함되지 않으면 기각하지 않는다.</li></ul>
+<h4 id="section-1-10" data-page="13">9. 결론(Conclusion)</h4>
+<ul data-page="13"><li>H0가 기각되면 H1이 사실이고, H0가 기각되지 않으면 H0는 사실일지도 모른다고 결론내림.</li></ul>
+<figure class="kb-figure" data-page="14"><img src="../../../lessons/bios-09/original-p14.webp" alt="원본 14쪽" loading="lazy" width="1100" height="825"><figcaption>원본 14쪽</figcaption></figure>
+<figure class="kb-figure" data-page="15"><img src="../../../lessons/bios-09/original-p15.webp" alt="원본 15쪽" loading="lazy" width="1100" height="825"><figcaption>원본 15쪽</figcaption></figure>
+<h3 id="section-1-11" data-page="16">5. Program</h3>
+<figure class="kb-figure" data-page="16"><img src="../../../lessons/bios-09/original-p16.webp" alt="원본 16쪽" loading="lazy" width="1100" height="825"><figcaption>원본 16쪽</figcaption></figure>
+</section>
+<section class="kb-section" aria-labelledby="section-2">
+<h2 id="section-2">2. 두 독립 집단 평균 차이 검정</h2>
+<p class="kb-source"><a href="../../../lessons/bios-09/bios-09-slides.pdf#page=17" target="_blank" rel="noopener">원본 17–22쪽</a></p>
+<h3 id="section-2-1" data-page="17">1. 개요</h3>
+<ul data-page="17"><li>두 모평균의 차이에 관한 가설검정은 두 집단이 동일하다고 결론내리는 것이 타당한지를 결정할 때 자주 쓰이는 방법</li><li>영이 아닌 다른 값에 대해 같다거나 크다거나 또는 작다거나 하는 가설을 검정할 수 도 있음.</li><li>다음의 세 가지 측면을 고려해야 함 .</li></ul>
+<h4 id="section-2-2" data-page="17">1. 알려진 모분산을 가진 정규분포 모집단에서 표본 추출하였을 경우</h4>
+<h4 id="section-2-3" data-page="17">2. 모분산이 알려지지 않은 정규분포 모집단에 표본추출</h4>
+<h4 id="section-2-4" data-page="17">3. 정규분포하지 않는 모집단에서 표본추출</h4>
+<h3 id="section-2-5" data-page="18">2. 공식</h3>
+<figure class="kb-figure" data-page="18"><img src="../../../lessons/bios-09/original-p18.webp" alt="원본 18쪽" loading="lazy" width="1100" height="825"><figcaption>원본 18쪽</figcaption></figure>
+<h3 id="section-2-6" data-page="19">3. 예제</h3>
+<ul data-page="19"><li>MMPI 연구에서 치료를 받은 군과 받지 않은 군의 평균 연령이 유의한 차 이가 있는지 검정</li></ul>
+<h3 id="section-2-7" data-page="20">4. 검정</h3>
+<h4 id="section-2-8" data-page="20">1. 자료(Data)</h4>
+<h4 id="section-2-9" data-page="20">2. 가정(Assumption)</h4>
+<h4 id="section-2-10" data-page="20">3. 가설(Hypotheses)</h4>
+<h4 id="section-2-11" data-page="20">4. 검정통계량</h4>
+<h4 id="section-2-12" data-page="20">5. 검정통계량의 분포</h4>
+<h4 id="section-2-13" data-page="20">6. 결정원칙</h4>
+<h4 id="section-2-14" data-page="20">7. 검정통계량의 산출</h4>
+<h4 id="section-2-15" data-page="20">8. 통계적 결정(Statistical Decision)</h4>
+<h4 id="section-2-16" data-page="20">9. 결론(Conclusion)</h4>
+<h3 id="section-2-17" data-page="21">5. Program</h3>
+<figure class="kb-figure" data-page="21"><img src="../../../lessons/bios-09/original-p21.webp" alt="원본 21쪽" loading="lazy" width="1100" height="825"><figcaption>원본 21쪽</figcaption></figure>
+<h3 id="section-2-18" data-page="22">4. Program</h3>
+<figure class="kb-figure" data-page="22"><img src="../../../lessons/bios-09/original-p22.webp" alt="원본 22쪽" loading="lazy" width="1100" height="825"><figcaption>원본 22쪽</figcaption></figure>
+</section>
+<section class="kb-section" aria-labelledby="section-3">
+<h2 id="section-3">3. 짝 비교 검정</h2>
+<p class="kb-source"><a href="../../../lessons/bios-09/bios-09-slides.pdf#page=23" target="_blank" rel="noopener">원본 23–28쪽</a></p>
+<h3 id="section-3-1" data-page="23">1. 개요</h3>
+<ul data-page="23"><li>독립적이 아닌 표본으로부터 관찰치를 얻을 때 이를 처리하는 방법</li><li>사례들</li><li>동일한 개체를 어떠한 처리방법을 사용하기 이전과 이후에 측정함.</li><li>동일한 개체의 좌측 팔과 우측 팔 등에 각각 다른 처리방법을 사용한 후 측정함.</li><li>쌍둥이나 형제자매로 구성된 짝에 서로 다른 처리방법을 갖도록 확률화 로 할당함.</li><li>결국 각 개체의 관찰치를 분석하는 것이 아니라, 각 짝 사이의 사이를 관찰 대상의 변수로 사용함.</li></ul>
+<h3 id="section-3-2" data-page="24">2. 공식</h3>
+<figure class="kb-figure" data-page="24"><img src="../../../lessons/bios-09/original-p24.webp" alt="원본 24쪽" loading="lazy" width="1100" height="825"><figcaption>원본 24쪽</figcaption></figure>
+<h3 id="section-3-3" data-page="25">3. 예제</h3>
+<ul data-page="25"><li>MMPI 연구에서 치료를 받기 전과 받은 후의 MMPI1과 MMPI2의 변화를 전후 비교 검정함.</li></ul>
+<h3 id="section-3-4" data-page="26">4. 검정</h3>
+<figure class="kb-figure" data-page="26"><img src="../../../lessons/bios-09/original-p26.webp" alt="원본 26쪽" loading="lazy" width="1100" height="825"><figcaption>원본 26쪽</figcaption></figure>
+<figure class="kb-figure" data-page="27"><img src="../../../lessons/bios-09/original-p27.webp" alt="원본 27쪽" loading="lazy" width="1100" height="825"><figcaption>원본 27쪽</figcaption></figure>
+<h3 id="section-3-5" data-page="28">5. Program</h3>
+<figure class="kb-figure" data-page="28"><img src="../../../lessons/bios-09/original-p28.webp" alt="원본 28쪽" loading="lazy" width="1100" height="825"><figcaption>원본 28쪽</figcaption></figure>
+</section>
+<section class="kb-section kb-practices" aria-labelledby="practice">
+<h2 id="practice">실습</h2>
+<p class="kb-practice-help">실행을 누르면 브라우저 안의 R(webR)이 코드를 돌립니다. 처음에는 R을 내려받느라 10~30초 걸립니다. 코드를 고쳐 다시 돌려 보고, 예시 결과와 비교할 수 있습니다. RStudio용 전체 스크립트: <a href="../../../lessons/bios-09/bios-09.R" download>bios-09.R</a></p>
+<section class="kb-practice" id="practice-bios-09-1" data-practice="bios-09-1">
+<h3>실습 1. 단일집단 t 검정</h3>
+<p>실습 자료 vas.csv는 수업용 합성(synthetic) 자료입니다(60명: 대조군 30, 치료군 30 · CSV 내려받기 · 변수 설명). RStudio에서는 작업 폴더에 두고 read.csv(&quot;vas.csv&quot;)로 읽습니다.</p>
+<textarea class="kb-practice-code" spellcheck="false" aria-label="실습 1 R 코드">vas &lt;- read.csv(&quot;vas.csv&quot;)
+shapiro.test(vas$age)
+t.test(vas$age, mu = 30)
+</textarea>
+<div class="kb-practice-tools"><button class="kb-btn kb-btn-primary" type="button" data-action="run">실행</button><button class="kb-btn" type="button" data-action="check">예시 결과와 비교</button><button class="kb-btn" type="button" data-action="reset">처음으로</button><button class="kb-btn" type="button" data-action="download">.R 내려받기</button><a class="kb-btn" href="../../../practice/bios-09-1/index.html" target="_blank" rel="noopener">새 창</a></div>
+<p class="kb-practice-status" aria-live="polite"></p>
+<pre class="kb-practice-out" hidden></pre>
+<details class="kb-example"><summary>예시 결과</summary><pre>
+	Shapiro-Wilk normality test
+
+data:  vas$age
+W = 0.94988, p-value = 0.01538
+
+
+	One Sample t-test
+
+data:  vas$age
+t = 7.1316, df = 59, p-value = 1.62e-09
+alternative hypothesis: true mean is not equal to 30
+95 percent confidence interval:
+ 38.47715 45.08952
+sample estimates:
+mean of x 
+ 41.78333 
+</pre></details>
+</section>
+<section class="kb-practice" id="practice-bios-09-2" data-practice="bios-09-2">
+<h3>실습 2. 두 독립집단 t 검정</h3>
+<textarea class="kb-practice-code" spellcheck="false" aria-label="실습 2 R 코드">vas &lt;- read.csv(&quot;vas.csv&quot;)
+by(vas$age, vas$treat, shapiro.test)
+var.test(age ~ treat, data = vas)
+t.test(age ~ treat, data = vas, var.equal = TRUE)
+boxplot(age ~ treat, data = vas, names = c(&quot;Control&quot;, &quot;Treatment&quot;))
+</textarea>
+<div class="kb-practice-tools"><button class="kb-btn kb-btn-primary" type="button" data-action="run">실행</button><button class="kb-btn" type="button" data-action="check">예시 결과와 비교</button><button class="kb-btn" type="button" data-action="reset">처음으로</button><button class="kb-btn" type="button" data-action="download">.R 내려받기</button><a class="kb-btn" href="../../../practice/bios-09-2/index.html" target="_blank" rel="noopener">새 창</a></div>
+<p class="kb-practice-status" aria-live="polite"></p>
+<pre class="kb-practice-out" hidden></pre>
+<details class="kb-example"><summary>예시 결과</summary><pre>vas$treat: 0
+
+	Shapiro-Wilk normality test
+
+data:  dd[x, ]
+W = 0.95205, p-value = 0.1918
+
+------------------------------------------------------------ 
+vas$treat: 1
+
+	Shapiro-Wilk normality test
+
+data:  dd[x, ]
+W = 0.94484, p-value = 0.1229
+
+
+	F test to compare two variances
+
+data:  age by treat
+F = 1.0924, num df = 29, denom df = 29, p-value = 0.8135
+alternative hypothesis: true ratio of variances is not equal to 1
+95 percent confidence interval:
+ 0.5199427 2.2951227
+sample estimates:
+ratio of variances 
+          1.092398 
+
+
+	Two Sample t-test
+
+data:  age by treat
+t = 0.13004, df = 58, p-value = 0.897
+alternative hypothesis: true difference in means between group 0 and group 1 is not equal to 0
+95 percent confidence interval:
+ -6.237229  7.103896
+sample estimates:
+mean in group 0 mean in group 1 
+       42.00000        41.56667 
+</pre></details>
+</section>
+<section class="kb-practice" id="practice-bios-09-3" data-practice="bios-09-3">
+<h3>실습 3. 짝비교 t 검정</h3>
+<textarea class="kb-practice-code" spellcheck="false" aria-label="실습 3 R 코드">vas &lt;- read.csv(&quot;vas.csv&quot;)
+shapiro.test(vas$vas_2 - vas$vas_1)
+t.test(vas$vas_1, vas$vas_2, paired = TRUE)
+boxplot(vas$vas_1, vas$vas_2, names = c(&quot;vas_1 (전)&quot;, &quot;vas_2 (후)&quot;))
+</textarea>
+<div class="kb-practice-tools"><button class="kb-btn kb-btn-primary" type="button" data-action="run">실행</button><button class="kb-btn" type="button" data-action="check">예시 결과와 비교</button><button class="kb-btn" type="button" data-action="reset">처음으로</button><button class="kb-btn" type="button" data-action="download">.R 내려받기</button><a class="kb-btn" href="../../../practice/bios-09-3/index.html" target="_blank" rel="noopener">새 창</a></div>
+<p class="kb-practice-status" aria-live="polite"></p>
+<pre class="kb-practice-out" hidden></pre>
+<details class="kb-example"><summary>예시 결과</summary><pre>
+	Shapiro-Wilk normality test
+
+data:  vas$vas_2 - vas$vas_1
+W = 0.94778, p-value = 0.01227
+
+
+	Paired t-test
+
+data:  vas$vas_1 and vas$vas_2
+t = 7.0712, df = 59, p-value = 2.049e-09
+alternative hypothesis: true mean difference is not equal to 0
+95 percent confidence interval:
+ 1.039684 1.860316
+sample estimates:
+mean difference 
+           1.45 
+</pre></details>
+</section>
+</section>
+<footer class="kb-chapter-foot">
+<p>출처: <a href="../../../lessons/bios-09/bios-09-slides.pdf" target="_blank" rel="noopener">bios-09-slides.pdf</a> (전체 28쪽) · 발표 화면: <a href="../../../classes/biostatistics/09-mean-comparison/present/index.html">9주차 수업</a> · 고친 날: 2026-12-29</p>
+<nav class="kb-pager" aria-label="이전 장, 다음 장"><a class="kb-prev" href="../08-hypothesis-testing/index.html" data-week="08"><small>이전 장</small>8. 가설검정 개요</a><a class="kb-next" href="../10-anova/index.html" data-week="10"><small>다음 장</small>10. ANOVA</a></nav>
+</footer>
+</div>
+<script type="application/json" id="kb-practice-data">{"envs":{"09-mean-comparison":{"setup":"","bind":{},"files":[{"path":"vas.csv","url":"../../../lessons/bios-data/vas.csv"}]}},"practices":{"bios-09-1":{"env":"09-mean-comparison","packages":[],"checks":[{"type":"no-error"},{"type":"output-includes","value":"95 percent confidence interval:"},{"type":"output-includes","value":"38.47715 45.08952"},{"type":"output-includes","value":"41.78333"}],"requires":[]},"bios-09-2":{"env":"09-mean-comparison","packages":[],"checks":[{"type":"no-error"},{"type":"output-includes","value":"-6.237229  7.103896"},{"type":"output-includes","value":"mean in group 0 mean in group 1"},{"type":"output-includes","value":"42.00000        41.56667"}],"requires":[]},"bios-09-3":{"env":"09-mean-comparison","packages":[],"checks":[{"type":"no-error"},{"type":"output-includes","value":"95 percent confidence interval:"},{"type":"output-includes","value":"1.039684 1.860316"},{"type":"output-includes","value":"1.45"}],"requires":[]}}}</script>
+</main>
+<aside class="kb-aside" aria-label="이 페이지"><p class="kb-aside-title">이 페이지</p>
+<ol><li><a href="#section-1">1. 단일집단 평균 검정</a><ol><li><a href="#section-1-1">1. 개요</a></li><li><a href="#section-1-2">2. 공식</a></li><li><a href="#section-1-3">3. 예제</a></li><li><a href="#section-1-4">4. 검정</a></li><li><a href="#section-1-11">5. Program</a></li></ol></li><li><a href="#section-2">2. 두 독립 집단 평균 차이 검정</a><ol><li><a href="#section-2-1">1. 개요</a></li><li><a href="#section-2-5">2. 공식</a></li><li><a href="#section-2-6">3. 예제</a></li><li><a href="#section-2-7">4. 검정</a></li><li><a href="#section-2-17">5. Program</a></li><li><a href="#section-2-18">4. Program</a></li></ol></li><li><a href="#section-3">3. 짝 비교 검정</a><ol><li><a href="#section-3-1">1. 개요</a></li><li><a href="#section-3-2">2. 공식</a></li><li><a href="#section-3-3">3. 예제</a></li><li><a href="#section-3-4">4. 검정</a></li><li><a href="#section-3-5">5. Program</a></li></ol></li><li><a href="#practice">실습</a><ol><li><a href="#practice-bios-09-1">실습 1. 단일집단 t 검정</a></li><li><a href="#practice-bios-09-2">실습 2. 두 독립집단 t 검정</a></li><li><a href="#practice-bios-09-3">실습 3. 짝비교 t 검정</a></li></ol></li></ol></aside>
+</div>
+</body>
+</html>
