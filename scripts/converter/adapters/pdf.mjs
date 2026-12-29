@@ -17,7 +17,8 @@ async function openPdf(bytes) {
 // stages can see column gaps. Positions are fractions of the page.
 function pageLines(content, viewport, n) {
   // A lone character from a symbol font (Wingdings bullets) comes out as a Latin-1 or private-use letter.
-  const symbol = text => /^[\u0080-\u02ff\uf000-\uf0ff]$/u.test(text.trim());
+  // Math signs in that range (× ± ÷ ° µ ² ³) are kept.
+  const symbol = text => /^[\u0080-\u02ff\uf000-\uf0ff]$/u.test(text.trim()) && !/^[±×÷°µ²³¹¬·]$/u.test(text.trim());
   const runs = content.items.filter(item => item.str?.trim() && !symbol(item.str)).map(item => {
     const [x, y] = viewport.convertToViewportPoint(item.transform[4], item.transform[5]);
     const size = Math.hypot(item.transform[2], item.transform[3]) / viewport.height;

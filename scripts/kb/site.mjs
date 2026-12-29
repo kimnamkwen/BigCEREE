@@ -14,6 +14,9 @@ import { loadRTemplates } from '../lessons/r-template-store.mjs';
 import { fillTemplate } from '../lessons/r-templates.mjs';
 
 const esc = value => String(value ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+// Practice notes may hold <sup> and <sub>; everything else is escaped.
+const noteHtml = text => esc(text).replace(/&lt;(\/?)(sup|sub)&gt;/g, '<$1$2>');
+const noTags = text => String(text ?? '').replace(/<\/?(?:sup|sub)>/g, '');
 const byNumber = (a, b) => a.localeCompare(b, 'en', { numeric: true });
 const pad = n => String(n).padStart(2, '0');
 const pageImage = (dir, n) => `lessons/${dir}/original-p${pad(n)}.webp`;
@@ -131,7 +134,7 @@ function practiceCard(practice, number, rootPath, { standalone = false } = {}) {
     : '';
   return `<section class="kb-practice" id="practice-${practice.id}" data-practice="${practice.id}">
 <h3>실습 ${number}. ${esc(practice.title)}</h3>
-${practice.intro ? `<p>${esc(practice.intro)}</p>\n` : ''}${packages}${requires}<div class="kb-practice-tools">${tools}</div>
+${practice.intro ? `<p>${noteHtml(practice.intro)}</p>\n` : ''}${packages}${requires}<div class="kb-practice-tools">${tools}</div>
 <textarea class="kb-practice-code" spellcheck="false" aria-label="실습 ${number} R 코드">${esc(practice.starter.code)}</textarea>
 <p class="kb-practice-status" aria-live="polite"></p>
 <pre class="kb-practice-out" hidden></pre>
@@ -328,7 +331,7 @@ function practiceListPage(content) {
       if (!practices.length) return '';
       return `<li class="kb-practice-group" data-week="${pad(chapter.week)}" data-course="${book.course.id}">
 <h3><a href="${rootPath}kb/${book.course.id}/${chapter.slug}/index.html#practice" data-week="${pad(chapter.week)}">${chapter.week}. ${esc(chapter.title)}</a></h3>
-<ol>${practices.map((practice, i) => `<li data-search="${esc(`${practice.title} ${practice.packages.join(' ')} ${practice.intro ?? ''}`.toLowerCase())}"><a href="${practice.id}/index.html" data-week="${pad(chapter.week)}">실습 ${i + 1}. ${esc(practice.title)}</a>${practice.packages.length ? ` <small>${practice.packages.map(esc).join(', ')}</small>` : ''}</li>`).join('')}</ol>
+<ol>${practices.map((practice, i) => `<li data-search="${esc(`${practice.title} ${practice.packages.join(' ')} ${noTags(practice.intro)}`.toLowerCase())}"><a href="${practice.id}/index.html" data-week="${pad(chapter.week)}">실습 ${i + 1}. ${esc(practice.title)}</a>${practice.packages.length ? ` <small>${practice.packages.map(esc).join(', ')}</small>` : ''}</li>`).join('')}</ol>
 </li>`;
     }).join('\n');
     return `<section class="kb-practice-book"><h2>${esc(book.course.name)}</h2>\n<ol class="kb-practice-groups" data-course="${book.course.id}">\n${rows}\n</ol></section>`;
@@ -411,7 +414,7 @@ function apiFiles(content, root) {
     }
     for (const practice of book.practices) {
       const chapter = book.chapters.find(item => practice.chapters.includes(item.slug));
-      entries.push({ c: book.course.id, w: practice.id.split('-')[1], u: `practice/${practice.id}/index.html`, t: `실습: ${practice.title}`, p: `${book.course.name} › ${chapter ? `${chapter.week}. ${chapter.title}` : practice.chapters[0]}`, x: [practice.intro, practice.packages.join(' '), practice.starter.code].filter(Boolean).join(' ') });
+      entries.push({ c: book.course.id, w: practice.id.split('-')[1], u: `practice/${practice.id}/index.html`, t: `실습: ${practice.title}`, p: `${book.course.name} › ${chapter ? `${chapter.week}. ${chapter.title}` : practice.chapters[0]}`, x: [noTags(practice.intro), practice.packages.join(' '), practice.starter.code].filter(Boolean).join(' ') });
     }
   }
   files.push({ path: 'api/v1/search-index.json', text: `${JSON.stringify(entries)}\n` });

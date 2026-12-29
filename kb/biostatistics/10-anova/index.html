@@ -102,13 +102,12 @@
 <h3 id="anova-3" data-page="13">검정</h3>
 <h4 id="anova-4" data-page="13"><span class="kb-num">1.</span> 자료 (Data) : mmpi data의 mmpi1 변수의 SES에 따른 차이</h4>
 <h4 id="anova-5" data-page="13"><span class="kb-num">2.</span> 가정(Assumption) : 정규성, 공분산, 독립</h4>
-<p data-page="13">3. 가설(Hypothesis)</p>
-<p class="kb-formula" data-page="13">• 귀무가설 (H0) : μ1 = μ2 = μ3</p>
-<ul data-page="13"><li>대립가설 (HA) : 모든 μ가 같은 것은 아님</li></ul>
-<h4 id="anova-6" data-page="13"><span class="kb-num">4.</span> 검정 통계량 : 분산 비(V.R)</h4>
-<h4 id="anova-7" data-page="13"><span class="kb-num">5.</span> 검정통계량의 분포 : F 분포(분자 df, 분모 df)</h4>
-<h4 id="anova-8" data-page="13"><span class="kb-num">6.</span> 결정 원칙 : a=0.05에서 F의 한계치를 넘어가면 귀무 가설을 기각 13</h4>
-<h3 id="anova-9" data-page="14"><span class="kb-num">7.</span> 검정통계량의 산출 :</h3>
+<h4 id="anova-6" data-page="13"><span class="kb-num">3.</span> 가설(Hypothesis)</h4>
+<ul data-page="13"><li>귀무가설 (H0) : μ1 = μ2 = μ3</li><li>대립가설 (HA) : 모든 μ가 같은 것은 아님</li></ul>
+<h4 id="anova-7" data-page="13"><span class="kb-num">4.</span> 검정 통계량 : 분산 비(V.R)</h4>
+<h4 id="anova-8" data-page="13"><span class="kb-num">5.</span> 검정통계량의 분포 : F 분포(분자 df, 분모 df)</h4>
+<h4 id="anova-9" data-page="13"><span class="kb-num">6.</span> 결정 원칙 : a=0.05에서 F의 한계치를 넘어가면 귀무 가설을 기각 13</h4>
+<h3 id="anova-10" data-page="14"><span class="kb-num">7.</span> 검정통계량의 산출 :</h3>
 <pre class="kb-code" data-page="14"><code>. oneway mmpi1 ses, tabulate bonferroni scheffe
 Summary of mmpi1
 ses Mean Std. Dev. Freq.
@@ -122,9 +121,9 @@ Between groups 46.885589 2 23.4427945 0.32 0.7274
 Within groups 4175.29774 57 73.2508376
 Total 4222.18333 59 71.5624294
 Bartlett's test for equal variances: chi2(2) = 0.1138 Prob&gt;chi2 = 0.945</code></pre>
-<h3 id="anova-10" data-page="15">검정</h3>
-<h4 id="anova-11" data-page="15"><span class="kb-num">8.</span> 통계적 결정 : 귀무 가설을 수용</h4>
-<h4 id="anova-12" data-page="15"><span class="kb-num">9.</span> 결론 : 세 군의 mmpi1 평균은 같음.</h4>
+<h3 id="anova-11" data-page="15">검정</h3>
+<h4 id="anova-12" data-page="15"><span class="kb-num">8.</span> 통계적 결정 : 귀무 가설을 수용</h4>
+<h4 id="anova-13" data-page="15"><span class="kb-num">9.</span> 결론 : 세 군의 mmpi1 평균은 같음.</h4>
 </section>
 <section class="kb-section" aria-labelledby="anova-post-hoc">
 <h2 id="anova-post-hoc"><span class="kb-num">2.</span> ANOVA post hoc(사후검정)</h2>
@@ -251,7 +250,7 @@ Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’
 <script type="application/json" id="kb-practice-data">{"envs":{"10-anova":{"setup":"","bind":{},"files":[{"path":"vas.csv","url":"../../../lessons/bios-data/vas.csv"}]}},"practices":{"bios-10-1":{"env":"10-anova","packages":[],"checks":[{"type":"no-error"},{"type":"output-includes","value":"Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1"},{"type":"output-includes","value":"1         2         3         4"},{"type":"output-includes","value":"111.90000  52.73333  78.65000  77.50000"}],"requires":[]},"bios-10-2":{"env":"10-anova","packages":[],"checks":[{"type":"no-error"},{"type":"output-includes","value":"3-2  25.91667  -2.745467  54.578800 0.0736977"},{"type":"output-includes","value":"4-2  24.76667  -3.895467  53.428800 0.0869430"},{"type":"output-includes","value":"4-3  -1.15000 -32.547794  30.247794 0.9991879"}],"requires":[]},"bios-10-3":{"env":"10-anova","packages":[],"checks":[{"type":"no-error"},{"type":"output-includes","value":"ses          2  21.96  10.980   8.613 0.000548 ***"},{"type":"output-includes","value":"treat        1   0.05   0.046   0.036 0.849428"},{"type":"output-includes","value":"Residuals   56  71.39   1.275"}],"requires":[]}}}</script>
 </main>
 <aside class="kb-aside" aria-label="이 페이지"><p class="kb-aside-title">이 페이지</p>
-<ol><li><a href="#anova">1. ANOVA</a><ol><li><a href="#anova-1">1. 개요</a></li><li><a href="#anova-2">2. 공식</a></li><li><a href="#anova-3">검정</a></li><li><a href="#anova-9">7. 검정통계량의 산출 :</a></li><li><a href="#anova-10">검정</a></li></ol></li><li><a href="#anova-post-hoc">2. ANOVA post hoc(사후검정)</a><ol><li><a href="#anova-post-hoc-1">개요</a></li></ol></li><li><a href="#r-program">3. R program</a></li><li><a href="#practice">실습</a><ol><li><a href="#practice-bios-10-1">실습 1. 일원분산분석 예제</a></li><li><a href="#practice-bios-10-2">실습 2. 사후검정(Bonferroni, Tukey)</a></li><li><a href="#practice-bios-10-3">실습 3. ses에 따른 vas_1 평균 비교</a></li></ol></li></ol></aside>
+<ol><li><a href="#anova">1. ANOVA</a><ol><li><a href="#anova-1">1. 개요</a></li><li><a href="#anova-2">2. 공식</a></li><li><a href="#anova-3">검정</a></li><li><a href="#anova-10">7. 검정통계량의 산출 :</a></li><li><a href="#anova-11">검정</a></li></ol></li><li><a href="#anova-post-hoc">2. ANOVA post hoc(사후검정)</a><ol><li><a href="#anova-post-hoc-1">개요</a></li></ol></li><li><a href="#r-program">3. R program</a></li><li><a href="#practice">실습</a><ol><li><a href="#practice-bios-10-1">실습 1. 일원분산분석 예제</a></li><li><a href="#practice-bios-10-2">실습 2. 사후검정(Bonferroni, Tukey)</a></li><li><a href="#practice-bios-10-3">실습 3. ses에 따른 vas_1 평균 비교</a></li></ol></li></ol></aside>
 </div>
 <footer class="kb-site-foot">
 <nav aria-label="사이트 메뉴"><ul><li><a href="../../../index.html#center">센터 소개</a></li><li><a href="../../../index.html#clinical">임상 연구</a></li><li><a href="../../../index.html#bigdata">빅데이터 분석</a></li><li><a href="../../../index.html#economic">경제성평가</a></li><li><a href="../../../index.html#lecture">강의</a></li><li><a href="../../../classes/index.html">수업</a></li><li><a href="../../../index.html#project">프로젝트</a></li></ul></nav>

@@ -518,7 +518,7 @@
               "level": 0
             },
             {
-              "text": "계산: Life Years Saved(삶의 양) quality weight(삶의 질)",
+              "text": "계산: Life Years Saved(삶의 양) × quality weight(삶의 질)",
               "level": 0
             }
           ],

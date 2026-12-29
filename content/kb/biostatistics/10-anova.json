@@ -337,18 +337,17 @@
           "page": 13
         },
         {
-          "t": "p",
+          "t": "h4",
           "text": "3. 가설(Hypothesis)",
-          "page": 13
-        },
-        {
-          "t": "formula",
-          "text": "• 귀무가설 (H0) : μ1 = μ2 = μ3",
           "page": 13
         },
         {
           "t": "list",
           "items": [
+            {
+              "text": "귀무가설 (H0) : μ1 = μ2 = μ3",
+              "level": 0
+            },
             {
               "text": "대립가설 (HA) : 모든 μ가 같은 것은 아님",
               "level": 0
@@ -460,7 +459,7 @@
   "generated": {
     "by": "converter",
     "date": "2026-12-29",
-    "digest": "8de6d65233357469"
+    "digest": "43759879e0a89af0"
   },
   "updated": "2026-12-29"
 }

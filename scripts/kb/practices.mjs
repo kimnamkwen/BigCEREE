@@ -47,6 +47,9 @@ export function tidyIntro(text) {
 }
 const withoutSlideComments = code => code.split('\n').map(line => line.replace(/\s*#\s*(?:원본\s*)?슬라이드[^\n]*$/u, '')).join('\n');
 
+// Superscripts and subscripts carry meaning in formulas ("10<sup>−5</sup>", "R<sub>0</sub>"),
+// so a practice note keeps those two tags and loses the rest.
+const withScripts = html => plain(html.replace(/<(\/?)(sup|sub)>/g, '\uE000$1$2\uE001')).replace(/\uE000(\/?)(sup|sub)\uE001/g, '<$1$2>');
 const plain = html => html.replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
 
 // The setup and data a lesson page prepares for its R cells.
@@ -78,7 +81,7 @@ function lessonCells(lesson) {
         if (/^<h2[\s>]/.test(part)) { heading = undefined; goal = undefined; widget = false; }
         if (h3) { heading = { id: h3[1], text: plain(h3[2]) }; goal = undefined; widget = false; }
         const paragraph = /<p>([\s\S]*?)<\/p>/.exec(h3 ? part.slice(h3.index + h3[0].length) : part);
-        if (heading && !goal && paragraph) goal = plain(paragraph[1]);
+        if (heading && !goal && paragraph) goal = withScripts(paragraph[1]);
         if (/class="widget"/.test(part)) widget = true;
       }
     }
