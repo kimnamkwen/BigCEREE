@@ -5,6 +5,8 @@ on:
     paths:
       - content/lessons/**
       - content/r-templates/**
+      - content/research/**
+      - research/**
       - classes/**
       - admin/lessons/**
       - scripts/lessons*
@@ -14,6 +16,8 @@ on:
       - scripts/converter*
       - scripts/converter/**
       - lessons/**
+      - scripts/research*
+      - scripts/research/**
       - scripts/package.json
       - scripts/package-lock.json
       - .github/workflows/lessons.yml
@@ -34,9 +38,11 @@ jobs:
           node-version: '24'
       - run: npm ci --prefix scripts --ignore-scripts --no-audit --no-fund
       - name: Lesson data, templates and material conversion
-        run: node --test scripts/lessons.test.mjs scripts/class-materials.test.mjs scripts/converter.test.mjs
+        run: node --test scripts/lessons.test.mjs scripts/class-materials.test.mjs scripts/converter.test.mjs scripts/research.test.mjs
       - name: Converter against the lessons in this repository
         run: node scripts/class-materials.mjs convert --evaluate
+      - name: Research pages match their data
+        run: node scripts/research.mjs check
 
   r-templates:
     runs-on: ubuntu-latest

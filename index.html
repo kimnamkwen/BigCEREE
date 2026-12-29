@@ -48,6 +48,7 @@
   </div>
   <script src="publications-data.js"></script>
   <script src="publications.js"></script>
+  <script src="research.js"></script>
   <script>
     const menuData = {
       center: {
@@ -206,7 +207,8 @@
               진단 기준 설정, 통계적 접근 방법, 분석 절차 안내.<br>
               대표 진단검사 연구 사례와 결과 요약 포함.
             </p>
-          `}
+          `},
+          ...(typeof economicResearchSections === 'undefined' ? [] : economicResearchSections),
         ]
       },
       bigdata: {
@@ -388,7 +390,7 @@
         <ul class="nav-list">
           ${menuData[menuKey].submenus.map(sub => {
             const current = sub.key === currentSubKey;
-            const route = `${menuKey}/${sub.key}`;
+            const route = sub.permalink || `${menuKey}/${sub.key}`;
             return `<li><a class="nav-link${current ? ' active' : ''}" data-site-route href="#${route}"${current ? ' aria-current="page"' : ''}>${sub.label}</a></li>`;
           }).join('')}
         </ul>`;
@@ -426,11 +428,13 @@
 
     function openMenuFromHash() {
       const [requested, submenuKey] = location.hash.slice(1).split('/');
-      let key = Object.hasOwn(menuData, requested) || Object.hasOwn(siteHubs, requested) ? requested : 'home';
+      const permalinkMenu = !submenuKey && Object.keys(menuData).find(menu =>
+        menuData[menu].submenus.some(submenu => submenu.permalink === requested));
+      let key = permalinkMenu || (Object.hasOwn(menuData, requested) || Object.hasOwn(siteHubs, requested) ? requested : 'home');
       if (key === 'home' && !mobileHomeLayout.matches) key = 'center';
       const submenus = Object.hasOwn(menuData, key) ? menuData[key].submenus : [];
       const legacySubmenu = key === 'center' ? history.state?.centerSubmenu : undefined;
-      const submenu = submenus.find(item => item.key === (submenuKey || legacySubmenu)) ?? submenus[0];
+      const submenu = submenus.find(item => permalinkMenu ? item.permalink === requested : item.key === (submenuKey || legacySubmenu)) ?? submenus[0];
       const subKey = submenu?.key;
       if (key === currentMenu && subKey === currentSubKey) return;
       stopPublications?.();

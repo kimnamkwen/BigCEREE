@@ -738,12 +738,22 @@ const publicationCatalog = [
   {
     "year": 2010,
     "title": "An economic analysis of usual care and acupuncture collaborative treatment on chronic low back pain: a Markov model decision analysis.",
-    "authors": "Namkwen Kim, Bongmin Yang, Taejin Lee, Taejin Lee, Soonman Kwon",
+    "authors": "Namkwen Kim, Bongmin Yang, Taejin Lee, Soonman Kwon",
     "journal": "BMC complementary and alternative medicine",
     "volume": "10",
     "pages": "74",
     "doi": "10.1186/1472-6882-10-74",
     "pmid": "21106108"
+  },
+  {
+    "year": 2010,
+    "title": "이명증에 대한 보중익기탕과 반하백출천마탕의 비용효과 분석 연구",
+    "authors": "김남권, 오용열, 서은성, 이동효",
+    "journal": "한방안이비인후피부과학회지",
+    "volume": "23",
+    "issue": "1",
+    "pages": "260–269",
+    "kciUrl": "https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART001438887"
   },
   {
     "year": 2010,

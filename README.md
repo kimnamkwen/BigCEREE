@@ -111,6 +111,18 @@ node scripts/lessons/check-r-templates.mjs icer-nmb   # 일부
 
 `admin/lessons/`는 기능만 있는 시연 화면입니다(D5). 수업을 골라 R 실습을 템플릿으로 바꾸거나 추가하고, 추천 실습을 보고, `review.json`의 삭제 제안을 결정할 수 있습니다. 저장은 하지 않고 고친 파일을 내려받습니다. 실제 운영에서는 `content/lessons/`의 파일을 GitHub에서 고쳐 PR로 올립니다.
 
+## 연구 소개
+
+`content/research/<slug>.json` 하나가 연구 소개 페이지 하나입니다. `research/<slug>/index.html`, 목록 `research/index.html`, `research/index.json`을 만듭니다. 서지 정보는 `publications-data.js`의 기록을 DOI·PMID·KCI 주소로 찾아 씁니다.
+
+원문과 대조하지 못한 항목은 `{ "text": "…", "verified": false }`로 적고, 페이지에 주황색으로 표시됩니다. `status`가 `draft`이면 "검토 전" 안내가 붙고, 확인하지 못한 항목이 남아 있으면 `reviewed`로 바꿀 수 없습니다. 형식은 `scripts/research/format.mjs` 머리말에 있습니다.
+
+```powershell
+node scripts/research.mjs build
+node scripts/research.mjs check
+node --test scripts/research.test.mjs
+```
+
 ## 리뉴얼 초안
 
 `renewal/index.html`은 홈 화면 초안입니다. 수업(지금 입장할 수 있는 주차, 과목), 연구 소개, 최근 발표논문을 한 화면에 모읍니다. 기존 `index.html`은 바꾸지 않았습니다.

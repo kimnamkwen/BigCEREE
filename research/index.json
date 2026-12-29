@@ -1,0 +1,18 @@
+[
+  {
+    "slug": "knee-oa-acupuncture-markov-2023",
+    "title": "경증·중등도 무릎 골관절염에 침 치료를 더하면 10년간 대체로 비용효과적인 것으로 추정됐습니다",
+    "shortTitle": "무릎 골관절염 침 병행 경제성평가",
+    "studyType": "모델링 경제성평가",
+    "year": 2023,
+    "status": "draft"
+  },
+  {
+    "slug": "electroacupuncture-cua-2020",
+    "title": "요추 수술 후 통증에 전침을 더하면 비용효과적일 가능성이 높습니다",
+    "shortTitle": "전침 병행 비용효용분석",
+    "studyType": "임상연구 병행 경제성평가",
+    "year": 2020,
+    "status": "draft"
+  }
+]
