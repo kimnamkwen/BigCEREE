@@ -1,0 +1,110 @@
+.main-content.rn-home {
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.rn-home h2 {
+  margin: 0 0 0.75rem;
+  color: var(--accent);
+  font-size: 1.2rem;
+  line-height: 1.35;
+}
+
+.rn-home h3 {
+  margin: 1rem 0 0.35rem;
+  color: #475569;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.rn-home p { margin: 0; }
+
+.rn-draft {
+  margin-bottom: 1rem;
+  color: #475569;
+  font-size: 0.85rem;
+}
+
+.rn-intro {
+  padding: 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+}
+
+.rn-intro h2 { font-size: var(--page-title-size); }
+
+.rn-intro-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin-top: 0.75rem !important;
+}
+
+.rn-home a { color: var(--primary); font-weight: 600; text-decoration: none; }
+.rn-home a:hover { text-decoration: underline; }
+
+.rn-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas:
+    "classes research"
+    "classes papers";
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.rn-classes { grid-area: classes; }
+.rn-research { grid-area: research; }
+.rn-papers { grid-area: papers; }
+
+.rn-block {
+  padding: 1.25rem 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+}
+
+.rn-block > h2 + h3 { margin-top: 0; }
+
+.rn-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rn-list li {
+  display: grid;
+  gap: 0.1rem;
+  padding: 0.6rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.rn-list li:first-child { border-top: 0; padding-top: 0.2rem; }
+
+.rn-meta {
+  color: #475569;
+  font-size: 0.85rem;
+}
+
+.rn-list .rn-empty { color: #475569; font-size: 0.9rem; }
+
+.rn-more {
+  margin-top: 0.75rem !important;
+  font-size: 0.9rem;
+}
+
+.rn-areas { margin-top: 1.5rem; }
+.rn-areas .site-hub-links { --site-hub-columns: 3; }
+
+@media (max-width: 900px), (max-width: 960px) and (max-height: 500px) {
+  .rn-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "classes" "research" "papers";
+  }
+  .rn-intro, .rn-block { padding: 1rem; }
+  .rn-areas .site-hub-links { --site-hub-columns: 1; }
+  .rn-list a { display: inline-flex; align-items: center; min-height: 44px; }
+  .rn-intro-links a { display: inline-flex; align-items: center; min-height: 44px; }
+}

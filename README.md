@@ -111,6 +111,10 @@ node scripts/lessons/check-r-templates.mjs icer-nmb   # 일부
 
 `admin/lessons/`는 기능만 있는 시연 화면입니다(D5). 수업을 골라 R 실습을 템플릿으로 바꾸거나 추가하고, 추천 실습을 보고, `review.json`의 삭제 제안을 결정할 수 있습니다. 저장은 하지 않고 고친 파일을 내려받습니다. 실제 운영에서는 `content/lessons/`의 파일을 GitHub에서 고쳐 PR로 올립니다.
 
+## 리뉴얼 초안
+
+`renewal/index.html`은 홈 화면 초안입니다. 수업(지금 입장할 수 있는 주차, 과목), 연구 소개, 최근 발표논문을 한 화면에 모읍니다. 기존 `index.html`은 바꾸지 않았습니다.
+
 ## 링크 및 참고
 
 -   **교수 상세 프로필:**\
