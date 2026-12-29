@@ -116,7 +116,7 @@ node scripts/lessons/check-r-templates.mjs icer-nmb   # 일부
 강의 PDF를 장·절로 정리한 읽기용 자료집입니다. 장마다 그 주차의 R 실습을 붙였고, 브라우저 안의 R(webR 0.6.1)로 실행하고 예시 결과와 비교할 수 있습니다. 입장은 수업 페이지와 같은 `classes/access.json`을 따르며 `?preview=1`이면 모두 열립니다. 기존 수업 페이지와 발표 화면은 바뀌지 않습니다.
 
 ```powershell
-node scripts/kb.mjs convert                       # 공개 PDF → content/kb/<과목>/<장>.json (변환기, 사람이 고친 장은 건너뜀)
+node scripts/kb.mjs convert                       # 공개 PDF → content/kb/<과목>/<장>.json (변환기, 고친 장은 건너뜀)
 node scripts/kb.mjs practices                     # 수업 페이지의 R 칸 → content/practices/<과목>/<id>.json
 node scripts/kb/check-practices.mjs --write       # webR로 실행해 확인 조건과 예시 결과를 씀(5분 남짓)
 node scripts/kb.mjs build                         # kb/, practice/, api/v1/ 생성
@@ -126,7 +126,7 @@ node --test scripts/kb.test.mjs
 ```
 
 - **장 데이터:** 절마다 제목·소제목·목록·표·코드·수식·그림(쪽 이미지) 블록이 있고, 블록마다 원본 쪽 번호가 붙습니다. 슬라이드마다 반복되는 제목은 한 번만 쓰고, 그림이 있는 쪽은 쪽 이미지로 넣습니다. 원본 글만 옮깁니다(`mode: verbatim`).
-- **고친 장:** 변환 때 기록한 `generated.digest`와 절 내용이 다르면 사람이 고친 장으로 보고 `convert`가 덮어쓰지 않습니다. `--force`로만 바꿉니다.
+- **고친 장:** 변환 때 기록한 `generated.digest`와 절 내용이 다르면 고친 장으로 보고 `convert`가 덮어쓰지 않습니다. `--force`로만 바꿉니다.
 - **실습:** 수업 페이지의 R 코드를 그대로 옮기고, 수업의 준비 코드·자료(`_env/`)를 같이 둡니다. 앞 실습이 필요한 실습은 `requires`로 먼저 실행합니다. 확인 조건은 두 번 실행해 같게 나온 출력 줄만 씁니다.
 - **API:** `api/v1/`의 JSON은 `docs/specs/api/openapi.yaml`의 1단계 주소와 같습니다. 용어집(`concepts.json`)은 아직 없습니다.
 

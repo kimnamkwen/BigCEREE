@@ -46,19 +46,50 @@
           "page": 6
         },
         {
-          "t": "p",
-          "text": "1. Research topic : FIN(G)ER 2. Research group 3. Funding approval and research role 4. Systematic Review 5. Economic evaluation alongside clinical trial protocol developing 6. Develop medelling analyses 7. Big data analyses 8. Update systematic review and policy, BM analysis, Interim analysis 9. EE alongside Clinical trial, Modeling analysis 10. Documentation for reimbursement",
-          "page": 6
-        },
-        {
           "t": "list",
           "items": [
             {
-              "text": "경제성평가 연구 Roadmap – Namkwen Kim",
+              "text": "1. Research topic : FIN(G)ER",
+              "level": 0
+            },
+            {
+              "text": "2. Research group",
+              "level": 0
+            },
+            {
+              "text": "3. Funding approval and research role",
+              "level": 0
+            },
+            {
+              "text": "4. Systematic Review",
+              "level": 0
+            },
+            {
+              "text": "5. Economic evaluation alongside clinical trial protocol developing",
+              "level": 0
+            },
+            {
+              "text": "6. Develop medelling analyses",
+              "level": 0
+            },
+            {
+              "text": "7. Big data analyses",
+              "level": 0
+            },
+            {
+              "text": "8. Update systematic review and policy, BM analysis, Interim analysis",
+              "level": 0
+            },
+            {
+              "text": "9. EE alongside Clinical trial, Modeling analysis",
+              "level": 0
+            },
+            {
+              "text": "10. Documentation for reimbursement",
               "level": 0
             }
           ],
-          "page": 7
+          "page": 6
         },
         {
           "t": "figure",
@@ -74,7 +105,7 @@
           "items": [
             {
               "text": "수행 완료 연구",
-              "level": 1
+              "level": 0
             },
             {
               "text": "한의표준임상진료지침 개발사업",
@@ -82,7 +113,7 @@
             },
             {
               "text": "수행 중 연구",
-              "level": 1
+              "level": 0
             },
             {
               "text": "한의혁신기술개발사업 경제 제성평가 연구",
@@ -196,7 +227,7 @@
           "page": 13
         },
         {
-          "t": "p",
+          "t": "h4",
           "text": "Definition of Economic Evaluation in Healthcare",
           "page": 13
         },
@@ -211,7 +242,7 @@
           "page": 13
         },
         {
-          "t": "p",
+          "t": "h4",
           "text": "Research Areas",
           "page": 13
         },
@@ -239,7 +270,7 @@
           "page": 14
         },
         {
-          "t": "p",
+          "t": "h4",
           "text": "Healthcare projects of National government",
           "page": 14
         },
@@ -258,7 +289,7 @@
           "page": 14
         },
         {
-          "t": "p",
+          "t": "h4",
           "text": "Health Technology Assessment of new drugs and procedures",
           "page": 14
         },
@@ -277,7 +308,7 @@
           "page": 14
         },
         {
-          "t": "p",
+          "t": "h4",
           "text": "Developing Clinical Practice Guideline",
           "page": 14
         },
@@ -301,7 +332,7 @@
           "page": 15
         },
         {
-          "t": "p",
+          "t": "h4",
           "text": "Choosing the best option (Alternative goods)",
           "page": 15
         },
@@ -324,7 +355,7 @@
           "page": 15
         },
         {
-          "t": "p",
+          "t": "h4",
           "text": "Deciding option list according to budget (Complementary goods)",
           "page": 15
         },
@@ -364,7 +395,7 @@
           "page": 19
         },
         {
-          "t": "p",
+          "t": "h4",
           "text": "Types according to the analytic objectives",
           "page": 19
         },
@@ -391,7 +422,7 @@
           "page": 19
         },
         {
-          "t": "p",
+          "t": "h4",
           "text": "Types according to the analytic methods",
           "page": 19
         },
@@ -405,32 +436,9 @@
             {
               "text": "Analysis using decision analytic modelling : Decision tree, Markov modelling",
               "level": 0
-            },
-            {
-              "text": "경제성평가의 종류",
-              "level": 0
             }
           ],
           "page": 19
-        },
-        {
-          "t": "p",
-          "text": "Types according to the analytic methods",
-          "page": 20
-        },
-        {
-          "t": "list",
-          "items": [
-            {
-              "text": "Analysis using patient level data and survey : RCT piggyback, pragmatic RCT",
-              "level": 0
-            },
-            {
-              "text": "Analysis using decision analytic modelling : Decision tree, Markov modelling",
-              "level": 0
-            }
-          ],
-          "page": 20
         },
         {
           "t": "figure",
@@ -442,7 +450,7 @@
           "page": 21
         },
         {
-          "t": "p",
+          "t": "h4",
           "text": "임상연구 질문에 대한 일반적인 타당성",
           "page": 21
         },
@@ -473,33 +481,31 @@
           "page": 21
         },
         {
-          "t": "p",
+          "t": "h4",
           "text": "임상연구 병행 경제성평가 연구 질문의 타당성",
           "page": 21
         },
         {
-          "t": "p",
-          "text": "Disease and patient state",
-          "page": 21
-        },
-        {
-          "t": "p",
-          "text": "Efficacy study or effectiveness study",
-          "page": 21
-        },
-        {
-          "t": "p",
-          "text": "Complementary good or Alternative good : Moxa vs. Anti-hypertension pill ? 21",
-          "page": 21
-        },
-        {
           "t": "list",
           "items": [
             {
-              "text": "EE Research Question to Study plan",
+              "text": "Disease and patient state",
+              "level": 0
+            },
+            {
+              "text": "Efficacy study or effectiveness study",
+              "level": 0
+            },
+            {
+              "text": "Complementary good or Alternative good : Moxa vs. Anti-hypertension pill ?",
               "level": 0
             }
           ],
+          "page": 21
+        },
+        {
+          "t": "h3",
+          "text": "EE Research Question to Study plan",
           "page": 22
         },
         {
@@ -507,84 +513,29 @@
           "page": 22
         },
         {
-          "t": "list",
-          "items": [
-            {
-              "text": "EE Research Question to Study plan",
-              "level": 0
-            }
-          ],
-          "page": 23
-        },
-        {
           "t": "figure",
           "page": 23
-        },
-        {
-          "t": "list",
-          "items": [
-            {
-              "text": "EE Research Question to Study plan",
-              "level": 0
-            }
-          ],
-          "page": 24
         },
         {
           "t": "figure",
           "page": 24
         },
         {
-          "t": "list",
-          "items": [
-            {
-              "text": "EE Research Question to Study plan",
-              "level": 0
-            }
-          ],
-          "page": 25
-        },
-        {
           "t": "figure",
           "page": 25
-        },
-        {
-          "t": "list",
-          "items": [
-            {
-              "text": "EE Research Question to Study plan",
-              "level": 0
-            }
-          ],
-          "page": 26
         },
         {
           "t": "figure",
           "page": 26
         },
         {
-          "t": "list",
-          "items": [
-            {
-              "text": "EE Research papers",
-              "level": 0
-            }
-          ],
+          "t": "h3",
+          "text": "EE Research papers",
           "page": 27
         },
         {
           "t": "figure",
           "page": 27
-        },
-        {
-          "t": "list",
-          "items": [
-            {
-              "text": "EE Research papers",
-              "level": 0
-            }
-          ],
-          "page": 28
         },
         {
           "t": "figure",
@@ -599,6 +550,11 @@
     "digest": "6c2061e1e43d7287"
   },
   "updated": "2026-12-29",
+  "edited": {
+    "by": "Claude Code (편집 시안)",
+    "date": "2026-12-29",
+    "rules": "verbatim"
+  },
   "practices": [
     "econ-01-1",
     "econ-01-2"

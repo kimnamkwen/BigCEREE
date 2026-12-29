@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { convertChapter, convertChapters, isEdited, lessonList } from './kb/chapters.mjs';
 import { buildSite } from './kb/site.mjs';
 import { checkContent } from './kb/validate.mjs';
+import { foreignText } from './kb/verbatim.mjs';
 import { readJson, writeJson } from './lib/files.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
@@ -63,6 +64,15 @@ test('every chapter links only its own lecture', () => {
   }
 });
 
+test('edited chapters use only text the converter found in the PDF', async () => {
+  for (const lesson of lessonList(root).filter(item => item.pdf)) {
+    const chapter = readJson(join(root, 'content/kb', lesson.course, `${lesson.slug}.json`));
+    if (!chapter.edited) continue;
+    assert.equal(chapter.mode, 'verbatim');
+    assert.deepEqual(foreignText(chapter, await convertChapter(root, lesson)), [], lesson.dir);
+  }
+});
+
 test('practices keep the lesson code and say which practice must run first', () => {
   const needs = readJson(join(root, 'content/practices/biostatistics/bios-13-2.json'));
   assert.deepEqual(needs.requires, ['bios-13-1']);
@@ -84,7 +94,7 @@ test('an edited chapter is not overwritten by the converter', async () => {
     chapter.sections[0].title = '가설검정의 개요';
     writeJson(path, chapter);
     const [line] = await convertChapters(work, { only, date: '2026-01-02' });
-    assert.match(line, /사람이 고친 장/);
+    assert.match(line, /고친 장/);
     assert.equal(readJson(path).sections[0].title, '가설검정의 개요');
     await convertChapters(work, { only, force: true, date: '2026-01-03' });
     assert.equal(readJson(path).sections[0].title, '가설검정 개요');

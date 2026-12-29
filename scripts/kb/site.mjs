@@ -254,7 +254,7 @@ function chapterPage(book, chapter, index) {
   const next = book.chapters[index + 1];
   const pager = `<nav class="kb-pager" aria-label="이전 장, 다음 장">${previous ? `<a class="kb-prev" href="../${previous.slug}/index.html" data-week="${pad(previous.week)}"><small>이전 장</small>${previous.week}. ${esc(previous.title)}</a>` : '<span></span>'}${next ? `<a class="kb-next" href="../${next.slug}/index.html" data-week="${pad(next.week)}"><small>다음 장</small>${next.week}. ${esc(next.title)}</a>` : '<span></span>'}</nav>`;
   const status = chapter.status === 'draft'
-    ? `<p class="kb-status">검토 전 초안입니다. ${chapter.edited ? '변환기 결과를 사람이 정리했습니다.' : '변환기가 원본 PDF의 글을 그대로 옮겼습니다.'} 내용은 원본 쪽과 함께 확인해 주세요.</p>`
+    ? `<p class="kb-status">검토 전 초안입니다. ${chapter.edited ? `변환기 결과를 원본 글만으로 다시 배치한 편집 시안입니다(${esc(chapter.edited.by.replace(/\s*\(.*\)$/, ''))}).` : '변환기가 원본 PDF의 글을 그대로 옮겼습니다.'} 내용은 원본 쪽과 함께 확인해 주세요.</p>`
     : '';
   const main = `<div class="kb-gated">
 <nav class="kb-crumb" aria-label="위치"><a href="${rootPath}kb/index.html">수업 자료집</a> › <a href="../index.html">${esc(book.course.name)}</a> › ${chapter.week}장</nav>

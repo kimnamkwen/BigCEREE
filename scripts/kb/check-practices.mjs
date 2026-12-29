@@ -33,6 +33,8 @@ const args = process.argv.slice(2);
 const write = args.includes('--write');
 const only = new Set(args.filter(arg => !arg.startsWith('--')));
 const timeoutMs = 180_000;
+// survminer and its dependencies can take several minutes to download.
+const installTimeoutMs = 600_000;
 
 const courses = readJson(join(root, 'content/courses.json'));
 const practices = courses.flatMap((course) => {
@@ -49,15 +51,15 @@ await webR.init();
 await webR.evalRVoid('setwd("/home/web_user")');
 const installed = new Set();
 
-const withTimeout = (promise, label) => Promise.race([
+const withTimeout = (promise, label, ms = timeoutMs) => Promise.race([
   promise,
-  new Promise((_, reject) => setTimeout(() => reject(new Error(`${label}: ${timeoutMs / 1000}초 안에 끝나지 않았습니다.`)), timeoutMs).unref()),
+  new Promise((_, reject) => setTimeout(() => reject(new Error(`${label}: ${ms / 1000}초 안에 끝나지 않았습니다.`)), ms).unref()),
 ]);
 
 async function install(packages) {
   const missing = packages.filter(name => !installed.has(name));
   if (!missing.length) return;
-  await withTimeout(webR.installPackages(missing, { quiet: true }), `패키지 설치 ${missing.join(', ')}`);
+  await withTimeout(webR.installPackages(missing, { quiet: true }), `패키지 설치 ${missing.join(', ')}`, installTimeoutMs);
   missing.forEach(name => installed.add(name));
 }
 

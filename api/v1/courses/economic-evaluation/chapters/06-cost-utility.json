@@ -51,7 +51,13 @@
             {
               "text": "CEA의 효과는 단일항목이나 프로그램 특이항목으로 가치를 포함하지 않음",
               "level": 0
-            },
+            }
+          ],
+          "page": 5
+        },
+        {
+          "t": "list",
+          "items": [
             {
               "text": "CUA의 효용은 단일 혹은 다측면, 일반적, 가치를 포함",
               "level": 0
@@ -69,7 +75,7 @@
               "level": 0
             }
           ],
-          "page": 5
+          "page": 6
         },
         {
           "t": "h3",
@@ -224,7 +230,13 @@
             {
               "text": "다른 효용 개념과 구별하기 위하여 NM utilities",
               "level": 0
-            },
+            }
+          ],
+          "page": 10
+        },
+        {
+          "t": "list",
+          "items": [
             {
               "text": "그러나 이때의 utility는 usefulness를 의미하지는 않는다. (cf. behavioral model, actual situation)",
               "level": 0
@@ -238,7 +250,7 @@
               "level": 0
             }
           ],
-          "page": 10
+          "page": 11
         },
         {
           "t": "h4",
@@ -296,7 +308,7 @@
           "t": "list",
           "items": [
             {
-              "text": "x1이 x2보다 선호되고, x2가 x3보다 선호된다면, 개인이 확실하게 x2를 얻 는 것과 p의 확률로 x1을 얻고, 1-p의 확률로 x3를 얻는 risky prospect를 동일하게 평가하는(indifferent한) p가 존재",
+              "text": "x1이 x2보다 선호되고, x2가 x3보다 선호된다면, 개인이 확실하게 x2를 얻는 것과 p의 확률로 x1을 얻고, 1-p의 확률로 x3를 얻는 risky prospect를 동일하게 평가하는(indifferent한) p가 존재",
               "level": 0
             }
           ],
@@ -329,11 +341,11 @@
             },
             {
               "text": "문항 구성적 측면에서 확실성 vs. 불확실성",
-              "level": 0
+              "level": 1
             },
             {
               "text": "스케일링을 하는가 vs. 고르는가",
-              "level": 0
+              "level": 1
             }
           ],
           "page": 14
@@ -571,6 +583,11 @@
     "digest": "5662d6416d3413ad"
   },
   "updated": "2026-12-29",
+  "edited": {
+    "by": "Claude Code (편집 시안)",
+    "date": "2026-12-29",
+    "rules": "verbatim"
+  },
   "practices": [
     "econ-06-1",
     "econ-06-2",

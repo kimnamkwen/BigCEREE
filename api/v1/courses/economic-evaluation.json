@@ -112,7 +112,7 @@
         },
         {
           "id": "section-3",
-          "title": "연구 가설",
+          "title": "논문 검색 및 리뷰 주제",
           "pages": [
             45
           ]
@@ -781,7 +781,7 @@
       "sections": [
         {
           "id": "the-gold-standard-gold-standard",
-          "title": "The gold standard 1. Gold standard의 특징",
+          "title": "The gold standard",
           "pages": [
             5,
             6,
@@ -793,7 +793,7 @@
         },
         {
           "id": "six-study-design-issues",
-          "title": "Six study design issues 임상연구 병행 경제성평가 연구를 디자인 할 때의 고려 점 들",
+          "title": "Six study design issues",
           "pages": [
             11,
             12,
@@ -843,14 +843,14 @@
         },
         {
           "id": "inappropriate-to-perform-an-e-e-within-a",
-          "title": "Inappropriate to perform an E.E within a trial 1. Reasons",
+          "title": "Inappropriate to perform an E.E within a trial",
           "pages": [
             55
           ]
         },
         {
           "id": "contributes-to-a-successful-ee-within-tr",
-          "title": "Contributes to a successful EE within trial 1. Successful EE Requirements",
+          "title": "Contributes to a successful EE within trial",
           "pages": [
             56,
             57,

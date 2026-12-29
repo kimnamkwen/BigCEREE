@@ -46,7 +46,7 @@ export async function convertChapters(root, { force = false, only, date = new Da
     if (!lesson.pdf) { lines.push(`${lesson.dir}\t건너뜀: 공개 PDF가 없습니다`); continue; }
     const path = join(root, 'content/kb', lesson.course, `${lesson.slug}.json`);
     const previous = existsSync(path) ? readJson(path) : undefined;
-    if (previous && isEdited(previous) && !force) { lines.push(`${lesson.dir}\t건너뜀: 사람이 고친 장입니다(--force로 덮어씀)`); continue; }
+    if (previous && isEdited(previous) && !force) { lines.push(`${lesson.dir}\t건너뜀: 고친 장입니다(--force로 덮어씀)`); continue; }
     const { sections, pages } = await convertChapter(root, lesson);
     const sum = digest(sections);
     const same = previous?.generated?.digest === sum;

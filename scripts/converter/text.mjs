@@ -54,11 +54,11 @@ export const cleanTitle = title => (numbered(title)?.text ?? title ?? '')
   .replace(/([(\[])\s+/g, '$1')
   .trim();
 
-// Joins a line broken by wrapping. A short Hangul piece ending a sentence ("음", "용됨")
+// Joins a line broken by wrapping. A short Hangul piece ending a sentence ("음", "용됨", "다.")
 // at the start of the next line is the end of a word that the wrap split.
 export function joinWrapped(previous, next) {
   const head = /^([가-힣]{1,2})(?=$|[\s.,)])/u.exec(next)?.[1];
-  const split = head && /[가-힣]$/u.test(previous) && /[음됨함임봄줌짐]$/u.test(head);
+  const split = head && /[가-힣]$/u.test(previous) && /[음됨함임봄줌짐다라]$/u.test(head);
   return split ? previous + next : `${previous} ${next}`;
 }
 

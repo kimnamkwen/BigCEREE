@@ -528,6 +528,11 @@
           "page": 15
         },
         {
+          "t": "p",
+          "text": "라.",
+          "page": 15
+        },
+        {
           "t": "h3",
           "text": "2. 분석",
           "page": 16
@@ -791,7 +796,7 @@
   "generated": {
     "by": "converter",
     "date": "2026-12-29",
-    "digest": "a0b90fc65fc13f5f"
+    "digest": "775f2a45573b6785"
   },
   "updated": "2026-12-29"
 }

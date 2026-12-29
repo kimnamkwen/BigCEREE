@@ -1,0 +1,36 @@
+// Checks that an edited chapter uses only text from the converter's version:
+// every heading, paragraph, list item and table cell (spaces ignored) must be
+// found in the converted text of the same chapter, read in order. A table cell
+// rebuilt from lines that interleaved several cells only needs each of its words.
+//   node scripts/kb/verbatim.mjs <chapter.json> [<converted.json>]
+// Without a second file the chapter is converted again from its PDF.
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { convertChapter, lessonList } from './chapters.mjs';
+
+const squeeze = text => String(text).replace(/\s+/g, '');
+export const texts = chapter => chapter.sections.flatMap(section => [section.title, ...section.body.flatMap((node) => {
+  if (node.t === 'list') return node.items.map(item => item.text);
+  if (node.t === 'table') return node.rows.flat();
+  return node.text === undefined ? [] : [node.text];
+})]).filter(text => squeeze(text));
+
+export function foreignText(edited, original) {
+  const stream = squeeze(texts(original).join(''));
+  const cells = new Set(edited.sections.flatMap(section => section.body.filter(node => node.t === 'table').flatMap(node => node.rows.flat())));
+  return texts(edited).filter(text => (cells.has(text)
+    ? !text.split(/\s+/).filter(Boolean).every(word => stream.includes(word))
+    : !stream.includes(squeeze(text))));
+}
+
+if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
+  const [file, base] = process.argv.slice(2);
+  const root = fileURLToPath(new URL('../..', import.meta.url));
+  const edited = JSON.parse(readFileSync(file, 'utf8'));
+  const lesson = lessonList(root).find(item => item.course === edited.course && item.slug === edited.slug);
+  const original = base ? JSON.parse(readFileSync(base, 'utf8')) : await convertChapter(root, lesson);
+  const foreign = foreignText(edited, original);
+  for (const text of foreign) console.log(`원본에 없는 글: ${text}`);
+  console.log(foreign.length ? `${foreign.length}개` : '원본 글만 썼습니다.');
+  process.exitCode = foreign.length ? 1 : 0;
+}

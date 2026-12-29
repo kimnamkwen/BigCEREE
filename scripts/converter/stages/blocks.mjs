@@ -44,10 +44,27 @@ const bodySize = items => {
   return sizes[Math.floor(sizes.length / 2)] ?? 0;
 };
 
+// "가." "나." "다." mark a list only in that order; "다." alone at the start of a
+// line is usually the end of a sentence wrapped from the line before ("기술한 / 다.").
+const HANGUL_MARKS = '가나다라마바사아자차카타파하';
+function markedItems(items) {
+  const used = new Set();
+  return new Set(items.filter((item) => {
+    if (!bulletMark.test(item.text) || !item.text.replace(bulletMark, '').trim()) return false;
+    const letter = /^([가-하])\./u.exec(item.text)?.[1];
+    if (!letter) return true;
+    const index = HANGUL_MARKS.indexOf(letter);
+    if (index > 0 && !used.has(HANGUL_MARKS[index - 1])) return false;
+    used.add(letter);
+    return true;
+  }).map(item => item.id));
+}
+
 export function pageBlocks(page) {
   const items = page.items.filter(item => !page.titleItems.includes(item.id));
   const body = bodySize(items);
-  const level = indentLevels(items.filter(item => bulletMark.test(item.text)));
+  const marked = markedItems(items);
+  const level = indentLevels(items.filter(item => marked.has(item.id)));
   const blocks = [];
   let i = 0;
   while (i < items.length) {
@@ -77,7 +94,7 @@ export function pageBlocks(page) {
       blocks.push({ type: 'source-note', text: item.text, ids: [item.id] });
     } else if (isFormula(item.text)) {
       blocks.push({ type: 'formula', text: item.text, ids: [item.id] });
-    } else if (bulletMark.test(item.text)) {
+    } else if (marked.has(item.id)) {
       blocks.push({ type: 'bullet', level: Math.max(0, level(item)), text: item.text.replace(bulletMark, '').trim(), ids: [item.id], left: item.box[0] });
     } else {
       const previous = items[i - 1];
