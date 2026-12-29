@@ -4,7 +4,7 @@
   "chapters": [
     "01-introduction"
   ],
-  "title": "Competing choice: 우월·확장우월과 효율적 경계",
+  "title": "Competing choice: 우월, 확장우월과 효율적 경계",
   "intro": "다섯 가지 전략 A–E의 1인당 비용(만 원)과 효과(QALY)를 예시 값으로 정했습니다. ① 우월 대안 제거 → ② 확장우월 대안 제거 → ③ 남은 대안의 ICER 계산 → ④ 임계값 이하에서 가장 효과가 큰 전략 선택 순서로 진행합니다.",
   "env": {
     "setup": "",

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>실습 4. survminer 그래프(선택) · 수업 자료집 · BigCEREE</title>
+<title>실습 4. survminer 그래프(선택) | 수업 자료집</title>
 <link rel="stylesheet" href="../../kb/assets/kb.css">
 <script src="../../kb/assets/kb.js" defer></script>
 <script src="../../kb/assets/practice.js" type="module"></script>
@@ -36,7 +36,7 @@
 <section class="kb-practice" id="practice-bios-13-4" data-practice="bios-13-4">
 <h1>실습 4. survminer 그래프(선택)</h1>
 <p>survminer는 의존 패키지가 많아 처음 실행할 때 1분 이상 걸릴 수 있습니다.</p>
-<p class="kb-practice-meta">패키지: survival, survminer · 처음 실행할 때 내려받습니다</p><div class="kb-practice-tools"><button class="kb-btn kb-btn-primary" type="button" data-action="run">실행</button><button class="kb-btn" type="button" data-action="check">예시 결과와 비교</button><button class="kb-btn" type="button" data-action="reset">처음으로</button><button class="kb-btn" type="button" data-action="download">.R 내려받기</button></div>
+<p class="kb-practice-meta">패키지: survival, survminer</p><div class="kb-practice-tools"><button class="kb-btn kb-btn-primary" type="button" data-action="run">실행</button><button class="kb-btn" type="button" data-action="check">예시 결과와 비교</button><button class="kb-btn" type="button" data-action="reset">처음으로</button><button class="kb-btn" type="button" data-action="download">.R 내려받기</button></div>
 <textarea class="kb-practice-code" spellcheck="false" aria-label="실습 4 R 코드">library(survival); library(survminer)
 leukemia &lt;- readRDS(&quot;leukemia.rds&quot;)
 km_fit &lt;- survfit(Surv(survt, status) ~ rx, data = leukemia)
@@ -45,7 +45,7 @@ ggsurvplot(km_fit, data = leukemia, pval = TRUE, risk.table = TRUE,
 </textarea>
 <p class="kb-practice-status" aria-live="polite"></p>
 <pre class="kb-practice-out" hidden></pre>
-<details class="kb-example"><summary>예시 결과 (난수 때문에 실행마다 조금 다릅니다)</summary><pre>Loading required package: ggpubr
+<details class="kb-example"><summary>예시 결과 (실행마다 다름)</summary><pre>Loading required package: ggpubr
 
 Attaching package: ‘survminer’
 

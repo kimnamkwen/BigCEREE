@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>14. 비모수검정·표본수 계산 · 수업 자료집 · BigCEREE</title>
+<title>14. 비모수검정·표본수 계산 | 수업 자료집</title>
 <link rel="stylesheet" href="../../../kb/assets/kb.css">
 <script src="../../../kb/assets/kb.js" defer></script>
 <script src="../../../kb/assets/practice.js" type="module"></script>
@@ -51,7 +51,7 @@
 <div class="kb-gated">
 <nav class="kb-crumb" aria-label="위치"><a href="../../../kb/index.html">수업 자료집</a> › <a href="../index.html">보건의료통계학</a> › 14장</nav>
 <h1>14. 비모수검정·표본수 계산</h1>
-<p class="kb-status">검토 전 초안입니다. 변환기가 원본 PDF의 글을 그대로 옮겼습니다. 내용은 원본 쪽과 함께 확인해 주세요.</p>
+<p class="kb-status">검토 전 초안</p>
 <section class="kb-section" aria-labelledby="section-1">
 <h2 id="section-1"><span class="kb-num">1.</span> 비모수검정</h2>
 <p class="kb-source"><a href="../../../lessons/bios-14/bios-14-slides.pdf#page=4" target="_blank" rel="noopener">원본 4–12쪽</a></p>
@@ -157,7 +157,7 @@
 </section>
 <section class="kb-section kb-practices" aria-labelledby="practice">
 <h2 id="practice">실습</h2>
-<p class="kb-practice-help">실행을 누르면 브라우저 안의 R(webR)이 코드를 돌립니다. 처음에는 R을 내려받느라 10~30초 걸립니다. 코드를 고쳐 다시 돌려 보고, 예시 결과와 비교할 수 있습니다. RStudio용 전체 스크립트: <a href="../../../lessons/bios-14/bios-14.R" download>bios-14.R</a></p>
+<p class="kb-practice-help">자료 <a href="../../../lessons/bios-data/vas.csv" download>vas.csv</a>(수업용 합성 자료), RStudio 스크립트 <a href="../../../lessons/bios-14/bios-14.R" download>bios-14.R</a></p>
 <section class="kb-practice" id="practice-bios-14-1" data-practice="bios-14-1">
 <h3>실습 1. 표본 수 계산</h3>
 <div class="kb-practice-tools"><button class="kb-btn kb-btn-primary" type="button" data-action="run">실행</button><button class="kb-btn" type="button" data-action="check">예시 결과와 비교</button><button class="kb-btn" type="button" data-action="reset">처음으로</button><button class="kb-btn" type="button" data-action="download">.R 내려받기</button><a class="kb-btn" href="../../../practice/bios-14-1/index.html" target="_blank" rel="noopener">새 창</a></div>
@@ -186,7 +186,7 @@ NOTE: n is number in *each* group
 </section>
 <section class="kb-practice" id="practice-bios-14-2" data-practice="bios-14-2">
 <h3>실습 2. 소표본(20명)의 비모수 검정</h3>
-<p>실습 자료 vas.csv는 수업용 합성(synthetic) 자료입니다(60명: 대조군 30, 치료군 30 · CSV 내려받기 · 변수 설명). RStudio에서는 작업 폴더에 두고 read.csv(&quot;vas.csv&quot;)로 읽습니다. set.seed(123)으로 20명을 뽑으므로 RStudio에서도 같은 표본이 뽑힙니다.</p>
+<p>set.seed(123)으로 20명을 뽑으므로 RStudio에서도 같은 표본이 뽑힙니다.</p>
 <div class="kb-practice-tools"><button class="kb-btn kb-btn-primary" type="button" data-action="run">실행</button><button class="kb-btn" type="button" data-action="check">예시 결과와 비교</button><button class="kb-btn" type="button" data-action="reset">처음으로</button><button class="kb-btn" type="button" data-action="download">.R 내려받기</button><a class="kb-btn" href="../../../practice/bios-14-2/index.html" target="_blank" rel="noopener">새 창</a></div>
 <textarea class="kb-practice-code" spellcheck="false" aria-label="실습 2 R 코드">vas &lt;- read.csv(&quot;vas.csv&quot;)
 set.seed(123)
@@ -275,7 +275,7 @@ sample estimates:
 </section>
 </section>
 <footer class="kb-chapter-foot">
-<p>출처: <a href="../../../lessons/bios-14/bios-14-slides.pdf" target="_blank" rel="noopener">bios-14-slides.pdf</a> (전체 20쪽) · 발표 화면: <a href="../../../classes/biostatistics/14-nonparametric/present/index.html">14주차 수업</a> · 고친 날: 2026-12-29</p>
+<p class="kb-foot-links"><a href="../../../lessons/bios-14/bios-14-slides.pdf" target="_blank" rel="noopener">출처 PDF</a><a href="../../../classes/biostatistics/14-nonparametric/present/index.html">14주차 수업 화면</a></p>
 <nav class="kb-pager" aria-label="이전 장, 다음 장"><a class="kb-prev" href="../13-survival/index.html" data-week="13"><small>이전 장</small>13. 생존분석</a><span></span></nav>
 </footer>
 </div>

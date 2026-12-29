@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>10. Decision tree model · 수업 자료집 · BigCEREE</title>
+<title>10. Decision tree model | 수업 자료집</title>
 <link rel="stylesheet" href="../../../kb/assets/kb.css">
 <script src="../../../kb/assets/kb.js" defer></script>
 <script src="../../../kb/assets/practice.js" type="module"></script>
@@ -51,7 +51,7 @@
 <div class="kb-gated">
 <nav class="kb-crumb" aria-label="위치"><a href="../../../kb/index.html">수업 자료집</a> › <a href="../index.html">경제성평가</a> › 10장</nav>
 <h1>10. Decision tree model</h1>
-<p class="kb-status">검토 전 초안입니다. 변환기 결과를 원본 글만으로 다시 배치한 편집 시안입니다(Claude Code). 내용은 원본 쪽과 함께 확인해 주세요.</p>
+<p class="kb-status">검토 전 초안</p>
 <section class="kb-section" aria-labelledby="decision-tree">
 <h2 id="decision-tree"><span class="kb-num">1.</span> Decision Tree 개요</h2>
 <p class="kb-source"><a href="../../../lessons/econ-10/econ-10-slides.pdf#page=5" target="_blank" rel="noopener">원본 5–10쪽</a></p>
@@ -115,10 +115,9 @@
 </section>
 <section class="kb-section kb-practices" aria-labelledby="practice">
 <h2 id="practice">실습</h2>
-<p class="kb-practice-help">실행을 누르면 브라우저 안의 R(webR)이 코드를 돌립니다. 처음에는 R을 내려받느라 10~30초 걸립니다. 코드를 고쳐 다시 돌려 보고, 예시 결과와 비교할 수 있습니다.</p>
 <section class="kb-practice" id="practice-econ-10-1" data-practice="econ-10-1">
 <h3>실습 1. 뇌염 의사결정나무와 임계값</h3>
-<div class="kb-practice-tools"><button class="kb-btn kb-btn-primary" type="button" data-action="run">실행</button><button class="kb-btn" type="button" data-action="check">예시 결과와 비교</button><button class="kb-btn" type="button" data-action="reset">처음으로</button><button class="kb-btn" type="button" data-action="download">.R 내려받기</button><a class="kb-btn" href="../../../practice/econ-10-1/index.html" target="_blank" rel="noopener">새 창</a><a class="kb-btn" href="../../../classes/economic-evaluation/10-decision-tree/present/index.html#tree-practice">계산기(발표 화면)</a></div>
+<div class="kb-practice-tools"><button class="kb-btn kb-btn-primary" type="button" data-action="run">실행</button><button class="kb-btn" type="button" data-action="check">예시 결과와 비교</button><button class="kb-btn" type="button" data-action="reset">처음으로</button><button class="kb-btn" type="button" data-action="download">.R 내려받기</button><a class="kb-btn" href="../../../practice/econ-10-1/index.html" target="_blank" rel="noopener">새 창</a><a class="kb-btn" href="../../../classes/economic-evaluation/10-decision-tree/present/index.html#tree-practice">계산기</a></div>
 <textarea class="kb-practice-code" spellcheck="false" aria-label="실습 1 R 코드">tree &lt;- function(p_spray, N = 1e5) {
   spray &lt;- 0.2 * (0.001 * 0.3 + 0.999 * p_spray) + 0.8 * p_spray
   test  &lt;- 0.2 * (0.01 * 0.3 + 0.99 * p_spray)
@@ -144,7 +143,7 @@ spray_vs_test  test_vs_none spray_vs_none
 <section class="kb-practice" id="practice-econ-10-2" data-practice="econ-10-2">
 <h3>실습 2. 완전정보의 기대가치(EVPI)</h3>
 <p>확률적 민감도 분석 5회 반복에서 대안 A–D의 순편익이 아래와 같을 때, 현재 정보로는 기대 순편익이 가장 큰 대안을 고르고, 완전정보가 있으면 반복마다 최선을 고릅니다.</p>
-<div class="kb-practice-tools"><button class="kb-btn kb-btn-primary" type="button" data-action="run">실행</button><button class="kb-btn" type="button" data-action="check">예시 결과와 비교</button><button class="kb-btn" type="button" data-action="reset">처음으로</button><button class="kb-btn" type="button" data-action="download">.R 내려받기</button><a class="kb-btn" href="../../../practice/econ-10-2/index.html" target="_blank" rel="noopener">새 창</a><a class="kb-btn" href="../../../classes/economic-evaluation/10-decision-tree/present/index.html#evpi-practice">계산기(발표 화면)</a></div>
+<div class="kb-practice-tools"><button class="kb-btn kb-btn-primary" type="button" data-action="run">실행</button><button class="kb-btn" type="button" data-action="check">예시 결과와 비교</button><button class="kb-btn" type="button" data-action="reset">처음으로</button><button class="kb-btn" type="button" data-action="download">.R 내려받기</button><a class="kb-btn" href="../../../practice/econ-10-2/index.html" target="_blank" rel="noopener">새 창</a><a class="kb-btn" href="../../../classes/economic-evaluation/10-decision-tree/present/index.html#evpi-practice">계산기</a></div>
 <textarea class="kb-practice-code" spellcheck="false" aria-label="실습 2 R 코드">nb &lt;- rbind(c(9, 12, 14, 8), c(12, 10, 8, 7), c(14, 20, 15, 12), c(11, 10, 12, 9), c(14, 13, 11, 10))
 colnames(nb) &lt;- c(&quot;A&quot;, &quot;B&quot;, &quot;C&quot;, &quot;D&quot;)
 best_now &lt;- which.max(colMeans(nb))            # 현재 정보로 고른 대안
@@ -161,7 +160,7 @@ EV_perfect EV_current       EVPI
 </section>
 </section>
 <footer class="kb-chapter-foot">
-<p>출처: <a href="../../../lessons/econ-10/econ-10-slides.pdf" target="_blank" rel="noopener">econ-10-slides.pdf</a> (전체 24쪽) · 발표 화면: <a href="../../../classes/economic-evaluation/10-decision-tree/present/index.html">10주차 수업</a> · 고친 날: 2026-12-29</p>
+<p class="kb-foot-links"><a href="../../../lessons/econ-10/econ-10-slides.pdf" target="_blank" rel="noopener">출처 PDF</a><a href="../../../classes/economic-evaluation/10-decision-tree/present/index.html">10주차 수업 화면</a></p>
 <nav class="kb-pager" aria-label="이전 장, 다음 장"><a class="kb-prev" href="../09-modelling-intro/index.html" data-week="09"><small>이전 장</small>9. 경제성평가 모델링 개요 및 프로그램 소개</a><a class="kb-next" href="../11-markov-1/index.html" data-week="11"><small>다음 장</small>11. Markov model 1</a></nav>
 </footer>
 </div>

@@ -4,7 +4,7 @@
   "chapters": [
     "05-cost-effectiveness"
   ],
-  "title": "순편익(NMB · NHB)",
+  "title": "순편익(NMB, NHB)",
   "intro": "임계값을 바꾸면 순화폐편익(NMB = λ·E − C)이 가장 큰 대안이 바뀝니다. 이 선택은 실습 1의 ICER 규칙(ICER ≤ λ인 효율적 대안 중 가장 효과가 큰 것)과 항상 같습니다.",
   "env": "05-cost-effectiveness",
   "packages": [],

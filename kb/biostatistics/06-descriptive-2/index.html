@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>6. 기술통계 2 · 수업 자료집 · BigCEREE</title>
+<title>6. 기술통계 2 | 수업 자료집</title>
 <link rel="stylesheet" href="../../../kb/assets/kb.css">
 <script src="../../../kb/assets/kb.js" defer></script>
 <script src="../../../kb/assets/practice.js" type="module"></script>
@@ -51,7 +51,7 @@
 <div class="kb-gated">
 <nav class="kb-crumb" aria-label="위치"><a href="../../../kb/index.html">수업 자료집</a> › <a href="../index.html">보건의료통계학</a> › 6장</nav>
 <h1>6. 기술통계 2</h1>
-<p class="kb-status">검토 전 초안입니다. 변환기가 원본 PDF의 글을 그대로 옮겼습니다. 내용은 원본 쪽과 함께 확인해 주세요.</p>
+<p class="kb-status">검토 전 초안</p>
 <section class="kb-section" aria-labelledby="section-1">
 <h2 id="section-1"><span class="kb-num">1.</span> 추정</h2>
 <p class="kb-source"><a href="../../../lessons/bios-06/bios-06-slides.pdf#page=4" target="_blank" rel="noopener">원본 4–6쪽</a></p>
@@ -128,7 +128,7 @@
 </section>
 <section class="kb-section kb-practices" aria-labelledby="practice">
 <h2 id="practice">실습</h2>
-<p class="kb-practice-help">실행을 누르면 브라우저 안의 R(webR)이 코드를 돌립니다. 처음에는 R을 내려받느라 10~30초 걸립니다. 코드를 고쳐 다시 돌려 보고, 예시 결과와 비교할 수 있습니다. RStudio용 전체 스크립트: <a href="../../../lessons/bios-06/bios-06.R" download>bios-06.R</a></p>
+<p class="kb-practice-help">자료 <a href="../../../lessons/bios-data/vas.csv" download>vas.csv</a>(수업용 합성 자료), RStudio 스크립트 <a href="../../../lessons/bios-06/bios-06.R" download>bios-06.R</a></p>
 <section class="kb-practice" id="practice-bios-06-1" data-practice="bios-06-1">
 <h3>실습 1. 정규분포 함수</h3>
 <p>d(밀도), p(누적확률), q(분위수), r(난수) 함수입니다. t 분포는 dt, pt, qt, rt를 씁니다.</p>
@@ -189,7 +189,6 @@ c(diff = p1 - p2, se = se2, lower = p1 - p2 - z * se2, upper = p1 - p2 + z * se2
 </section>
 <section class="kb-practice" id="practice-bios-06-4" data-practice="bios-06-4">
 <h3>실습 4. 기본 그래프(vas.csv)</h3>
-<p>실습 자료 vas.csv는 수업용 합성(synthetic) 자료입니다(60명: 대조군 30, 치료군 30 · CSV 내려받기 · 변수 설명). RStudio에서는 작업 폴더에 두고 read.csv(&quot;vas.csv&quot;)로 읽습니다.</p>
 <div class="kb-practice-tools"><button class="kb-btn kb-btn-primary" type="button" data-action="run">실행</button><button class="kb-btn" type="button" data-action="check">예시 결과와 비교</button><button class="kb-btn" type="button" data-action="reset">처음으로</button><button class="kb-btn" type="button" data-action="download">.R 내려받기</button><a class="kb-btn" href="../../../practice/bios-06-4/index.html" target="_blank" rel="noopener">새 창</a></div>
 <textarea class="kb-practice-code" spellcheck="false" aria-label="실습 4 R 코드">vas &lt;- read.csv(&quot;vas.csv&quot;)
 hist(vas$cost, main = &quot;Cost Histogram&quot;, xlab = &quot;비용&quot;, col = &quot;skyblue&quot;)
@@ -206,7 +205,7 @@ round(coef(fit), 8)
 </section>
 </section>
 <footer class="kb-chapter-foot">
-<p>출처: <a href="../../../lessons/bios-06/bios-06-slides.pdf" target="_blank" rel="noopener">bios-06-slides.pdf</a> (전체 21쪽) · 발표 화면: <a href="../../../classes/biostatistics/06-descriptive-2/present/index.html">6주차 수업</a> · 고친 날: 2026-12-29</p>
+<p class="kb-foot-links"><a href="../../../lessons/bios-06/bios-06-slides.pdf" target="_blank" rel="noopener">출처 PDF</a><a href="../../../classes/biostatistics/06-descriptive-2/present/index.html">6주차 수업 화면</a></p>
 <nav class="kb-pager" aria-label="이전 장, 다음 장"><a class="kb-prev" href="../05-descriptive-1/index.html" data-week="05"><small>이전 장</small>5. 기술통계 1</a><a class="kb-next" href="../08-hypothesis-testing/index.html" data-week="08"><small>다음 장</small>8. 가설검정 개요</a></nav>
 </footer>
 </div>

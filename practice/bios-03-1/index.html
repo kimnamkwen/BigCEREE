@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>실습 1. dplyr로 자료 정리하기 · 수업 자료집 · BigCEREE</title>
+<title>실습 1. dplyr로 자료 정리하기 | 수업 자료집</title>
 <link rel="stylesheet" href="../../kb/assets/kb.css">
 <script src="../../kb/assets/kb.js" defer></script>
 <script src="../../kb/assets/practice.js" type="module"></script>
@@ -36,7 +36,7 @@
 <section class="kb-practice" id="practice-bios-03-1" data-practice="bios-03-1">
 <h1>실습 1. dplyr로 자료 정리하기</h1>
 <p>RStudio 스크립트는 library(tidyverse)와 lessR의 details()를 씁니다. 브라우저에서는 가벼운 dplyr만 불러옵니다.</p>
-<p class="kb-practice-meta">패키지: dplyr · 처음 실행할 때 내려받습니다</p><div class="kb-practice-tools"><button class="kb-btn kb-btn-primary" type="button" data-action="run">실행</button><button class="kb-btn" type="button" data-action="check">예시 결과와 비교</button><button class="kb-btn" type="button" data-action="reset">처음으로</button><button class="kb-btn" type="button" data-action="download">.R 내려받기</button></div>
+<p class="kb-practice-meta">패키지: dplyr</p><div class="kb-practice-tools"><button class="kb-btn kb-btn-primary" type="button" data-action="run">실행</button><button class="kb-btn" type="button" data-action="check">예시 결과와 비교</button><button class="kb-btn" type="button" data-action="reset">처음으로</button><button class="kb-btn" type="button" data-action="download">.R 내려받기</button></div>
 <textarea class="kb-practice-code" spellcheck="false" aria-label="실습 1 R 코드">library(dplyr)
 vas &lt;- read.csv(&quot;vas.csv&quot;)
 df &lt;- filter(vas, ses == 1 | ses == 2)      # 사회경제적 수준 1, 2만
@@ -51,7 +51,7 @@ summarise(df, meanage = mean(age2, na.rm = TRUE))
 </textarea>
 <p class="kb-practice-status" aria-live="polite"></p>
 <pre class="kb-practice-out" hidden></pre>
-<details class="kb-example"><summary>예시 결과 (난수 때문에 실행마다 조금 다릅니다)</summary><pre>
+<details class="kb-example"><summary>예시 결과 (실행마다 다름)</summary><pre>
 Attaching package: ‘dplyr’
 
 The following object is masked from ‘package:ggplot2’:

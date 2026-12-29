@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>6. 비용효용분석 · 수업 자료집 · BigCEREE</title>
+<title>6. 비용효용분석 | 수업 자료집</title>
 <link rel="stylesheet" href="../../../kb/assets/kb.css">
 <script src="../../../kb/assets/kb.js" defer></script>
 <script src="../../../kb/assets/practice.js" type="module"></script>
@@ -51,7 +51,7 @@
 <div class="kb-gated">
 <nav class="kb-crumb" aria-label="위치"><a href="../../../kb/index.html">수업 자료집</a> › <a href="../index.html">경제성평가</a> › 6장</nav>
 <h1>6. 비용효용분석</h1>
-<p class="kb-status">검토 전 초안입니다. 변환기 결과를 원본 글만으로 다시 배치한 편집 시안입니다(Claude Code). 내용은 원본 쪽과 함께 확인해 주세요.</p>
+<p class="kb-status">검토 전 초안</p>
 <section class="kb-section" aria-labelledby="section-1">
 <h2 id="section-1"><span class="kb-num">1.</span> 개요</h2>
 <p class="kb-source"><a href="../../../lessons/econ-06/econ-06-slides.pdf#page=5" target="_blank" rel="noopener">원본 5–9쪽</a></p>
@@ -120,11 +120,10 @@
 </section>
 <section class="kb-section kb-practices" aria-labelledby="practice">
 <h2 id="practice">실습</h2>
-<p class="kb-practice-help">실행을 누르면 브라우저 안의 R(webR)이 코드를 돌립니다. 처음에는 R을 내려받느라 10~30초 걸립니다. 코드를 고쳐 다시 돌려 보고, 예시 결과와 비교할 수 있습니다.</p>
 <section class="kb-practice" id="practice-econ-06-1" data-practice="econ-06-1">
 <h3>실습 1. EQ-5D 계산</h3>
-<p>다섯 차원(이동성·자기관리·일상활동·통증/불편·불안/우울)의 코드에 Kim 등(2016)의 한국 EQ-5D-5L 가치세트를 적용합니다. 어느 차원이든 수준 4 이상이 있으면 0.078을 추가로 뺍니다.</p>
-<div class="kb-practice-tools"><button class="kb-btn kb-btn-primary" type="button" data-action="run">실행</button><button class="kb-btn" type="button" data-action="check">예시 결과와 비교</button><button class="kb-btn" type="button" data-action="reset">처음으로</button><button class="kb-btn" type="button" data-action="download">.R 내려받기</button><a class="kb-btn" href="../../../practice/econ-06-1/index.html" target="_blank" rel="noopener">새 창</a><a class="kb-btn" href="../../../classes/economic-evaluation/06-cost-utility/present/index.html#eq-practice">계산기(발표 화면)</a></div>
+<p>다섯 차원(이동성, 자기관리, 일상활동, 통증/불편, 불안/우울)의 코드에 Kim 등(2016)의 한국 EQ-5D-5L 가치세트를 적용합니다. 어느 차원이든 수준 4 이상이 있으면 0.078을 추가로 뺍니다.</p>
+<div class="kb-practice-tools"><button class="kb-btn kb-btn-primary" type="button" data-action="run">실행</button><button class="kb-btn" type="button" data-action="check">예시 결과와 비교</button><button class="kb-btn" type="button" data-action="reset">처음으로</button><button class="kb-btn" type="button" data-action="download">.R 내려받기</button><a class="kb-btn" href="../../../practice/econ-06-1/index.html" target="_blank" rel="noopener">새 창</a><a class="kb-btn" href="../../../classes/economic-evaluation/06-cost-utility/present/index.html#eq-practice">계산기</a></div>
 <textarea class="kb-practice-code" spellcheck="false" aria-label="실습 1 R 코드"># Korean EQ-5D-5L: Kim et al. (2016)  — 차원 순서: MO, SC, UA, PD, AD
 weights &lt;- rbind(
   MO = c(0, .046, .058, .133, .251),
@@ -151,7 +150,7 @@ eq5d_kr(c(&quot;11111&quot;, &quot;21232&quot;, &quot;55555&quot;))
 <section class="kb-practice" id="practice-econ-06-2" data-practice="econ-06-2">
 <h3>실습 2. QALY 계산</h3>
 <p>측정 시점 사이의 효용이 직선으로 변한다고 가정하고 사다리꼴 면적을 더합니다. 시간 단위는 년입니다.</p>
-<div class="kb-practice-tools"><button class="kb-btn kb-btn-primary" type="button" data-action="run">실행</button><button class="kb-btn" type="button" data-action="check">예시 결과와 비교</button><button class="kb-btn" type="button" data-action="reset">처음으로</button><button class="kb-btn" type="button" data-action="download">.R 내려받기</button><a class="kb-btn" href="../../../practice/econ-06-2/index.html" target="_blank" rel="noopener">새 창</a><a class="kb-btn" href="../../../classes/economic-evaluation/06-cost-utility/present/index.html#qaly-practice">계산기(발표 화면)</a></div>
+<div class="kb-practice-tools"><button class="kb-btn kb-btn-primary" type="button" data-action="run">실행</button><button class="kb-btn" type="button" data-action="check">예시 결과와 비교</button><button class="kb-btn" type="button" data-action="reset">처음으로</button><button class="kb-btn" type="button" data-action="download">.R 내려받기</button><a class="kb-btn" href="../../../practice/econ-06-2/index.html" target="_blank" rel="noopener">새 창</a><a class="kb-btn" href="../../../classes/economic-evaluation/06-cost-utility/present/index.html#qaly-practice">계산기</a></div>
 <textarea class="kb-practice-code" spellcheck="false" aria-label="실습 2 R 코드">time &lt;- c(0, 3, 6, 12)/12
 u &lt;- eq5d_kr(c(&quot;33333&quot;, &quot;32323&quot;, &quot;22222&quot;, &quot;11111&quot;))   # T01
 data.frame(month = time * 12, utility = u)
@@ -169,7 +168,7 @@ qaly(u, time)
 <section class="kb-practice" id="practice-econ-06-3" data-practice="econ-06-3">
 <h3>실습 3. 비용과 효과 비교</h3>
 <p>환자별 QALY를 계산한 뒤 각 군의 평균 비용과 평균 QALY를 비교합니다.</p>
-<div class="kb-practice-tools"><button class="kb-btn kb-btn-primary" type="button" data-action="run">실행</button><button class="kb-btn" type="button" data-action="check">예시 결과와 비교</button><button class="kb-btn" type="button" data-action="reset">처음으로</button><button class="kb-btn" type="button" data-action="download">.R 내려받기</button><a class="kb-btn" href="../../../practice/econ-06-3/index.html" target="_blank" rel="noopener">새 창</a><a class="kb-btn" href="../../../classes/economic-evaluation/06-cost-utility/present/index.html#compare">계산기(발표 화면)</a></div>
+<div class="kb-practice-tools"><button class="kb-btn kb-btn-primary" type="button" data-action="run">실행</button><button class="kb-btn" type="button" data-action="check">예시 결과와 비교</button><button class="kb-btn" type="button" data-action="reset">처음으로</button><button class="kb-btn" type="button" data-action="download">.R 내려받기</button><a class="kb-btn" href="../../../practice/econ-06-3/index.html" target="_blank" rel="noopener">새 창</a><a class="kb-btn" href="../../../classes/economic-evaluation/06-cost-utility/present/index.html#compare">계산기</a></div>
 <textarea class="kb-practice-code" spellcheck="false" aria-label="실습 3 R 코드">aggregate(cbind(cost, qaly) ~ group, data = dat, FUN = mean)
 c(delta_cost = dC, delta_qaly = dE, ICER = dC/dE)
 </textarea>
@@ -184,7 +183,7 @@ c(delta_cost = dC, delta_qaly = dE, ICER = dC/dE)
 <section class="kb-practice" id="practice-econ-06-4" data-practice="econ-06-4">
 <h3>실습 4. 임계값 적용</h3>
 <p>임계값(λ)은 QALY 한 단위를 더 얻는 데 지불할 수 있는 비용의 기준입니다. 효용 환산에 쓰는 가치세트(national tariff)와는 다른 개념입니다. 이 자료처럼 비용과 효과가 모두 늘면 ICER와 λ를 비교하며, ICER ≤ λ이면 그 λ에서 비용효과적입니다.</p>
-<div class="kb-practice-tools"><button class="kb-btn kb-btn-primary" type="button" data-action="run">실행</button><button class="kb-btn" type="button" data-action="check">예시 결과와 비교</button><button class="kb-btn" type="button" data-action="reset">처음으로</button><button class="kb-btn" type="button" data-action="download">.R 내려받기</button><a class="kb-btn" href="../../../practice/econ-06-4/index.html" target="_blank" rel="noopener">새 창</a><a class="kb-btn" href="../../../classes/economic-evaluation/06-cost-utility/present/index.html#threshold">계산기(발표 화면)</a></div>
+<div class="kb-practice-tools"><button class="kb-btn kb-btn-primary" type="button" data-action="run">실행</button><button class="kb-btn" type="button" data-action="check">예시 결과와 비교</button><button class="kb-btn" type="button" data-action="reset">처음으로</button><button class="kb-btn" type="button" data-action="download">.R 내려받기</button><a class="kb-btn" href="../../../practice/econ-06-4/index.html" target="_blank" rel="noopener">새 창</a><a class="kb-btn" href="../../../classes/economic-evaluation/06-cost-utility/present/index.html#threshold">계산기</a></div>
 <textarea class="kb-practice-code" spellcheck="false" aria-label="실습 4 R 코드">ICER &lt;- dC / dE
 lambda &lt;- c(25000000, 50000000)
 data.frame(lambda, ICER, cost_effective = ICER &lt;= lambda)
@@ -197,7 +196,7 @@ data.frame(lambda, ICER, cost_effective = ICER &lt;= lambda)
 </section>
 </section>
 <footer class="kb-chapter-foot">
-<p>출처: <a href="../../../lessons/econ-06/econ-06-slides.pdf" target="_blank" rel="noopener">econ-06-slides.pdf</a> (전체 25쪽) · 발표 화면: <a href="../../../classes/economic-evaluation/06-cost-utility/present/index.html">6주차 수업</a> · 고친 날: 2026-12-29</p>
+<p class="kb-foot-links"><a href="../../../lessons/econ-06/econ-06-slides.pdf" target="_blank" rel="noopener">출처 PDF</a><a href="../../../classes/economic-evaluation/06-cost-utility/present/index.html">6주차 수업 화면</a></p>
 <nav class="kb-pager" aria-label="이전 장, 다음 장"><a class="kb-prev" href="../05-cost-effectiveness/index.html" data-week="05"><small>이전 장</small>5. 비용효과분석</a><a class="kb-next" href="../07-cost-benefit/index.html" data-week="07"><small>다음 장</small>7. 비용편익분석</a></nav>
 </footer>
 </div>

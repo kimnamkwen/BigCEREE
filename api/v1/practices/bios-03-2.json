@@ -4,7 +4,7 @@
   "chapters": [
     "03-basic-statistics"
   ],
-  "title": "평균·분산·변동계수",
+  "title": "평균, 분산, 변동계수",
   "env": {
     "setup": "",
     "bind": {},

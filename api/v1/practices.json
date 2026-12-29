@@ -15,7 +15,7 @@
     "chapters": [
       "01-introduction"
     ],
-    "title": "Competing choice: 우월·확장우월과 효율적 경계",
+    "title": "Competing choice: 우월, 확장우월과 효율적 경계",
     "packages": [],
     "href": "practices/econ-01-2.json"
   },
@@ -25,7 +25,7 @@
     "chapters": [
       "02-types"
     ],
-    "title": "효용 측정: VAS · TTO · SG",
+    "title": "효용 측정: VAS, TTO, SG",
     "packages": [],
     "href": "practices/econ-02-1.json"
   },
@@ -85,7 +85,7 @@
     "chapters": [
       "05-cost-effectiveness"
     ],
-    "title": "순편익(NMB · NHB)",
+    "title": "순편익(NMB, NHB)",
     "packages": [],
     "href": "practices/econ-05-2.json"
   },
@@ -225,7 +225,7 @@
     "chapters": [
       "12-markov-2"
     ],
-    "title": "율·확률·주기 변환과 OR → RR",
+    "title": "율, 확률, 주기 변환과 OR → RR",
     "packages": [],
     "href": "practices/econ-12-1.json"
   },
@@ -275,7 +275,7 @@
     "chapters": [
       "02-r-intro"
     ],
-    "title": "factor · matrix · data frame · list",
+    "title": "factor, matrix, data frame, list",
     "packages": [],
     "href": "practices/bios-02-2.json"
   },
@@ -319,7 +319,7 @@
     "chapters": [
       "03-basic-statistics"
     ],
-    "title": "평균·분산·변동계수",
+    "title": "평균, 분산, 변동계수",
     "packages": [],
     "href": "practices/bios-03-2.json"
   },

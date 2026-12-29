@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>4. 비용분석연구 · 수업 자료집 · BigCEREE</title>
+<title>4. 비용분석연구 | 수업 자료집</title>
 <link rel="stylesheet" href="../../../kb/assets/kb.css">
 <script src="../../../kb/assets/kb.js" defer></script>
 <script src="../../../kb/assets/practice.js" type="module"></script>
@@ -51,7 +51,7 @@
 <div class="kb-gated">
 <nav class="kb-crumb" aria-label="위치"><a href="../../../kb/index.html">수업 자료집</a> › <a href="../index.html">경제성평가</a> › 4장</nav>
 <h1>4. 비용분석연구</h1>
-<p class="kb-status">검토 전 초안입니다. 변환기 결과를 원본 글만으로 다시 배치한 편집 시안입니다(Claude Code). 내용은 원본 쪽과 함께 확인해 주세요.</p>
+<p class="kb-status">검토 전 초안</p>
 <section class="kb-section" aria-labelledby="section-1">
 <h2 id="section-1"><span class="kb-num">1.</span> 비용 분석 개념</h2>
 <p class="kb-source"><a href="../../../lessons/econ-04/econ-04-slides.pdf#page=5" target="_blank" rel="noopener">원본 5–9쪽</a></p>
@@ -125,10 +125,9 @@
 </section>
 <section class="kb-section kb-practices" aria-labelledby="practice">
 <h2 id="practice">실습</h2>
-<p class="kb-practice-help">실행을 누르면 브라우저 안의 R(webR)이 코드를 돌립니다. 처음에는 R을 내려받느라 10~30초 걸립니다. 코드를 고쳐 다시 돌려 보고, 예시 결과와 비교할 수 있습니다.</p>
 <section class="kb-practice" id="practice-econ-04-1" data-practice="econ-04-1">
 <h3>실습 1. 자본비용의 연간등가비용</h3>
-<div class="kb-practice-tools"><button class="kb-btn kb-btn-primary" type="button" data-action="run">실행</button><button class="kb-btn" type="button" data-action="check">예시 결과와 비교</button><button class="kb-btn" type="button" data-action="reset">처음으로</button><button class="kb-btn" type="button" data-action="download">.R 내려받기</button><a class="kb-btn" href="../../../practice/econ-04-1/index.html" target="_blank" rel="noopener">새 창</a><a class="kb-btn" href="../../../classes/economic-evaluation/04-cost-analysis/present/index.html#eac-practice">계산기(발표 화면)</a></div>
+<div class="kb-practice-tools"><button class="kb-btn kb-btn-primary" type="button" data-action="run">실행</button><button class="kb-btn" type="button" data-action="check">예시 결과와 비교</button><button class="kb-btn" type="button" data-action="reset">처음으로</button><button class="kb-btn" type="button" data-action="download">.R 내려받기</button><a class="kb-btn" href="../../../practice/econ-04-1/index.html" target="_blank" rel="noopener">새 창</a><a class="kb-btn" href="../../../classes/economic-evaluation/04-cost-analysis/present/index.html#eac-practice">계산기</a></div>
 <textarea class="kb-practice-code" spellcheck="false" aria-label="실습 1 R 코드">annuity &lt;- function(n, r) (1 - (1 + r)^(-n)) / r
 eac &lt;- function(K, S, n, r) (K - S / (1 + r)^n) / annuity(n, r)
 c(annuity_factor = annuity(5, 0.05), EAC = eac(5000, 0, 5, 0.05))   # 만 원
@@ -143,8 +142,8 @@ straight_line_depreciation
 </section>
 <section class="kb-practice" id="practice-econ-04-2" data-practice="econ-04-2">
 <h3>실습 2. 경상비 배분: 직접 배분 vs. 단계 배분</h3>
-<p>지원 부서 A(관리, 1,000만 원)와 B(세탁, 600만 원)의 비용을 진료 부서 X(3,000만 원)와 Y(2,000만 원)에 배분합니다. A는 인원(B 10명, X 40명, Y 50명), B는 세탁량(X 60%, Y 40%) 기준입니다. 단계 배분은 A를 B·X·Y에 먼저 나누고, B는 받은 몫까지 합쳐 X·Y에 나눕니다.</p>
-<div class="kb-practice-tools"><button class="kb-btn kb-btn-primary" type="button" data-action="run">실행</button><button class="kb-btn" type="button" data-action="check">예시 결과와 비교</button><button class="kb-btn" type="button" data-action="reset">처음으로</button><button class="kb-btn" type="button" data-action="download">.R 내려받기</button><a class="kb-btn" href="../../../practice/econ-04-2/index.html" target="_blank" rel="noopener">새 창</a><a class="kb-btn" href="../../../classes/economic-evaluation/04-cost-analysis/present/index.html#alloc-practice">계산기(발표 화면)</a></div>
+<p>지원 부서 A(관리, 1,000만 원)와 B(세탁, 600만 원)의 비용을 진료 부서 X(3,000만 원)와 Y(2,000만 원)에 배분합니다. A는 인원(B 10명, X 40명, Y 50명), B는 세탁량(X 60%, Y 40%) 기준입니다. 단계 배분은 A를 B, X, Y에 먼저 나누고, B는 받은 몫까지 합쳐 X, Y에 나눕니다.</p>
+<div class="kb-practice-tools"><button class="kb-btn kb-btn-primary" type="button" data-action="run">실행</button><button class="kb-btn" type="button" data-action="check">예시 결과와 비교</button><button class="kb-btn" type="button" data-action="reset">처음으로</button><button class="kb-btn" type="button" data-action="download">.R 내려받기</button><a class="kb-btn" href="../../../practice/econ-04-2/index.html" target="_blank" rel="noopener">새 창</a><a class="kb-btn" href="../../../classes/economic-evaluation/04-cost-analysis/present/index.html#alloc-practice">계산기</a></div>
 <textarea class="kb-practice-code" spellcheck="false" aria-label="실습 2 R 코드">A &lt;- 1000; B &lt;- 600; direct_cost &lt;- c(X = 3000, Y = 2000)       # 만 원 (예시 값)
 staff &lt;- c(B = 10, X = 40, Y = 50); laundry &lt;- c(X = 60, Y = 40)
 # 직접 배분: 지원 부서끼리 주고받는 몫은 무시
@@ -163,7 +162,7 @@ step        3820.00 2780.00</pre></details>
 </section>
 </section>
 <footer class="kb-chapter-foot">
-<p>출처: <a href="../../../lessons/econ-04/econ-04-slides.pdf" target="_blank" rel="noopener">econ-04-slides.pdf</a> (전체 31쪽) · 발표 화면: <a href="../../../classes/economic-evaluation/04-cost-analysis/present/index.html">4주차 수업</a> · 고친 날: 2026-12-29</p>
+<p class="kb-foot-links"><a href="../../../lessons/econ-04/econ-04-slides.pdf" target="_blank" rel="noopener">출처 PDF</a><a href="../../../classes/economic-evaluation/04-cost-analysis/present/index.html">4주차 수업 화면</a></p>
 <nav class="kb-pager" aria-label="이전 장, 다음 장"><a class="kb-prev" href="../03-literature-search/index.html" data-week="03"><small>이전 장</small>3. 경제성평가 논문 검색</a><a class="kb-next" href="../05-cost-effectiveness/index.html" data-week="05"><small>다음 장</small>5. 비용효과분석</a></nav>
 </footer>
 </div>

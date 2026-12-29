@@ -5,7 +5,7 @@
     "14-nonparametric"
   ],
   "title": "소표본(20명)의 비모수 검정",
-  "intro": "실습 자료 vas.csv는 수업용 합성(synthetic) 자료입니다(60명: 대조군 30, 치료군 30 · CSV 내려받기 · 변수 설명). RStudio에서는 작업 폴더에 두고 read.csv(\"vas.csv\")로 읽습니다. set.seed(123)으로 20명을 뽑으므로 RStudio에서도 같은 표본이 뽑힙니다.",
+  "intro": "set.seed(123)으로 20명을 뽑으므로 RStudio에서도 같은 표본이 뽑힙니다.",
   "env": "14-nonparametric",
   "packages": [],
   "starter": {

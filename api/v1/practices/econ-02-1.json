@@ -4,7 +4,7 @@
   "chapters": [
     "02-types"
   ],
-  "title": "효용 측정: VAS · TTO · SG",
+  "title": "효용 측정: VAS, TTO, SG",
   "intro": "같은 건강상태라도 측정 방법에 따라 효용값이 달라집니다. 응답 값은 예시 값입니다. VAS는 0–100 척도로 계산합니다.",
   "env": {
     "setup": "",

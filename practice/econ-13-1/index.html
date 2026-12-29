@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>실습 1. 임상시험 병행 경제성평가의 표본수와 비용효과 수용곡선 · 수업 자료집 · BigCEREE</title>
+<title>실습 1. 임상시험 병행 경제성평가의 표본수와 비용효과 수용곡선 | 수업 자료집</title>
 <link rel="stylesheet" href="../../kb/assets/kb.css">
 <script src="../../kb/assets/kb.js" defer></script>
 <script src="../../kb/assets/practice.js" type="module"></script>
@@ -36,7 +36,7 @@
 <section class="kb-practice" id="practice-econ-13-1" data-practice="econ-13-1">
 <h1>실습 1. 임상시험 병행 경제성평가의 표본수와 비용효과 수용곡선</h1>
 <p>순편익 접근으로, 군당 n명인 시험에서 증분 순편익 ΔNMB = λΔE − ΔC가 0보다 클 확률(정규근사)과, ΔNMB &gt; 0을 보이는 데 필요한 군당 표본수를 계산합니다. 입력값은 수업용 예시 값입니다(비용: 만 원, 효과: QALY, 표준편차는 개인 수준).</p>
-<div class="kb-practice-tools"><button class="kb-btn kb-btn-primary" type="button" data-action="run">실행</button><button class="kb-btn" type="button" data-action="check">예시 결과와 비교</button><button class="kb-btn" type="button" data-action="reset">처음으로</button><button class="kb-btn" type="button" data-action="download">.R 내려받기</button><a class="kb-btn" href="../../classes/economic-evaluation/13-trial-based-ee/present/index.html#ss-practice">계산기(발표 화면)</a></div>
+<div class="kb-practice-tools"><button class="kb-btn kb-btn-primary" type="button" data-action="run">실행</button><button class="kb-btn" type="button" data-action="check">예시 결과와 비교</button><button class="kb-btn" type="button" data-action="reset">처음으로</button><button class="kb-btn" type="button" data-action="download">.R 내려받기</button><a class="kb-btn" href="../../classes/economic-evaluation/13-trial-based-ee/present/index.html#ss-practice">계산기</a></div>
 <textarea class="kb-practice-code" spellcheck="false" aria-label="실습 1 R 코드">dC &lt;- 50; dE &lt;- 0.05; sC &lt;- 200; sE &lt;- 0.2; rho &lt;- 0.1; n &lt;- 300   # 예시 값
 lambda &lt;- 3000; power &lt;- 0.8; alpha &lt;- 0.05
 var_nmb &lt;- lambda^2 * sE^2 + sC^2 - 2 * lambda * rho * sC * sE

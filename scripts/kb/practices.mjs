@@ -23,6 +23,28 @@ export function withoutSlideReferences(text) {
   // A sentence still about the slides, or left as just "예제입니다.", says nothing on its own.
   return sentences.filter(sentence => sentence && !/슬라이드/u.test(sentence) && !/^예제입니다\.?$/u.test(sentence)).join(' ');
 }
+
+// Sentences the book page already says elsewhere: the data file (once at the top of the
+// practices), how RStudio reads it (in the .R download) and which practice runs first
+// (run automatically and shown on the card).
+const SAID_ELSEWHERE = [
+  /^실습 자료 vas\.csv는 수업용 합성/u,
+  /^RStudio에서는 작업 폴더에 두고 read\.csv/u,
+  /^실습 \d+(?:[과와,·\s]+\d+)?[을를] 먼저 실행하세요\.?$/u,
+];
+// Lists are written with commas rather than middle dots ("VAS · TTO · SG" -> "VAS, TTO, SG").
+// A dot next to a Greek letter is multiplication ("β · 금액", "λ·E") and stays.
+const GREEK = /[α-ωΑ-Ω]/u;
+export const withCommas = text => text.replace(/(\S?)\s*·\s*(\S?)/gu, (match, before, after) => (GREEK.test(before) || GREEK.test(after) ? match : `${before}, ${after}`));
+
+export function tidyIntro(text) {
+  const sentences = withoutSlideReferences(text).split(/(?<=[.!?])\s+/u)
+    .filter(sentence => sentence && !SAID_ELSEWHERE.some(pattern => pattern.test(sentence)))
+    .map(sentence => sentence.replace(/원본에 없어 예시 값으로 정했습니다/u, '예시 값입니다')
+      // Link text from the lesson page that is no longer a link.
+      .replace(/\s*[,·]\s*CSV 내려받기(?:\s*[,·]\s*변수 설명)?/gu, ''));
+  return withCommas(sentences.join(' '));
+}
 const withoutSlideComments = code => code.split('\n').map(line => line.replace(/\s*#\s*(?:원본\s*)?슬라이드[^\n]*$/u, '')).join('\n');
 
 const plain = html => html.replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
@@ -83,7 +105,7 @@ export function extractPractices(root) {
       const id = `${entry.dir}-${index + 1}`;
       const path = join(root, 'content/practices', course.id, `${id}.json`);
       const previous = existsSync(path) ? readJson(path) : {};
-      const title = heading ? heading.text.replace(/^실습\s*\d*\.\s*/, '') : block.label.replace(/^R\s*·\s*/, '');
+      const title = withCommas(heading ? heading.text.replace(/^실습\s*\d*\.\s*/, '') : block.label.replace(/^R\s*·\s*/, ''));
       const requires = [...(goal ?? '').matchAll(/실습\s*(\d+)(?:[과와,·\s]+(\d+))?[을를]\s*먼저/g)]
         .flatMap(match => match.slice(1).filter(Boolean)).map(n => `${entry.dir}-${n}`).filter(other => other !== id);
       const practice = {
@@ -91,7 +113,7 @@ export function extractPractices(root) {
         course: course.id,
         chapters: [entry.slug],
         title,
-        ...(goal && withoutSlideReferences(goal) && { intro: withoutSlideReferences(goal) }),
+        ...(goal && tidyIntro(goal) && { intro: tidyIntro(goal) }),
         ...(requires.length && { requires }),
         env: entry.slug,
         packages: block.pkgs ?? [],

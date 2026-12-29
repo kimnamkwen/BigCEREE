@@ -109,6 +109,7 @@ a { color: var(--primary); }
 .kb-figure figcaption { margin-top: 4px; color: var(--muted); font-size: 0.84rem; }
 
 .kb-chapter-foot { margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.9rem; }
+.kb-foot-links { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 0; }
 .kb-pager { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
 .kb-pager a { display: block; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); color: var(--ink); text-decoration: none; }
 .kb-pager a:hover { border-color: var(--primary); }

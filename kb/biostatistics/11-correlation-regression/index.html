@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>11. 상관분석·회귀분석 · 수업 자료집 · BigCEREE</title>
+<title>11. 상관분석·회귀분석 | 수업 자료집</title>
 <link rel="stylesheet" href="../../../kb/assets/kb.css">
 <script src="../../../kb/assets/kb.js" defer></script>
 <script src="../../../kb/assets/practice.js" type="module"></script>
@@ -51,7 +51,7 @@
 <div class="kb-gated">
 <nav class="kb-crumb" aria-label="위치"><a href="../../../kb/index.html">수업 자료집</a> › <a href="../index.html">보건의료통계학</a> › 11장</nav>
 <h1>11. 상관분석·회귀분석</h1>
-<p class="kb-status">검토 전 초안입니다. 변환기가 원본 PDF의 글을 그대로 옮겼습니다. 내용은 원본 쪽과 함께 확인해 주세요.</p>
+<p class="kb-status">검토 전 초안</p>
 <section class="kb-section" aria-labelledby="section-1">
 <h2 id="section-1"><span class="kb-num">1.</span> 통계학과 의학연구 11. 상관분석 회귀분석</h2>
 <p class="kb-source"><a href="../../../lessons/bios-11/bios-11-slides.pdf#page=5" target="_blank" rel="noopener">원본 5–8쪽</a></p>
@@ -122,10 +122,9 @@ _cons 2446.465 439.7938 5.56 0.000 1566.122 3326.808</code></pre>
 </section>
 <section class="kb-section kb-practices" aria-labelledby="practice">
 <h2 id="practice">실습</h2>
-<p class="kb-practice-help">실행을 누르면 브라우저 안의 R(webR)이 코드를 돌립니다. 처음에는 R을 내려받느라 10~30초 걸립니다. 코드를 고쳐 다시 돌려 보고, 예시 결과와 비교할 수 있습니다. RStudio용 전체 스크립트: <a href="../../../lessons/bios-11/bios-11.R" download>bios-11.R</a></p>
+<p class="kb-practice-help">자료 <a href="../../../lessons/bios-data/vas.csv" download>vas.csv</a>(수업용 합성 자료), RStudio 스크립트 <a href="../../../lessons/bios-11/bios-11.R" download>bios-11.R</a></p>
 <section class="kb-practice" id="practice-bios-11-1" data-practice="bios-11-1">
 <h3>실습 1. 공분산으로 상관계수 직접 계산</h3>
-<p>실습 자료 vas.csv는 수업용 합성(synthetic) 자료입니다(60명: 대조군 30, 치료군 30 · CSV 내려받기 · 변수 설명). RStudio에서는 작업 폴더에 두고 read.csv(&quot;vas.csv&quot;)로 읽습니다.</p>
 <div class="kb-practice-tools"><button class="kb-btn kb-btn-primary" type="button" data-action="run">실행</button><button class="kb-btn" type="button" data-action="check">예시 결과와 비교</button><button class="kb-btn" type="button" data-action="reset">처음으로</button><button class="kb-btn" type="button" data-action="download">.R 내려받기</button><a class="kb-btn" href="../../../practice/bios-11-1/index.html" target="_blank" rel="noopener">새 창</a></div>
 <textarea class="kb-practice-code" spellcheck="false" aria-label="실습 1 R 코드">vas &lt;- read.csv(&quot;vas.csv&quot;)
 r &lt;- cov(vas$qol, vas$cost) / sqrt(var(vas$qol) * var(vas$cost))
@@ -208,7 +207,7 @@ par(mfrow = c(2, 2)); plot(fit, las = 1); par(mfrow = c(1, 1))
 </section>
 </section>
 <footer class="kb-chapter-foot">
-<p>출처: <a href="../../../lessons/bios-11/bios-11-slides.pdf" target="_blank" rel="noopener">bios-11-slides.pdf</a> (전체 17쪽) · 발표 화면: <a href="../../../classes/biostatistics/11-correlation-regression/present/index.html">11주차 수업</a> · 고친 날: 2026-12-29</p>
+<p class="kb-foot-links"><a href="../../../lessons/bios-11/bios-11-slides.pdf" target="_blank" rel="noopener">출처 PDF</a><a href="../../../classes/biostatistics/11-correlation-regression/present/index.html">11주차 수업 화면</a></p>
 <nav class="kb-pager" aria-label="이전 장, 다음 장"><a class="kb-prev" href="../10-anova/index.html" data-week="10"><small>이전 장</small>10. ANOVA</a><a class="kb-next" href="../12-categorical-logistic/index.html" data-week="12"><small>다음 장</small>12. 범주형자료분석·로짓회귀분석</a></nav>
 </footer>
 </div>

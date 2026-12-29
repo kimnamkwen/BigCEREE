@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>2. 경제성평가 연구 종류 · 수업 자료집 · BigCEREE</title>
+<title>2. 경제성평가 연구 종류 | 수업 자료집</title>
 <link rel="stylesheet" href="../../../kb/assets/kb.css">
 <script src="../../../kb/assets/kb.js" defer></script>
 <script src="../../../kb/assets/practice.js" type="module"></script>
@@ -51,7 +51,7 @@
 <div class="kb-gated">
 <nav class="kb-crumb" aria-label="위치"><a href="../../../kb/index.html">수업 자료집</a> › <a href="../index.html">경제성평가</a> › 2장</nav>
 <h1>2. 경제성평가 연구 종류</h1>
-<p class="kb-status">검토 전 초안입니다. 변환기 결과를 원본 글만으로 다시 배치한 편집 시안입니다(Claude Code). 내용은 원본 쪽과 함께 확인해 주세요.</p>
+<p class="kb-status">검토 전 초안</p>
 <section class="kb-section" aria-labelledby="section-1">
 <h2 id="section-1"><span class="kb-num">1.</span> 연구 가설</h2>
 <p class="kb-source"><a href="../../../lessons/econ-02/econ-02-slides.pdf#page=4" target="_blank" rel="noopener">원본 4–6쪽</a></p>
@@ -145,11 +145,10 @@
 </section>
 <section class="kb-section kb-practices" aria-labelledby="practice">
 <h2 id="practice">실습</h2>
-<p class="kb-practice-help">실행을 누르면 브라우저 안의 R(webR)이 코드를 돌립니다. 처음에는 R을 내려받느라 10~30초 걸립니다. 코드를 고쳐 다시 돌려 보고, 예시 결과와 비교할 수 있습니다.</p>
 <section class="kb-practice" id="practice-econ-02-1" data-practice="econ-02-1">
-<h3>실습 1. 효용 측정: VAS · TTO · SG</h3>
+<h3>실습 1. 효용 측정: VAS, TTO, SG</h3>
 <p>같은 건강상태라도 측정 방법에 따라 효용값이 달라집니다. 응답 값은 예시 값입니다. VAS는 0–100 척도로 계산합니다.</p>
-<div class="kb-practice-tools"><button class="kb-btn kb-btn-primary" type="button" data-action="run">실행</button><button class="kb-btn" type="button" data-action="check">예시 결과와 비교</button><button class="kb-btn" type="button" data-action="reset">처음으로</button><button class="kb-btn" type="button" data-action="download">.R 내려받기</button><a class="kb-btn" href="../../../practice/econ-02-1/index.html" target="_blank" rel="noopener">새 창</a><a class="kb-btn" href="../../../classes/economic-evaluation/02-types/present/index.html#utility-practice">계산기(발표 화면)</a></div>
+<div class="kb-practice-tools"><button class="kb-btn kb-btn-primary" type="button" data-action="run">실행</button><button class="kb-btn" type="button" data-action="check">예시 결과와 비교</button><button class="kb-btn" type="button" data-action="reset">처음으로</button><button class="kb-btn" type="button" data-action="download">.R 내려받기</button><a class="kb-btn" href="../../../practice/econ-02-1/index.html" target="_blank" rel="noopener">새 창</a><a class="kb-btn" href="../../../classes/economic-evaluation/02-types/present/index.html#utility-practice">계산기</a></div>
 <textarea class="kb-practice-code" spellcheck="false" aria-label="실습 1 R 코드">u_vas &lt;- function(x, d, top = 100) (x - d) / (top - d)
 u_tto &lt;- function(x, t) x / t
 u_sg  &lt;- function(p) p
@@ -162,8 +161,8 @@ round(c(VAS = u_vas(70, 10), TTO = u_tto(7, 10), SG = u_sg(0.85)), 4)
 </section>
 <section class="kb-practice" id="practice-econ-02-2" data-practice="econ-02-2">
 <h3>실습 2. 생명연수 기준 vs. QALY 기준</h3>
-<p>Witt(KIOM 강의) 예시의 비용·생존·효용으로 두 기준의 결론을 비교합니다. 효용값을 바꿔 결론이 언제 뒤바뀌는지 확인해 보세요.</p>
-<div class="kb-practice-tools"><button class="kb-btn kb-btn-primary" type="button" data-action="run">실행</button><button class="kb-btn" type="button" data-action="check">예시 결과와 비교</button><button class="kb-btn" type="button" data-action="reset">처음으로</button><button class="kb-btn" type="button" data-action="download">.R 내려받기</button><a class="kb-btn" href="../../../practice/econ-02-2/index.html" target="_blank" rel="noopener">새 창</a><a class="kb-btn" href="../../../classes/economic-evaluation/02-types/present/index.html#ly-qaly-practice">계산기(발표 화면)</a></div>
+<p>Witt(KIOM 강의) 예시의 비용, 생존, 효용으로 두 기준의 결론을 비교합니다. 효용값을 바꿔 결론이 언제 뒤바뀌는지 확인해 보세요.</p>
+<div class="kb-practice-tools"><button class="kb-btn kb-btn-primary" type="button" data-action="run">실행</button><button class="kb-btn" type="button" data-action="check">예시 결과와 비교</button><button class="kb-btn" type="button" data-action="reset">처음으로</button><button class="kb-btn" type="button" data-action="download">.R 내려받기</button><a class="kb-btn" href="../../../practice/econ-02-2/index.html" target="_blank" rel="noopener">새 창</a><a class="kb-btn" href="../../../classes/economic-evaluation/02-types/present/index.html#ly-qaly-practice">계산기</a></div>
 <textarea class="kb-practice-code" spellcheck="false" aria-label="실습 2 R 코드">d &lt;- data.frame(arm = c(&quot;BSC&quot;, &quot;Chemo&quot;), cost = c(7133, 8204),
                 life_years = c(0.37, 0.56), utility = c(0.61, 0.34))   # Witt(KIOM 강의) 예시
 d$qaly &lt;- d$utility * d$life_years
@@ -183,14 +182,14 @@ ICER_per_LY  delta_QALY
 </section>
 </section>
 <footer class="kb-chapter-foot">
-<p>출처: <a href="../../../lessons/econ-02/econ-02-slides.pdf" target="_blank" rel="noopener">econ-02-slides.pdf</a> (전체 45쪽) · 발표 화면: <a href="../../../classes/economic-evaluation/02-types/present/index.html">2주차 수업</a> · 고친 날: 2026-12-29</p>
+<p class="kb-foot-links"><a href="../../../lessons/econ-02/econ-02-slides.pdf" target="_blank" rel="noopener">출처 PDF</a><a href="../../../classes/economic-evaluation/02-types/present/index.html">2주차 수업 화면</a></p>
 <nav class="kb-pager" aria-label="이전 장, 다음 장"><a class="kb-prev" href="../01-introduction/index.html" data-week="01"><small>이전 장</small>1. 경제성평가 연구 개요</a><a class="kb-next" href="../03-literature-search/index.html" data-week="03"><small>다음 장</small>3. 경제성평가 논문 검색</a></nav>
 </footer>
 </div>
 <script type="application/json" id="kb-practice-data">{"envs":{"02-types":{"setup":"","bind":{},"files":[]}},"practices":{"econ-02-1":{"env":"02-types","packages":[],"checks":[{"type":"no-error"},{"type":"output-includes","value":"0.6667 0.7000 0.8500"}],"requires":[]},"econ-02-2":{"env":"02-types","packages":[],"checks":[{"type":"no-error"},{"type":"output-includes","value":"1   BSC 7133       0.37    0.61 0.2257       19278         31604"},{"type":"output-includes","value":"2 Chemo 8204       0.56    0.34 0.1904       14650         43088"},{"type":"output-includes","value":"5637.0000     -0.0353"}],"requires":[]}}}</script>
 </main>
 <aside class="kb-aside" aria-label="이 페이지"><p class="kb-aside-title">이 페이지</p>
-<ol><li><a href="#section-1">1. 연구 가설</a><ol><li><a href="#section-1-1">경제성평가 연구 Roadmap – Namkwen Kim</a></li><li><a href="#section-1-2">경제성평가 연구(수행 중)</a></li></ol></li><li><a href="#section-2">2. 경제성평가 종류</a><ol><li><a href="#section-2-1">분석 목적 분류 &amp; 연구 방법 분류</a></li><li><a href="#section-2-4">Possible formulae of economic evaluation</a></li><li><a href="#section-2-8">Cost analysis</a></li><li><a href="#section-2-9">Cost effectiveness analysis</a></li><li><a href="#section-2-10">Cost utility analysis</a></li><li><a href="#section-2-13">Cost benefit analysis</a></li><li><a href="#section-2-17">Types according to the analytic objectives</a></li><li><a href="#section-2-18">Types according to the analytic methods</a></li><li><a href="#section-2-19">EE decision analytic modelling</a></li></ol></li><li><a href="#section-3">3. 논문 검색 및 리뷰 주제</a><ol><li><a href="#section-3-1">논문 검색 및 리뷰 주제</a></li></ol></li><li><a href="#practice">실습</a><ol><li><a href="#practice-econ-02-1">실습 1. 효용 측정: VAS · TTO · SG</a></li><li><a href="#practice-econ-02-2">실습 2. 생명연수 기준 vs. QALY 기준</a></li></ol></li></ol></aside>
+<ol><li><a href="#section-1">1. 연구 가설</a><ol><li><a href="#section-1-1">경제성평가 연구 Roadmap – Namkwen Kim</a></li><li><a href="#section-1-2">경제성평가 연구(수행 중)</a></li></ol></li><li><a href="#section-2">2. 경제성평가 종류</a><ol><li><a href="#section-2-1">분석 목적 분류 &amp; 연구 방법 분류</a></li><li><a href="#section-2-4">Possible formulae of economic evaluation</a></li><li><a href="#section-2-8">Cost analysis</a></li><li><a href="#section-2-9">Cost effectiveness analysis</a></li><li><a href="#section-2-10">Cost utility analysis</a></li><li><a href="#section-2-13">Cost benefit analysis</a></li><li><a href="#section-2-17">Types according to the analytic objectives</a></li><li><a href="#section-2-18">Types according to the analytic methods</a></li><li><a href="#section-2-19">EE decision analytic modelling</a></li></ol></li><li><a href="#section-3">3. 논문 검색 및 리뷰 주제</a><ol><li><a href="#section-3-1">논문 검색 및 리뷰 주제</a></li></ol></li><li><a href="#practice">실습</a><ol><li><a href="#practice-econ-02-1">실습 1. 효용 측정: VAS, TTO, SG</a></li><li><a href="#practice-econ-02-2">실습 2. 생명연수 기준 vs. QALY 기준</a></li></ol></li></ol></aside>
 </div>
 <footer class="kb-site-foot">
 <nav aria-label="사이트 메뉴"><ul><li><a href="../../../index.html#center">센터 소개</a></li><li><a href="../../../index.html#clinical">임상 연구</a></li><li><a href="../../../index.html#bigdata">빅데이터 분석</a></li><li><a href="../../../index.html#economic">경제성평가</a></li><li><a href="../../../index.html#lecture">강의</a></li><li><a href="../../../classes/index.html">수업</a></li><li><a href="../../../index.html#project">프로젝트</a></li></ul></nav>

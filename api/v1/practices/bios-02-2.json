@@ -4,7 +4,7 @@
   "chapters": [
     "02-r-intro"
   ],
-  "title": "factor · matrix · data frame · list",
+  "title": "factor, matrix, data frame, list",
   "env": {
     "setup": "",
     "bind": {},

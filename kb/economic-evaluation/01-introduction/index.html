@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>1. 경제성평가 연구 개요 · 수업 자료집 · BigCEREE</title>
+<title>1. 경제성평가 연구 개요 | 수업 자료집</title>
 <link rel="stylesheet" href="../../../kb/assets/kb.css">
 <script src="../../../kb/assets/kb.js" defer></script>
 <script src="../../../kb/assets/practice.js" type="module"></script>
@@ -51,7 +51,7 @@
 <div class="kb-gated">
 <nav class="kb-crumb" aria-label="위치"><a href="../../../kb/index.html">수업 자료집</a> › <a href="../index.html">경제성평가</a> › 1장</nav>
 <h1>1. 경제성평가 연구 개요</h1>
-<p class="kb-status">검토 전 초안입니다. 변환기 결과를 원본 글만으로 다시 배치한 편집 시안입니다(Claude Code). 내용은 원본 쪽과 함께 확인해 주세요.</p>
+<p class="kb-status">검토 전 초안</p>
 <section class="kb-section" aria-labelledby="section-1">
 <h2 id="section-1"><span class="kb-num">1.</span> 강의 개요</h2>
 <p class="kb-source"><a href="../../../lessons/econ-01/econ-01-slides.pdf#page=5" target="_blank" rel="noopener">원본 5–12쪽</a></p>
@@ -115,11 +115,10 @@
 </section>
 <section class="kb-section kb-practices" aria-labelledby="practice">
 <h2 id="practice">실습</h2>
-<p class="kb-practice-help">실행을 누르면 브라우저 안의 R(webR)이 코드를 돌립니다. 처음에는 R을 내려받느라 10~30초 걸립니다. 코드를 고쳐 다시 돌려 보고, 예시 결과와 비교할 수 있습니다.</p>
 <section class="kb-practice" id="practice-econ-01-1" data-practice="econ-01-1">
 <h3>실습 1. Shopping spree: 예산 안에서 중재 고르기</h3>
-<p>Russell 표의 생명연수당 비용(달러)으로 9개 중재를 줄 세우고, 비용효과비가 좋은 것부터 예산이 다할 때까지 채웁니다. 각 중재에 쓸 수 있는 최대 금액(규모)은 원본에 없어 예시 값으로 정했습니다.</p>
-<div class="kb-practice-tools"><button class="kb-btn kb-btn-primary" type="button" data-action="run">실행</button><button class="kb-btn" type="button" data-action="check">예시 결과와 비교</button><button class="kb-btn" type="button" data-action="reset">처음으로</button><button class="kb-btn" type="button" data-action="download">.R 내려받기</button><a class="kb-btn" href="../../../practice/econ-01-1/index.html" target="_blank" rel="noopener">새 창</a><a class="kb-btn" href="../../../classes/economic-evaluation/01-introduction/present/index.html#spree-practice">계산기(발표 화면)</a></div>
+<p>Russell 표의 생명연수당 비용(달러)으로 9개 중재를 줄 세우고, 비용효과비가 좋은 것부터 예산이 다할 때까지 채웁니다. 각 중재에 쓸 수 있는 최대 금액(규모)은 예시 값입니다.</p>
+<div class="kb-practice-tools"><button class="kb-btn kb-btn-primary" type="button" data-action="run">실행</button><button class="kb-btn" type="button" data-action="check">예시 결과와 비교</button><button class="kb-btn" type="button" data-action="reset">처음으로</button><button class="kb-btn" type="button" data-action="download">.R 내려받기</button><a class="kb-btn" href="../../../practice/econ-01-1/index.html" target="_blank" rel="noopener">새 창</a><a class="kb-btn" href="../../../classes/economic-evaluation/01-introduction/present/index.html#spree-practice">계산기</a></div>
 <textarea class="kb-practice-code" spellcheck="false" aria-label="실습 1 R 코드">iv &lt;- data.frame(
   name = c(&quot;Propranolol&quot;, &quot;Pap smear 3y&quot;, &quot;Bypass left main&quot;, &quot;Lovastatin low-risk&quot;,
            &quot;Influenza vaccine 65+&quot;, &quot;CCU low-risk&quot;, &quot;Thyroid screening 5y&quot;,
@@ -156,9 +155,9 @@ sum(res$life_years)
 [1] 1635.4</pre></details>
 </section>
 <section class="kb-practice" id="practice-econ-01-2" data-practice="econ-01-2">
-<h3>실습 2. Competing choice: 우월·확장우월과 효율적 경계</h3>
+<h3>실습 2. Competing choice: 우월, 확장우월과 효율적 경계</h3>
 <p>다섯 가지 전략 A–E의 1인당 비용(만 원)과 효과(QALY)를 예시 값으로 정했습니다. ① 우월 대안 제거 → ② 확장우월 대안 제거 → ③ 남은 대안의 ICER 계산 → ④ 임계값 이하에서 가장 효과가 큰 전략 선택 순서로 진행합니다.</p>
-<div class="kb-practice-tools"><button class="kb-btn kb-btn-primary" type="button" data-action="run">실행</button><button class="kb-btn" type="button" data-action="check">예시 결과와 비교</button><button class="kb-btn" type="button" data-action="reset">처음으로</button><button class="kb-btn" type="button" data-action="download">.R 내려받기</button><a class="kb-btn" href="../../../practice/econ-01-2/index.html" target="_blank" rel="noopener">새 창</a><a class="kb-btn" href="../../../classes/economic-evaluation/01-introduction/present/index.html#choice-practice">계산기(발표 화면)</a></div>
+<div class="kb-practice-tools"><button class="kb-btn kb-btn-primary" type="button" data-action="run">실행</button><button class="kb-btn" type="button" data-action="check">예시 결과와 비교</button><button class="kb-btn" type="button" data-action="reset">처음으로</button><button class="kb-btn" type="button" data-action="download">.R 내려받기</button><a class="kb-btn" href="../../../practice/econ-01-2/index.html" target="_blank" rel="noopener">새 창</a><a class="kb-btn" href="../../../classes/economic-evaluation/01-introduction/present/index.html#choice-practice">계산기</a></div>
 <textarea class="kb-practice-code" spellcheck="false" aria-label="실습 2 R 코드">st &lt;- data.frame(strategy = c(&quot;A&quot;, &quot;B&quot;, &quot;C&quot;, &quot;D&quot;, &quot;E&quot;),
                  cost = c(200, 350, 400, 500, 900),        # 만 원 (예시 값)
                  qaly = c(1.00, 1.05, 1.04, 1.15, 1.25))
@@ -197,14 +196,14 @@ ok$strategy[which.max(ok$qaly)]     # λ에서 선택할 전략
 </section>
 </section>
 <footer class="kb-chapter-foot">
-<p>출처: <a href="../../../lessons/econ-01/econ-01-slides.pdf" target="_blank" rel="noopener">econ-01-slides.pdf</a> (전체 28쪽) · 발표 화면: <a href="../../../classes/economic-evaluation/01-introduction/present/index.html">1주차 수업</a> · 고친 날: 2026-12-29</p>
+<p class="kb-foot-links"><a href="../../../lessons/econ-01/econ-01-slides.pdf" target="_blank" rel="noopener">출처 PDF</a><a href="../../../classes/economic-evaluation/01-introduction/present/index.html">1주차 수업 화면</a></p>
 <nav class="kb-pager" aria-label="이전 장, 다음 장"><span></span><a class="kb-next" href="../02-types/index.html" data-week="02"><small>다음 장</small>2. 경제성평가 연구 종류</a></nav>
 </footer>
 </div>
 <script type="application/json" id="kb-practice-data">{"envs":{"01-introduction":{"setup":"","bind":{},"files":[]}},"practices":{"econ-01-1":{"env":"01-introduction","packages":[],"checks":[{"type":"no-error"},{"type":"output-includes","value":"6          CCU low-risk      435372         2      0        0.0"},{"type":"output-includes","value":"4   Lovastatin low-risk     1084000         1      0        0.0"},{"type":"output-includes","value":"[1] 1635.4"}],"requires":[]},"econ-01-2":{"env":"01-introduction","packages":[],"checks":[{"type":"no-error"},{"type":"output-includes","value":"4        D  500 1.15        2000"},{"type":"output-includes","value":"5        E  900 1.25        4000"},{"type":"output-includes","value":"[1] \"D\""}],"requires":[]}}}</script>
 </main>
 <aside class="kb-aside" aria-label="이 페이지"><p class="kb-aside-title">이 페이지</p>
-<ol><li><a href="#section-1">1. 강의 개요</a><ol><li><a href="#section-1-1">경제성평가 연구 Roadmap</a></li><li><a href="#section-1-2">경제성평가 연구 Roadmap – Namkwen Kim</a></li><li><a href="#section-1-3">경제성평가 연구 수행</a></li></ol></li><li><a href="#section-2">2. 경제성평가의 개요</a><ol><li><a href="#section-2-1">Definition and Research areas</a></li><li><a href="#section-2-4">Economic Evaluation in Healthcare Area</a></li><li><a href="#section-2-8">Purposes</a></li><li><a href="#section-2-11">경제성평가의 종류</a></li><li><a href="#section-2-14">General Research Question</a></li><li><a href="#section-2-17">EE Research Question to Study plan</a></li><li><a href="#section-2-18">EE Research papers</a></li></ol></li><li><a href="#practice">실습</a><ol><li><a href="#practice-econ-01-1">실습 1. Shopping spree: 예산 안에서 중재 고르기</a></li><li><a href="#practice-econ-01-2">실습 2. Competing choice: 우월·확장우월과 효율적 경계</a></li></ol></li></ol></aside>
+<ol><li><a href="#section-1">1. 강의 개요</a><ol><li><a href="#section-1-1">경제성평가 연구 Roadmap</a></li><li><a href="#section-1-2">경제성평가 연구 Roadmap – Namkwen Kim</a></li><li><a href="#section-1-3">경제성평가 연구 수행</a></li></ol></li><li><a href="#section-2">2. 경제성평가의 개요</a><ol><li><a href="#section-2-1">Definition and Research areas</a></li><li><a href="#section-2-4">Economic Evaluation in Healthcare Area</a></li><li><a href="#section-2-8">Purposes</a></li><li><a href="#section-2-11">경제성평가의 종류</a></li><li><a href="#section-2-14">General Research Question</a></li><li><a href="#section-2-17">EE Research Question to Study plan</a></li><li><a href="#section-2-18">EE Research papers</a></li></ol></li><li><a href="#practice">실습</a><ol><li><a href="#practice-econ-01-1">실습 1. Shopping spree: 예산 안에서 중재 고르기</a></li><li><a href="#practice-econ-01-2">실습 2. Competing choice: 우월, 확장우월과 효율적 경계</a></li></ol></li></ol></aside>
 </div>
 <footer class="kb-site-foot">
 <nav aria-label="사이트 메뉴"><ul><li><a href="../../../index.html#center">센터 소개</a></li><li><a href="../../../index.html#clinical">임상 연구</a></li><li><a href="../../../index.html#bigdata">빅데이터 분석</a></li><li><a href="../../../index.html#economic">경제성평가</a></li><li><a href="../../../index.html#lecture">강의</a></li><li><a href="../../../classes/index.html">수업</a></li><li><a href="../../../index.html#project">프로젝트</a></li></ul></nav>
