@@ -147,8 +147,27 @@ export async function cropReplaced(page, { width = 2200, quality = 85 } = {}) {
 }
 
 // Crops an original slide from where its replaced page's notice begins.
-export async function cropOriginal(page, top, { width = 2200, quality = 85 } = {}) {
+export async function cropOriginal(page, top, { width = 2200, quality = 85, publicPage } = {}) {
   const canvas = await renderPage(page, width);
+  // With the public page, start where the two first differ: the original's
+  // withheld content often begins above the notice that replaced it.
+  if (publicPage) top = Math.min(top, await firstDifference(canvas, await renderPage(publicPage, width)) ?? top);
   const box = regionBelow(canvas, top);
   return box ? { box, webp: await crop(canvas, box, quality) } : null;
+}
+
+// First row (below the slide title, as a fraction of the height) where two renders
+// of the same slide differ in more than a few pixels; null if they never do.
+async function firstDifference(a, b) {
+  const w = Math.min(a.width, b.width); const h = Math.min(a.height, b.height);
+  const da = a.getContext('2d').getImageData(0, 0, w, h).data; const db = b.getContext('2d').getImageData(0, 0, w, h).data;
+  for (let y = Math.round(h * 0.12); y < h; y++) {
+    let differ = 0;
+    for (let x = 0; x < w; x++) {
+      const i = (y * w + x) * 4;
+      if (Math.abs(da[i] + da[i + 1] + da[i + 2] - db[i] - db[i + 1] - db[i + 2]) > 150) differ++;
+    }
+    if (differ > w * 0.01) return y / h;
+  }
+  return null;
 }

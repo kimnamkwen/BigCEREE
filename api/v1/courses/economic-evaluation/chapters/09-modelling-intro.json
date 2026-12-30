@@ -347,7 +347,7 @@
           "page": 12,
           "src": "kb/figures/econ-09/p12-original.webp",
           "width": 753,
-          "height": 411,
+          "height": 446,
           "original": true,
           "kind": "table"
         },
@@ -789,8 +789,8 @@
           "t": "figure",
           "page": 26,
           "src": "kb/figures/econ-09/p26-original.webp",
-          "width": 705,
-          "height": 414,
+          "width": 720,
+          "height": 458,
           "original": true,
           "kind": "diagram"
         },
@@ -1007,7 +1007,7 @@
           "page": 29,
           "src": "kb/figures/econ-09/p29-original.webp",
           "width": 651,
-          "height": 461,
+          "height": 492,
           "original": true,
           "kind": "diagram",
           "rebuilt": "svg"

@@ -1107,6 +1107,24 @@
           "rebuilt": "table"
         },
         {
+          "t": "figure",
+          "page": 23,
+          "src": "kb/figures/econ-12/p23-2.webp",
+          "width": 334,
+          "height": 235,
+          "kind": "chart",
+          "rebuilt": "svg"
+        },
+        {
+          "t": "figure",
+          "page": 23,
+          "src": "kb/figures/econ-12/p23-3.webp",
+          "width": 372,
+          "height": 231,
+          "kind": "table",
+          "rebuilt": "table"
+        },
+        {
           "t": "chart",
           "page": 23,
           "from": "image",
@@ -1192,15 +1210,6 @@
           "caption": "아래 표의 연도별 전이확률로 그림"
         },
         {
-          "t": "figure",
-          "page": 23,
-          "src": "kb/figures/econ-12/p23-2.webp",
-          "width": 334,
-          "height": 235,
-          "kind": "chart",
-          "rebuilt": "svg"
-        },
-        {
           "t": "table",
           "page": 23,
           "from": "image",
@@ -1283,15 +1292,6 @@
               "1.00%"
             ]
           ]
-        },
-        {
-          "t": "figure",
-          "page": 23,
-          "src": "kb/figures/econ-12/p23-3.webp",
-          "width": 372,
-          "height": 231,
-          "kind": "table",
-          "rebuilt": "table"
         }
       ]
     },
@@ -1379,8 +1379,8 @@
           "t": "figure",
           "page": 24,
           "src": "kb/figures/econ-12/p24-original.webp",
-          "width": 714,
-          "height": 206,
+          "width": 721,
+          "height": 467,
           "original": true,
           "kind": "diagram",
           "rebuilt": "svg"
@@ -1539,8 +1539,8 @@
           "t": "figure",
           "page": 25,
           "src": "kb/figures/econ-12/p25-original.webp",
-          "width": 580,
-          "height": 273,
+          "width": 725,
+          "height": 423,
           "original": true,
           "kind": "diagram",
           "rebuilt": "svg"

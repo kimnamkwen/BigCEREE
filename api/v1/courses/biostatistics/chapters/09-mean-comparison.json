@@ -445,6 +445,15 @@
           "rebuilt": "text"
         },
         {
+          "t": "figure",
+          "page": 14,
+          "src": "kb/figures/bios-09/p14-2.webp",
+          "width": 303,
+          "height": 159,
+          "kind": "chart",
+          "rebuilt": "svg"
+        },
+        {
           "t": "chart",
           "page": 14,
           "from": "image",
@@ -517,15 +526,6 @@
               }
             ]
           }
-        },
-        {
-          "t": "figure",
-          "page": 14,
-          "src": "kb/figures/bios-09/p14-2.webp",
-          "width": 303,
-          "height": 159,
-          "kind": "chart",
-          "rebuilt": "svg"
         },
         {
           "t": "figure",

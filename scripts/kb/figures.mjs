@@ -97,7 +97,7 @@ export async function extractFigures(root, lesson, { write = false } = {}) {
         if (!rest) continue;
         if (toOriginal[n]) {
           const page = await original.getPage(toOriginal[n]);
-          const back = await cropOriginal(page, rest.box[1], { width: RENDER_WIDTH, quality: 82 });
+          const back = await cropOriginal(page, rest.box[1], { width: RENDER_WIDTH, quality: 82, publicPage: await pdf.getPage(Number(n)) });
           if (back) {
             const { width, height } = page.getViewport({ scale: 1 });
             const src = `kb/figures/${lesson.dir}/p${pad(Number(n))}-original.webp`;

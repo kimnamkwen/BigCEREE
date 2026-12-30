@@ -1110,6 +1110,24 @@
           "rebuilt": "text"
         },
         {
+          "t": "figure",
+          "page": 22,
+          "src": "kb/figures/bios-12/p22-2.webp",
+          "width": 462,
+          "height": 283,
+          "kind": "chart",
+          "rebuilt": "svg"
+        },
+        {
+          "t": "figure",
+          "page": 22,
+          "src": "kb/figures/bios-12/p22-3.webp",
+          "width": 199,
+          "height": 60,
+          "kind": "formula",
+          "rebuilt": "tex"
+        },
+        {
           "t": "chart",
           "page": 22,
           "from": "image",
@@ -1238,24 +1256,6 @@
             ]
           },
           "caption": "p(x) = 1 / (1 + e^(−x)), x = −10 … 10"
-        },
-        {
-          "t": "figure",
-          "page": 22,
-          "src": "kb/figures/bios-12/p22-2.webp",
-          "width": 462,
-          "height": 283,
-          "kind": "chart",
-          "rebuilt": "svg"
-        },
-        {
-          "t": "figure",
-          "page": 22,
-          "src": "kb/figures/bios-12/p22-3.webp",
-          "width": 199,
-          "height": 60,
-          "kind": "formula",
-          "rebuilt": "tex"
         },
         {
           "t": "h3",

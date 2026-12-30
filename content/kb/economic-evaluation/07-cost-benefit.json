@@ -114,7 +114,7 @@
           "page": 8,
           "src": "kb/figures/econ-07/p08-original.webp",
           "width": 744,
-          "height": 431,
+          "height": 472,
           "original": true,
           "kind": "text"
         },
@@ -146,7 +146,7 @@
           "page": 10,
           "src": "kb/figures/econ-07/p10-original.webp",
           "width": 743,
-          "height": 406,
+          "height": 454,
           "original": true,
           "kind": "text"
         },
@@ -478,7 +478,7 @@
           "page": 19,
           "src": "kb/figures/econ-07/p19-original.webp",
           "width": 737,
-          "height": 324,
+          "height": 373,
           "original": true,
           "kind": "text"
         },
@@ -521,8 +521,8 @@
           "t": "figure",
           "page": 21,
           "src": "kb/figures/econ-07/p21-original.webp",
-          "width": 738,
-          "height": 379,
+          "width": 750,
+          "height": 425,
           "original": true,
           "kind": "text"
         },
@@ -714,7 +714,7 @@
           "page": 28,
           "src": "kb/figures/econ-07/p28-original.webp",
           "width": 739,
-          "height": 463,
+          "height": 496,
           "original": true,
           "kind": "text"
         },
@@ -754,8 +754,8 @@
           "t": "figure",
           "page": 30,
           "src": "kb/figures/econ-07/p30-original.webp",
-          "width": 744,
-          "height": 258,
+          "width": 751,
+          "height": 301,
           "original": true,
           "kind": "text"
         },
@@ -893,7 +893,7 @@
           "page": 35,
           "src": "kb/figures/econ-07/p35-original.webp",
           "width": 735,
-          "height": 443,
+          "height": 488,
           "original": true,
           "kind": "text"
         },
@@ -1117,7 +1117,7 @@
           "page": 41,
           "src": "kb/figures/econ-07/p41-original.webp",
           "width": 737,
-          "height": 433,
+          "height": 477,
           "original": true,
           "kind": "table"
         }
@@ -1247,7 +1247,7 @@
           "page": 45,
           "src": "kb/figures/econ-07/p45-original.webp",
           "width": 740,
-          "height": 417,
+          "height": 462,
           "original": true,
           "kind": "table"
         },
@@ -1255,8 +1255,8 @@
           "t": "figure",
           "page": 46,
           "src": "kb/figures/econ-07/p46-original.webp",
-          "width": 715,
-          "height": 178,
+          "width": 726,
+          "height": 361,
           "original": true,
           "kind": "text"
         },
@@ -1265,7 +1265,7 @@
           "page": 47,
           "src": "kb/figures/econ-07/p47-original.webp",
           "width": 555,
-          "height": 454,
+          "height": 500,
           "original": true,
           "kind": "text"
         },
@@ -1402,7 +1402,7 @@
           "page": 52,
           "src": "kb/figures/econ-07/p52-original.webp",
           "width": 733,
-          "height": 417,
+          "height": 504,
           "original": true,
           "kind": "table"
         },
@@ -1724,7 +1724,7 @@
           "page": 63,
           "src": "kb/figures/econ-07/p63-original.webp",
           "width": 683,
-          "height": 356,
+          "height": 490,
           "original": true,
           "kind": "screen"
         },
@@ -1732,8 +1732,8 @@
           "t": "figure",
           "page": 64,
           "src": "kb/figures/econ-07/p64-original.webp",
-          "width": 689,
-          "height": 270,
+          "width": 690,
+          "height": 306,
           "original": true,
           "kind": "table"
         },
@@ -1800,8 +1800,8 @@
           "t": "figure",
           "page": 67,
           "src": "kb/figures/econ-07/p67-original.webp",
-          "width": 420,
-          "height": 458,
+          "width": 550,
+          "height": 501,
           "original": true,
           "kind": "screen"
         },
@@ -1809,8 +1809,8 @@
           "t": "figure",
           "page": 68,
           "src": "kb/figures/econ-07/p68-original.webp",
-          "width": 345,
-          "height": 419,
+          "width": 551,
+          "height": 480,
           "original": true,
           "kind": "screen"
         }
