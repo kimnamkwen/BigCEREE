@@ -375,25 +375,36 @@
           "page": 13
         },
         {
-          "t": "formula",
-          "text": "",
-          "tex": "\\text{검정통계량}=\\frac{\\text{관련통계량}-\\text{가설상의모수}}{\\text{관련통계량의 표준오차}}",
+          "t": "list",
           "page": 13,
-          "from": "image"
-        },
-        {
-          "t": "formula",
-          "text": "",
-          "tex": "z=\\frac{\\bar{x}-\\mu_0}{\\frac{\\sigma}{\\sqrt{n}}}",
-          "page": 13,
-          "from": "image"
-        },
-        {
-          "t": "formula",
-          "text": "",
-          "tex": "\\left(\\bar{x}:\\ \\text{관련통계량},\\quad \\mu_0:\\ \\text{가설상의 모수},\\quad \\frac{\\sigma}{\\sqrt{n}}:\\ \\bar{x}\\text{의 표준오차}\\right)",
-          "page": 13,
-          "from": "image"
+          "from": "image",
+          "items": [
+            {
+              "text": "표본에 의해 결정됨."
+            },
+            {
+              "text": "검정통계량 = \\text{검정통계량}=\\frac{\\text{관련통계량}-\\text{가설상의모수}}{\\text{관련통계량의 표준오차}}",
+              "math": [
+                {
+                  "text": "\\text{검정통계량}=\\frac{\\text{관련통계량}-\\text{가설상의모수}}{\\text{관련통계량의 표준오차}}",
+                  "tex": "\\text{검정통계량}=\\frac{\\text{관련통계량}-\\text{가설상의모수}}{\\text{관련통계량의 표준오차}}"
+                }
+              ]
+            },
+            {
+              "text": "예 : z=\\frac{\\bar{x}-\\mu_0}{\\frac{\\sigma}{\\sqrt{n}}} (x-: 관련통계량, u0 : 가설상의 모수, \\sigma/\\sqrt{n} : x-의 표준오차)",
+              "math": [
+                {
+                  "text": "z=\\frac{\\bar{x}-\\mu_0}{\\frac{\\sigma}{\\sqrt{n}}}",
+                  "tex": "z=\\frac{\\bar{x}-\\mu_0}{\\frac{\\sigma}{\\sqrt{n}}}"
+                },
+                {
+                  "text": "\\sigma/\\sqrt{n}",
+                  "tex": "\\frac{\\sigma}{\\sqrt{n}}"
+                }
+              ]
+            }
+          ]
         },
         {
           "t": "figure",
@@ -401,7 +412,8 @@
           "src": "kb/figures/bios-08/p13-1.webp",
           "width": 743,
           "height": 210,
-          "kind": "text"
+          "kind": "text",
+          "rebuilt": "text"
         },
         {
           "t": "h4",

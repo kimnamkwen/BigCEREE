@@ -164,12 +164,51 @@
           "page": 9
         },
         {
+          "t": "list",
+          "page": 9,
+          "from": "image",
+          "items": [
+            {
+              "text": "1. \\bar{x}는 정규 분포를 함",
+              "math": [
+                {
+                  "text": "\\bar{x}",
+                  "tex": "\\bar{x}"
+                }
+              ]
+            },
+            {
+              "text": "2. \\bar{x}의 분포의 평균 u는 표본의 출처가 되는 모집단의 평균과 동일함.",
+              "math": [
+                {
+                  "text": "\\bar{x}",
+                  "tex": "\\bar{x}"
+                }
+              ]
+            },
+            {
+              "text": "3. \\bar{x}의 분포의 분산 \\sigma^2은 모집단의 분산을 표본의 크기로 나누어 준 것과 동일함.",
+              "math": [
+                {
+                  "text": "\\bar{x}",
+                  "tex": "\\bar{x}"
+                },
+                {
+                  "text": "\\sigma^2",
+                  "tex": "\\sigma^2"
+                }
+              ]
+            }
+          ]
+        },
+        {
           "t": "figure",
           "page": 9,
           "src": "kb/figures/bios-05/p09-1.webp",
           "width": 745,
           "height": 134,
-          "kind": "text"
+          "kind": "text",
+          "rebuilt": "text"
         },
         {
           "t": "h3",
@@ -177,12 +216,33 @@
           "page": 10
         },
         {
+          "t": "p",
+          "page": 10,
+          "from": "image",
+          "text": "중심극한정리 : 평균이 u이고 유한 분산이 \\sigma^2인 어떤 비정규분포의 함수형태를 갖는 모집단에서, 표본의 크기가 충분히 크면 이로부터 크기 n인 표본들로부터 산출된 \\bar{x}의 표본분포는 그 표본이 큰 경우 평균이 u이고 분산 \\sigma^2/n인 상태로 근사적인 정규분포를 함.",
+          "math": [
+            {
+              "text": "\\sigma^2",
+              "tex": "\\sigma^2"
+            },
+            {
+              "text": "\\bar{x}",
+              "tex": "\\bar{x}"
+            },
+            {
+              "text": "\\sigma^2/n",
+              "tex": "\\frac{\\sigma^2}{n}"
+            }
+          ]
+        },
+        {
           "t": "figure",
           "page": 10,
           "src": "kb/figures/bios-05/p10-1.webp",
           "width": 743,
           "height": 104,
-          "kind": "text"
+          "kind": "text",
+          "rebuilt": "text"
         },
         {
           "t": "h3",
@@ -218,46 +278,65 @@
           "page": 12
         },
         {
-          "t": "formula",
-          "text": "",
-          "tex": "\\binom{N}{n} = \\frac{N!}{n!\\,(N-n)!} = \\frac{5!}{2!\\,3!} = 10",
+          "t": "list",
           "page": 12,
-          "from": "image"
-        },
-        {
-          "t": "formula",
-          "text": "",
-          "tex": "\\frac{\\sigma^2}{n} \\times \\frac{N-n}{N-1} = \\frac{8}{2} \\times \\frac{5-2}{5-1} = 3",
-          "page": 12,
-          "from": "image"
-        },
-        {
-          "t": "formula",
-          "text": "",
-          "tex": "\\text{비복원추출분산} = \\text{복원 추출된 표본분포 분산} \\times \\frac{N-n}{N-1}",
-          "page": 12,
-          "from": "image"
-        },
-        {
-          "t": "formula",
-          "text": "",
-          "tex": "\\frac{N-n}{N-1}",
-          "page": 12,
-          "from": "image"
-        },
-        {
-          "t": "formula",
-          "text": "",
-          "tex": "= \\frac{(10000-30)}{(10000-1)} = 0.9998997 \\approx 1",
-          "page": 12,
-          "from": "image"
-        },
-        {
-          "t": "formula",
-          "text": "",
-          "tex": "\\frac{n}{N} \\le 0.05",
-          "page": 12,
-          "from": "image"
+          "from": "image",
+          "items": [
+            {
+              "text": "1. 가능한 표본의 개수 \\binom{N}{n} = \\frac{N!}{n!\\,(N-n)!} = \\frac{5!}{2!\\,3!} = 10",
+              "math": [
+                {
+                  "text": "\\binom{N}{n} = \\frac{N!}{n!\\,(N-n)!} = \\frac{5!}{2!\\,3!} = 10",
+                  "tex": "\\binom{N}{n} = \\frac{N!}{n!\\,(N-n)!} = \\frac{5!}{2!\\,3!} = 10"
+                }
+              ]
+            },
+            {
+              "text": "2. 표본분포의 분산 \\frac{\\sigma^2}{n} \\times \\frac{N-n}{N-1} = \\frac{8}{2} \\times \\frac{5-2}{5-1} = 3",
+              "math": [
+                {
+                  "text": "\\frac{\\sigma^2}{n} \\times \\frac{N-n}{N-1} = \\frac{8}{2} \\times \\frac{5-2}{5-1} = 3",
+                  "tex": "\\frac{\\sigma^2}{n} \\times \\frac{N-n}{N-1} = \\frac{8}{2} \\times \\frac{5-2}{5-1} = 3"
+                }
+              ]
+            },
+            {
+              "text": "3. 비복원추출분산 = 복원 추출된 표본분포 분산 \\times (N-n)/(N-1)",
+              "math": [
+                {
+                  "text": "\\times (N-n)/(N-1)",
+                  "tex": "\\times \\frac{N-n}{N-1}"
+                }
+              ]
+            },
+            {
+              "text": "4. 유한모집단보정계수 \\frac{N-n}{N-1} : 모집단에 비해 표본의 크기가 매우 작으면 이것은 거의 1이 되어 무시됨. ex) 10000 명 의 사람 중에서 30명의 사람을 추출함.",
+              "math": [
+                {
+                  "text": "\\frac{N-n}{N-1}",
+                  "tex": "\\frac{N-n}{N-1}"
+                }
+              ]
+            },
+            {
+              "text": "= \\frac{(10000-30)}{(10000-1)} = 0.9998997 \\approx 1",
+              "math": [
+                {
+                  "text": "= \\frac{(10000-30)}{(10000-1)} = 0.9998997 \\approx 1",
+                  "tex": "= \\frac{(10000-30)}{(10000-1)} = 0.9998997 \\approx 1"
+                }
+              ]
+            },
+            {
+              "text": "5. 유한모집단 보정 : 대부분의 통계학자들은 표본이 모집단의 5% 이상이 되지 않으면 유한모집단 보정을 하지 않음. 즉 유한모집단의 보정은 \\frac{n}{N} \\le 0.05일 경우 생략함.",
+              "math": [
+                {
+                  "text": "\\frac{n}{N} \\le 0.05",
+                  "tex": "\\frac{n}{N} \\le 0.05"
+                }
+              ]
+            }
+          ]
         },
         {
           "t": "figure",
@@ -265,7 +344,8 @@
           "src": "kb/figures/bios-05/p12-1.webp",
           "width": 743,
           "height": 351,
-          "kind": "text"
+          "kind": "text",
+          "rebuilt": "text"
         },
         {
           "t": "h3",
@@ -448,46 +528,56 @@
           "page": 19
         },
         {
-          "t": "formula",
-          "text": "",
-          "tex": "\\text{모집단의 비율 } p = 0.08",
+          "t": "list",
           "page": 19,
-          "from": "image"
-        },
-        {
-          "t": "formula",
-          "text": "",
-          "tex": "\\text{표본의 비율} = \\hat{p}",
-          "page": 19,
-          "from": "image"
-        },
-        {
-          "t": "formula",
-          "text": "",
-          "tex": "\\text{표본비율의 평균} = \\mu_{\\hat{p}} = \\text{모집단의 비율 } p",
-          "page": 19,
-          "from": "image"
-        },
-        {
-          "t": "formula",
-          "text": "",
-          "tex": "\\sigma_{\\hat{p}}^2 = \\frac{p(1-p)}{n}",
-          "page": 19,
-          "from": "image"
-        },
-        {
-          "t": "formula",
-          "text": "",
-          "tex": "z = \\frac{\\hat{p} - p}{\\sqrt{\\frac{p(1-p)}{n}}}",
-          "page": 19,
-          "from": "image"
-        },
-        {
-          "t": "formula",
-          "text": "",
-          "tex": "np > 5,\\quad n(1-p) > 5",
-          "page": 19,
-          "from": "image"
+          "from": "image",
+          "items": [
+            {
+              "text": "1. 이항분포 - 색맹의 변수는 이항변수임."
+            },
+            {
+              "text": "2. 모집단의 비율 p=0.08,"
+            },
+            {
+              "text": "3. 표본의 비율 = \\hat{p}",
+              "math": [
+                {
+                  "text": "\\hat{p}",
+                  "tex": "\\hat{p}"
+                }
+              ]
+            },
+            {
+              "text": "4. 표본비율의 평균 = \\mu_{\\hat{p}} = \\text{모집단의 비율 } p",
+              "math": [
+                {
+                  "text": "\\mu_{\\hat{p}} = \\text{모집단의 비율 } p",
+                  "tex": "\\mu_{\\hat{p}} = \\text{모집단의 비율 } p"
+                }
+              ]
+            },
+            {
+              "text": "5. 분포의 분산 \\sigma_{\\hat{p}}^2 = \\frac{p(1-p)}{n}",
+              "math": [
+                {
+                  "text": "\\sigma_{\\hat{p}}^2 = \\frac{p(1-p)}{n}",
+                  "tex": "\\sigma_{\\hat{p}}^2 = \\frac{p(1-p)}{n}"
+                }
+              ]
+            },
+            {
+              "text": "6. p에 대한 확률 z = \\frac{\\hat{p} - p}{\\sqrt{\\frac{p(1-p)}{n}}}",
+              "math": [
+                {
+                  "text": "z = \\frac{\\hat{p} - p}{\\sqrt{\\frac{p(1-p)}{n}}}",
+                  "tex": "z = \\frac{\\hat{p} - p}{\\sqrt{\\frac{p(1-p)}{n}}}"
+                }
+              ]
+            },
+            {
+              "text": "7. 정규근사법이 유효하기 위한 표본수의 조건 np와 n(1-p)가 5보다 커야함."
+            }
+          ]
         },
         {
           "t": "figure",
@@ -495,7 +585,8 @@
           "src": "kb/figures/bios-05/p19-1.webp",
           "width": 743,
           "height": 369,
-          "kind": "text"
+          "kind": "text",
+          "rebuilt": "text"
         },
         {
           "t": "h3",
@@ -615,12 +706,25 @@
           "page": 23
         },
         {
+          "t": "p",
+          "page": 23,
+          "from": "image",
+          "text": "제 1집단에서 마약류를 사용하는 사람들의 비율이 0.5이고, 제 2집단에서 0.33이라고 하자. 각각의 모집단으로부터 크기가 100인 표본을 뽑았을 때 \\hat{p}_1 - \\hat{p}_2가 0.3정도 이상이 될 확률은?",
+          "math": [
+            {
+              "text": "\\hat{p}_1 - \\hat{p}_2",
+              "tex": "\\hat{p}_1 - \\hat{p}_2"
+            }
+          ]
+        },
+        {
           "t": "figure",
           "page": 23,
           "src": "kb/figures/bios-05/p23-1.webp",
           "width": 731,
           "height": 107,
-          "kind": "text"
+          "kind": "text",
+          "rebuilt": "text"
         }
       ]
     },

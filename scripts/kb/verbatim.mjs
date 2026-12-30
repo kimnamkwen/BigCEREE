@@ -1,4 +1,5 @@
-// Checks that an edited chapter uses only text from the converter's version:
+// Checks that an edited chapter uses only text from the converter's version
+// (blocks read off pictures, marked `from: "image"`, are left to people):
 // every heading, paragraph, list item and table cell (spaces ignored) must be
 // found in the converted text of the same chapter, read in order. A table cell
 // rebuilt from lines that interleaved several cells only needs each of its words.
@@ -18,7 +19,9 @@ export async function pdfLines(root, lesson) {
 }
 
 const squeeze = text => String(text).replace(/\s+/g, '');
-export const texts = chapter => chapter.sections.flatMap(section => [section.title, ...section.body.flatMap((node) => {
+// Blocks marked `from: "image"` were read off a picture on the slide (no text
+// layer to check against); they are checked by people instead.
+export const texts = chapter => chapter.sections.flatMap(section => [section.title, ...section.body.filter(node => node.from !== 'image').flatMap((node) => {
   if (node.t === 'list') return node.items.map(item => item.text);
   if (node.t === 'table') return node.rows.flat();
   return node.text === undefined ? [] : [node.text];

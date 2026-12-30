@@ -297,39 +297,48 @@
           "page": 9
         },
         {
-          "t": "formula",
-          "text": "",
-          "tex": "H_0 : \\text{median difference } (M) = 0, \\quad H_1 : \\text{median difference } (M) \\ne 0",
+          "t": "list",
           "page": 9,
-          "from": "image"
-        },
-        {
-          "t": "formula",
-          "text": "",
-          "tex": "d_i = x_i - y_i",
-          "page": 9,
-          "from": "image"
-        },
-        {
-          "t": "formula",
-          "text": "",
-          "tex": "\\frac{n(n+1)}{2} \\sim n\\text{은 sample pair의 숫자}",
-          "page": 9,
-          "from": "image"
-        },
-        {
-          "t": "formula",
-          "text": "",
-          "tex": "W = \\min(W^-, W^+)",
-          "page": 9,
-          "from": "image"
-        },
-        {
-          "t": "formula",
-          "text": "",
-          "tex": "\\frac{n(n+1)}{2} > 20, \\quad \\mu_w = \\frac{n(n+1)}{4}",
-          "page": 9,
-          "from": "image"
+          "from": "image",
+          "items": [
+            {
+              "text": "① H0 : median difference (M) = 0 , H1 : H0 : median difference (M) ≠ 0"
+            },
+            {
+              "text": "② 각 pair의 difference를 계산 di = xi - yi"
+            },
+            {
+              "text": "③ di의 절대 값에 대한 순위를 매김"
+            },
+            {
+              "text": "④ 순위를 매긴 값에 부호를 연결시킴"
+            },
+            {
+              "text": "⑤ W+, W- 를 계산함. W+ 와 W-를 합한 값은 \\frac{n(n+1)}{2} \\sim n\\text{은 sample pair의 숫자}",
+              "math": [
+                {
+                  "text": "\\frac{n(n+1)}{2} \\sim n\\text{은 sample pair의 숫자}",
+                  "tex": "\\frac{n(n+1)}{2} \\sim n\\text{은 sample pair의 숫자}"
+                }
+              ]
+            },
+            {
+              "text": "⑥ W = min(W- , W+) 선택"
+            },
+            {
+              "text": "⑦ critical value와 비교 (Table, z값)"
+            },
+            {
+              "text": "\\frac{n(n+1)}{2} > 20, \\quad \\mu_w = \\frac{n(n+1)}{4} 인 경우에는 정규성 가정,",
+              "level": 1,
+              "math": [
+                {
+                  "text": "\\frac{n(n+1)}{2} > 20, \\quad \\mu_w = \\frac{n(n+1)}{4}",
+                  "tex": "\\frac{n(n+1)}{2} > 20, \\quad \\mu_w = \\frac{n(n+1)}{4}"
+                }
+              ]
+            }
+          ]
         },
         {
           "t": "formula",
@@ -344,7 +353,8 @@
           "src": "kb/figures/bios-14/p09-1.webp",
           "width": 718,
           "height": 417,
-          "kind": "text"
+          "kind": "text",
+          "rebuilt": "text"
         },
         {
           "t": "formula",

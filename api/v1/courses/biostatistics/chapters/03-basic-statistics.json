@@ -460,25 +460,55 @@
           "page": 12
         },
         {
-          "t": "formula",
-          "text": "",
-          "tex": "E(X) = \\begin{cases} \\displaystyle\\sum_{\\text{모든 } x} x\\,p(x) & (\\text{이산형}) \\\\ \\displaystyle\\int_{-\\infty}^{\\infty} x\\,f(x)\\,dx & (\\text{연속형}) \\end{cases}",
+          "t": "h4",
           "page": 12,
-          "from": "image"
+          "from": "image",
+          "text": "중앙 집중성 및 산포성"
         },
         {
-          "t": "formula",
-          "text": "",
-          "tex": "\\sigma^2 = \\frac{\\sum_{i=1}^{N} (x_i - \\mu)^2}{N}",
+          "t": "list",
           "page": 12,
-          "from": "image"
-        },
-        {
-          "t": "formula",
-          "text": "",
-          "tex": "\\text{표준편차} = \\sqrt{\\text{분산}}",
-          "page": 12,
-          "from": "image"
+          "from": "image",
+          "items": [
+            {
+              "text": "중앙집중성"
+            },
+            {
+              "text": "평균 E(X) = \\begin{cases} \\displaystyle\\sum_{\\text{모든 } x} x\\,p(x) & (\\text{이산형}) \\\\ \\displaystyle\\int_{-\\infty}^{\\infty} x\\,f(x)\\,dx & (\\text{연속형}) \\end{cases}",
+              "level": 1,
+              "math": [
+                {
+                  "text": "E(X) = \\begin{cases} \\displaystyle\\sum_{\\text{모든 } x} x\\,p(x) & (\\text{이산형}) \\\\ \\displaystyle\\int_{-\\infty}^{\\infty} x\\,f(x)\\,dx & (\\text{연속형}) \\end{cases}",
+                  "tex": "E(X) = \\begin{cases} \\displaystyle\\sum_{\\text{모든 } x} x\\,p(x) & (\\text{이산형}) \\\\ \\displaystyle\\int_{-\\infty}^{\\infty} x\\,f(x)\\,dx & (\\text{연속형}) \\end{cases}"
+                }
+              ]
+            },
+            {
+              "text": "중위수",
+              "level": 1
+            },
+            {
+              "text": "최빈수",
+              "level": 1
+            },
+            {
+              "text": "산포성"
+            },
+            {
+              "text": "분산 \\sigma^2 = \\frac{\\sum_{i=1}^{N} (x_i - \\mu)^2}{N}",
+              "level": 1,
+              "math": [
+                {
+                  "text": "\\sigma^2 = \\frac{\\sum_{i=1}^{N} (x_i - \\mu)^2}{N}",
+                  "tex": "\\sigma^2 = \\frac{\\sum_{i=1}^{N} (x_i - \\mu)^2}{N}"
+                }
+              ]
+            },
+            {
+              "text": "표준편차 = sqrt(분산)",
+              "level": 1
+            }
+          ]
         },
         {
           "t": "list",
@@ -502,7 +532,8 @@
           "src": "kb/figures/bios-03/p12-1.webp",
           "width": 732,
           "height": 418,
-          "kind": "text"
+          "kind": "text",
+          "rebuilt": "text"
         },
         {
           "t": "figure",
@@ -592,18 +623,41 @@
           "page": 16
         },
         {
-          "t": "formula",
-          "text": "",
-          "tex": "n \\times (n-1) \\times (n-2) \\ldots 1",
+          "t": "h4",
           "page": 16,
-          "from": "image"
+          "from": "image",
+          "text": "1. 펙토리얼 (Fectorials) : !"
         },
         {
-          "t": "formula",
-          "text": "",
-          "tex": "4!",
+          "t": "list",
           "page": 16,
-          "from": "image"
+          "from": "image",
+          "items": [
+            {
+              "text": "1. 정의 : 물체를 한 줄로 배열할 수 있는 방법의 수(선택할 수 있는 수 = 선택한 수)"
+            },
+            {
+              "text": "2. 공식 : n \\times (n-1) \\times (n-2) \\ldots 1",
+              "math": [
+                {
+                  "text": "n \\times (n-1) \\times (n-2) \\ldots 1",
+                  "tex": "n \\times (n-1) \\times (n-2) \\ldots 1"
+                }
+              ]
+            },
+            {
+              "text": "3. 예 : 미생물 배지 용기 4개를 선반에 한 줄로 배열하는 방법"
+            },
+            {
+              "text": "4. 계산 : 4!",
+              "math": [
+                {
+                  "text": "4!",
+                  "tex": "4!"
+                }
+              ]
+            }
+          ]
         },
         {
           "t": "figure",
@@ -611,21 +665,45 @@
           "src": "kb/figures/bios-03/p16-1.webp",
           "width": 754,
           "height": 193,
-          "kind": "text"
+          "kind": "text",
+          "rebuilt": "text"
         },
         {
-          "t": "formula",
-          "text": "",
-          "tex": "{}_{n}P_{r} = \\frac{n!}{(n-r)!}",
+          "t": "h4",
           "page": 17,
-          "from": "image"
+          "from": "image",
+          "text": "2. 순열 (Permutations) : P"
         },
         {
-          "t": "formula",
-          "text": "",
-          "tex": "{}_{4}P_{2} = \\frac{4!}{2!}",
+          "t": "list",
           "page": 17,
-          "from": "image"
+          "from": "image",
+          "items": [
+            {
+              "text": "1. 정의 : 물체를 순서대로 배열하는 방법(선택할 수 있는 수 > 선택한 수)"
+            },
+            {
+              "text": "2. 공식 : {}_{n}P_{r} = \\frac{n!}{(n-r)!}",
+              "math": [
+                {
+                  "text": "{}_{n}P_{r} = \\frac{n!}{(n-r)!}",
+                  "tex": "{}_{n}P_{r} = \\frac{n!}{(n-r)!}"
+                }
+              ]
+            },
+            {
+              "text": "3. 예 : 미생물 배지 용기 4개 중 2개를 선택해서 순서대로 배열하는 방법"
+            },
+            {
+              "text": "4. 계산 : {}_{4}P_{2} = \\frac{4!}{2!}",
+              "math": [
+                {
+                  "text": "{}_{4}P_{2} = \\frac{4!}{2!}",
+                  "tex": "{}_{4}P_{2} = \\frac{4!}{2!}"
+                }
+              ]
+            }
+          ]
         },
         {
           "t": "figure",
@@ -633,28 +711,51 @@
           "src": "kb/figures/bios-03/p17-1.webp",
           "width": 712,
           "height": 255,
-          "kind": "text"
+          "kind": "text",
+          "rebuilt": "text"
         },
         {
-          "t": "formula",
-          "text": "",
-          "tex": "\\binom{n}{r}",
+          "t": "h4",
           "page": 18,
-          "from": "image"
+          "from": "image",
+          "text": "3. 조합 (Combination) : \\binom{n}{r}",
+          "math": [
+            {
+              "text": "\\binom{n}{r}",
+              "tex": "\\binom{n}{r}"
+            }
+          ]
         },
         {
-          "t": "formula",
-          "text": "",
-          "tex": "{}_{n}C_{r} = \\frac{n!}{r!\\,(n-r)!}",
+          "t": "list",
           "page": 18,
-          "from": "image"
-        },
-        {
-          "t": "formula",
-          "text": "",
-          "tex": "{}_{4}C_{2} = \\frac{4!}{2!\\,(4-2)!}",
-          "page": 18,
-          "from": "image"
+          "from": "image",
+          "items": [
+            {
+              "text": "1. 정의 : 순서를 무시하고 물체를 배열하는 방법"
+            },
+            {
+              "text": "2. 공식 : {}_{n}C_{r} = \\frac{n!}{r!\\,(n-r)!}",
+              "math": [
+                {
+                  "text": "{}_{n}C_{r} = \\frac{n!}{r!\\,(n-r)!}",
+                  "tex": "{}_{n}C_{r} = \\frac{n!}{r!\\,(n-r)!}"
+                }
+              ]
+            },
+            {
+              "text": "3. 예 : 미생물 배지 용기 4개 중 2개를 선택해서 순서와 상관없이 배열하는 방법"
+            },
+            {
+              "text": "4. 계산 : {}_{4}C_{2} = \\frac{4!}{2!\\,(4-2)!}",
+              "math": [
+                {
+                  "text": "{}_{4}C_{2} = \\frac{4!}{2!\\,(4-2)!}",
+                  "tex": "{}_{4}C_{2} = \\frac{4!}{2!\\,(4-2)!}"
+                }
+              ]
+            }
+          ]
         },
         {
           "t": "figure",
@@ -662,7 +763,8 @@
           "src": "kb/figures/bios-03/p18-1.webp",
           "width": 752,
           "height": 252,
-          "kind": "text"
+          "kind": "text",
+          "rebuilt": "text"
         },
         {
           "t": "h3",
@@ -670,18 +772,35 @@
           "page": 19
         },
         {
-          "t": "formula",
-          "text": "",
-          "tex": "{}_{n}P_{p,q,r} = \\frac{n!}{p!\\,q!\\,r!} \\quad (\\text{단 } p+q+r=n)",
+          "t": "list",
           "page": 19,
-          "from": "image"
-        },
-        {
-          "t": "formula",
-          "text": "",
-          "tex": "{}_{4}P_{2,2} = \\frac{4!}{2!\\,2!}",
-          "page": 19,
-          "from": "image"
+          "from": "image",
+          "items": [
+            {
+              "text": "1 정의 : 순열에 따라 물체를 배열할 때 같은 종류의 것들이 있을 때"
+            },
+            {
+              "text": "2. 공식 : {}_{n}P_{p,q,r} = \\frac{n!}{p!\\,q!\\,r!} \\quad (\\text{단 } p+q+r=n)",
+              "math": [
+                {
+                  "text": "{}_{n}P_{p,q,r} = \\frac{n!}{p!\\,q!\\,r!} \\quad (\\text{단 } p+q+r=n)",
+                  "tex": "{}_{n}P_{p,q,r} = \\frac{n!}{p!\\,q!\\,r!} \\quad (\\text{단 } p+q+r=n)"
+                }
+              ]
+            },
+            {
+              "text": "3. 예 : 검정색 배지 2개 흰색 배지 2개로 된 4개를 순서대로 배열"
+            },
+            {
+              "text": "4. 계산 : {}_{4}P_{2,2} = \\frac{4!}{2!\\,2!}",
+              "math": [
+                {
+                  "text": "{}_{4}P_{2,2} = \\frac{4!}{2!\\,2!}",
+                  "tex": "{}_{4}P_{2,2} = \\frac{4!}{2!\\,2!}"
+                }
+              ]
+            }
+          ]
         },
         {
           "t": "figure",
@@ -689,7 +808,8 @@
           "src": "kb/figures/bios-03/p19-1.webp",
           "width": 643,
           "height": 205,
-          "kind": "text"
+          "kind": "text",
+          "rebuilt": "text"
         },
         {
           "t": "h3",
@@ -697,11 +817,35 @@
           "page": 20
         },
         {
-          "t": "formula",
-          "text": "",
-          "tex": "P(A) = \\frac{n(A)}{n(U)}",
+          "t": "h4",
           "page": 20,
-          "from": "image"
+          "from": "image",
+          "text": "1. 일반 사상에 대한 확률계산"
+        },
+        {
+          "t": "list",
+          "page": 20,
+          "from": "image",
+          "items": [
+            {
+              "text": "1. 정의 : 조건을 주지 않은 모집단에서 결과(사상)가 발생할 확률"
+            },
+            {
+              "text": "2. 공식 : P(A) = \\frac{n(A)}{n(U)}",
+              "math": [
+                {
+                  "text": "P(A) = \\frac{n(A)}{n(U)}",
+                  "tex": "P(A) = \\frac{n(A)}{n(U)}"
+                }
+              ]
+            },
+            {
+              "text": "3. 예 : 전체 근무자 200명 중 의사가 50명인 경우 확률적으로 추출했을 때 의사일 확률"
+            },
+            {
+              "text": "4. 계산 : 0.25"
+            }
+          ]
         },
         {
           "t": "figure",
@@ -709,21 +853,61 @@
           "src": "kb/figures/bios-03/p20-1.webp",
           "width": 732,
           "height": 195,
-          "kind": "text"
+          "kind": "text",
+          "rebuilt": "text"
         },
         {
-          "t": "formula",
-          "text": "",
-          "tex": "P(B \\mid A) = \\frac{n(B \\cap A)}{n(A)}",
+          "t": "h4",
           "page": 21,
-          "from": "image"
+          "from": "image",
+          "text": "2. 조건부확률"
         },
         {
-          "t": "formula",
-          "text": "",
-          "tex": "\\frac{10}{50} = 0.2",
+          "t": "list",
           "page": 21,
-          "from": "image"
+          "from": "image",
+          "items": [
+            {
+              "text": "1. 정의 : 일반 확률의 모집단에 “조건”을 걸어서 모집단의 범위를 줄이는 것."
+            },
+            {
+              "text": "2. 공식 P(B \\mid A) = \\frac{n(B \\cap A)}{n(A)}",
+              "math": [
+                {
+                  "text": "P(B \\mid A) = \\frac{n(B \\cap A)}{n(A)}",
+                  "tex": "P(B \\mid A) = \\frac{n(B \\cap A)}{n(A)}"
+                }
+              ]
+            },
+            {
+              "text": "3. 예 : 전체 근무자 200명 중 의사가 50명이고 이중 30세 이상은 10명 일 때, 의사 중에서 확률적으로 추출했을 때 30세 이상의 의사가 뽑힐 확률"
+            },
+            {
+              "text": "4. 계산 : \\frac{10}{50} = 0.2",
+              "math": [
+                {
+                  "text": "\\frac{10}{50} = 0.2",
+                  "tex": "\\frac{10}{50} = 0.2"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "t": "h4",
+          "page": 21,
+          "from": "image",
+          "text": "3. 주변확률"
+        },
+        {
+          "t": "list",
+          "page": 21,
+          "from": "image",
+          "items": [
+            {
+              "text": "정의 : 조건부확률의 분모가 되는 확률"
+            }
+          ]
         },
         {
           "t": "figure",
@@ -731,7 +915,8 @@
           "src": "kb/figures/bios-03/p21-1.webp",
           "width": 753,
           "height": 328,
-          "kind": "text"
+          "kind": "text",
+          "rebuilt": "text"
         },
         {
           "t": "h3",
@@ -739,18 +924,32 @@
           "page": 22
         },
         {
-          "t": "formula",
-          "text": "",
-          "tex": "p(A \\cup B) = p(A) + p(B)",
+          "t": "list",
           "page": 22,
-          "from": "image"
-        },
-        {
-          "t": "formula",
-          "text": "",
-          "tex": "p(A \\cup B) = p(A) + p(B) - p(A \\cap B)",
-          "page": 22,
-          "from": "image"
+          "from": "image",
+          "items": [
+            {
+              "text": "1. 정의 : 두가지 사상이 동시에 일어날 확률에 대한 계산"
+            },
+            {
+              "text": "① 두 가지 사상이 배타적인 경우 : p(A \\cup B) = p(A) + p(B)",
+              "math": [
+                {
+                  "text": "p(A \\cup B) = p(A) + p(B)",
+                  "tex": "p(A \\cup B) = p(A) + p(B)"
+                }
+              ]
+            },
+            {
+              "text": "② 두 가지 사상이 배타적이 아닌 경우 : p(A \\cup B) = p(A) + p(B) - p(A \\cap B)",
+              "math": [
+                {
+                  "text": "p(A \\cup B) = p(A) + p(B) - p(A \\cap B)",
+                  "tex": "p(A \\cup B) = p(A) + p(B) - p(A \\cap B)"
+                }
+              ]
+            }
+          ]
         },
         {
           "t": "figure",
@@ -758,7 +957,8 @@
           "src": "kb/figures/bios-03/p22-1.webp",
           "width": 737,
           "height": 107,
-          "kind": "text"
+          "kind": "text",
+          "rebuilt": "text"
         },
         {
           "t": "h3",
@@ -766,25 +966,41 @@
           "page": 23
         },
         {
-          "t": "formula",
-          "text": "",
-          "tex": "P(A \\mid B) = \\frac{P(A \\cap B)}{P(B)}",
+          "t": "list",
           "page": 23,
-          "from": "image"
-        },
-        {
-          "t": "formula",
-          "text": "",
-          "tex": "P(A \\cap B) = P(A \\mid B) \\times P(B)",
-          "page": 23,
-          "from": "image"
-        },
-        {
-          "t": "formula",
-          "text": "",
-          "tex": "P(B) \\neq 0",
-          "page": 23,
-          "from": "image"
+          "from": "image",
+          "items": [
+            {
+              "text": "조건부확률을 이용한 승산법칙의 계산"
+            },
+            {
+              "text": "① P(A \\mid B) = \\frac{P(A \\cap B)}{P(B)}",
+              "math": [
+                {
+                  "text": "P(A \\mid B) = \\frac{P(A \\cap B)}{P(B)}",
+                  "tex": "P(A \\mid B) = \\frac{P(A \\cap B)}{P(B)}"
+                }
+              ]
+            },
+            {
+              "text": "② P(A \\cap B) = P(A \\mid B) \\times P(B)",
+              "math": [
+                {
+                  "text": "P(A \\cap B) = P(A \\mid B) \\times P(B)",
+                  "tex": "P(A \\cap B) = P(A \\mid B) \\times P(B)"
+                }
+              ]
+            },
+            {
+              "text": "P(B) \\neq 0 인 경우",
+              "math": [
+                {
+                  "text": "P(B) \\neq 0",
+                  "tex": "P(B) \\neq 0"
+                }
+              ]
+            }
+          ]
         },
         {
           "t": "formula",
@@ -799,7 +1015,8 @@
           "src": "kb/figures/bios-03/p23-1.webp",
           "width": 758,
           "height": 208,
-          "kind": "text"
+          "kind": "text",
+          "rebuilt": "text"
         },
         {
           "t": "figure",
@@ -816,11 +1033,38 @@
           "page": 24
         },
         {
-          "t": "formula",
-          "text": "",
-          "tex": "P(A \\mid B) = \\frac{P(A \\cap B)}{P(B)}",
+          "t": "h4",
           "page": 24,
-          "from": "image"
+          "from": "image",
+          "text": "1. 개념"
+        },
+        {
+          "t": "list",
+          "page": 24,
+          "from": "image",
+          "items": [
+            {
+              "text": "두 확률 변수의 사전 확률과 사후 확률 사이의 관계를 나타내는 정리."
+            },
+            {
+              "text": "P(A \\mid B) = \\frac{P(A \\cap B)}{P(B)}",
+              "math": [
+                {
+                  "text": "P(A \\mid B) = \\frac{P(A \\cap B)}{P(B)}",
+                  "tex": "P(A \\mid B) = \\frac{P(A \\cap B)}{P(B)}"
+                }
+              ]
+            },
+            {
+              "text": "① P(A) : A의 사전확률"
+            },
+            {
+              "text": "② P(A/B) : B가 주어졌을 때 A의 사후확률"
+            },
+            {
+              "text": "③ P(B) : B의 사전확률, 정규화 상수의 역할을 함."
+            }
+          ]
         },
         {
           "t": "formula",
@@ -835,7 +1079,8 @@
           "src": "kb/figures/bios-03/p24-1.webp",
           "width": 758,
           "height": 247,
-          "kind": "text"
+          "kind": "text",
+          "rebuilt": "text"
         },
         {
           "t": "figure",
@@ -847,25 +1092,50 @@
           "rebuilt": "tex"
         },
         {
-          "t": "formula",
-          "text": "",
-          "tex": "\\text{질병의 사전확률} = P[D]",
+          "t": "h4",
           "page": 25,
-          "from": "image"
+          "from": "image",
+          "text": "2. 진단검사법의 응용"
         },
         {
-          "t": "formula",
-          "text": "",
-          "tex": "\\text{Sensitivity} = \\frac{\\text{검사에서 양성이 나온 환자수}}{\\text{환자수}} = P(R \\mid D)",
+          "t": "list",
           "page": 25,
-          "from": "image"
-        },
-        {
-          "t": "formula",
-          "text": "",
-          "tex": "\\text{Specificity} = \\frac{\\text{검사에서 음성이 나온 환자수}}{\\text{환자가 아닌 사람수}} = P(\\text{no}R \\mid \\text{no}D)",
-          "page": 25,
-          "from": "image"
+          "from": "image",
+          "items": [
+            {
+              "text": "질병의 사전확률 = P[D]",
+              "math": [
+                {
+                  "text": "P[D]",
+                  "tex": "P[D]"
+                }
+              ]
+            },
+            {
+              "text": "검사의 민감도(Sensitivity) : 질병이 있는 사람이 질병이 있다고 판정될 확률"
+            },
+            {
+              "text": "\\text{Sensitivity} = \\frac{\\text{검사에서 양성이 나온 환자수}}{\\text{환자수}} = P(R \\mid D)",
+              "math": [
+                {
+                  "text": "\\text{Sensitivity} = \\frac{\\text{검사에서 양성이 나온 환자수}}{\\text{환자수}} = P(R \\mid D)",
+                  "tex": "\\text{Sensitivity} = \\frac{\\text{검사에서 양성이 나온 환자수}}{\\text{환자수}} = P(R \\mid D)"
+                }
+              ]
+            },
+            {
+              "text": "검사의 특이도(Specificity) : 질병이 없는 사람이 질병이 없다고 판정될 확률"
+            },
+            {
+              "text": "\\text{Specificity} = \\frac{\\text{검사에서 음성이 나온 환자수}}{\\text{환자가 아닌 사람수}} = P(\\text{no}R \\mid \\text{no}D)",
+              "math": [
+                {
+                  "text": "\\text{Specificity} = \\frac{\\text{검사에서 음성이 나온 환자수}}{\\text{환자가 아닌 사람수}} = P(\\text{no}R \\mid \\text{no}D)",
+                  "tex": "\\text{Specificity} = \\frac{\\text{검사에서 음성이 나온 환자수}}{\\text{환자가 아닌 사람수}} = P(\\text{no}R \\mid \\text{no}D)"
+                }
+              ]
+            }
+          ]
         },
         {
           "t": "figure",
@@ -873,28 +1143,48 @@
           "src": "kb/figures/bios-03/p25-1.webp",
           "width": 758,
           "height": 271,
-          "kind": "text"
+          "kind": "text",
+          "rebuilt": "text"
         },
         {
-          "t": "formula",
-          "text": "",
-          "tex": "\\text{조건부확률} = P[D \\mid R]",
+          "t": "h4",
           "page": 26,
-          "from": "image"
+          "from": "image",
+          "text": "3. 사후확률의 추정"
         },
         {
-          "t": "formula",
-          "text": "",
-          "tex": "P[D \\mid R] = \\frac{P[R \\cap D]}{P(R)}",
+          "t": "list",
           "page": 26,
-          "from": "image"
-        },
-        {
-          "t": "formula",
-          "text": "",
-          "tex": "P[R] = P[R \\cap D] + [R \\cap \\text{no}D]",
-          "page": 26,
-          "from": "image"
+          "from": "image",
+          "items": [
+            {
+              "text": "검사 결과(R)가 주어졌을 때 질병 발생 사후확률(D)을 추정 = 조건부확률 = P[D \\mid R]",
+              "math": [
+                {
+                  "text": "P[D \\mid R]",
+                  "tex": "P[D \\mid R]"
+                }
+              ]
+            },
+            {
+              "text": "검사 결과(양성)에 의한 질병의 사후확률 P[D \\mid R] = \\frac{P[R \\cap D]}{P(R)}",
+              "math": [
+                {
+                  "text": "P[D \\mid R] = \\frac{P[R \\cap D]}{P(R)}",
+                  "tex": "P[D \\mid R] = \\frac{P[R \\cap D]}{P(R)}"
+                }
+              ]
+            },
+            {
+              "text": "분모 : 검사의 양성이 나타날 확률 = P[R] = P[R \\cap D] + [R \\cap \\text{no}D]",
+              "math": [
+                {
+                  "text": "P[R] = P[R \\cap D] + [R \\cap \\text{no}D]",
+                  "tex": "P[R] = P[R \\cap D] + [R \\cap \\text{no}D]"
+                }
+              ]
+            }
+          ]
         },
         {
           "t": "figure",
@@ -902,42 +1192,63 @@
           "src": "kb/figures/bios-03/p26-1.webp",
           "width": 758,
           "height": 183,
-          "kind": "text"
+          "kind": "text",
+          "rebuilt": "text"
         },
         {
-          "t": "formula",
-          "text": "",
-          "tex": "P[D \\mid R] = \\frac{P(R \\cap D)}{P(R)} = \\frac{P(R \\cap D)}{P(R \\cap D) + P(R \\cap \\text{no}D)}",
+          "t": "list",
           "page": 27,
-          "from": "image"
-        },
-        {
-          "t": "formula",
-          "text": "",
-          "tex": "P(R \\cap D) = P(R \\mid D) \\times P(D)",
-          "page": 27,
-          "from": "image"
-        },
-        {
-          "t": "formula",
-          "text": "",
-          "tex": "P(R \\cap \\text{no}D) = P(R \\mid \\text{no}D) \\times P(\\text{no}D)",
-          "page": 27,
-          "from": "image"
-        },
-        {
-          "t": "formula",
-          "text": "",
-          "tex": "P(R \\mid D) = \\text{Sensitivity} = \\frac{\\text{검사에서 양성이 나온 환자수}}{\\text{환자수}}",
-          "page": 27,
-          "from": "image"
-        },
-        {
-          "t": "formula",
-          "text": "",
-          "tex": "P(\\text{no}R \\mid \\text{no}D) = \\text{Specificity} = \\frac{\\text{검사에서 음성이 나온 환자수}}{\\text{환자가 아닌 사람수}}",
-          "page": 27,
-          "from": "image"
+          "from": "image",
+          "items": [
+            {
+              "text": "P[D \\mid R] = \\frac{P(R \\cap D)}{P(R)} = \\frac{P(R \\cap D)}{P(R \\cap D) + P(R \\cap \\text{no}D)}",
+              "math": [
+                {
+                  "text": "P[D \\mid R] = \\frac{P(R \\cap D)}{P(R)} = \\frac{P(R \\cap D)}{P(R \\cap D) + P(R \\cap \\text{no}D)}",
+                  "tex": "P[D \\mid R] = \\frac{P(R \\cap D)}{P(R)} = \\frac{P(R \\cap D)}{P(R \\cap D) + P(R \\cap \\text{no}D)}"
+                }
+              ]
+            },
+            {
+              "text": "P(R \\cap D) = P(R \\mid D) \\times P(D)",
+              "math": [
+                {
+                  "text": "P(R \\cap D) = P(R \\mid D) \\times P(D)",
+                  "tex": "P(R \\cap D) = P(R \\mid D) \\times P(D)"
+                }
+              ]
+            },
+            {
+              "text": "P(R \\cap \\text{no}D) = P(R \\mid \\text{no}D) \\times P(\\text{no}D)",
+              "math": [
+                {
+                  "text": "P(R \\cap \\text{no}D) = P(R \\mid \\text{no}D) \\times P(\\text{no}D)",
+                  "tex": "P(R \\cap \\text{no}D) = P(R \\mid \\text{no}D) \\times P(\\text{no}D)"
+                }
+              ]
+            },
+            {
+              "text": "P(R \\mid D) = \\text{Sensitivity} = \\frac{\\text{검사에서 양성이 나온 환자수}}{\\text{환자수}}",
+              "math": [
+                {
+                  "text": "P(R \\mid D) = \\text{Sensitivity} = \\frac{\\text{검사에서 양성이 나온 환자수}}{\\text{환자수}}",
+                  "tex": "P(R \\mid D) = \\text{Sensitivity} = \\frac{\\text{검사에서 양성이 나온 환자수}}{\\text{환자수}}"
+                }
+              ]
+            },
+            {
+              "text": "P(\\text{no}R \\mid \\text{no}D) = \\text{Specificity} = \\frac{\\text{검사에서 음성이 나온 환자수}}{\\text{환자가 아닌 사람수}}",
+              "math": [
+                {
+                  "text": "P(\\text{no}R \\mid \\text{no}D) = \\text{Specificity} = \\frac{\\text{검사에서 음성이 나온 환자수}}{\\text{환자가 아닌 사람수}}",
+                  "tex": "P(\\text{no}R \\mid \\text{no}D) = \\text{Specificity} = \\frac{\\text{검사에서 음성이 나온 환자수}}{\\text{환자가 아닌 사람수}}"
+                }
+              ]
+            },
+            {
+              "text": "정리공식"
+            }
+          ]
         },
         {
           "t": "formula",
@@ -952,7 +1263,8 @@
           "src": "kb/figures/bios-03/p27-1.webp",
           "width": 758,
           "height": 382,
-          "kind": "text"
+          "kind": "text",
+          "rebuilt": "text"
         },
         {
           "t": "h4",
@@ -1109,18 +1421,48 @@
           "page": 33
         },
         {
-          "t": "formula",
-          "text": "",
-          "tex": "n \\ge 30",
+          "t": "h4",
           "page": 33,
-          "from": "image"
+          "from": "image",
+          "text": "중심극한정의(Central limit theory)"
         },
         {
-          "t": "formula",
-          "text": "",
-          "tex": "\\text{표준 오차 (s)} = \\frac{\\sigma}{\\sqrt{n}}",
+          "t": "list",
           "page": 33,
-          "from": "image"
+          "from": "image",
+          "items": [
+            {
+              "text": "모집단 평균이 μ 이고 표준편차가 σ인 경우, 표본의 숫자가 충분히 크면 표본의 분포는 정규분포 함 (n \\ge 30).",
+              "math": [
+                {
+                  "text": "n \\ge 30",
+                  "tex": "n \\ge 30"
+                }
+              ]
+            },
+            {
+              "text": "표본의 평균(\\bar{x})은 모집단 평균 μ와 같고, 표본의 표준편차인 표준 오차(s) 는 \\frac{\\sigma}{\\sqrt{n}} 임",
+              "math": [
+                {
+                  "text": "\\bar{x}",
+                  "tex": "\\bar{x}"
+                },
+                {
+                  "text": "\\frac{\\sigma}{\\sqrt{n}}",
+                  "tex": "\\frac{\\sigma}{\\sqrt{n}}"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "t": "figure",
+          "page": 33,
+          "src": "kb/figure-parts/bios-03/p33-1-1.webp",
+          "width": 730,
+          "height": 181,
+          "kind": "chart",
+          "partOf": "kb/figures/bios-03/p33-1.webp"
         },
         {
           "t": "figure",
@@ -1128,7 +1470,8 @@
           "src": "kb/figures/bios-03/p33-1.webp",
           "width": 730,
           "height": 421,
-          "kind": "text"
+          "kind": "text",
+          "rebuilt": "text"
         },
         {
           "t": "h3",
@@ -1368,6 +1711,12 @@
           "page": 39
         },
         {
+          "t": "h4",
+          "page": 40,
+          "from": "image",
+          "text": "2. 공식"
+        },
+        {
           "t": "formula",
           "text": "",
           "tex": "f(x) = {}_{n}C_{x}\\, p^x q^{n-x} = \\binom{n}{x} p^x q^{n-x}",
@@ -1375,17 +1724,49 @@
           "from": "image"
         },
         {
+          "t": "h4",
+          "page": 40,
+          "from": "image",
+          "text": "3. 예제"
+        },
+        {
+          "t": "p",
+          "page": 40,
+          "from": "image",
+          "text": "어떤 인구집단의 모든 출생기록의 52%가 남아임. 이 인구집단에서 다섯 개의 출생기록을 확률적으로 추출하였을 때 그 중 정확하게 3명이 남아일 확률은?"
+        },
+        {
           "t": "figure",
           "page": 40,
           "src": "kb/figures/bios-03/p40-1.webp",
           "width": 739,
           "height": 214,
-          "kind": "text"
+          "kind": "text",
+          "rebuilt": "text"
         },
         {
           "t": "h3",
           "text": "9. 포와슨분포",
           "page": 41
+        },
+        {
+          "t": "h4",
+          "page": 41,
+          "from": "image",
+          "text": "1. 정의"
+        },
+        {
+          "t": "list",
+          "page": 41,
+          "from": "image",
+          "items": [
+            {
+              "text": "프랑스 수학자의 이름"
+            },
+            {
+              "text": "어떤 시간 또는 공간(또는 부피 물질의 부피)로 표시되는 구간에 있어서 특정 확률 사항이 발생할 건수를 x라고 하면 x가 일어날 확률은"
+            }
+          ]
         },
         {
           "t": "formula",
@@ -1395,18 +1776,35 @@
           "from": "image"
         },
         {
-          "t": "formula",
-          "text": "",
-          "tex": "f(x) \\ge 0, \\quad \\sum f(x) = 1",
+          "t": "list",
           "page": 41,
-          "from": "image"
-        },
-        {
-          "t": "formula",
-          "text": "",
-          "tex": "\\lambda = 3,\\ x = 2",
-          "page": 41,
-          "from": "image"
+          "from": "image",
+          "items": [
+            {
+              "text": "λ(람다) - 분포를 나타내는 모수, e -상수2.7183"
+            },
+            {
+              "text": "모든 x값에 대한 f(x) \\ge 0, \\quad \\sum f(x) = 1 임",
+              "math": [
+                {
+                  "text": "f(x) \\ge 0, \\quad \\sum f(x) = 1",
+                  "tex": "f(x) \\ge 0, \\quad \\sum f(x) = 1"
+                }
+              ]
+            },
+            {
+              "text": "2. 100년에 한번 일어날 까 말까한 경우, 평균 응급실에 3명이 들어오는 데 2명이 들어올 확률은? \\lambda = 3,\\ x = 2",
+              "math": [
+                {
+                  "text": "\\lambda = 3,\\ x = 2",
+                  "tex": "\\lambda = 3,\\ x = 2"
+                }
+              ]
+            },
+            {
+              "text": "3. 평균과 분산이 동일함."
+            }
+          ]
         },
         {
           "t": "figure",
@@ -1414,7 +1812,8 @@
           "src": "kb/figures/bios-03/p41-1.webp",
           "width": 740,
           "height": 365,
-          "kind": "text"
+          "kind": "text",
+          "rebuilt": "text"
         },
         {
           "t": "h3",
@@ -1422,18 +1821,41 @@
           "page": 42
         },
         {
-          "t": "formula",
-          "text": "",
-          "tex": "\\text{mean} = \\text{median} = \\text{mode}",
+          "t": "h4",
           "page": 42,
-          "from": "image"
+          "from": "image",
+          "text": "정규분포(Normal distribution)의 특징"
         },
         {
-          "t": "formula",
-          "text": "",
-          "tex": "\\begin{aligned} 68\\% &: \\mu \\pm \\sigma \\\\ 95\\% &: \\mu \\pm 2\\sigma \\\\ 99\\% &: \\mu \\pm 3\\sigma \\end{aligned}",
+          "t": "list",
           "page": 42,
-          "from": "image"
+          "from": "image",
+          "items": [
+            {
+              "text": "평균을 중심으로 대칭"
+            },
+            {
+              "text": "\\text{mean} = \\text{median} = \\text{mode}",
+              "math": [
+                {
+                  "text": "\\text{mean} = \\text{median} = \\text{mode}",
+                  "tex": "\\text{mean} = \\text{median} = \\text{mode}"
+                }
+              ]
+            },
+            {
+              "text": "평균(mean)과 분산(variance)로 분포의 특성을 확인할 수 있음"
+            },
+            {
+              "text": "68% 정도가 μ ± σ 안에 분포,"
+            },
+            {
+              "text": "95% 정도가 μ ± 2σ 안에 분포"
+            },
+            {
+              "text": "99% 정도가 μ ±3σ 안에 분포"
+            }
+          ]
         },
         {
           "t": "formula",
@@ -1445,38 +1867,82 @@
         {
           "t": "figure",
           "page": 42,
+          "src": "kb/figure-parts/bios-03/p42-1-2.webp",
+          "width": 428,
+          "height": 231,
+          "kind": "chart",
+          "partOf": "kb/figures/bios-03/p42-1.webp"
+        },
+        {
+          "t": "figure",
+          "page": 42,
           "src": "kb/figures/bios-03/p42-1.webp",
           "width": 726,
           "height": 413,
-          "kind": "text"
+          "kind": "text",
+          "rebuilt": "text"
         },
         {
-          "t": "formula",
-          "text": "",
-          "tex": "(\\mu = 0,\\ \\sigma = 1)",
+          "t": "h4",
           "page": 43,
-          "from": "image"
+          "from": "image",
+          "text": "3. 표준정규분포"
         },
         {
-          "t": "formula",
-          "text": "",
-          "tex": "f(x) = \\frac{1}{\\sqrt{2\\pi\\sigma}}\\, e^{-(x-\\mu)^2/2\\sigma^2}, \\quad -\\infty < x < \\infty",
+          "t": "list",
           "page": 43,
-          "from": "image"
+          "from": "image",
+          "items": [
+            {
+              "text": "평균 0, 표준편차 1의 정규분포 (\\mu = 0,\\ \\sigma = 1)",
+              "math": [
+                {
+                  "text": "(\\mu = 0,\\ \\sigma = 1)",
+                  "tex": "(\\mu = 0,\\ \\sigma = 1)"
+                }
+              ]
+            }
+          ]
         },
         {
-          "t": "formula",
-          "text": "",
-          "tex": "\\int_{z_0}^{z_1} \\frac{1}{\\sqrt{2\\pi\\sigma}}\\, e^{-(x-\\mu)^2/2\\sigma^2}",
+          "t": "h4",
           "page": 43,
-          "from": "image"
+          "from": "image",
+          "text": "2. 공식"
         },
         {
-          "t": "formula",
-          "text": "",
-          "tex": "z = \\frac{x-\\mu}{\\sigma}",
+          "t": "list",
           "page": 43,
-          "from": "image"
+          "from": "image",
+          "items": [
+            {
+              "text": "1. 확률밀도함수 공식 : f(x) = \\frac{1}{\\sqrt{2\\pi\\sigma}}\\, e^{-(x-\\mu)^2/2\\sigma^2}, \\quad -\\infty < x < \\infty",
+              "math": [
+                {
+                  "text": "f(x) = \\frac{1}{\\sqrt{2\\pi\\sigma}}\\, e^{-(x-\\mu)^2/2\\sigma^2}, \\quad -\\infty < x < \\infty",
+                  "tex": "f(x) = \\frac{1}{\\sqrt{2\\pi\\sigma}}\\, e^{-(x-\\mu)^2/2\\sigma^2}, \\quad -\\infty < x < \\infty"
+                }
+              ]
+            },
+            {
+              "text": "2. z0에서 z1사이의 값을 취할 확률 공식 : \\int_{z_0}^{z_1} \\frac{1}{\\sqrt{2\\pi\\sigma}}\\, e^{-(x-\\mu)^2/2\\sigma^2}",
+              "math": [
+                {
+                  "text": "\\int_{z_0}^{z_1} \\frac{1}{\\sqrt{2\\pi\\sigma}}\\, e^{-(x-\\mu)^2/2\\sigma^2}",
+                  "tex": "\\int_{z_0}^{z_1} \\frac{1}{\\sqrt{2\\pi\\sigma}}\\, e^{-(x-\\mu)^2/2\\sigma^2}"
+                }
+              ]
+            },
+            {
+              "text": "3. 표준정규분포화 공식 : z = \\frac{x-\\mu}{\\sigma}",
+              "math": [
+                {
+                  "text": "z = \\frac{x-\\mu}{\\sigma}",
+                  "tex": "z = \\frac{x-\\mu}{\\sigma}"
+                }
+              ]
+            }
+          ]
         },
         {
           "t": "formula",
@@ -1491,7 +1957,8 @@
           "src": "kb/figures/bios-03/p43-1.webp",
           "width": 744,
           "height": 347,
-          "kind": "text"
+          "kind": "text",
+          "rebuilt": "text"
         },
         {
           "t": "figure",
@@ -1595,12 +2062,25 @@
           "page": 45
         },
         {
+          "t": "code",
+          "page": 45,
+          "from": "image",
+          "text": "positivedgprob <- function (prior, sensitivity, specificity) {\n  post <-  (prior*sensitivity)/((prior*sensitivity)+(1-prior)*(1-specificity))\n  post_percent <- sprintf(\"%.2f%%\", post * 100)\n  print(paste(\"검사 양성인 경우 사후확률은\", post_percent))\n}"
+        },
+        {
           "t": "figure",
           "page": 45,
           "src": "kb/figures/bios-03/p45-1.webp",
           "width": 685,
           "height": 105,
-          "kind": "text"
+          "kind": "text",
+          "rebuilt": "text"
+        },
+        {
+          "t": "code",
+          "page": 45,
+          "from": "image",
+          "text": "negativedgprob <- function (prior, sensitivity, specificity) {\n  priorodd <- prior/(1-prior)\n  negativeLR <- (1-sensitivity)/specificity\n  postodd <- priorodd * negativeLR\n  postprob <- (postodd)/(1+postodd)\n  post_percent <- sprintf(\"%.2f%%\", postprob * 100)\n  print(paste(\"검사 음성인 경우 사후확률은\", post_percent))\n}"
         },
         {
           "t": "figure",
@@ -1608,7 +2088,8 @@
           "src": "kb/figures/bios-03/p45-2.webp",
           "width": 649,
           "height": 151,
-          "kind": "text"
+          "kind": "text",
+          "rebuilt": "text"
         }
       ]
     }

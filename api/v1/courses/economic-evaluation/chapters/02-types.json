@@ -361,13 +361,54 @@
           "page": 13
         },
         {
+          "t": "h4",
+          "page": 14,
+          "from": "image",
+          "text": "Data – survival"
+        },
+        {
+          "t": "list",
+          "page": 14,
+          "from": "image",
+          "items": [
+            {
+              "text": "45 patients randomised to chemotherapy (n = 33) or best supportive care (n = 12)"
+            },
+            {
+              "text": "Primary outcome: mean survival after diagnosis"
+            }
+          ]
+        },
+        {
+          "t": "table",
+          "page": 14,
+          "from": "image",
+          "rows": [
+            [
+              "Best-supportive care",
+              "Chemotherapy"
+            ],
+            [
+              "136 days/0.37 years",
+              "205 days/0.56 years"
+            ]
+          ]
+        },
+        {
+          "t": "p",
+          "page": 14,
+          "from": "image",
+          "text": "Witt : KIOM Lecture"
+        },
+        {
           "t": "figure",
           "page": 14,
           "src": "kb/figures/econ-02/p14-original.webp",
           "width": 734,
           "height": 459,
           "original": true,
-          "kind": "text"
+          "kind": "text",
+          "rebuilt": "text"
         },
         {
           "t": "figure",
@@ -388,13 +429,45 @@
           "kind": "table"
         },
         {
+          "t": "h4",
+          "page": 17,
+          "from": "image",
+          "text": "Data - benefits"
+        },
+        {
+          "t": "p",
+          "page": 17,
+          "from": "image",
+          "text": "The utility values were established with the time-trade-off method. Sensitivity analyses were performed for validation"
+        },
+        {
+          "t": "table",
+          "page": 17,
+          "from": "image",
+          "rows": [
+            [
+              "Average utility values",
+              ""
+            ],
+            [
+              "Best-supportive care",
+              "Chemotherapy"
+            ],
+            [
+              "0.61 ± 0.22",
+              "0.34 ± 0.30"
+            ]
+          ]
+        },
+        {
           "t": "figure",
           "page": 17,
           "src": "kb/figures/econ-02/p17-original.webp",
           "width": 654,
           "height": 359,
           "original": true,
-          "kind": "text"
+          "kind": "text",
+          "rebuilt": "text"
         },
         {
           "t": "figure",
@@ -532,11 +605,47 @@
           "kind": "table"
         },
         {
-          "t": "formula",
-          "text": "",
-          "tex": "U(i)=\\frac{x-d}{10-d}",
+          "t": "h4",
           "page": 24,
-          "from": "image"
+          "from": "image",
+          "text": "■ Cost utility analysis"
+        },
+        {
+          "t": "list",
+          "page": 24,
+          "from": "image",
+          "items": [
+            {
+              "text": "Visual analogue scale"
+            },
+            {
+              "text": "U(i)=\\frac{x-d}{10-d}",
+              "level": 1,
+              "math": [
+                {
+                  "text": "U(i)=\\frac{x-d}{10-d}",
+                  "tex": "U(i)=\\frac{x-d}{10-d}"
+                }
+              ]
+            },
+            {
+              "text": "X = 해당상태 VAS score",
+              "level": 1
+            },
+            {
+              "text": "d = 사망상태의 VAS score",
+              "level": 1
+            }
+          ]
+        },
+        {
+          "t": "figure",
+          "page": 24,
+          "src": "kb/figure-parts/econ-02/p24-original-1.webp",
+          "width": 77,
+          "height": 537,
+          "kind": "diagram",
+          "partOf": "kb/figures/econ-02/p24-original.webp"
         },
         {
           "t": "figure",
@@ -545,7 +654,8 @@
           "width": 703,
           "height": 537,
           "original": true,
-          "kind": "text"
+          "kind": "text",
+          "rebuilt": "text"
         },
         {
           "t": "h5",

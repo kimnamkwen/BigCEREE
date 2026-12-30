@@ -499,6 +499,22 @@
           "page": 17
         },
         {
+          "t": "h4",
+          "page": 17,
+          "from": "image",
+          "text": "1. Risk set"
+        },
+        {
+          "t": "list",
+          "page": 17,
+          "from": "image",
+          "items": [
+            {
+              "text": "risk set을 그려서 보는 것을 설명함"
+            }
+          ]
+        },
+        {
           "t": "formula",
           "text": "",
           "tex": "\\widehat{P_{(1)}} = \\frac{\\text{투입 환자 수} - \\text{첫 기간에 사망한 환자수}}{\\text{투입 환자수}}",
@@ -520,12 +536,29 @@
           "from": "image"
         },
         {
+          "t": "list",
+          "page": 17,
+          "from": "image",
+          "items": [
+            {
+              "text": "j = risk set의 time"
+            },
+            {
+              "text": "n = 위험 군"
+            },
+            {
+              "text": "d = 사망 군"
+            }
+          ]
+        },
+        {
           "t": "figure",
           "page": 17,
           "src": "kb/figures/bios-13/p17-1.webp",
           "width": 750,
           "height": 372,
-          "kind": "text"
+          "kind": "text",
+          "rebuilt": "text"
         },
         {
           "t": "formula",
@@ -572,12 +605,26 @@
           "from": "image"
         },
         {
+          "t": "list",
+          "page": 19,
+          "from": "image",
+          "items": [
+            {
+              "text": "재발 추정 확률은 시간 t에 대한 그래프로 표시됨."
+            },
+            {
+              "text": "event발생 시점마다 변수가 뚝뚝 떨어지는 step function의 형태"
+            }
+          ]
+        },
+        {
           "t": "figure",
           "page": 19,
           "src": "kb/figures/bios-13/p19-1.webp",
           "width": 750,
           "height": 172,
-          "kind": "text"
+          "kind": "text",
+          "rebuilt": "text"
         },
         {
           "t": "h3",
@@ -706,11 +753,58 @@
           "page": 24
         },
         {
+          "t": "h4",
+          "page": 24,
+          "from": "image",
+          "text": "3. 위험함수 공식 (hazard function) : 기저위험함수 × 지수함수"
+        },
+        {
+          "t": "list",
+          "page": 24,
+          "from": "image",
+          "items": [
+            {
+              "text": "1. 생존시간 = t"
+            },
+            {
+              "text": "2. 생존시간에 영향을 미치는 k개의 공변량이 있을 때 위험함수(hazard function)은"
+            }
+          ]
+        },
+        {
           "t": "formula",
           "text": "",
           "tex": "h(t) = h_0(t) \\times \\exp(\\beta_1 x_1 + \\beta_2 x_2 + \\cdots + \\beta_k x_k)",
           "page": 24,
           "from": "image"
+        },
+        {
+          "t": "list",
+          "page": 24,
+          "from": "image",
+          "items": [
+            {
+              "text": "h_0(t) 는 기저위험함수, 비모수적 분포 : 모든 공변량의 값들이 0일 때의 위험함수 값 -> 함수의 분포나 형태가 어떤 것이든 무관함",
+              "math": [
+                {
+                  "text": "h_0(t)",
+                  "tex": "h_0(t)"
+                }
+              ]
+            },
+            {
+              "text": "\\exp(\\beta_1 x_1 + \\beta_2 x_2 + \\cdots + \\beta_k x_k) 는 지수함수, 모수적 분포 : 설명변수 k개, 이 부분에는 시간 t에 대한 고려가 들어가지 않음.",
+              "math": [
+                {
+                  "text": "\\exp(\\beta_1 x_1 + \\beta_2 x_2 + \\cdots + \\beta_k x_k)",
+                  "tex": "\\exp(\\beta_1 x_1 + \\beta_2 x_2 + \\cdots + \\beta_k x_k)"
+                }
+              ]
+            },
+            {
+              "text": "결국 기저위험함수 × 지수함수의 형태임."
+            }
+          ]
         },
         {
           "t": "list",
@@ -732,7 +826,27 @@
           "src": "kb/figures/bios-13/p24-1.webp",
           "width": 752,
           "height": 315,
-          "kind": "text"
+          "kind": "text",
+          "rebuilt": "text"
+        },
+        {
+          "t": "h4",
+          "page": 25,
+          "from": "image",
+          "text": "4. 비례위험모형"
+        },
+        {
+          "t": "list",
+          "page": 25,
+          "from": "image",
+          "items": [
+            {
+              "text": "어느 환자의 위험률과 다른 환자의 위험률이 비가 시간에 대해 일정함을 의미함."
+            },
+            {
+              "text": "I번째 환자와 i번째 환자의 위험함수의 비는"
+            }
+          ]
         },
         {
           "t": "formula",
@@ -742,12 +856,45 @@
           "from": "image"
         },
         {
+          "t": "list",
+          "page": 25,
+          "from": "image",
+          "items": [
+            {
+              "text": "기저위험함수는 상쇄되어 없어짐. 시간에 대해서 상수가 됨."
+            }
+          ]
+        },
+        {
+          "t": "h4",
+          "page": 25,
+          "from": "image",
+          "text": "5. 결과의 해석"
+        },
+        {
+          "t": "list",
+          "page": 25,
+          "from": "image",
+          "items": [
+            {
+              "text": "모수값 추정은 로지스틱 회귀분석과 같이 maximum likelihood를 이용함."
+            },
+            {
+              "text": "Cox모형에서는 partial likelihood를 maximize하여 추정함."
+            },
+            {
+              "text": "모수 추정에 대한 가설검정은 Wald test, Likelihood Ratio Test(LRT)를 사용함."
+            }
+          ]
+        },
+        {
           "t": "figure",
           "page": 25,
           "src": "kb/figures/bios-13/p25-1.webp",
           "width": 730,
           "height": 385,
-          "kind": "text"
+          "kind": "text",
+          "rebuilt": "text"
         },
         {
           "t": "h3",

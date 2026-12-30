@@ -57,6 +57,7 @@ export function checkChapter(chapter, root, where) {
         if (node.kind !== undefined && !FIGURE_KINDS.has(node.kind)) say(`${section.id}: 알 수 없는 그림 종류입니다: ${node.kind} (${node.src})`);
         if (node.rebuilt !== undefined && !REBUILT.has(node.rebuilt)) say(`${section.id}: rebuilt는 ${[...REBUILT].join(', ')} 중 하나입니다: ${node.src}`);
         if (node.kind === 'formula' && node.rebuilt !== 'tex') say(`${section.id}: 수식 그림은 LaTeX로 대신합니다(rebuilt: "tex"): ${node.src}`);
+        if (['text', 'table'].includes(node.rebuilt) && !section.body.some(other => other.from === 'image' && other.t !== 'figure' && other.page === node.page)) say(`${section.id}: 글이나 표로 옮겼다는 그림의 쪽에 옮긴 블록(from: "image")이 없습니다: ${node.src}`);
         if (node.rebuilt === 'tex' && !section.body.some(other => other.t === 'formula' && other.tex && other.page === node.page)) say(`${section.id}: LaTeX로 대신한다는 그림의 쪽에 수식이 없습니다: ${node.src}`);
       } else if (!['list', 'table'].includes(node.t) && typeof node.text !== 'string') say(`${section.id}: ${node.t}에 text가 없습니다`);
       if (node.tex !== undefined) {

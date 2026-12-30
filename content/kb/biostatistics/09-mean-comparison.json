@@ -92,7 +92,8 @@
           "src": "kb/figures/bios-09/p07-1.webp",
           "width": 189,
           "height": 138,
-          "kind": "text"
+          "kind": "formula",
+          "rebuilt": "tex"
         },
         {
           "t": "h3",
@@ -181,23 +182,55 @@
           "page": 11
         },
         {
-          "t": "formula",
-          "text": "",
-          "tex": "\\text{검정통계량} = \\frac{\\text{관련통계량} - \\text{가설상의 모수}}{\\text{관련통계량의 표준오차}}",
+          "t": "list",
           "page": 11,
-          "from": "image"
-        },
-        {
-          "t": "formula",
-          "text": "",
-          "tex": "z = \\frac{\\bar{x} - \\mu_0}{\\frac{\\sigma}{\\sqrt{n}}}",
-          "page": 11,
-          "from": "image"
+          "from": "image",
+          "items": [
+            {
+              "text": "표본에 의해 결정됨."
+            },
+            {
+              "text": "검정통계량 = \\text{검정통계량} = \\frac{\\text{관련통계량} - \\text{가설상의 모수}}{\\text{관련통계량의 표준오차}}",
+              "math": [
+                {
+                  "text": "\\text{검정통계량} = \\frac{\\text{관련통계량} - \\text{가설상의 모수}}{\\text{관련통계량의 표준오차}}",
+                  "tex": "\\text{검정통계량} = \\frac{\\text{관련통계량} - \\text{가설상의 모수}}{\\text{관련통계량의 표준오차}}"
+                }
+              ]
+            },
+            {
+              "text": "예 : z = \\frac{\\bar{x} - \\mu_0}{\\frac{\\sigma}{\\sqrt{n}}} (x-: 관련통계량, u0 : 가설상의 모수, \\sigma/\\sqrt{n} : x-의 표준오차)",
+              "math": [
+                {
+                  "text": "z = \\frac{\\bar{x} - \\mu_0}{\\frac{\\sigma}{\\sqrt{n}}}",
+                  "tex": "z = \\frac{\\bar{x} - \\mu_0}{\\frac{\\sigma}{\\sqrt{n}}}"
+                },
+                {
+                  "text": "\\sigma/\\sqrt{n}",
+                  "tex": "\\frac{\\sigma}{\\sqrt{n}}"
+                }
+              ]
+            }
+          ]
         },
         {
           "t": "h4",
-          "text": "5. 검정통계량의 분포",
-          "page": 11
+          "page": 11,
+          "from": "image",
+          "text": "5. 검정통계량의 분포"
+        },
+        {
+          "t": "list",
+          "page": 11,
+          "from": "image",
+          "items": [
+            {
+              "text": "표본분포는 통계적 추측의 관건이 됨."
+            },
+            {
+              "text": "z 검정의 경우 귀무가설이 옳고 가정이 맞다면 표준정규분포를 하게 됨."
+            }
+          ]
         },
         {
           "t": "figure",
@@ -205,7 +238,8 @@
           "src": "kb/figures/bios-09/p11-1.webp",
           "width": 732,
           "height": 293,
-          "kind": "text"
+          "kind": "text",
+          "rebuilt": "text"
         },
         {
           "t": "h4",
@@ -321,27 +355,85 @@
         },
         {
           "t": "h4",
-          "text": "3. 가설(Hypotheses)",
-          "page": 14
+          "page": 14,
+          "from": "image",
+          "text": "1. 자료(Data)"
         },
         {
-          "t": "formula",
-          "text": "",
-          "tex": "H_0 : \\mu = 25, \\quad H_A : \\mu \\neq 25",
+          "t": "list",
           "page": 14,
-          "from": "image"
+          "from": "image",
+          "items": [
+            {
+              "text": "MMPI data"
+            }
+          ]
         },
         {
           "t": "h4",
-          "text": "4. 검정통계량",
-          "page": 14
+          "page": 14,
+          "from": "image",
+          "text": "2. 가정(Assumption)"
         },
         {
-          "t": "formula",
-          "text": "",
-          "tex": "z = \\frac{\\bar{x} - \\mu_0}{\\frac{\\sigma}{\\sqrt{n}}}",
+          "t": "list",
           "page": 14,
-          "from": "image"
+          "from": "image",
+          "items": [
+            {
+              "text": "정규분포, 분산을 앎"
+            }
+          ]
+        },
+        {
+          "t": "h4",
+          "page": 14,
+          "from": "image",
+          "text": "3. 가설(Hypotheses)"
+        },
+        {
+          "t": "list",
+          "page": 14,
+          "from": "image",
+          "items": [
+            {
+              "text": "H_0 : \\mu = 25, \\quad H_A : \\mu \\neq 25",
+              "math": [
+                {
+                  "text": "H_0 : \\mu = 25, \\quad H_A : \\mu \\neq 25",
+                  "tex": "H_0 : \\mu = 25, \\quad H_A : \\mu \\neq 25"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "t": "h4",
+          "page": 14,
+          "from": "image",
+          "text": "4. 검정통계량"
+        },
+        {
+          "t": "list",
+          "page": 14,
+          "from": "image",
+          "items": [
+            {
+              "text": "z = \\frac{\\bar{x} - \\mu_0}{\\frac{\\sigma}{\\sqrt{n}}}",
+              "math": [
+                {
+                  "text": "z = \\frac{\\bar{x} - \\mu_0}{\\frac{\\sigma}{\\sqrt{n}}}",
+                  "tex": "z = \\frac{\\bar{x} - \\mu_0}{\\frac{\\sigma}{\\sqrt{n}}}"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "t": "h4",
+          "page": 14,
+          "from": "image",
+          "text": "5. 검정통계량의 분포"
         },
         {
           "t": "figure",
@@ -349,7 +441,8 @@
           "src": "kb/figures/bios-09/p14-1.webp",
           "width": 741,
           "height": 389,
-          "kind": "text"
+          "kind": "text",
+          "rebuilt": "text"
         },
         {
           "t": "figure",
@@ -437,6 +530,16 @@
           "page": 18
         },
         {
+          "t": "list",
+          "page": 18,
+          "from": "image",
+          "items": [
+            {
+              "text": "가설 공식 : 다음 중의 하나를 검정 대상이 되는 가설로 활용함."
+            }
+          ]
+        },
+        {
           "t": "formula",
           "text": "",
           "tex": "\\begin{array}{lll} \\text{①} & H_0 : \\mu_1 - \\mu_2 = 0 & H_A : \\mu_1 - \\mu_2 \\neq 0 \\\\ \\text{②} & H_0 : \\mu_1 - \\mu_2 \\ge 0 & H_A : \\mu_1 - \\mu_2 < 0 \\\\ \\text{③} & H_0 : \\mu_1 - \\mu_2 \\le 0 & H_A : \\mu_1 - \\mu_2 > 0 \\end{array}",
@@ -444,11 +547,26 @@
           "from": "image"
         },
         {
-          "t": "formula",
-          "text": "",
-          "tex": "z = \\frac{(\\bar{x}_1 - \\bar{x}_2) - (\\mu_1 - \\mu_2)}{\\sqrt{\\dfrac{\\sigma_1^2}{n_1} + \\dfrac{\\sigma_2^2}{n_2}}}",
+          "t": "list",
           "page": 18,
-          "from": "image"
+          "from": "image",
+          "items": [
+            {
+              "text": "검정통계량 공식 : z = \\frac{(\\bar{x}_1 - \\bar{x}_2) - (\\mu_1 - \\mu_2)}{\\sqrt{\\dfrac{\\sigma_1^2}{n_1} + \\dfrac{\\sigma_2^2}{n_2}}}",
+              "math": [
+                {
+                  "text": "z = \\frac{(\\bar{x}_1 - \\bar{x}_2) - (\\mu_1 - \\mu_2)}{\\sqrt{\\dfrac{\\sigma_1^2}{n_1} + \\dfrac{\\sigma_2^2}{n_2}}}",
+                  "tex": "z = \\frac{(\\bar{x}_1 - \\bar{x}_2) - (\\mu_1 - \\mu_2)}{\\sqrt{\\dfrac{\\sigma_1^2}{n_1} + \\dfrac{\\sigma_2^2}{n_2}}}"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "t": "p",
+          "page": 18,
+          "from": "image",
+          "text": "가설상의 모수는 (u1-u2)0 이라고 표시함. 0의 의미는 귀무가설에 따른 모수라는 것을 의미함."
         },
         {
           "t": "figure",
@@ -456,7 +574,8 @@
           "src": "kb/figures/bios-09/p18-1.webp",
           "width": 747,
           "height": 301,
-          "kind": "text"
+          "kind": "text",
+          "rebuilt": "text"
         },
         {
           "t": "h3",
@@ -597,39 +716,62 @@
           "page": 24
         },
         {
-          "t": "formula",
-          "text": "",
-          "tex": "d_i = \\text{실험후} - \\text{실험전} = x_{i2} - x_{i1}",
+          "t": "list",
           "page": 24,
-          "from": "image"
-        },
-        {
-          "t": "formula",
-          "text": "",
-          "tex": "\\bar{d} = \\frac{\\sum d_i}{n}",
-          "page": 24,
-          "from": "image"
-        },
-        {
-          "t": "formula",
-          "text": "",
-          "tex": "S_d^2 = \\frac{\\sum (d_i - \\bar{d})^2}{n - 1}",
-          "page": 24,
-          "from": "image"
-        },
-        {
-          "t": "formula",
-          "text": "",
-          "tex": "S_{\\bar{d}} = \\sqrt{\\frac{S_d^2}{n}} = \\sqrt{\\frac{\\left(\\dfrac{\\sum (d_i - \\bar{d})^2}{n - 1}\\right)}{n}}",
-          "page": 24,
-          "from": "image"
-        },
-        {
-          "t": "formula",
-          "text": "",
-          "tex": "t = \\frac{\\bar{d} - \\mu_d}{S_{\\bar{d}}}",
-          "page": 24,
-          "from": "image"
+          "from": "image",
+          "items": [
+            {
+              "text": "n-1의 자유도를 갖는 Student t 분포"
+            },
+            {
+              "text": "d_i = \\text{실험후} - \\text{실험전} = x_{i2} - x_{i1}",
+              "math": [
+                {
+                  "text": "d_i = \\text{실험후} - \\text{실험전} = x_{i2} - x_{i1}",
+                  "tex": "d_i = \\text{실험후} - \\text{실험전} = x_{i2} - x_{i1}"
+                }
+              ]
+            },
+            {
+              "text": "\\bar{d} = \\frac{\\sum d_i}{n} (각 표본의 전후 차이를 구하고, 그 합을 표본수로 나눔)",
+              "math": [
+                {
+                  "text": "\\bar{d} = \\frac{\\sum d_i}{n}",
+                  "tex": "\\bar{d} = \\frac{\\sum d_i}{n}"
+                }
+              ]
+            },
+            {
+              "text": "S_d^2 = \\frac{\\sum (d_i - \\bar{d})^2}{n - 1} (표본의 차이의 분산을 구함)",
+              "math": [
+                {
+                  "text": "S_d^2 = \\frac{\\sum (d_i - \\bar{d})^2}{n - 1}",
+                  "tex": "S_d^2 = \\frac{\\sum (d_i - \\bar{d})^2}{n - 1}"
+                }
+              ]
+            },
+            {
+              "text": "S_{\\bar{d}} = \\sqrt{\\frac{S_d^2}{n}} = \\sqrt{\\frac{\\left(\\dfrac{\\sum (d_i - \\bar{d})^2}{n - 1}\\right)}{n}}",
+              "math": [
+                {
+                  "text": "S_{\\bar{d}} = \\sqrt{\\frac{S_d^2}{n}} = \\sqrt{\\frac{\\left(\\dfrac{\\sum (d_i - \\bar{d})^2}{n - 1}\\right)}{n}}",
+                  "tex": "S_{\\bar{d}} = \\sqrt{\\frac{S_d^2}{n}} = \\sqrt{\\frac{\\left(\\dfrac{\\sum (d_i - \\bar{d})^2}{n - 1}\\right)}{n}}"
+                }
+              ]
+            },
+            {
+              "text": "검정통계량 : t = \\frac{\\bar{d} - \\mu_d}{S_{\\bar{d}}}",
+              "math": [
+                {
+                  "text": "t = \\frac{\\bar{d} - \\mu_d}{S_{\\bar{d}}}",
+                  "tex": "t = \\frac{\\bar{d} - \\mu_d}{S_{\\bar{d}}}"
+                }
+              ]
+            },
+            {
+              "text": "표본 차이의 분산을 대입하여 차이 값에 해당하는 t값을 구함. 가설 상 모수인 u값은 0"
+            }
+          ]
         },
         {
           "t": "figure",
@@ -637,7 +779,8 @@
           "src": "kb/figures/bios-09/p24-1.webp",
           "width": 740,
           "height": 380,
-          "kind": "text"
+          "kind": "text",
+          "rebuilt": "text"
         },
         {
           "t": "h3",
@@ -661,8 +804,41 @@
         },
         {
           "t": "h4",
-          "text": "3. 가설(Hypotheses)",
-          "page": 26
+          "page": 26,
+          "from": "image",
+          "text": "1. 자료(Data)."
+        },
+        {
+          "t": "list",
+          "page": 26,
+          "from": "image",
+          "items": [
+            {
+              "text": "MMPI data, MMPI1 MMPI2"
+            }
+          ]
+        },
+        {
+          "t": "h4",
+          "page": 26,
+          "from": "image",
+          "text": "2. 가정(Assumption)"
+        },
+        {
+          "t": "list",
+          "page": 26,
+          "from": "image",
+          "items": [
+            {
+              "text": "정규성"
+            }
+          ]
+        },
+        {
+          "t": "h4",
+          "page": 26,
+          "from": "image",
+          "text": "3. 가설(Hypotheses)"
         },
         {
           "t": "formula",
@@ -672,19 +848,125 @@
           "from": "image"
         },
         {
+          "t": "h4",
+          "page": 26,
+          "from": "image",
+          "text": "4. 검정통계량"
+        },
+        {
+          "t": "p",
+          "page": 26,
+          "from": "image",
+          "text": "a=0.05, z 분포"
+        },
+        {
+          "t": "h4",
+          "page": 26,
+          "from": "image",
+          "text": "5. 검정통계량의 분포"
+        },
+        {
+          "t": "p",
+          "page": 26,
+          "from": "image",
+          "text": "z 분포, abs(z)값이 보다 작으면 H0기각함."
+        },
+        {
           "t": "figure",
           "page": 26,
           "src": "kb/figures/bios-09/p26-1.webp",
           "width": 745,
           "height": 435,
-          "kind": "text"
+          "kind": "text",
+          "rebuilt": "text"
         },
         {
-          "t": "formula",
-          "text": "",
-          "tex": "\\bar{d} \\pm t_{(1-\\alpha/2)} s_{\\bar{d}} = 7.4581 \\pm 2.000995(1.5285)",
+          "t": "h4",
           "page": 27,
-          "from": "image"
+          "from": "image",
+          "text": "6. 결정원칙"
+        },
+        {
+          "t": "p",
+          "page": 27,
+          "from": "image",
+          "text": "a값의 한계치 = z 분포"
+        },
+        {
+          "t": "h4",
+          "page": 27,
+          "from": "image",
+          "text": "7. 검정통계량의 산출"
+        },
+        {
+          "t": "list",
+          "page": 27,
+          "from": "image",
+          "items": [
+            {
+              "text": "d bar = 10.5167, Std Err = 1.5285"
+            },
+            {
+              "text": "z = 1.959964(Excel : =NORM.S.INV(0.975)), t = 2.000995(Excel : =T.INV.2T(0.05, 59))"
+            }
+          ]
+        },
+        {
+          "t": "h4",
+          "page": 27,
+          "from": "image",
+          "text": "8. 통계적 결정(Statistical Decision)"
+        },
+        {
+          "t": "list",
+          "page": 27,
+          "from": "image",
+          "items": [
+            {
+              "text": "H0 기각함."
+            }
+          ]
+        },
+        {
+          "t": "h4",
+          "page": 27,
+          "from": "image",
+          "text": "9. 결론(Conclusion)"
+        },
+        {
+          "t": "list",
+          "page": 27,
+          "from": "image",
+          "items": [
+            {
+              "text": "MMPI1과 MMPI2의 차이가 있음."
+            }
+          ]
+        },
+        {
+          "t": "h4",
+          "page": 27,
+          "from": "image",
+          "text": "10. 참고 : 신뢰구간"
+        },
+        {
+          "t": "list",
+          "page": 27,
+          "from": "image",
+          "items": [
+            {
+              "text": "\\bar{d} \\pm t_{(1-\\alpha/2)} s_{\\bar{d}} = 7.4581 \\pm 2.000995(1.5285)",
+              "math": [
+                {
+                  "text": "\\bar{d} \\pm t_{(1-\\alpha/2)} s_{\\bar{d}} = 7.4581 \\pm 2.000995(1.5285)",
+                  "tex": "\\bar{d} \\pm t_{(1-\\alpha/2)} s_{\\bar{d}} = 7.4581 \\pm 2.000995(1.5285)"
+                }
+              ]
+            },
+            {
+              "text": "7.4581, 13.5753"
+            }
+          ]
         },
         {
           "t": "figure",
@@ -692,7 +974,8 @@
           "src": "kb/figures/bios-09/p27-1.webp",
           "width": 732,
           "height": 461,
-          "kind": "text"
+          "kind": "text",
+          "rebuilt": "text"
         },
         {
           "t": "h3",
