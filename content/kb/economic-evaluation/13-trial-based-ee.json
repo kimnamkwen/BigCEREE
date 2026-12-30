@@ -442,7 +442,8 @@
           "src": "kb/figures/econ-13/p14-original.webp",
           "width": 765,
           "height": 431,
-          "original": true
+          "original": true,
+          "kind": "chart"
         },
         {
           "t": "h5",
@@ -1774,7 +1775,8 @@
           "src": "kb/figures/econ-13/p54-original.webp",
           "width": 639,
           "height": 366,
-          "original": true
+          "original": true,
+          "kind": "table"
         }
       ]
     },

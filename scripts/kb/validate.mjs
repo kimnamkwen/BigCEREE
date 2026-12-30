@@ -18,6 +18,9 @@ function mathProblems(text, math, say) {
   }
 }
 
+// Figure kinds from review: what a cropped picture shows, which decides how it is rebuilt.
+const FIGURE_KINDS = new Set(['formula', 'text', 'table', 'diagram', 'chart', 'screen', 'notice']);
+const REBUILT = new Set(['tex', 'text', 'table', 'svg']);
 const NODE_TYPES = new Set(['h3', 'h4', 'h5', 'p', 'list', 'table', 'code', 'formula', 'note', 'figure']);
 const CHECK_TYPES = new Set(['no-error', 'output-includes']);
 
@@ -51,6 +54,10 @@ export function checkChapter(chapter, root, where) {
       if (node.t === 'figure') {
         if (!node.src || !existsSync(join(root, node.src))) say(`${section.id}: 그림 파일이 없습니다: ${node.src ?? `${node.page}쪽`}`);
         if (!(node.width > 0 && node.height > 0)) say(`${section.id}: 그림 크기가 없습니다: ${node.src}`);
+        if (node.kind !== undefined && !FIGURE_KINDS.has(node.kind)) say(`${section.id}: 알 수 없는 그림 종류입니다: ${node.kind} (${node.src})`);
+        if (node.rebuilt !== undefined && !REBUILT.has(node.rebuilt)) say(`${section.id}: rebuilt는 ${[...REBUILT].join(', ')} 중 하나입니다: ${node.src}`);
+        if (node.kind === 'formula' && node.rebuilt !== 'tex') say(`${section.id}: 수식 그림은 LaTeX로 대신합니다(rebuilt: "tex"): ${node.src}`);
+        if (node.rebuilt === 'tex' && !section.body.some(other => other.t === 'formula' && other.tex && other.page === node.page)) say(`${section.id}: LaTeX로 대신한다는 그림의 쪽에 수식이 없습니다: ${node.src}`);
       } else if (!['list', 'table'].includes(node.t) && typeof node.text !== 'string') say(`${section.id}: ${node.t}에 text가 없습니다`);
       if (node.tex !== undefined) {
         if (node.t !== 'formula') say(`${section.id}: tex는 formula에만 둡니다`);

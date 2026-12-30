@@ -348,7 +348,8 @@
           "src": "kb/figures/econ-09/p12-original.webp",
           "width": 753,
           "height": 411,
-          "original": true
+          "original": true,
+          "kind": "table"
         },
         {
           "t": "h3",
@@ -449,7 +450,8 @@
           "page": 15,
           "src": "kb/figures/econ-09/p15-1.webp",
           "width": 743,
-          "height": 328
+          "height": 328,
+          "kind": "table"
         }
       ]
     },
@@ -669,7 +671,8 @@
           "page": 24,
           "src": "kb/figures/econ-09/p24-1.webp",
           "width": 752,
-          "height": 284
+          "height": 284,
+          "kind": "table"
         },
         {
           "t": "h3",
@@ -712,7 +715,8 @@
           "src": "kb/figures/econ-09/p26-original.webp",
           "width": 705,
           "height": 414,
-          "original": true
+          "original": true,
+          "kind": "diagram"
         },
         {
           "t": "h3",
@@ -724,7 +728,8 @@
           "page": 27,
           "src": "kb/figures/econ-09/p27-1.webp",
           "width": 743,
-          "height": 452
+          "height": 452,
+          "kind": "diagram"
         }
       ]
     },
@@ -777,7 +782,8 @@
           "src": "kb/figures/econ-09/p29-original.webp",
           "width": 651,
           "height": 461,
-          "original": true
+          "original": true,
+          "kind": "diagram"
         },
         {
           "t": "h3",
@@ -799,7 +805,8 @@
           "page": 30,
           "src": "kb/figures/econ-09/p30-1.webp",
           "width": 712,
-          "height": 399
+          "height": 399,
+          "kind": "diagram"
         },
         {
           "t": "h3",

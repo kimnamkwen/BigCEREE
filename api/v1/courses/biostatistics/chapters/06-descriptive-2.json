@@ -141,7 +141,9 @@
           "page": 5,
           "src": "kb/figures/bios-06/p05-1.webp",
           "width": 124,
-          "height": 82
+          "height": 82,
+          "kind": "formula",
+          "rebuilt": "tex"
         },
         {
           "t": "h3",
@@ -216,7 +218,8 @@
           "page": 7,
           "src": "kb/figures/bios-06/p07-1.webp",
           "width": 661,
-          "height": 422
+          "height": 422,
+          "kind": "text"
         },
         {
           "t": "formula",
@@ -230,7 +233,8 @@
           "page": 8,
           "src": "kb/figures/bios-06/p08-1.webp",
           "width": 732,
-          "height": 391
+          "height": 391,
+          "kind": "text"
         }
       ]
     },
@@ -370,14 +374,18 @@
           "page": 10,
           "src": "kb/figures/bios-06/p10-1.webp",
           "width": 107,
-          "height": 92
+          "height": 92,
+          "kind": "formula",
+          "rebuilt": "tex"
         },
         {
           "t": "figure",
           "page": 10,
           "src": "kb/figures/bios-06/p10-2.webp",
           "width": 258,
-          "height": 84
+          "height": 84,
+          "kind": "formula",
+          "rebuilt": "tex"
         },
         {
           "t": "h3",
@@ -471,7 +479,8 @@
           "page": 12,
           "src": "kb/figures/bios-06/p12-1.webp",
           "width": 160,
-          "height": 52
+          "height": 52,
+          "kind": "text"
         },
         {
           "t": "h4",
@@ -550,7 +559,8 @@
           "page": 14,
           "src": "kb/figures/bios-06/p14-1.webp",
           "width": 743,
-          "height": 364
+          "height": 364,
+          "kind": "text"
         },
         {
           "t": "formula",
@@ -571,7 +581,8 @@
           "page": 15,
           "src": "kb/figures/bios-06/p15-1.webp",
           "width": 743,
-          "height": 433
+          "height": 433,
+          "kind": "text"
         }
       ]
     },
@@ -603,7 +614,8 @@
           "page": 16,
           "src": "kb/figures/bios-06/p16-1.webp",
           "width": 743,
-          "height": 433
+          "height": 433,
+          "kind": "text"
         },
         {
           "t": "formula",
@@ -617,7 +629,8 @@
           "page": 17,
           "src": "kb/figures/bios-06/p17-1.webp",
           "width": 743,
-          "height": 375
+          "height": 375,
+          "kind": "text"
         }
       ]
     },
@@ -636,7 +649,8 @@
           "page": 18,
           "src": "kb/figures/bios-06/p18-1.webp",
           "width": 743,
-          "height": 236
+          "height": 236,
+          "kind": "text"
         },
         {
           "t": "formula",
@@ -657,7 +671,8 @@
           "page": 19,
           "src": "kb/figures/bios-06/p19-1.webp",
           "width": 743,
-          "height": 254
+          "height": 254,
+          "kind": "text"
         },
         {
           "t": "formula",
@@ -671,7 +686,8 @@
           "page": 20,
           "src": "kb/figures/bios-06/p20-1.webp",
           "width": 742,
-          "height": 395
+          "height": 395,
+          "kind": "text"
         }
       ]
     },

@@ -113,6 +113,10 @@ a { color: var(--primary); }
 .kb-figure img { display: block; max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
 /* What is left of a page replaced for the public PDF: the notice has its own box. */
 .kb-replaced img { border: 0; border-radius: 0; }
+/* The cropped original of a rebuilt picture, shown folded while a chapter is in review. */
+.kb-source-figure { margin: 6px 0 16px; font-size: 0.86rem; }
+.kb-source-figure summary { cursor: pointer; color: var(--muted); }
+.kb-source-figure .kb-figure { margin-top: 8px; }
 .kb-figure figcaption { margin-top: 4px; color: var(--muted); font-size: 0.84rem; }
 
 .kb-chapter-foot { margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.9rem; }

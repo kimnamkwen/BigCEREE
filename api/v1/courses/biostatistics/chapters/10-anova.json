@@ -61,14 +61,16 @@
           "page": 5,
           "src": "kb/figures/bios-10/p05-1.webp",
           "width": 276,
-          "height": 198
+          "height": 198,
+          "kind": "chart"
         },
         {
           "t": "figure",
           "page": 5,
           "src": "kb/figures/bios-10/p05-2.webp",
           "width": 282,
-          "height": 201
+          "height": 201,
+          "kind": "chart"
         },
         {
           "t": "h3",
@@ -207,7 +209,8 @@
           "src": "kb/figures/bios-10/p08-replaced.webp",
           "width": 677,
           "height": 132,
-          "replaced": true
+          "replaced": true,
+          "kind": "notice"
         },
         {
           "t": "h4",
@@ -247,7 +250,8 @@
           "page": 12,
           "src": "kb/figures/bios-10/p12-1.webp",
           "width": 705,
-          "height": 357
+          "height": 357,
+          "kind": "table"
         },
         {
           "t": "h4",
@@ -362,42 +366,48 @@
           "page": 9,
           "src": "kb/figures/bios-10/p09-1.webp",
           "width": 413,
-          "height": 215
+          "height": 215,
+          "kind": "chart"
         },
         {
           "t": "figure",
           "page": 10,
           "src": "kb/figures/bios-10/p10-1.webp",
           "width": 75,
-          "height": 53
+          "height": 53,
+          "kind": "screen"
         },
         {
           "t": "figure",
           "page": 10,
           "src": "kb/figures/bios-10/p10-2.webp",
           "width": 463,
-          "height": 94
+          "height": 94,
+          "kind": "screen"
         },
         {
           "t": "figure",
           "page": 10,
           "src": "kb/figures/bios-10/p10-3.webp",
           "width": 302,
-          "height": 41
+          "height": 41,
+          "kind": "screen"
         },
         {
           "t": "figure",
           "page": 10,
           "src": "kb/figures/bios-10/p10-4.webp",
           "width": 459,
-          "height": 99
+          "height": 99,
+          "kind": "table"
         },
         {
           "t": "figure",
           "page": 11,
           "src": "kb/figures/bios-10/p11-1.webp",
           "width": 441,
-          "height": 203
+          "height": 203,
+          "kind": "chart"
         },
         {
           "t": "h3",

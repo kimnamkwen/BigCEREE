@@ -155,7 +155,8 @@
           "page": 8,
           "src": "kb/figures/bios-05/p08-1.webp",
           "width": 743,
-          "height": 410
+          "height": 410,
+          "kind": "chart"
         },
         {
           "t": "h3",
@@ -167,7 +168,8 @@
           "page": 9,
           "src": "kb/figures/bios-05/p09-1.webp",
           "width": 745,
-          "height": 134
+          "height": 134,
+          "kind": "text"
         },
         {
           "t": "h3",
@@ -179,7 +181,8 @@
           "page": 10,
           "src": "kb/figures/bios-05/p10-1.webp",
           "width": 743,
-          "height": 104
+          "height": 104,
+          "kind": "text"
         },
         {
           "t": "h3",
@@ -261,7 +264,8 @@
           "page": 12,
           "src": "kb/figures/bios-05/p12-1.webp",
           "width": 743,
-          "height": 351
+          "height": 351,
+          "kind": "text"
         },
         {
           "t": "h3",
@@ -285,7 +289,9 @@
           "page": 13,
           "src": "kb/figures/bios-05/p13-1.webp",
           "width": 184,
-          "height": 102
+          "height": 102,
+          "kind": "formula",
+          "rebuilt": "tex"
         },
         {
           "t": "h3",
@@ -381,7 +387,9 @@
           "page": 16,
           "src": "kb/figures/bios-05/p16-1.webp",
           "width": 391,
-          "height": 357
+          "height": 357,
+          "kind": "formula",
+          "rebuilt": "tex"
         },
         {
           "t": "h3",
@@ -486,7 +494,8 @@
           "page": 19,
           "src": "kb/figures/bios-05/p19-1.webp",
           "width": 743,
-          "height": 369
+          "height": 369,
+          "kind": "text"
         },
         {
           "t": "h3",
@@ -596,7 +605,9 @@
           "page": 22,
           "src": "kb/figures/bios-05/p22-1.webp",
           "width": 743,
-          "height": 383
+          "height": 383,
+          "kind": "formula",
+          "rebuilt": "tex"
         },
         {
           "t": "h3",
@@ -608,7 +619,8 @@
           "page": 23,
           "src": "kb/figures/bios-05/p23-1.webp",
           "width": 731,
-          "height": 107
+          "height": 107,
+          "kind": "text"
         }
       ]
     },
@@ -655,7 +667,8 @@
           "page": 25,
           "src": "kb/figures/bios-05/p25-1.webp",
           "width": 765,
-          "height": 373
+          "height": 373,
+          "kind": "screen"
         }
       ]
     }

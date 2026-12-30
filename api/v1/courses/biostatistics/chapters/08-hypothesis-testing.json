@@ -219,7 +219,8 @@
           "page": 8,
           "src": "kb/figures/bios-08/p08-1.webp",
           "width": 503,
-          "height": 459
+          "height": 459,
+          "kind": "chart"
         }
       ]
     },
@@ -399,7 +400,8 @@
           "page": 13,
           "src": "kb/figures/bios-08/p13-1.webp",
           "width": 743,
-          "height": 210
+          "height": 210,
+          "kind": "text"
         },
         {
           "t": "h4",
@@ -538,7 +540,8 @@
           "src": "kb/figures/bios-08/p19-replaced.webp",
           "width": 707,
           "height": 272,
-          "replaced": true
+          "replaced": true,
+          "kind": "notice"
         }
       ]
     },

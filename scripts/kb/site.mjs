@@ -127,7 +127,11 @@ function nodeHtml(node, chapter, rootPath, ids) {
       // The nearest heading tells a screen reader what the picture is about.
       const about = ids.heading ?? chapter.title;
       const caption = inReview(chapter) ? `<figcaption>원본 ${node.page}쪽</figcaption>` : '';
-      return `<figure class="kb-figure${node.replaced ? ' kb-replaced' : ''}${node.original ? ' kb-original' : ''}"${src}><img src="${rootPath}${node.src}" alt="${esc(about)} 그림" loading="lazy" width="${node.width}" height="${node.height}">${caption}</figure>\n`;
+      const figure = `<figure class="kb-figure${node.replaced ? ' kb-replaced' : ''}${node.original ? ' kb-original' : ''}"${src}><img src="${rootPath}${node.src}" alt="${esc(about)} 그림" loading="lazy" width="${node.width}" height="${node.height}">${caption}</figure>`;
+      // A picture rebuilt as LaTeX, text, a table or a drawing is shown by what
+      // replaced it; the cropped original stays for review.
+      if (node.rebuilt) return inReview(chapter) ? `<details class="kb-source-figure"><summary>원본 그림 (${node.page}쪽)</summary>${figure}</details>\n` : '';
+      return `${figure}\n`;
     }
     default: return node.strong ? `<p${src}><strong>${withMath(node.text, node.math)}</strong></p>\n` : `<p${src}>${withMath(node.text, node.math)}</p>\n`;
   }

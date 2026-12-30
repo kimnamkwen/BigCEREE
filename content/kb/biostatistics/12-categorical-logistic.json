@@ -67,14 +67,16 @@
           "page": 5,
           "src": "kb/figures/bios-12/p05-1.webp",
           "width": 747,
-          "height": 374
+          "height": 374,
+          "kind": "text"
         },
         {
           "t": "figure",
           "page": 6,
           "src": "kb/figures/bios-12/p06-1.webp",
           "width": 743,
-          "height": 273
+          "height": 273,
+          "kind": "text"
         },
         {
           "t": "h3",
@@ -86,7 +88,8 @@
           "page": 7,
           "src": "kb/figures/bios-12/p07-1.webp",
           "width": 750,
-          "height": 422
+          "height": 422,
+          "kind": "text"
         },
         {
           "t": "formula",
@@ -100,14 +103,16 @@
           "page": 8,
           "src": "kb/figures/bios-12/p08-1.webp",
           "width": 705,
-          "height": 466
+          "height": 466,
+          "kind": "text"
         },
         {
           "t": "figure",
           "page": 9,
           "src": "kb/figures/bios-12/p09-1.webp",
           "width": 748,
-          "height": 225
+          "height": 225,
+          "kind": "text"
         },
         {
           "t": "h3",
@@ -119,7 +124,8 @@
           "page": 10,
           "src": "kb/figures/bios-12/p10-1.webp",
           "width": 750,
-          "height": 342
+          "height": 342,
+          "kind": "text"
         },
         {
           "t": "formula",
@@ -133,7 +139,8 @@
           "page": 11,
           "src": "kb/figures/bios-12/p11-1.webp",
           "width": 743,
-          "height": 326
+          "height": 326,
+          "kind": "text"
         },
         {
           "t": "formula",
@@ -147,7 +154,8 @@
           "page": 12,
           "src": "kb/figures/bios-12/p12-1.webp",
           "width": 750,
-          "height": 252
+          "height": 252,
+          "kind": "text"
         },
         {
           "t": "h3",
@@ -159,7 +167,8 @@
           "page": 13,
           "src": "kb/figures/bios-12/p13-1.webp",
           "width": 750,
-          "height": 393
+          "height": 393,
+          "kind": "text"
         },
         {
           "t": "formula",
@@ -173,7 +182,8 @@
           "page": 14,
           "src": "kb/figures/bios-12/p14-1.webp",
           "width": 750,
-          "height": 228
+          "height": 228,
+          "kind": "text"
         },
         {
           "t": "h3",
@@ -206,7 +216,8 @@
           "page": 15,
           "src": "kb/figures/bios-12/p15-1.webp",
           "width": 700,
-          "height": 465
+          "height": 465,
+          "kind": "text"
         }
       ]
     },
@@ -235,7 +246,8 @@
           "page": 16,
           "src": "kb/figures/bios-12/p16-1.webp",
           "width": 750,
-          "height": 404
+          "height": 404,
+          "kind": "text"
         },
         {
           "t": "formula",
@@ -270,7 +282,8 @@
           "page": 17,
           "src": "kb/figures/bios-12/p17-1.webp",
           "width": 750,
-          "height": 355
+          "height": 355,
+          "kind": "text"
         },
         {
           "t": "h3",
@@ -303,7 +316,8 @@
           "page": 18,
           "src": "kb/figures/bios-12/p18-1.webp",
           "width": 750,
-          "height": 374
+          "height": 374,
+          "kind": "text"
         },
         {
           "t": "figure",
@@ -311,7 +325,8 @@
           "src": "kb/figures/bios-12/p19-replaced.webp",
           "width": 713,
           "height": 445,
-          "replaced": true
+          "replaced": true,
+          "kind": "notice"
         },
         {
           "t": "formula",
@@ -353,14 +368,16 @@
           "page": 20,
           "src": "kb/figures/bios-12/p20-1.webp",
           "width": 750,
-          "height": 461
+          "height": 461,
+          "kind": "text"
         },
         {
           "t": "figure",
           "page": 21,
           "src": "kb/figures/bios-12/p21-1.webp",
           "width": 750,
-          "height": 378
+          "height": 378,
+          "kind": "text"
         },
         {
           "t": "h3",
@@ -386,21 +403,25 @@
           "page": 22,
           "src": "kb/figures/bios-12/p22-1.webp",
           "width": 605,
-          "height": 443
+          "height": 443,
+          "kind": "text"
         },
         {
           "t": "figure",
           "page": 22,
           "src": "kb/figures/bios-12/p22-2.webp",
           "width": 462,
-          "height": 283
+          "height": 283,
+          "kind": "chart"
         },
         {
           "t": "figure",
           "page": 22,
           "src": "kb/figures/bios-12/p22-3.webp",
           "width": 199,
-          "height": 60
+          "height": 60,
+          "kind": "formula",
+          "rebuilt": "tex"
         },
         {
           "t": "h3",

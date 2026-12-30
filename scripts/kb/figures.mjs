@@ -129,14 +129,23 @@ export async function extractFigures(root, lesson, { write = false } = {}) {
 // Puts a page's figures where its old page figure stood (after the text taken
 // from that page), or after that page's last block. Front and back matter (the
 // cover, contents and closing slides) is not part of the book.
+// A figure's `kind` and `rebuilt` (set by review, not by the converter) stay
+// with its crop when the figures are placed again.
 export function placeFigures(chapter, byPage) {
   const placed = new Set();
+  const kept = {};
+  for (const section of chapter.sections) {
+    for (const node of section.body) {
+      if (node.t === 'figure' && node.src) kept[node.src] = Object.fromEntries(['kind', 'rebuilt'].filter(key => node[key] !== undefined).map(key => [key, node[key]]));
+    }
+  }
+  const withKept = figure => ({ ...figure, ...kept[figure.src] });
   const sections = chapter.sections.map((section) => {
     const body = section.body.flatMap((node) => {
       if (node.t !== 'figure') return [node];
       if (placed.has(node.page) || !byPage[node.page]) return [];
       placed.add(node.page);
-      return byPage[node.page].map(figure => ({ t: 'figure', page: node.page, ...figure }));
+      return byPage[node.page].map(figure => ({ t: 'figure', page: node.page, ...withKept(figure) }));
     });
     for (const page of section.pages) {
       if (placed.has(page) || !byPage[page]) continue;
@@ -144,7 +153,7 @@ export function placeFigures(chapter, byPage) {
       const lastOfPage = body.findLastIndex(node => node.page === page);
       const nextPage = body.findIndex(node => node.page > page);
       const at = lastOfPage >= 0 ? lastOfPage + 1 : nextPage >= 0 ? nextPage : body.length;
-      body.splice(at, 0, ...byPage[page].map(figure => ({ t: 'figure', page, ...figure })));
+      body.splice(at, 0, ...byPage[page].map(figure => ({ t: 'figure', page, ...withKept(figure) })));
     }
     return { ...section, body };
   });

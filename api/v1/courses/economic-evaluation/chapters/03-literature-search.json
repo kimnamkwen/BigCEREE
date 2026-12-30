@@ -332,7 +332,8 @@
           "src": "kb/figures/econ-03/p14-original.webp",
           "width": 686,
           "height": 452,
-          "original": true
+          "original": true,
+          "kind": "screen"
         },
         {
           "t": "h3",
@@ -746,7 +747,8 @@
           "src": "kb/figures/econ-03/p27-original.webp",
           "width": 546,
           "height": 324,
-          "original": true
+          "original": true,
+          "kind": "screen"
         }
       ]
     },
@@ -825,14 +827,16 @@
           "page": 29,
           "src": "kb/figures/econ-03/p29-1.webp",
           "width": 542,
-          "height": 399
+          "height": 399,
+          "kind": "screen"
         },
         {
           "t": "figure",
           "page": 30,
           "src": "kb/figures/econ-03/p30-1.webp",
           "width": 743,
-          "height": 458
+          "height": 458,
+          "kind": "screen"
         },
         {
           "t": "figure",
@@ -840,7 +844,8 @@
           "src": "kb/figures/econ-03/p31-original.webp",
           "width": 526,
           "height": 405,
-          "original": true
+          "original": true,
+          "kind": "screen"
         },
         {
           "t": "figure",
@@ -848,7 +853,8 @@
           "src": "kb/figures/econ-03/p32-original.webp",
           "width": 731,
           "height": 503,
-          "original": true
+          "original": true,
+          "kind": "screen"
         },
         {
           "t": "h4",
@@ -870,7 +876,8 @@
           "page": 33,
           "src": "kb/figures/econ-03/p33-1.webp",
           "width": 485,
-          "height": 286
+          "height": 286,
+          "kind": "screen"
         }
       ]
     },
@@ -893,7 +900,8 @@
           "page": 34,
           "src": "kb/figures/econ-03/p34-1.webp",
           "width": 743,
-          "height": 434
+          "height": 434,
+          "kind": "screen"
         },
         {
           "t": "h3",
@@ -905,7 +913,8 @@
           "page": 35,
           "src": "kb/figures/econ-03/p35-1.webp",
           "width": 687,
-          "height": 459
+          "height": 459,
+          "kind": "screen"
         }
       ]
     }

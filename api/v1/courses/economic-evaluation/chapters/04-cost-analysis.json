@@ -177,7 +177,8 @@
           "src": "kb/figures/econ-04/p08-original.webp",
           "width": 635,
           "height": 325,
-          "original": true
+          "original": true,
+          "kind": "table"
         },
         {
           "t": "h4",
@@ -482,7 +483,8 @@
           "src": "kb/figures/econ-04/p16-original.webp",
           "width": 727,
           "height": 341,
-          "original": true
+          "original": true,
+          "kind": "table"
         },
         {
           "t": "figure",
@@ -490,7 +492,8 @@
           "src": "kb/figures/econ-04/p17-original.webp",
           "width": 645,
           "height": 373,
-          "original": true
+          "original": true,
+          "kind": "table"
         },
         {
           "t": "figure",
@@ -498,7 +501,8 @@
           "src": "kb/figures/econ-04/p18-original.webp",
           "width": 634,
           "height": 310,
-          "original": true
+          "original": true,
+          "kind": "chart"
         },
         {
           "t": "h3",
@@ -727,7 +731,8 @@
           "src": "kb/figures/econ-04/p26-original.webp",
           "width": 713,
           "height": 392,
-          "original": true
+          "original": true,
+          "kind": "table"
         },
         {
           "t": "figure",
@@ -735,7 +740,8 @@
           "src": "kb/figures/econ-04/p27-original.webp",
           "width": 459,
           "height": 366,
-          "original": true
+          "original": true,
+          "kind": "chart"
         },
         {
           "t": "figure",
@@ -743,7 +749,8 @@
           "src": "kb/figures/econ-04/p28-original.webp",
           "width": 535,
           "height": 288,
-          "original": true
+          "original": true,
+          "kind": "chart"
         },
         {
           "t": "figure",
@@ -751,7 +758,8 @@
           "src": "kb/figures/econ-04/p29-original.webp",
           "width": 682,
           "height": 93,
-          "original": true
+          "original": true,
+          "kind": "table"
         },
         {
           "t": "figure",
@@ -759,7 +767,8 @@
           "src": "kb/figures/econ-04/p30-original.webp",
           "width": 595,
           "height": 443,
-          "original": true
+          "original": true,
+          "kind": "text"
         },
         {
           "t": "figure",
@@ -767,7 +776,8 @@
           "src": "kb/figures/econ-04/p31-original.webp",
           "width": 753,
           "height": 436,
-          "original": true
+          "original": true,
+          "kind": "screen"
         }
       ]
     }

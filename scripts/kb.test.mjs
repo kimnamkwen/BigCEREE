@@ -79,6 +79,23 @@ test('edited chapters use only text the converter found in the PDF', async () =>
   }
 });
 
+test('a picture rebuilt as LaTeX shows only as a folded original while in review', () => {
+  let rebuilt = 0;
+  for (const lesson of lessonList(root).filter(item => item.pdf)) {
+    const chapter = readJson(join(root, 'content/kb', lesson.course, `${lesson.slug}.json`));
+    const html = readFileSync(join(root, 'kb', lesson.course, lesson.slug, 'index.html'), 'utf8');
+    for (const node of chapter.sections.flatMap(section => section.body).filter(item => item.t === 'figure')) {
+      if (node.kind === 'formula') assert.equal(node.rebuilt, 'tex', node.src);
+      if (!node.rebuilt) continue;
+      rebuilt++;
+      const at = html.indexOf(node.src);
+      if (chapter.status === 'draft') assert.ok(html.lastIndexOf('<details class="kb-source-figure">', at) > html.lastIndexOf('</details>', at), node.src);
+      else assert.equal(at, -1, node.src);
+    }
+  }
+  assert.ok(rebuilt >= 50);
+});
+
 test('formulas are typeset and keep their text', async () => {
   const { texHtml } = await import('./kb/site.mjs');
   assert.match(texHtml('\\frac{C_1 - C_0}{E_1 - E_0}', true), /class="katex-display"/);

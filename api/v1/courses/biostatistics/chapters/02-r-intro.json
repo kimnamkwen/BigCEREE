@@ -30,14 +30,16 @@
           "page": 4,
           "src": "kb/figures/bios-02/p04-1.webp",
           "width": 756,
-          "height": 310
+          "height": 310,
+          "kind": "screen"
         },
         {
           "t": "figure",
           "page": 4,
           "src": "kb/figures/bios-02/p04-2.webp",
           "width": 513,
-          "height": 275
+          "height": 275,
+          "kind": "screen"
         },
         {
           "t": "h3",
@@ -67,7 +69,8 @@
           "page": 5,
           "src": "kb/figures/bios-02/p05-1.webp",
           "width": 633,
-          "height": 320
+          "height": 320,
+          "kind": "screen"
         }
       ]
     },
@@ -201,7 +204,8 @@
           "page": 9,
           "src": "kb/figures/bios-02/p09-1.webp",
           "width": 800,
-          "height": 464
+          "height": 464,
+          "kind": "screen"
         },
         {
           "t": "figure",
@@ -209,7 +213,8 @@
           "src": "kb/figures/bios-02/p10-replaced.webp",
           "width": 713,
           "height": 201,
-          "replaced": true
+          "replaced": true,
+          "kind": "notice"
         },
         {
           "t": "h3",

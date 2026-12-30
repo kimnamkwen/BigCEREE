@@ -96,28 +96,32 @@
           "page": 6,
           "src": "kb/figures/bios-01/p06-1.webp",
           "width": 756,
-          "height": 310
+          "height": 310,
+          "kind": "screen"
         },
         {
           "t": "figure",
           "page": 6,
           "src": "kb/figures/bios-01/p06-2.webp",
           "width": 513,
-          "height": 275
+          "height": 275,
+          "kind": "screen"
         },
         {
           "t": "figure",
           "page": 7,
           "src": "kb/figures/bios-01/p07-1.webp",
           "width": 756,
-          "height": 310
+          "height": 310,
+          "kind": "screen"
         },
         {
           "t": "figure",
           "page": 7,
           "src": "kb/figures/bios-01/p07-2.webp",
           "width": 513,
-          "height": 275
+          "height": 275,
+          "kind": "screen"
         },
         {
           "t": "h3",
@@ -139,7 +143,8 @@
           "page": 8,
           "src": "kb/figures/bios-01/p08-1.webp",
           "width": 798,
-          "height": 374
+          "height": 374,
+          "kind": "screen"
         },
         {
           "t": "figure",
@@ -147,7 +152,8 @@
           "src": "kb/figures/bios-01/p09-replaced.webp",
           "width": 677,
           "height": 130,
-          "replaced": true
+          "replaced": true,
+          "kind": "notice"
         },
         {
           "t": "h3",
@@ -189,14 +195,16 @@
           "page": 10,
           "src": "kb/figures/bios-01/p10-1.webp",
           "width": 473,
-          "height": 261
+          "height": 261,
+          "kind": "screen"
         },
         {
           "t": "figure",
           "page": 11,
           "src": "kb/figures/bios-01/p11-1.webp",
           "width": 763,
-          "height": 426
+          "height": 426,
+          "kind": "screen"
         }
       ]
     }
