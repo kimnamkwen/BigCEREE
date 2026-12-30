@@ -48,7 +48,9 @@ const noteHtml = text => esc(text).replace(/&lt;(\/?)(sup|sub)&gt;/g, '<$1$2>');
 const noTags = text => String(text ?? '').replace(/<\/?(?:sup|sub)>/g, '');
 const byNumber = (a, b) => a.localeCompare(b, 'en', { numeric: true });
 const pad = n => String(n).padStart(2, '0');
-const pageImage = (dir, n) => `lessons/${dir}/original-p${pad(n)}.webp`;
+// Source links (to the PDF page a part came from) are for review: a chapter
+// shows them while it is a draft and drops them once it is reviewed.
+const inReview = chapter => chapter.status === 'draft';
 // "1. CUA vs. CEA" under section "1. 개요": the slide's own number is shown lighter
 // than the text so the two numbering levels are not read as one.
 const headingText = (text) => {
@@ -122,9 +124,10 @@ function nodeHtml(node, chapter, rootPath, ids) {
       : `<p class="kb-formula"${src}>${esc(node.text)}</p>\n`;
     case 'note': return `<p class="kb-note"${src}>${esc(node.text)}</p>\n`;
     case 'figure': {
-      // The nearest heading tells a screen reader what the slide is about.
+      // The nearest heading tells a screen reader what the picture is about.
       const about = ids.heading ?? chapter.title;
-      return `<figure class="kb-figure"${src}><img src="${rootPath}${pageImage(chapter.source.dir, node.page)}" alt="${esc(about)} (${node.page}쪽)" loading="lazy" width="1100" height="825"><figcaption>원본 ${node.page}쪽</figcaption></figure>\n`;
+      const caption = inReview(chapter) ? `<figcaption>원본 ${node.page}쪽</figcaption>` : '';
+      return `<figure class="kb-figure${node.replaced ? ' kb-replaced' : ''}"${src}><img src="${rootPath}${node.src}" alt="${esc(about)} 그림" loading="lazy" width="${node.width}" height="${node.height}">${caption}</figure>\n`;
     }
     default: return node.strong ? `<p${src}><strong>${withMath(node.text, node.math)}</strong></p>\n` : `<p${src}>${withMath(node.text, node.math)}</p>\n`;
   }
@@ -137,7 +140,7 @@ function sectionsHtml(chapter, rootPath) {
     const subs = [];
     const ids = { next: () => `${section.id}-${++count}`, heading: section.title };
     let html = `<section class="kb-section" aria-labelledby="${section.id}">\n<h2 id="${section.id}"><span class="kb-num">${index + 1}.</span> ${esc(section.title)}</h2>\n`;
-    html += `<p class="kb-source"><a href="${rootPath}lessons/${chapter.source.dir}/${chapter.source.pdf}#page=${section.pages[0]}" target="_blank" rel="noopener">원본 ${pageSpan(section.pages)}</a></p>\n`;
+    if (inReview(chapter)) html += `<p class="kb-source"><a href="${rootPath}lessons/${chapter.source.dir}/${chapter.source.pdf}#page=${section.pages[0]}" target="_blank" rel="noopener">원본 ${pageSpan(section.pages)}</a></p>\n`;
     for (const node of section.body) {
       const part = nodeHtml(node, chapter, rootPath, ids);
       if (node.t === 'h3') subs.push({ id: `${section.id}-${count}`, label: node.text });
@@ -327,8 +330,8 @@ function chapterPage(book, chapter, index) {
 <nav class="kb-crumb" aria-label="위치"><a href="${rootPath}kb/index.html">수업 자료집</a> › <a href="../index.html">${esc(book.course.name)}</a> › ${chapter.week}장</nav>
 <h1>${chapter.week}. ${esc(chapter.title)}</h1>
 ${status}
-${front}${body}${back}${practiceHtml}<footer class="kb-chapter-foot">
-<p class="kb-foot-links"><a href="${rootPath}lessons/${chapter.source.dir}/${chapter.source.pdf}" target="_blank" rel="noopener">출처 PDF</a><a href="${rootPath}classes/${book.course.id}/${chapter.slug}/present/index.html">${chapter.week}주차 수업 화면</a></p>
+${body}${practiceHtml}<footer class="kb-chapter-foot">
+<p class="kb-foot-links">${inReview(chapter) ? `<a href="${rootPath}lessons/${chapter.source.dir}/${chapter.source.pdf}" target="_blank" rel="noopener">출처 PDF</a>` : ''}<a href="${rootPath}classes/${book.course.id}/${chapter.slug}/present/index.html">${chapter.week}주차 수업 화면</a></p>
 ${pager}
 </footer>
 </div>

@@ -10,11 +10,6 @@
     "pdf": "bios-02-slides.pdf",
     "pages": 14
   },
-  "front": [
-    1,
-    2,
-    3
-  ],
   "sections": [
     {
       "id": "excel",
@@ -32,7 +27,17 @@
         },
         {
           "t": "figure",
-          "page": 4
+          "page": 4,
+          "src": "kb/figures/bios-02/p04-1.webp",
+          "width": 756,
+          "height": 310
+        },
+        {
+          "t": "figure",
+          "page": 4,
+          "src": "kb/figures/bios-02/p04-2.webp",
+          "width": 513,
+          "height": 275
         },
         {
           "t": "h3",
@@ -59,7 +64,10 @@
         },
         {
           "t": "figure",
-          "page": 5
+          "page": 5,
+          "src": "kb/figures/bios-02/p05-1.webp",
+          "width": 633,
+          "height": 320
         }
       ]
     },
@@ -115,10 +123,6 @@
           "page": 6
         },
         {
-          "t": "figure",
-          "page": 6
-        },
-        {
           "t": "h3",
           "text": "R program 소개",
           "page": 7
@@ -162,10 +166,6 @@
           "page": 8
         },
         {
-          "t": "figure",
-          "page": 8
-        },
-        {
           "t": "list",
           "items": [
             {
@@ -192,21 +192,24 @@
           "page": 7
         },
         {
-          "t": "figure",
-          "page": 7
-        },
-        {
           "t": "h4",
           "text": "R studio",
           "page": 9
         },
         {
           "t": "figure",
-          "page": 9
+          "page": 9,
+          "src": "kb/figures/bios-02/p09-1.webp",
+          "width": 800,
+          "height": 464
         },
         {
           "t": "figure",
-          "page": 10
+          "page": 10,
+          "src": "kb/figures/bios-02/p10-replaced.webp",
+          "width": 713,
+          "height": 201,
+          "replaced": true
         },
         {
           "t": "h3",
@@ -244,10 +247,6 @@
           "page": 11
         },
         {
-          "t": "figure",
-          "page": 11
-        },
-        {
           "t": "h3",
           "text": "Library",
           "page": 12
@@ -272,10 +271,6 @@
               "level": 1
             }
           ],
-          "page": 12
-        },
-        {
-          "t": "figure",
           "page": 12
         },
         {
@@ -325,22 +320,13 @@
           "page": 13
         },
         {
-          "t": "figure",
-          "page": 13
-        },
-        {
           "t": "h3",
           "text": "R program 실습",
-          "page": 14
-        },
-        {
-          "t": "figure",
           "page": 14
         }
       ]
     }
   ],
-  "back": [],
   "generated": {
     "by": "converter",
     "date": "2026-12-29",

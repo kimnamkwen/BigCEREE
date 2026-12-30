@@ -10,12 +10,6 @@
     "pdf": "bios-03-slides.pdf",
     "pages": 45
   },
-  "front": [
-    1,
-    2,
-    3,
-    4
-  ],
   "sections": [
     {
       "id": "section-1",
@@ -53,10 +47,6 @@
           "page": 5
         },
         {
-          "t": "figure",
-          "page": 5
-        },
-        {
           "t": "h3",
           "text": "2. 변수",
           "page": 6
@@ -81,10 +71,6 @@
           "page": 6
         },
         {
-          "t": "figure",
-          "page": 6
-        },
-        {
           "t": "h3",
           "text": "3. 확률변수",
           "page": 7
@@ -106,10 +92,6 @@
               "level": 0
             }
           ],
-          "page": 7
-        },
-        {
-          "t": "figure",
           "page": 7
         },
         {
@@ -146,10 +128,6 @@
               "level": 0
             }
           ],
-          "page": 8
-        },
-        {
-          "t": "figure",
           "page": 8
         }
       ]
@@ -451,17 +429,16 @@
           "page": 9
         },
         {
-          "t": "figure",
-          "page": 9
-        },
-        {
           "t": "h3",
           "text": "2. 도수분포표",
           "page": 10
         },
         {
           "t": "figure",
-          "page": 10
+          "page": 10,
+          "src": "kb/figures/bios-03/p10-1.webp",
+          "width": 624,
+          "height": 420
         },
         {
           "t": "h3",
@@ -470,7 +447,10 @@
         },
         {
           "t": "figure",
-          "page": 11
+          "page": 11,
+          "src": "kb/figures/bios-03/p11-1.webp",
+          "width": 755,
+          "height": 421
         },
         {
           "t": "h3",
@@ -516,11 +496,17 @@
         },
         {
           "t": "figure",
-          "page": 12
+          "page": 12,
+          "src": "kb/figures/bios-03/p12-1.webp",
+          "width": 732,
+          "height": 418
         },
         {
           "t": "figure",
-          "page": 13
+          "page": 13,
+          "src": "kb/figures/bios-03/p13-1.webp",
+          "width": 734,
+          "height": 420
         }
       ]
     },
@@ -576,7 +562,10 @@
         },
         {
           "t": "figure",
-          "page": 14
+          "page": 14,
+          "src": "kb/figures/bios-03/p14-1.webp",
+          "width": 413,
+          "height": 127
         },
         {
           "t": "h3",
@@ -585,7 +574,10 @@
         },
         {
           "t": "figure",
-          "page": 15
+          "page": 15,
+          "src": "kb/figures/bios-03/p15-1.webp",
+          "width": 409,
+          "height": 425
         },
         {
           "t": "h3",
@@ -608,7 +600,10 @@
         },
         {
           "t": "figure",
-          "page": 16
+          "page": 16,
+          "src": "kb/figures/bios-03/p16-1.webp",
+          "width": 754,
+          "height": 193
         },
         {
           "t": "formula",
@@ -626,7 +621,10 @@
         },
         {
           "t": "figure",
-          "page": 17
+          "page": 17,
+          "src": "kb/figures/bios-03/p17-1.webp",
+          "width": 712,
+          "height": 255
         },
         {
           "t": "formula",
@@ -651,7 +649,10 @@
         },
         {
           "t": "figure",
-          "page": 18
+          "page": 18,
+          "src": "kb/figures/bios-03/p18-1.webp",
+          "width": 752,
+          "height": 252
         },
         {
           "t": "h3",
@@ -674,7 +675,10 @@
         },
         {
           "t": "figure",
-          "page": 19
+          "page": 19,
+          "src": "kb/figures/bios-03/p19-1.webp",
+          "width": 643,
+          "height": 205
         },
         {
           "t": "h3",
@@ -690,7 +694,10 @@
         },
         {
           "t": "figure",
-          "page": 20
+          "page": 20,
+          "src": "kb/figures/bios-03/p20-1.webp",
+          "width": 732,
+          "height": 195
         },
         {
           "t": "formula",
@@ -708,7 +715,10 @@
         },
         {
           "t": "figure",
-          "page": 21
+          "page": 21,
+          "src": "kb/figures/bios-03/p21-1.webp",
+          "width": 753,
+          "height": 328
         },
         {
           "t": "h3",
@@ -731,7 +741,10 @@
         },
         {
           "t": "figure",
-          "page": 22
+          "page": 22,
+          "src": "kb/figures/bios-03/p22-1.webp",
+          "width": 737,
+          "height": 107
         },
         {
           "t": "h3",
@@ -768,7 +781,17 @@
         },
         {
           "t": "figure",
-          "page": 23
+          "page": 23,
+          "src": "kb/figures/bios-03/p23-1.webp",
+          "width": 758,
+          "height": 208
+        },
+        {
+          "t": "figure",
+          "page": 23,
+          "src": "kb/figures/bios-03/p23-2.webp",
+          "width": 384,
+          "height": 40
         },
         {
           "t": "h3",
@@ -791,7 +814,17 @@
         },
         {
           "t": "figure",
-          "page": 24
+          "page": 24,
+          "src": "kb/figures/bios-03/p24-1.webp",
+          "width": 758,
+          "height": 247
+        },
+        {
+          "t": "figure",
+          "page": 24,
+          "src": "kb/figures/bios-03/p24-2.webp",
+          "width": 216,
+          "height": 52
         },
         {
           "t": "formula",
@@ -816,7 +849,10 @@
         },
         {
           "t": "figure",
-          "page": 25
+          "page": 25,
+          "src": "kb/figures/bios-03/p25-1.webp",
+          "width": 758,
+          "height": 271
         },
         {
           "t": "formula",
@@ -841,7 +877,10 @@
         },
         {
           "t": "figure",
-          "page": 26
+          "page": 26,
+          "src": "kb/figures/bios-03/p26-1.webp",
+          "width": 758,
+          "height": 183
         },
         {
           "t": "formula",
@@ -887,7 +926,10 @@
         },
         {
           "t": "figure",
-          "page": 27
+          "page": 27,
+          "src": "kb/figures/bios-03/p27-1.webp",
+          "width": 758,
+          "height": 382
         },
         {
           "t": "h4",
@@ -944,10 +986,6 @@
           "page": 28
         },
         {
-          "t": "figure",
-          "page": 28
-        },
-        {
           "t": "h4",
           "text": "5. 예제 2",
           "page": 29
@@ -973,11 +1011,11 @@
         },
         {
           "t": "figure",
-          "page": 29
-        },
-        {
-          "t": "figure",
-          "page": 30
+          "page": 30,
+          "src": "kb/figures/bios-03/p30-replaced.webp",
+          "width": 740,
+          "height": 422,
+          "replaced": true
         }
       ]
     },
@@ -1008,7 +1046,10 @@
         },
         {
           "t": "figure",
-          "page": 31
+          "page": 31,
+          "src": "kb/figures/bios-03/p31-1.webp",
+          "width": 680,
+          "height": 381
         },
         {
           "t": "h3",
@@ -1031,7 +1072,10 @@
         },
         {
           "t": "figure",
-          "page": 32
+          "page": 32,
+          "src": "kb/figures/bios-03/p32-1.webp",
+          "width": 743,
+          "height": 405
         },
         {
           "t": "h3",
@@ -1054,7 +1098,10 @@
         },
         {
           "t": "figure",
-          "page": 33
+          "page": 33,
+          "src": "kb/figures/bios-03/p33-1.webp",
+          "width": 730,
+          "height": 421
         },
         {
           "t": "h3",
@@ -1113,10 +1160,6 @@
               "50"
             ]
           ],
-          "page": 34
-        },
-        {
-          "t": "figure",
           "page": 34
         },
         {
@@ -1179,10 +1222,6 @@
           "page": 35
         },
         {
-          "t": "figure",
-          "page": 35
-        },
-        {
           "t": "h3",
           "text": "6. 연속변수 확률분포",
           "page": 36
@@ -1205,10 +1244,6 @@
         {
           "t": "p",
           "text": "우리나라 전체 인구에 대한 혈압, 키, 몸무게 등",
-          "page": 36
-        },
-        {
-          "t": "figure",
           "page": 36
         },
         {
@@ -1254,10 +1289,6 @@
           "page": 37
         },
         {
-          "t": "figure",
-          "page": 37
-        },
-        {
           "t": "list",
           "items": [
             {
@@ -1269,10 +1300,6 @@
               "level": 0
             }
           ],
-          "page": 38
-        },
-        {
-          "t": "figure",
           "page": 38
         },
         {
@@ -1314,10 +1341,6 @@
           "page": 39
         },
         {
-          "t": "figure",
-          "page": 39
-        },
-        {
           "t": "formula",
           "text": "",
           "tex": "f(x) = {}_{n}C_{x}\\, p^x q^{n-x} = \\binom{n}{x} p^x q^{n-x}",
@@ -1326,7 +1349,10 @@
         },
         {
           "t": "figure",
-          "page": 40
+          "page": 40,
+          "src": "kb/figures/bios-03/p40-1.webp",
+          "width": 739,
+          "height": 214
         },
         {
           "t": "h3",
@@ -1356,7 +1382,10 @@
         },
         {
           "t": "figure",
-          "page": 41
+          "page": 41,
+          "src": "kb/figures/bios-03/p41-1.webp",
+          "width": 740,
+          "height": 365
         },
         {
           "t": "h3",
@@ -1386,7 +1415,10 @@
         },
         {
           "t": "figure",
-          "page": 42
+          "page": 42,
+          "src": "kb/figures/bios-03/p42-1.webp",
+          "width": 726,
+          "height": 413
         },
         {
           "t": "formula",
@@ -1425,7 +1457,17 @@
         },
         {
           "t": "figure",
-          "page": 43
+          "page": 43,
+          "src": "kb/figures/bios-03/p43-1.webp",
+          "width": 744,
+          "height": 347
+        },
+        {
+          "t": "figure",
+          "page": 43,
+          "src": "kb/figures/bios-03/p43-2.webp",
+          "width": 265,
+          "height": 172
         }
       ]
     },
@@ -1494,10 +1536,6 @@
           "page": 44
         },
         {
-          "t": "figure",
-          "page": 44
-        },
-        {
           "t": "h3",
           "text": "Bayes Theorem(진단함수 만들기)",
           "page": 45
@@ -1526,12 +1564,21 @@
         },
         {
           "t": "figure",
-          "page": 45
+          "page": 45,
+          "src": "kb/figures/bios-03/p45-1.webp",
+          "width": 685,
+          "height": 105
+        },
+        {
+          "t": "figure",
+          "page": 45,
+          "src": "kb/figures/bios-03/p45-2.webp",
+          "width": 649,
+          "height": 151
         }
       ]
     }
   ],
-  "back": [],
   "generated": {
     "by": "converter",
     "date": "2026-12-29",

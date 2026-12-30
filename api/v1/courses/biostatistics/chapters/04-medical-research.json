@@ -10,12 +10,6 @@
     "pdf": "bios-04-slides.pdf",
     "pages": 80
   },
-  "front": [
-    1,
-    2,
-    3,
-    4
-  ],
   "sections": [
     {
       "id": "section-1",
@@ -85,10 +79,6 @@
           "page": 5
         },
         {
-          "t": "figure",
-          "page": 5
-        },
-        {
           "t": "h4",
           "text": "2. 인간대상연구 (생명윤리법)",
           "page": 6
@@ -101,10 +91,6 @@
         {
           "t": "p",
           "text": "국가법령정보센터, 생명윤리 및 안전에 관한 법률",
-          "page": 6
-        },
-        {
-          "t": "figure",
           "page": 6
         },
         {
@@ -160,10 +146,6 @@
         {
           "t": "p",
           "text": "신영수 등 : 의학연구방법론, 서울대학교출판문화원",
-          "page": 7
-        },
-        {
-          "t": "figure",
           "page": 7
         },
         {
@@ -223,15 +205,25 @@
         },
         {
           "t": "figure",
-          "page": 8
+          "page": 9,
+          "src": "kb/figures/bios-04/p09-replaced.webp",
+          "width": 677,
+          "height": 152,
+          "replaced": true
         },
         {
           "t": "figure",
-          "page": 9
+          "page": 10,
+          "src": "kb/figures/bios-04/p10-1.webp",
+          "width": 787,
+          "height": 446
         },
         {
           "t": "figure",
-          "page": 10
+          "page": 10,
+          "src": "kb/figures/bios-04/p10-2.webp",
+          "width": 494,
+          "height": 37
         },
         {
           "t": "h3",
@@ -245,7 +237,10 @@
         },
         {
           "t": "figure",
-          "page": 11
+          "page": 11,
+          "src": "kb/figures/bios-04/p11-1.webp",
+          "width": 696,
+          "height": 293
         },
         {
           "t": "list",
@@ -270,29 +265,33 @@
           "page": 12
         },
         {
-          "t": "figure",
-          "page": 12
-        },
-        {
           "t": "p",
           "text": "Hulley et al. Designing Clinical research, Wolters Kluwer, 2015",
           "page": 13
         },
         {
           "t": "figure",
-          "page": 13
+          "page": 14,
+          "src": "kb/figures/bios-04/p14-replaced.webp",
+          "width": 677,
+          "height": 167,
+          "replaced": true
         },
         {
           "t": "figure",
-          "page": 14
+          "page": 15,
+          "src": "kb/figures/bios-04/p15-replaced.webp",
+          "width": 677,
+          "height": 167,
+          "replaced": true
         },
         {
           "t": "figure",
-          "page": 15
-        },
-        {
-          "t": "figure",
-          "page": 16
+          "page": 16,
+          "src": "kb/figures/bios-04/p16-replaced.webp",
+          "width": 677,
+          "height": 167,
+          "replaced": true
         },
         {
           "t": "h4",
@@ -315,10 +314,6 @@
               "level": 0
             }
           ],
-          "page": 17
-        },
-        {
-          "t": "figure",
           "page": 17
         },
         {
@@ -347,27 +342,49 @@
         },
         {
           "t": "figure",
-          "page": 18
+          "page": 19,
+          "src": "kb/figures/bios-04/p19-replaced.webp",
+          "width": 677,
+          "height": 129,
+          "replaced": true
         },
         {
           "t": "figure",
-          "page": 19
+          "page": 20,
+          "src": "kb/figures/bios-04/p20-replaced.webp",
+          "width": 677,
+          "height": 129,
+          "replaced": true
         },
         {
           "t": "figure",
-          "page": 20
+          "page": 21,
+          "src": "kb/figures/bios-04/p21-replaced.webp",
+          "width": 677,
+          "height": 129,
+          "replaced": true
         },
         {
           "t": "figure",
-          "page": 21
+          "page": 22,
+          "src": "kb/figures/bios-04/p22-replaced.webp",
+          "width": 677,
+          "height": 129,
+          "replaced": true
         },
         {
           "t": "figure",
-          "page": 22
+          "page": 23,
+          "src": "kb/figures/bios-04/p23-1.webp",
+          "width": 747,
+          "height": 288
         },
         {
           "t": "figure",
-          "page": 23
+          "page": 23,
+          "src": "kb/figures/bios-04/p23-2.webp",
+          "width": 733,
+          "height": 94
         }
       ]
     },
@@ -457,15 +474,19 @@
         },
         {
           "t": "figure",
-          "page": 24
+          "page": 25,
+          "src": "kb/figures/bios-04/p25-replaced.webp",
+          "width": 693,
+          "height": 211,
+          "replaced": true
         },
         {
           "t": "figure",
-          "page": 25
-        },
-        {
-          "t": "figure",
-          "page": 26
+          "page": 26,
+          "src": "kb/figures/bios-04/p26-replaced.webp",
+          "width": 677,
+          "height": 190,
+          "replaced": true
         },
         {
           "t": "h4",
@@ -524,11 +545,11 @@
         },
         {
           "t": "figure",
-          "page": 27
-        },
-        {
-          "t": "figure",
-          "page": 28
+          "page": 28,
+          "src": "kb/figures/bios-04/p28-replaced.webp",
+          "width": 677,
+          "height": 152,
+          "replaced": true
         },
         {
           "t": "h3",
@@ -571,11 +592,11 @@
         },
         {
           "t": "figure",
-          "page": 29
-        },
-        {
-          "t": "figure",
-          "page": 30
+          "page": 30,
+          "src": "kb/figures/bios-04/p30-replaced.webp",
+          "width": 677,
+          "height": 175,
+          "replaced": true
         },
         {
           "t": "h3",
@@ -618,11 +639,11 @@
         },
         {
           "t": "figure",
-          "page": 31
-        },
-        {
-          "t": "figure",
-          "page": 32
+          "page": 32,
+          "src": "kb/figures/bios-04/p32-replaced.webp",
+          "width": 677,
+          "height": 152,
+          "replaced": true
         },
         {
           "t": "h3",
@@ -673,11 +694,11 @@
         },
         {
           "t": "figure",
-          "page": 33
-        },
-        {
-          "t": "figure",
-          "page": 34
+          "page": 34,
+          "src": "kb/figures/bios-04/p34-replaced.webp",
+          "width": 677,
+          "height": 190,
+          "replaced": true
         },
         {
           "t": "h3",
@@ -724,23 +745,33 @@
         },
         {
           "t": "figure",
-          "page": 35
+          "page": 36,
+          "src": "kb/figures/bios-04/p36-replaced.webp",
+          "width": 677,
+          "height": 167,
+          "replaced": true
         },
         {
           "t": "figure",
-          "page": 36
+          "page": 37,
+          "src": "kb/figures/bios-04/p37-replaced.webp",
+          "width": 677,
+          "height": 190,
+          "replaced": true
         },
         {
           "t": "figure",
-          "page": 37
+          "page": 38,
+          "src": "kb/figures/bios-04/p38-1.webp",
+          "width": 681,
+          "height": 437
         },
         {
           "t": "figure",
-          "page": 38
-        },
-        {
-          "t": "figure",
-          "page": 39
+          "page": 39,
+          "src": "kb/figures/bios-04/p39-1.webp",
+          "width": 703,
+          "height": 427
         },
         {
           "t": "h3",
@@ -791,27 +822,43 @@
         },
         {
           "t": "figure",
-          "page": 40
+          "page": 41,
+          "src": "kb/figures/bios-04/p41-replaced.webp",
+          "width": 677,
+          "height": 167,
+          "replaced": true
         },
         {
           "t": "figure",
-          "page": 41
+          "page": 42,
+          "src": "kb/figures/bios-04/p42-replaced.webp",
+          "width": 677,
+          "height": 152,
+          "replaced": true
         },
         {
           "t": "figure",
-          "page": 42
+          "page": 43,
+          "src": "kb/figures/bios-04/p43-replaced.webp",
+          "width": 677,
+          "height": 229,
+          "replaced": true
         },
         {
           "t": "figure",
-          "page": 43
+          "page": 44,
+          "src": "kb/figures/bios-04/p44-replaced.webp",
+          "width": 677,
+          "height": 129,
+          "replaced": true
         },
         {
           "t": "figure",
-          "page": 44
-        },
-        {
-          "t": "figure",
-          "page": 45
+          "page": 45,
+          "src": "kb/figures/bios-04/p45-replaced.webp",
+          "width": 677,
+          "height": 190,
+          "replaced": true
         },
         {
           "t": "h3",
@@ -854,15 +901,19 @@
         },
         {
           "t": "figure",
-          "page": 46
+          "page": 47,
+          "src": "kb/figures/bios-04/p47-replaced.webp",
+          "width": 705,
+          "height": 221,
+          "replaced": true
         },
         {
           "t": "figure",
-          "page": 47
-        },
-        {
-          "t": "figure",
-          "page": 48
+          "page": 48,
+          "src": "kb/figures/bios-04/p48-replaced.webp",
+          "width": 677,
+          "height": 229,
+          "replaced": true
         },
         {
           "t": "h3",
@@ -912,10 +963,6 @@
           "page": 49
         },
         {
-          "t": "figure",
-          "page": 49
-        },
-        {
           "t": "list",
           "items": [
             {
@@ -959,15 +1006,19 @@
         },
         {
           "t": "figure",
-          "page": 50
+          "page": 51,
+          "src": "kb/figures/bios-04/p51-replaced.webp",
+          "width": 677,
+          "height": 167,
+          "replaced": true
         },
         {
           "t": "figure",
-          "page": 51
-        },
-        {
-          "t": "figure",
-          "page": 52
+          "page": 52,
+          "src": "kb/figures/bios-04/p52-replaced.webp",
+          "width": 756,
+          "height": 304,
+          "replaced": true
         },
         {
           "t": "h3",
@@ -1014,15 +1065,19 @@
         },
         {
           "t": "figure",
-          "page": 53
+          "page": 54,
+          "src": "kb/figures/bios-04/p54-replaced.webp",
+          "width": 677,
+          "height": 152,
+          "replaced": true
         },
         {
           "t": "figure",
-          "page": 54
-        },
-        {
-          "t": "figure",
-          "page": 55
+          "page": 55,
+          "src": "kb/figures/bios-04/p55-replaced.webp",
+          "width": 677,
+          "height": 152,
+          "replaced": true
         },
         {
           "t": "h3",
@@ -1073,27 +1128,43 @@
         },
         {
           "t": "figure",
-          "page": 56
+          "page": 57,
+          "src": "kb/figures/bios-04/p57-replaced.webp",
+          "width": 677,
+          "height": 229,
+          "replaced": true
         },
         {
           "t": "figure",
-          "page": 57
+          "page": 58,
+          "src": "kb/figures/bios-04/p58-replaced.webp",
+          "width": 677,
+          "height": 229,
+          "replaced": true
         },
         {
           "t": "figure",
-          "page": 58
+          "page": 59,
+          "src": "kb/figures/bios-04/p59-replaced.webp",
+          "width": 798,
+          "height": 269,
+          "replaced": true
         },
         {
           "t": "figure",
-          "page": 59
+          "page": 60,
+          "src": "kb/figures/bios-04/p60-replaced.webp",
+          "width": 677,
+          "height": 167,
+          "replaced": true
         },
         {
           "t": "figure",
-          "page": 60
-        },
-        {
-          "t": "figure",
-          "page": 61
+          "page": 61,
+          "src": "kb/figures/bios-04/p61-replaced.webp",
+          "width": 677,
+          "height": 267,
+          "replaced": true
         }
       ]
     },
@@ -1153,10 +1224,6 @@
           "page": 62
         },
         {
-          "t": "figure",
-          "page": 62
-        },
-        {
           "t": "h3",
           "text": "2. 연구 질문(Research Question)",
           "page": 63
@@ -1205,10 +1272,6 @@
               "level": 0
             }
           ],
-          "page": 63
-        },
-        {
-          "t": "figure",
           "page": 63
         },
         {
@@ -1271,10 +1334,6 @@
           "page": 64
         },
         {
-          "t": "figure",
-          "page": 64
-        },
-        {
           "t": "h3",
           "text": "4. 연구 디자인",
           "page": 65
@@ -1326,10 +1385,6 @@
           "page": 65
         },
         {
-          "t": "figure",
-          "page": 65
-        },
-        {
           "t": "h4",
           "text": "3. 임상 연구 과정에서의 일반적 연구 디자인 과정",
           "page": 66
@@ -1346,10 +1401,6 @@
               "level": 0
             }
           ],
-          "page": 66
-        },
-        {
-          "t": "figure",
           "page": 66
         },
         {
@@ -1415,10 +1466,6 @@
           "page": 67
         },
         {
-          "t": "figure",
-          "page": 67
-        },
-        {
           "t": "h3",
           "text": "5. 변수들",
           "page": 68
@@ -1463,10 +1510,6 @@
               "level": 0
             }
           ],
-          "page": 68
-        },
-        {
-          "t": "figure",
           "page": 68
         },
         {
@@ -1517,17 +1560,16 @@
           "page": 69
         },
         {
-          "t": "figure",
-          "page": 69
-        },
-        {
           "t": "h3",
           "text": "7. 임상연구 계획서",
           "page": 70
         },
         {
           "t": "figure",
-          "page": 70
+          "page": 70,
+          "src": "kb/figures/bios-04/p70-1.webp",
+          "width": 727,
+          "height": 287
         }
       ]
     },
@@ -1585,23 +1627,35 @@
         },
         {
           "t": "figure",
-          "page": 71
+          "page": 72,
+          "src": "kb/figures/bios-04/p72-replaced.webp",
+          "width": 677,
+          "height": 244,
+          "replaced": true
         },
         {
           "t": "figure",
-          "page": 72
+          "page": 73,
+          "src": "kb/figures/bios-04/p73-replaced.webp",
+          "width": 677,
+          "height": 206,
+          "replaced": true
         },
         {
           "t": "figure",
-          "page": 73
+          "page": 74,
+          "src": "kb/figures/bios-04/p74-replaced.webp",
+          "width": 677,
+          "height": 129,
+          "replaced": true
         },
         {
           "t": "figure",
-          "page": 74
-        },
-        {
-          "t": "figure",
-          "page": 75
+          "page": 75,
+          "src": "kb/figures/bios-04/p75-replaced.webp",
+          "width": 677,
+          "height": 129,
+          "replaced": true
         },
         {
           "t": "h3",
@@ -1657,10 +1711,6 @@
             }
           ],
           "page": 76
-        },
-        {
-          "t": "figure",
-          "page": 76
         }
       ]
     },
@@ -1705,15 +1755,17 @@
         },
         {
           "t": "figure",
-          "page": 77
+          "page": 78,
+          "src": "kb/figures/bios-04/p78-1.webp",
+          "width": 697,
+          "height": 462
         },
         {
           "t": "figure",
-          "page": 78
-        },
-        {
-          "t": "figure",
-          "page": 79
+          "page": 79,
+          "src": "kb/figures/bios-04/p79-1.webp",
+          "width": 611,
+          "height": 461
         },
         {
           "t": "h3",
@@ -1722,12 +1774,14 @@
         },
         {
           "t": "figure",
-          "page": 80
+          "page": 80,
+          "src": "kb/figures/bios-04/p80-1.webp",
+          "width": 548,
+          "height": 427
         }
       ]
     }
   ],
-  "back": [],
   "generated": {
     "by": "converter",
     "date": "2026-12-29",

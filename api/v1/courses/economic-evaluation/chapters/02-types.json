@@ -10,11 +10,6 @@
     "pdf": "econ-02-slides.pdf",
     "pages": 45
   },
-  "front": [
-    1,
-    2,
-    3
-  ],
   "sections": [
     {
       "id": "section-1",
@@ -26,10 +21,6 @@
       ],
       "basis": "number",
       "body": [
-        {
-          "t": "figure",
-          "page": 4
-        },
         {
           "t": "h3",
           "text": "경제성평가 연구 Roadmap – Namkwen Kim",
@@ -82,10 +73,6 @@
           "page": 5
         },
         {
-          "t": "figure",
-          "page": 5
-        },
-        {
           "t": "h3",
           "text": "경제성평가 연구(수행 중)",
           "page": 6
@@ -126,10 +113,6 @@
               "level": 0
             }
           ],
-          "page": 6
-        },
-        {
-          "t": "figure",
           "page": 6
         }
       ]
@@ -180,10 +163,6 @@
       "basis": "number",
       "body": [
         {
-          "t": "figure",
-          "page": 7
-        },
-        {
           "t": "h3",
           "text": "분석 목적 분류 & 연구 방법 분류",
           "page": 8
@@ -232,10 +211,6 @@
               "level": 0
             }
           ],
-          "page": 8
-        },
-        {
-          "t": "figure",
           "page": 8
         },
         {
@@ -296,11 +271,11 @@
         },
         {
           "t": "figure",
-          "page": 9
-        },
-        {
-          "t": "figure",
-          "page": 10
+          "page": 10,
+          "src": "kb/figures/econ-02/p10-replaced.webp",
+          "width": 677,
+          "height": 132,
+          "replaced": true
         },
         {
           "t": "h3",
@@ -327,10 +302,6 @@
               "level": 1
             }
           ],
-          "page": 11
-        },
-        {
-          "t": "figure",
           "page": 11
         },
         {
@@ -362,10 +333,6 @@
           "page": 12
         },
         {
-          "t": "figure",
-          "page": 12
-        },
-        {
           "t": "h3",
           "text": "Cost utility analysis",
           "page": 13
@@ -394,7 +361,43 @@
         },
         {
           "t": "figure",
-          "page": 13
+          "page": 14,
+          "src": "kb/figures/econ-02/p14-replaced.webp",
+          "width": 677,
+          "height": 157,
+          "replaced": true
+        },
+        {
+          "t": "figure",
+          "page": 15,
+          "src": "kb/figures/econ-02/p15-replaced.webp",
+          "width": 677,
+          "height": 157,
+          "replaced": true
+        },
+        {
+          "t": "figure",
+          "page": 16,
+          "src": "kb/figures/econ-02/p16-replaced.webp",
+          "width": 677,
+          "height": 157,
+          "replaced": true
+        },
+        {
+          "t": "figure",
+          "page": 17,
+          "src": "kb/figures/econ-02/p17-replaced.webp",
+          "width": 677,
+          "height": 134,
+          "replaced": true
+        },
+        {
+          "t": "figure",
+          "page": 19,
+          "src": "kb/figures/econ-02/p19-replaced.webp",
+          "width": 677,
+          "height": 157,
+          "replaced": true
         },
         {
           "t": "h4",
@@ -433,27 +436,31 @@
         },
         {
           "t": "figure",
-          "page": 20
+          "page": 21,
+          "src": "kb/figures/econ-02/p21-1.webp",
+          "width": 172,
+          "height": 77
         },
         {
           "t": "figure",
-          "page": 21
+          "page": 21,
+          "src": "kb/figures/econ-02/p21-2.webp",
+          "width": 96,
+          "height": 68
         },
         {
           "t": "figure",
-          "page": 14
+          "page": 21,
+          "src": "kb/figures/econ-02/p21-3.webp",
+          "width": 184,
+          "height": 77
         },
         {
           "t": "figure",
-          "page": 15
-        },
-        {
-          "t": "figure",
-          "page": 16
-        },
-        {
-          "t": "figure",
-          "page": 17
+          "page": 21,
+          "src": "kb/figures/econ-02/p21-4.webp",
+          "width": 113,
+          "height": 75
         },
         {
           "t": "formula",
@@ -471,11 +478,11 @@
         },
         {
           "t": "figure",
-          "page": 18
-        },
-        {
-          "t": "figure",
-          "page": 19
+          "page": 18,
+          "src": "kb/figures/econ-02/p18-replaced.webp",
+          "width": 677,
+          "height": 157,
+          "replaced": true
         },
         {
           "t": "h4",
@@ -506,11 +513,11 @@
         },
         {
           "t": "figure",
-          "page": 22
-        },
-        {
-          "t": "figure",
-          "page": 23
+          "page": 23,
+          "src": "kb/figures/econ-02/p23-replaced.webp",
+          "width": 677,
+          "height": 129,
+          "replaced": true
         },
         {
           "t": "formula",
@@ -521,7 +528,11 @@
         },
         {
           "t": "figure",
-          "page": 24
+          "page": 24,
+          "src": "kb/figures/econ-02/p24-replaced.webp",
+          "width": 368,
+          "height": 171,
+          "replaced": true
         },
         {
           "t": "h5",
@@ -559,10 +570,6 @@
           "page": 25
         },
         {
-          "t": "figure",
-          "page": 25
-        },
-        {
           "t": "h5",
           "text": "3. Standard gambling",
           "page": 26
@@ -589,19 +596,27 @@
         },
         {
           "t": "figure",
-          "page": 26
+          "page": 27,
+          "src": "kb/figures/econ-02/p27-replaced.webp",
+          "width": 667,
+          "height": 169,
+          "replaced": true
         },
         {
           "t": "figure",
-          "page": 27
+          "page": 28,
+          "src": "kb/figures/econ-02/p28-replaced.webp",
+          "width": 667,
+          "height": 179,
+          "replaced": true
         },
         {
           "t": "figure",
-          "page": 28
-        },
-        {
-          "t": "figure",
-          "page": 29
+          "page": 29,
+          "src": "kb/figures/econ-02/p29-replaced.webp",
+          "width": 667,
+          "height": 180,
+          "replaced": true
         },
         {
           "t": "formula",
@@ -612,7 +627,11 @@
         },
         {
           "t": "figure",
-          "page": 30
+          "page": 30,
+          "src": "kb/figures/econ-02/p30-replaced.webp",
+          "width": 677,
+          "height": 304,
+          "replaced": true
         },
         {
           "t": "h3",
@@ -659,10 +678,6 @@
           "page": 31
         },
         {
-          "t": "figure",
-          "page": 31
-        },
-        {
           "t": "h4",
           "text": "Health benefit calculation methods",
           "page": 32
@@ -695,10 +710,6 @@
               "level": 1
             }
           ],
-          "page": 32
-        },
-        {
-          "t": "figure",
           "page": 32
         },
         {
@@ -738,11 +749,11 @@
         },
         {
           "t": "figure",
-          "page": 33
-        },
-        {
-          "t": "figure",
-          "page": 34
+          "page": 34,
+          "src": "kb/figures/econ-02/p34-replaced.webp",
+          "width": 677,
+          "height": 133,
+          "replaced": true
         },
         {
           "t": "h5",
@@ -781,15 +792,19 @@
         },
         {
           "t": "figure",
-          "page": 35
+          "page": 36,
+          "src": "kb/figures/econ-02/p36-replaced.webp",
+          "width": 677,
+          "height": 133,
+          "replaced": true
         },
         {
           "t": "figure",
-          "page": 36
-        },
-        {
-          "t": "figure",
-          "page": 37
+          "page": 37,
+          "src": "kb/figures/econ-02/p37-replaced.webp",
+          "width": 677,
+          "height": 134,
+          "replaced": true
         },
         {
           "t": "h5",
@@ -835,10 +850,6 @@
           "page": 38
         },
         {
-          "t": "figure",
-          "page": 38
-        },
-        {
           "t": "h3",
           "text": "Types according to the analytic objectives",
           "page": 39
@@ -880,29 +891,47 @@
           "page": 39
         },
         {
-          "t": "figure",
-          "page": 39
-        },
-        {
           "t": "h3",
           "text": "Types according to the analytic methods",
           "page": 40
         },
         {
           "t": "figure",
-          "page": 40
+          "page": 40,
+          "src": "kb/figures/econ-02/p40-1.webp",
+          "width": 391,
+          "height": 179
         },
         {
           "t": "figure",
-          "page": 41
+          "page": 40,
+          "src": "kb/figures/econ-02/p40-2.webp",
+          "width": 403,
+          "height": 150
         },
         {
           "t": "figure",
-          "page": 42
+          "page": 41,
+          "src": "kb/figures/econ-02/p41-replaced.webp",
+          "width": 756,
+          "height": 221,
+          "replaced": true
         },
         {
           "t": "figure",
-          "page": 43
+          "page": 42,
+          "src": "kb/figures/econ-02/p42-replaced.webp",
+          "width": 756,
+          "height": 227,
+          "replaced": true
+        },
+        {
+          "t": "figure",
+          "page": 43,
+          "src": "kb/figures/econ-02/p43-replaced.webp",
+          "width": 769,
+          "height": 204,
+          "replaced": true
         },
         {
           "t": "h3",
@@ -911,7 +940,10 @@
         },
         {
           "t": "figure",
-          "page": 44
+          "page": 44,
+          "src": "kb/figures/econ-02/p44-1.webp",
+          "width": 649,
+          "height": 461
         }
       ]
     },
@@ -960,15 +992,10 @@
             }
           ],
           "page": 45
-        },
-        {
-          "t": "figure",
-          "page": 45
         }
       ]
     }
   ],
-  "back": [],
   "generated": {
     "by": "converter",
     "date": "2026-12-29",

@@ -10,12 +10,6 @@
     "pdf": "bios-11-slides.pdf",
     "pages": 17
   },
-  "front": [
-    1,
-    2,
-    3,
-    4
-  ],
   "sections": [
     {
       "id": "section-1",
@@ -115,7 +109,17 @@
         },
         {
           "t": "figure",
-          "page": 5
+          "page": 5,
+          "src": "kb/figures/bios-11/p05-1.webp",
+          "width": 239,
+          "height": 54
+        },
+        {
+          "t": "figure",
+          "page": 5,
+          "src": "kb/figures/bios-11/p05-2.webp",
+          "width": 150,
+          "height": 66
         },
         {
           "t": "h3",
@@ -124,7 +128,10 @@
         },
         {
           "t": "figure",
-          "page": 6
+          "page": 6,
+          "src": "kb/figures/bios-11/p06-1.webp",
+          "width": 572,
+          "height": 445
         },
         {
           "t": "h3",
@@ -241,7 +248,17 @@
         },
         {
           "t": "figure",
-          "page": 7
+          "page": 7,
+          "src": "kb/figures/bios-11/p07-1.webp",
+          "width": 239,
+          "height": 54
+        },
+        {
+          "t": "figure",
+          "page": 7,
+          "src": "kb/figures/bios-11/p07-2.webp",
+          "width": 147,
+          "height": 65
         },
         {
           "t": "code",
@@ -250,7 +267,10 @@
         },
         {
           "t": "figure",
-          "page": 8
+          "page": 8,
+          "src": "kb/figures/bios-11/p08-1.webp",
+          "width": 397,
+          "height": 286
         }
       ]
     },
@@ -320,10 +340,6 @@
           "page": 9
         },
         {
-          "t": "figure",
-          "page": 9
-        },
-        {
           "t": "h3",
           "text": "회귀분석 순서",
           "page": 10
@@ -348,10 +364,6 @@
               "level": 0
             }
           ],
-          "page": 10
-        },
-        {
-          "t": "figure",
           "page": 10
         },
         {
@@ -383,7 +395,17 @@
         },
         {
           "t": "figure",
-          "page": 11
+          "page": 11,
+          "src": "kb/figures/bios-11/p11-1.webp",
+          "width": 261,
+          "height": 194
+        },
+        {
+          "t": "figure",
+          "page": 11,
+          "src": "kb/figures/bios-11/p11-2.webp",
+          "width": 372,
+          "height": 199
         },
         {
           "t": "h3",
@@ -473,7 +495,45 @@
         },
         {
           "t": "figure",
-          "page": 12
+          "page": 12,
+          "src": "kb/figures/bios-11/p12-1.webp",
+          "width": 361,
+          "height": 260
+        },
+        {
+          "t": "figure",
+          "page": 12,
+          "src": "kb/figures/bios-11/p12-2.webp",
+          "width": 151,
+          "height": 27
+        },
+        {
+          "t": "figure",
+          "page": 12,
+          "src": "kb/figures/bios-11/p12-3.webp",
+          "width": 145,
+          "height": 59
+        },
+        {
+          "t": "figure",
+          "page": 12,
+          "src": "kb/figures/bios-11/p12-4.webp",
+          "width": 216,
+          "height": 61
+        },
+        {
+          "t": "figure",
+          "page": 12,
+          "src": "kb/figures/bios-11/p12-5.webp",
+          "width": 210,
+          "height": 29
+        },
+        {
+          "t": "figure",
+          "page": 12,
+          "src": "kb/figures/bios-11/p12-6.webp",
+          "width": 151,
+          "height": 27
         },
         {
           "t": "h3",
@@ -533,7 +593,24 @@
         },
         {
           "t": "figure",
-          "page": 13
+          "page": 13,
+          "src": "kb/figures/bios-11/p13-1.webp",
+          "width": 243,
+          "height": 175
+        },
+        {
+          "t": "figure",
+          "page": 13,
+          "src": "kb/figures/bios-11/p13-2.webp",
+          "width": 391,
+          "height": 208
+        },
+        {
+          "t": "figure",
+          "page": 13,
+          "src": "kb/figures/bios-11/p13-3.webp",
+          "width": 572,
+          "height": 148
         },
         {
           "t": "h3",
@@ -625,7 +702,17 @@
         },
         {
           "t": "figure",
-          "page": 14
+          "page": 14,
+          "src": "kb/figures/bios-11/p14-1.webp",
+          "width": 113,
+          "height": 112
+        },
+        {
+          "t": "figure",
+          "page": 14,
+          "src": "kb/figures/bios-11/p14-2.webp",
+          "width": 369,
+          "height": 31
         },
         {
           "t": "h3",
@@ -635,10 +722,6 @@
         {
           "t": "code",
           "text": ". reg cost qol\nSource SS df MS Number of obs = 60\nF(1, 58) = 5.17\nModel 10665224.6 1 10665224.6 Prob > F = 0.0267\nResidual 119607836 58 2062204.07 R-squared = 0.0819\nAdj R-squared = 0.0660\nTotal 130273061 59 2208017.98 Root MSE = 1436\ncost Coef. Std. Err. t P>|t| [95% Conf. Interval]\nqol 1587.317 697.9824 2.27 0.027 190.1534 2984.481\n_cons 2446.465 439.7938 5.56 0.000 1566.122 3326.808",
-          "page": 15
-        },
-        {
-          "t": "figure",
           "page": 15
         }
       ]
@@ -656,19 +739,10 @@
           "t": "h3",
           "text": "상관분석",
           "page": 16
-        },
-        {
-          "t": "figure",
-          "page": 16
-        },
-        {
-          "t": "figure",
-          "page": 17
         }
       ]
     }
   ],
-  "back": [],
   "generated": {
     "by": "converter",
     "date": "2026-12-29",

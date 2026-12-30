@@ -10,12 +10,6 @@
     "pdf": "econ-03-slides.pdf",
     "pages": 35
   },
-  "front": [
-    1,
-    2,
-    3,
-    4
-  ],
   "sections": [
     {
       "id": "section-1",
@@ -62,10 +56,6 @@
               "level": 0
             }
           ],
-          "page": 5
-        },
-        {
-          "t": "figure",
           "page": 5
         }
       ]
@@ -147,10 +137,6 @@
           "page": 6
         },
         {
-          "t": "figure",
-          "page": 6
-        },
-        {
           "t": "h4",
           "text": "3. 프로그램이나 서비스의 효과(Effectiveness)가 수립(발표)되었는가?",
           "page": 7
@@ -197,10 +183,6 @@
           "page": 7
         },
         {
-          "t": "figure",
-          "page": 7
-        },
-        {
           "t": "h4",
           "text": "5. 비용과 결과가 적절한 단위로 정확히 측정(measure)되어 있는가? (예, 간병 시간, 방문 의사 수, 근무 못한 날 수, 기대 여명 연장 등)",
           "page": 8
@@ -221,10 +203,6 @@
               "level": 0
             }
           ],
-          "page": 8
-        },
-        {
-          "t": "figure",
           "page": 8
         },
         {
@@ -252,10 +230,6 @@
               "level": 0
             }
           ],
-          "page": 9
-        },
-        {
-          "t": "figure",
           "page": 9
         },
         {
@@ -293,10 +267,6 @@
           "page": 10
         },
         {
-          "t": "figure",
-          "page": 10
-        },
-        {
           "t": "h4",
           "text": "9. 비용과 결과의 추정에서 불확실성을 제시했는가?",
           "page": 11
@@ -317,10 +287,6 @@
               "level": 0
             }
           ],
-          "page": 11
-        },
-        {
-          "t": "figure",
           "page": 11
         },
         {
@@ -347,10 +313,6 @@
           "page": 12
         },
         {
-          "t": "figure",
-          "page": 12
-        },
-        {
           "t": "list",
           "items": [
             {
@@ -366,11 +328,11 @@
         },
         {
           "t": "figure",
-          "page": 13
-        },
-        {
-          "t": "figure",
-          "page": 14
+          "page": 14,
+          "src": "kb/figures/econ-03/p14-replaced.webp",
+          "width": 707,
+          "height": 240,
+          "replaced": true
         },
         {
           "t": "h3",
@@ -413,10 +375,6 @@
           "page": 15
         },
         {
-          "t": "figure",
-          "page": 15
-        },
-        {
           "t": "h4",
           "text": "2. Introduction(Background and objectives)",
           "page": 16
@@ -433,10 +391,6 @@
               "level": 0
             }
           ],
-          "page": 16
-        },
-        {
-          "t": "figure",
           "page": 16
         },
         {
@@ -505,10 +459,6 @@
           "page": 17
         },
         {
-          "t": "figure",
-          "page": 17
-        },
-        {
           "t": "h5",
           "text": "5. Time horizon",
           "page": 18
@@ -554,10 +504,6 @@
           "page": 18
         },
         {
-          "t": "figure",
-          "page": 18
-        },
-        {
           "t": "h5",
           "text": "8. Measurement of effectiveness",
           "page": 19
@@ -592,10 +538,6 @@
           "page": 19
         },
         {
-          "t": "figure",
-          "page": 19
-        },
-        {
           "t": "h5",
           "text": "10. Estimating resources and costs",
           "page": 20
@@ -612,10 +554,6 @@
               "level": 0
             }
           ],
-          "page": 20
-        },
-        {
-          "t": "figure",
           "page": 20
         },
         {
@@ -649,10 +587,6 @@
           "page": 21
         },
         {
-          "t": "figure",
-          "page": 21
-        },
-        {
           "t": "h5",
           "text": "13. Assumptions",
           "page": 22
@@ -680,10 +614,6 @@
               "level": 0
             }
           ],
-          "page": 22
-        },
-        {
-          "t": "figure",
           "page": 22
         },
         {
@@ -722,10 +652,6 @@
           "page": 23
         },
         {
-          "t": "figure",
-          "page": 23
-        },
-        {
           "t": "h5",
           "text": "3. Characterizing uncertainty",
           "page": 24
@@ -760,10 +686,6 @@
           "page": 24
         },
         {
-          "t": "figure",
-          "page": 24
-        },
-        {
           "t": "h4",
           "text": "5. Discussion",
           "page": 25
@@ -781,10 +703,6 @@
               "level": 0
             }
           ],
-          "page": 25
-        },
-        {
-          "t": "figure",
           "page": 25
         },
         {
@@ -824,11 +742,11 @@
         },
         {
           "t": "figure",
-          "page": 26
-        },
-        {
-          "t": "figure",
-          "page": 27
+          "page": 27,
+          "src": "kb/figures/econ-03/p27-replaced.webp",
+          "width": 707,
+          "height": 195,
+          "replaced": true
         }
       ]
     },
@@ -893,10 +811,6 @@
           "page": 28
         },
         {
-          "t": "figure",
-          "page": 28
-        },
-        {
           "t": "h3",
           "text": "3. 검색 사이트",
           "page": 29
@@ -908,19 +822,33 @@
         },
         {
           "t": "figure",
-          "page": 29
+          "page": 29,
+          "src": "kb/figures/econ-03/p29-1.webp",
+          "width": 542,
+          "height": 399
         },
         {
           "t": "figure",
-          "page": 30
+          "page": 30,
+          "src": "kb/figures/econ-03/p30-1.webp",
+          "width": 743,
+          "height": 458
         },
         {
           "t": "figure",
-          "page": 31
+          "page": 31,
+          "src": "kb/figures/econ-03/p31-replaced.webp",
+          "width": 707,
+          "height": 188,
+          "replaced": true
         },
         {
           "t": "figure",
-          "page": 32
+          "page": 32,
+          "src": "kb/figures/econ-03/p32-replaced.webp",
+          "width": 732,
+          "height": 319,
+          "replaced": true
         },
         {
           "t": "h4",
@@ -939,7 +867,10 @@
         },
         {
           "t": "figure",
-          "page": 33
+          "page": 33,
+          "src": "kb/figures/econ-03/p33-1.webp",
+          "width": 485,
+          "height": 286
         }
       ]
     },
@@ -959,7 +890,10 @@
         },
         {
           "t": "figure",
-          "page": 34
+          "page": 34,
+          "src": "kb/figures/econ-03/p34-1.webp",
+          "width": 743,
+          "height": 434
         },
         {
           "t": "h3",
@@ -968,12 +902,14 @@
         },
         {
           "t": "figure",
-          "page": 35
+          "page": 35,
+          "src": "kb/figures/econ-03/p35-1.webp",
+          "width": 687,
+          "height": 459
         }
       ]
     }
   ],
-  "back": [],
   "generated": {
     "by": "converter",
     "date": "2026-12-29",

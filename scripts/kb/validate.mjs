@@ -20,7 +20,6 @@ function mathProblems(text, math, say) {
 
 const NODE_TYPES = new Set(['h3', 'h4', 'h5', 'p', 'list', 'table', 'code', 'formula', 'note', 'figure']);
 const CHECK_TYPES = new Set(['no-error', 'output-includes']);
-const pad = n => String(n).padStart(2, '0');
 
 export function checkChapter(chapter, root, where) {
   const problems = [];
@@ -29,17 +28,15 @@ export function checkChapter(chapter, root, where) {
   if (!['draft', 'reviewed'].includes(chapter.status)) say(`status는 draft 또는 reviewed입니다: ${chapter.status}`);
   if (!['verbatim', 'summary'].includes(chapter.mode)) say(`mode는 verbatim 또는 summary입니다: ${chapter.mode}`);
   if (chapter.source && !existsSync(join(root, 'lessons', chapter.source.dir, chapter.source.pdf))) say(`원본 PDF가 없습니다: lessons/${chapter.source.dir}/${chapter.source.pdf}`);
-  for (const key of ['front', 'back']) {
-    for (const page of chapter[key] ?? []) {
-      if (!(Number.isInteger(page) && page >= 1 && page <= chapter.source.pages)) say(`${key}: 쪽 번호가 범위 밖입니다: ${page}`);
-      else if (!existsSync(join(root, 'lessons', chapter.source.dir, `original-p${pad(page)}.webp`))) say(`${key}: 쪽 이미지가 없습니다: ${page}쪽`);
-    }
-  }
-  // Every page of the PDF is shown once as its image.
-  const shown = [...(chapter.front ?? []), ...(chapter.back ?? []), ...(chapter.sections ?? []).flatMap(section => section.body.filter(node => node.t === 'figure').map(node => node.page))];
-  const missing = [];
-  for (let page = 1; page <= (chapter.source?.pages ?? 0); page++) if (!shown.includes(page)) missing.push(page);
-  if (missing.length) say(`쪽 이미지가 빠진 쪽: ${missing.join(', ')}`);
+  if (chapter.front || chapter.back) say('front와 back은 쓰지 않습니다: 표지, 목차, 마무리 슬라이드는 자료집에 넣지 않습니다');
+  // Every picture cropped from the chapter's slides is shown once.
+  const shown = (chapter.sections ?? []).flatMap(section => section.body.filter(node => node.t === 'figure').map(node => node.src));
+  const folder = join(root, 'kb/figures', chapter.source?.dir ?? '');
+  const cropped = existsSync(folder) ? readdirSync(folder).map(name => `kb/figures/${chapter.source.dir}/${name}`) : [];
+  const missing = cropped.filter(src => !shown.includes(src));
+  if (missing.length) say(`보이지 않는 그림: ${missing.join(', ')}`);
+  const twice = shown.filter((src, i) => shown.indexOf(src) !== i);
+  if (twice.length) say(`두 번 보이는 그림: ${twice.join(', ')}`);
   const ids = new Set();
   for (const section of chapter.sections ?? []) {
     if (!/^[a-z][a-z0-9-]*$/.test(section.id ?? '')) say(`절 id 형식이 맞지 않습니다: ${section.id}`);
@@ -52,8 +49,8 @@ export function checkChapter(chapter, root, where) {
       if (node.t === 'list' && !node.items?.every(item => typeof item.text === 'string')) say(`${section.id}: 목록 항목에 text가 없습니다`);
       if (node.t === 'table' && !(Array.isArray(node.rows) && node.rows.length >= 2)) say(`${section.id}: 표에 행이 둘 이상 있어야 합니다`);
       if (node.t === 'figure') {
-        const image = join(root, 'lessons', chapter.source.dir, `original-p${pad(node.page)}.webp`);
-        if (!existsSync(image)) say(`${section.id}: 쪽 이미지가 없습니다: ${node.page}쪽`);
+        if (!node.src || !existsSync(join(root, node.src))) say(`${section.id}: 그림 파일이 없습니다: ${node.src ?? `${node.page}쪽`}`);
+        if (!(node.width > 0 && node.height > 0)) say(`${section.id}: 그림 크기가 없습니다: ${node.src}`);
       } else if (!['list', 'table'].includes(node.t) && typeof node.text !== 'string') say(`${section.id}: ${node.t}에 text가 없습니다`);
       if (node.tex !== undefined) {
         if (node.t !== 'formula') say(`${section.id}: tex는 formula에만 둡니다`);

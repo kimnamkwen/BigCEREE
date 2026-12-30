@@ -10,12 +10,6 @@
     "pdf": "bios-09-slides.pdf",
     "pages": 28
   },
-  "front": [
-    1,
-    2,
-    3,
-    4
-  ],
   "sections": [
     {
       "id": "section-1",
@@ -73,11 +67,11 @@
         },
         {
           "t": "figure",
-          "page": 5
-        },
-        {
-          "t": "figure",
-          "page": 6
+          "page": 6,
+          "src": "kb/figures/bios-09/p06-replaced.webp",
+          "width": 677,
+          "height": 151,
+          "replaced": true
         },
         {
           "t": "h3",
@@ -93,7 +87,10 @@
         },
         {
           "t": "figure",
-          "page": 7
+          "page": 7,
+          "src": "kb/figures/bios-09/p07-1.webp",
+          "width": 189,
+          "height": 138
         },
         {
           "t": "h3",
@@ -103,10 +100,6 @@
         {
           "t": "p",
           "text": "MMPI 임상시험 연구 참여 집단의 평균 연령이 25살과 유의한 차이가 난다고 할 수 있는지 검정",
-          "page": 8
-        },
-        {
-          "t": "figure",
           "page": 8
         },
         {
@@ -153,10 +146,6 @@
           "page": 9
         },
         {
-          "t": "figure",
-          "page": 9
-        },
-        {
           "t": "h4",
           "text": "3. 가설(Hypotheses)",
           "page": 10
@@ -177,7 +166,10 @@
         },
         {
           "t": "figure",
-          "page": 10
+          "page": 10,
+          "src": "kb/figures/bios-09/p10-1.webp",
+          "width": 743,
+          "height": 406
         },
         {
           "t": "h4",
@@ -205,7 +197,10 @@
         },
         {
           "t": "figure",
-          "page": 11
+          "page": 11,
+          "src": "kb/figures/bios-09/p11-1.webp",
+          "width": 732,
+          "height": 293
         },
         {
           "t": "h4",
@@ -268,10 +263,6 @@
           "page": 12
         },
         {
-          "t": "figure",
-          "page": 12
-        },
-        {
           "t": "h4",
           "text": "8. 통계적 결정(Statistical Decision)",
           "page": 13
@@ -324,10 +315,6 @@
           "page": 13
         },
         {
-          "t": "figure",
-          "page": 13
-        },
-        {
           "t": "h4",
           "text": "3. 가설(Hypotheses)",
           "page": 14
@@ -353,11 +340,25 @@
         },
         {
           "t": "figure",
-          "page": 14
+          "page": 14,
+          "src": "kb/figures/bios-09/p14-1.webp",
+          "width": 741,
+          "height": 389
         },
         {
           "t": "figure",
-          "page": 15
+          "page": 14,
+          "src": "kb/figures/bios-09/p14-2.webp",
+          "width": 303,
+          "height": 159
+        },
+        {
+          "t": "figure",
+          "page": 15,
+          "src": "kb/figures/bios-09/p15-replaced.webp",
+          "width": 582,
+          "height": 374,
+          "replaced": true
         },
         {
           "t": "h3",
@@ -366,7 +367,10 @@
         },
         {
           "t": "figure",
-          "page": 16
+          "page": 16,
+          "src": "kb/figures/bios-09/p16-1.webp",
+          "width": 712,
+          "height": 426
         }
       ]
     },
@@ -419,10 +423,6 @@
           "page": 17
         },
         {
-          "t": "figure",
-          "page": 17
-        },
-        {
           "t": "h3",
           "text": "2. 공식",
           "page": 18
@@ -443,7 +443,10 @@
         },
         {
           "t": "figure",
-          "page": 18
+          "page": 18,
+          "src": "kb/figures/bios-09/p18-1.webp",
+          "width": 747,
+          "height": 301
         },
         {
           "t": "h3",
@@ -458,10 +461,6 @@
               "level": 0
             }
           ],
-          "page": 19
-        },
-        {
-          "t": "figure",
           "page": 19
         },
         {
@@ -512,21 +511,23 @@
           "page": 20
         },
         {
-          "t": "figure",
-          "page": 20
-        },
-        {
           "t": "h3",
           "text": "5. Program",
           "page": 21
         },
         {
           "t": "figure",
-          "page": 21
+          "page": 21,
+          "src": "kb/figures/bios-09/p21-1.webp",
+          "width": 747,
+          "height": 382
         },
         {
           "t": "figure",
-          "page": 22
+          "page": 22,
+          "src": "kb/figures/bios-09/p22-1.webp",
+          "width": 743,
+          "height": 375
         }
       ]
     },
@@ -579,10 +580,6 @@
           "page": 23
         },
         {
-          "t": "figure",
-          "page": 23
-        },
-        {
           "t": "h3",
           "text": "2. 공식",
           "page": 24
@@ -624,7 +621,10 @@
         },
         {
           "t": "figure",
-          "page": 24
+          "page": 24,
+          "src": "kb/figures/bios-09/p24-1.webp",
+          "width": 740,
+          "height": 380
         },
         {
           "t": "h3",
@@ -639,10 +639,6 @@
               "level": 0
             }
           ],
-          "page": 25
-        },
-        {
-          "t": "figure",
           "page": 25
         },
         {
@@ -664,7 +660,10 @@
         },
         {
           "t": "figure",
-          "page": 26
+          "page": 26,
+          "src": "kb/figures/bios-09/p26-1.webp",
+          "width": 745,
+          "height": 435
         },
         {
           "t": "formula",
@@ -675,7 +674,10 @@
         },
         {
           "t": "figure",
-          "page": 27
+          "page": 27,
+          "src": "kb/figures/bios-09/p27-1.webp",
+          "width": 732,
+          "height": 461
         },
         {
           "t": "h3",
@@ -684,12 +686,14 @@
         },
         {
           "t": "figure",
-          "page": 28
+          "page": 28,
+          "src": "kb/figures/bios-09/p28-1.webp",
+          "width": 758,
+          "height": 401
         }
       ]
     }
   ],
-  "back": [],
   "generated": {
     "by": "converter",
     "date": "2026-12-29",

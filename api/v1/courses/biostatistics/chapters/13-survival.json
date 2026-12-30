@@ -10,12 +10,6 @@
     "pdf": "bios-13-slides.pdf",
     "pages": 29
   },
-  "front": [
-    1,
-    2,
-    3,
-    4
-  ],
   "sections": [
     {
       "id": "time-to-event-data",
@@ -82,10 +76,6 @@
           "page": 5
         },
         {
-          "t": "figure",
-          "page": 5
-        },
-        {
           "t": "h4",
           "text": "3. Time to event 데이터의 사례들",
           "page": 6
@@ -133,10 +123,6 @@
               "level": 0
             }
           ],
-          "page": 6
-        },
-        {
-          "t": "figure",
           "page": 6
         },
         {
@@ -196,11 +182,17 @@
         },
         {
           "t": "figure",
-          "page": 7
+          "page": 7,
+          "src": "kb/figures/bios-13/p07-1.webp",
+          "width": 397,
+          "height": 91
         },
         {
           "t": "figure",
-          "page": 8
+          "page": 8,
+          "src": "kb/figures/bios-13/p08-1.webp",
+          "width": 752,
+          "height": 272
         },
         {
           "t": "h4",
@@ -223,10 +215,6 @@
               "level": 0
             }
           ],
-          "page": 9
-        },
-        {
-          "t": "figure",
           "page": 9
         },
         {
@@ -300,10 +288,6 @@
           "tex": "\\delta = 0,\\ \\text{if } U > V"
         },
         {
-          "t": "figure",
-          "page": 10
-        },
-        {
           "t": "h3",
           "text": "2. 생존분석의 필요성",
           "page": 11
@@ -343,11 +327,10 @@
         },
         {
           "t": "figure",
-          "page": 11
-        },
-        {
-          "t": "figure",
-          "page": 12
+          "page": 12,
+          "src": "kb/figures/bios-13/p12-1.webp",
+          "width": 706,
+          "height": 476
         },
         {
           "t": "h4",
@@ -382,10 +365,6 @@
               "level": 0
             }
           ],
-          "page": 13
-        },
-        {
-          "t": "figure",
           "page": 13
         },
         {
@@ -429,10 +408,6 @@
               "level": 0
             }
           ],
-          "page": 14
-        },
-        {
-          "t": "figure",
           "page": 14
         }
       ]
@@ -478,10 +453,6 @@
           "page": 15
         },
         {
-          "t": "figure",
-          "page": 15
-        },
-        {
           "t": "h3",
           "text": "2. 분석",
           "page": 16
@@ -498,7 +469,10 @@
         },
         {
           "t": "figure",
-          "page": 16
+          "page": 16,
+          "src": "kb/figures/bios-13/p16-1.webp",
+          "width": 624,
+          "height": 377
         }
       ]
     },
@@ -543,7 +517,10 @@
         },
         {
           "t": "figure",
-          "page": 17
+          "page": 17,
+          "src": "kb/figures/bios-13/p17-1.webp",
+          "width": 750,
+          "height": 372
         },
         {
           "t": "formula",
@@ -561,7 +538,10 @@
         },
         {
           "t": "figure",
-          "page": 18
+          "page": 18,
+          "src": "kb/figures/bios-13/p18-1.webp",
+          "width": 750,
+          "height": 468
         },
         {
           "t": "h3",
@@ -587,7 +567,10 @@
         },
         {
           "t": "figure",
-          "page": 19
+          "page": 19,
+          "src": "kb/figures/bios-13/p19-1.webp",
+          "width": 750,
+          "height": 172
         },
         {
           "t": "h3",
@@ -596,11 +579,17 @@
         },
         {
           "t": "figure",
-          "page": 20
+          "page": 20,
+          "src": "kb/figures/bios-13/p20-1.webp",
+          "width": 693,
+          "height": 463
         },
         {
           "t": "figure",
-          "page": 21
+          "page": 21,
+          "src": "kb/figures/bios-13/p21-1.webp",
+          "width": 712,
+          "height": 459
         },
         {
           "t": "list",
@@ -625,7 +614,10 @@
         },
         {
           "t": "figure",
-          "page": 22
+          "page": 22,
+          "src": "kb/figures/bios-13/p22-1.webp",
+          "width": 522,
+          "height": 87
         }
       ]
     },
@@ -698,10 +690,6 @@
           "page": 23
         },
         {
-          "t": "figure",
-          "page": 23
-        },
-        {
           "t": "h3",
           "text": "2. 공식",
           "page": 24
@@ -729,7 +717,10 @@
         },
         {
           "t": "figure",
-          "page": 24
+          "page": 24,
+          "src": "kb/figures/bios-13/p24-1.webp",
+          "width": 752,
+          "height": 315
         },
         {
           "t": "formula",
@@ -740,7 +731,10 @@
         },
         {
           "t": "figure",
-          "page": 25
+          "page": 25,
+          "src": "kb/figures/bios-13/p25-1.webp",
+          "width": 730,
+          "height": 385
         },
         {
           "t": "h3",
@@ -749,15 +743,31 @@
         },
         {
           "t": "figure",
-          "page": 26
+          "page": 26,
+          "src": "kb/figures/bios-13/p26-1.webp",
+          "width": 743,
+          "height": 431
         },
         {
           "t": "figure",
-          "page": 27
+          "page": 27,
+          "src": "kb/figures/bios-13/p27-1.webp",
+          "width": 422,
+          "height": 170
         },
         {
           "t": "figure",
-          "page": 28
+          "page": 27,
+          "src": "kb/figures/bios-13/p27-2.webp",
+          "width": 498,
+          "height": 296
+        },
+        {
+          "t": "figure",
+          "page": 28,
+          "src": "kb/figures/bios-13/p28-1.webp",
+          "width": 674,
+          "height": 459
         }
       ]
     },
@@ -773,15 +783,10 @@
           "t": "h3",
           "text": "생존분석",
           "page": 29
-        },
-        {
-          "t": "figure",
-          "page": 29
         }
       ]
     }
   ],
-  "back": [],
   "generated": {
     "by": "converter",
     "date": "2026-12-29",

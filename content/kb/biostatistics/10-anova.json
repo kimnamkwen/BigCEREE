@@ -10,12 +10,6 @@
     "pdf": "bios-10-slides.pdf",
     "pages": 17
   },
-  "front": [
-    1,
-    2,
-    3,
-    4
-  ],
   "sections": [
     {
       "id": "anova",
@@ -64,7 +58,17 @@
         },
         {
           "t": "figure",
-          "page": 5
+          "page": 5,
+          "src": "kb/figures/bios-10/p05-1.webp",
+          "width": 276,
+          "height": 198
+        },
+        {
+          "t": "figure",
+          "page": 5,
+          "src": "kb/figures/bios-10/p05-2.webp",
+          "width": 282,
+          "height": 201
         },
         {
           "t": "h3",
@@ -116,10 +120,6 @@
               "level": 0
             }
           ],
-          "page": 6
-        },
-        {
-          "t": "figure",
           "page": 6
         },
         {
@@ -195,10 +195,6 @@
           "page": 7
         },
         {
-          "t": "figure",
-          "page": 7
-        },
-        {
           "t": "formula",
           "text": "",
           "tex": "X = \\frac{\\frac{U_1}{d_1}}{\\frac{U_2}{d_2}}",
@@ -207,7 +203,11 @@
         },
         {
           "t": "figure",
-          "page": 8
+          "page": 8,
+          "src": "kb/figures/bios-10/p08-replaced.webp",
+          "width": 677,
+          "height": 132,
+          "replaced": true
         },
         {
           "t": "h4",
@@ -244,7 +244,10 @@
         },
         {
           "t": "figure",
-          "page": 12
+          "page": 12,
+          "src": "kb/figures/bios-10/p12-1.webp",
+          "width": 705,
+          "height": 357
         },
         {
           "t": "h4",
@@ -356,15 +359,45 @@
         },
         {
           "t": "figure",
-          "page": 9
+          "page": 9,
+          "src": "kb/figures/bios-10/p09-1.webp",
+          "width": 413,
+          "height": 215
         },
         {
           "t": "figure",
-          "page": 10
+          "page": 10,
+          "src": "kb/figures/bios-10/p10-1.webp",
+          "width": 75,
+          "height": 53
         },
         {
           "t": "figure",
-          "page": 11
+          "page": 10,
+          "src": "kb/figures/bios-10/p10-2.webp",
+          "width": 463,
+          "height": 94
+        },
+        {
+          "t": "figure",
+          "page": 10,
+          "src": "kb/figures/bios-10/p10-3.webp",
+          "width": 302,
+          "height": 41
+        },
+        {
+          "t": "figure",
+          "page": 10,
+          "src": "kb/figures/bios-10/p10-4.webp",
+          "width": 459,
+          "height": 99
+        },
+        {
+          "t": "figure",
+          "page": 11,
+          "src": "kb/figures/bios-10/p11-1.webp",
+          "width": 441,
+          "height": 203
         },
         {
           "t": "h3",
@@ -436,10 +469,6 @@
           "page": 13
         },
         {
-          "t": "figure",
-          "page": 13
-        },
-        {
           "t": "list",
           "items": [
             {
@@ -455,10 +484,6 @@
           "page": 14
         },
         {
-          "t": "figure",
-          "page": 14
-        },
-        {
           "t": "list",
           "items": [
             {
@@ -470,10 +495,6 @@
               "level": 0
             }
           ],
-          "page": 15
-        },
-        {
-          "t": "figure",
           "page": 15
         }
       ]
@@ -546,10 +567,6 @@
               "tex": "\\alpha = \\frac{0.05}{\\text{비교 횟수}}"
             }
           ]
-        },
-        {
-          "t": "figure",
-          "page": 16
         }
       ]
     },
@@ -565,15 +582,10 @@
           "t": "h3",
           "text": "ANOVA",
           "page": 17
-        },
-        {
-          "t": "figure",
-          "page": 17
         }
       ]
     }
   ],
-  "back": [],
   "generated": {
     "by": "converter",
     "date": "2026-12-29",

@@ -10,12 +10,6 @@
     "pdf": "econ-13-slides.pdf",
     "pages": 58
   },
-  "front": [
-    1,
-    2,
-    3,
-    4
-  ],
   "sections": [
     {
       "id": "the-gold-standard-gold-standard",
@@ -74,10 +68,6 @@
           "page": 5
         },
         {
-          "t": "figure",
-          "page": 5
-        },
-        {
           "t": "h3",
           "text": "2. Cost measure에 대한 gold standard",
           "page": 6
@@ -117,10 +107,6 @@
           "page": 6
         },
         {
-          "t": "figure",
-          "page": 6
-        },
-        {
           "t": "h3",
           "text": "3. Type of analysis 에 대한 issue",
           "page": 7
@@ -152,10 +138,6 @@
               "level": 0
             }
           ],
-          "page": 7
-        },
-        {
-          "t": "figure",
           "page": 7
         },
         {
@@ -191,10 +173,6 @@
               "level": 1
             }
           ],
-          "page": 8
-        },
-        {
-          "t": "figure",
           "page": 8
         },
         {
@@ -241,10 +219,6 @@
           "page": 9
         },
         {
-          "t": "figure",
-          "page": 9
-        },
-        {
           "t": "h4",
           "text": "(3) Longer F/U",
           "page": 10
@@ -285,10 +259,6 @@
         {
           "t": "p",
           "text": "결국 feasibility 와 imperfect information 사이의 trade-off",
-          "page": 10
-        },
-        {
-          "t": "figure",
           "page": 10
         }
       ]
@@ -380,10 +350,6 @@
           "page": 11
         },
         {
-          "t": "figure",
-          "page": 11
-        },
-        {
           "t": "h3",
           "text": "1. Preplanning issues",
           "page": 12
@@ -440,10 +406,6 @@
           "page": 12
         },
         {
-          "t": "figure",
-          "page": 12
-        },
-        {
           "t": "h5",
           "text": "3. Economic episode of care",
           "page": 13
@@ -476,11 +438,11 @@
         },
         {
           "t": "figure",
-          "page": 13
-        },
-        {
-          "t": "figure",
-          "page": 14
+          "page": 14,
+          "src": "kb/figures/econ-13/p14-replaced.webp",
+          "width": 677,
+          "height": 171,
+          "replaced": true
         },
         {
           "t": "h5",
@@ -499,10 +461,6 @@
               "level": 0
             }
           ],
-          "page": 15
-        },
-        {
-          "t": "figure",
           "page": 15
         },
         {
@@ -560,10 +518,6 @@
           "page": 16
         },
         {
-          "t": "figure",
-          "page": 16
-        },
-        {
           "t": "h5",
           "text": "2. Information needed for Sample size estimation for EE",
           "page": 17
@@ -614,10 +568,6 @@
           "page": 17
         },
         {
-          "t": "figure",
-          "page": 17
-        },
-        {
           "t": "h5",
           "text": "4. Power of economic outcomes",
           "page": 18
@@ -661,10 +611,6 @@
           "page": 18
         },
         {
-          "t": "figure",
-          "page": 18
-        },
-        {
           "t": "h5",
           "text": "5. Example",
           "page": 19
@@ -693,10 +639,6 @@
               "level": 0
             }
           ],
-          "page": 19
-        },
-        {
-          "t": "figure",
           "page": 19
         },
         {
@@ -751,10 +693,6 @@
           "page": 20
         },
         {
-          "t": "figure",
-          "page": 20
-        },
-        {
           "t": "h4",
           "text": "(4) Pilot testing data collection instruments and procedures",
           "page": 21
@@ -794,10 +732,6 @@
               "level": 0
             }
           ],
-          "page": 21
-        },
-        {
-          "t": "figure",
           "page": 21
         },
         {
@@ -848,10 +782,6 @@
           "page": 22
         },
         {
-          "t": "figure",
-          "page": 22
-        },
-        {
           "t": "list",
           "items": [
             {
@@ -886,10 +816,6 @@
           "page": 23
         },
         {
-          "t": "figure",
-          "page": 23
-        },
-        {
           "t": "list",
           "items": [
             {
@@ -914,10 +840,6 @@
         {
           "t": "p",
           "text": "이상의 대안들은 경제성평가의 결과 해석을 약화시키는 대가를 초래할 수 있다는 것을 명심.",
-          "page": 24
-        },
-        {
-          "t": "figure",
           "page": 24
         },
         {
@@ -948,10 +870,6 @@
           "page": 25
         },
         {
-          "t": "figure",
-          "page": 25
-        },
-        {
           "t": "list",
           "items": [
             {
@@ -975,10 +893,6 @@
               "level": 1
             }
           ],
-          "page": 26
-        },
-        {
-          "t": "figure",
           "page": 26
         },
         {
@@ -1009,10 +923,6 @@
           "page": 27
         },
         {
-          "t": "figure",
-          "page": 27
-        },
-        {
           "t": "list",
           "items": [
             {
@@ -1028,10 +938,6 @@
               "level": 1
             }
           ],
-          "page": 28
-        },
-        {
-          "t": "figure",
           "page": 28
         },
         {
@@ -1073,10 +979,6 @@
           "page": 29
         },
         {
-          "t": "figure",
-          "page": 29
-        },
-        {
           "t": "list",
           "items": [
             {
@@ -1100,10 +1002,6 @@
               "level": 1
             }
           ],
-          "page": 30
-        },
-        {
-          "t": "figure",
           "page": 30
         },
         {
@@ -1146,10 +1044,6 @@
           "page": 31
         },
         {
-          "t": "figure",
-          "page": 31
-        },
-        {
           "t": "list",
           "items": [
             {
@@ -1169,10 +1063,6 @@
               "level": 1
             }
           ],
-          "page": 32
-        },
-        {
-          "t": "figure",
           "page": 32
         },
         {
@@ -1204,10 +1094,6 @@
               "level": 1
             }
           ],
-          "page": 33
-        },
-        {
-          "t": "figure",
           "page": 33
         },
         {
@@ -1264,10 +1150,6 @@
           "page": 34
         },
         {
-          "t": "figure",
-          "page": 34
-        },
-        {
           "t": "list",
           "items": [
             {
@@ -1312,10 +1194,6 @@
           "page": 35
         },
         {
-          "t": "figure",
-          "page": 35
-        },
-        {
           "t": "list",
           "items": [
             {
@@ -1349,10 +1227,6 @@
               "level": 1
             }
           ],
-          "page": 36
-        },
-        {
-          "t": "figure",
           "page": 36
         },
         {
@@ -1407,10 +1281,6 @@
           "page": 37
         },
         {
-          "t": "figure",
-          "page": 37
-        },
-        {
           "t": "list",
           "items": [
             {
@@ -1430,10 +1300,6 @@
               "level": 1
             }
           ],
-          "page": 38
-        },
-        {
-          "t": "figure",
           "page": 38
         },
         {
@@ -1480,10 +1346,6 @@
           "page": 39
         },
         {
-          "t": "figure",
-          "page": 39
-        },
-        {
           "t": "h4",
           "text": "(1) Sample inclusion criteria",
           "page": 40
@@ -1519,10 +1381,6 @@
           "page": 40
         },
         {
-          "t": "figure",
-          "page": 40
-        },
-        {
           "t": "h4",
           "text": "(2) Intention-to-treat analysis",
           "page": 41
@@ -1554,10 +1412,6 @@
           "page": 41
         },
         {
-          "t": "figure",
-          "page": 41
-        },
-        {
           "t": "h4",
           "text": "(3) Loss to F/U",
           "page": 42
@@ -1586,10 +1440,6 @@
               "level": 1
             }
           ],
-          "page": 42
-        },
-        {
-          "t": "figure",
           "page": 42
         },
         {
@@ -1635,10 +1485,6 @@
           "page": 43
         },
         {
-          "t": "figure",
-          "page": 43
-        },
-        {
           "t": "list",
           "items": [
             {
@@ -1666,10 +1512,6 @@
               "level": 2
             }
           ],
-          "page": 44
-        },
-        {
-          "t": "figure",
           "page": 44
         },
         {
@@ -1720,10 +1562,6 @@
           "page": 45
         },
         {
-          "t": "figure",
-          "page": 45
-        },
-        {
           "t": "list",
           "items": [
             {
@@ -1743,10 +1581,6 @@
               "level": 1
             }
           ],
-          "page": 46
-        },
-        {
-          "t": "figure",
           "page": 46
         },
         {
@@ -1772,10 +1606,6 @@
           "page": 47
         },
         {
-          "t": "figure",
-          "page": 47
-        },
-        {
           "t": "list",
           "items": [
             {
@@ -1791,10 +1621,6 @@
               "level": 1
             }
           ],
-          "page": 48
-        },
-        {
-          "t": "figure",
           "page": 48
         },
         {
@@ -1828,10 +1654,6 @@
           "page": 49
         },
         {
-          "t": "figure",
-          "page": 49
-        },
-        {
           "t": "list",
           "items": [
             {
@@ -1851,10 +1673,6 @@
               "level": 1
             }
           ],
-          "page": 50
-        },
-        {
-          "t": "figure",
           "page": 50
         },
         {
@@ -1898,10 +1716,6 @@
           "page": 51
         },
         {
-          "t": "figure",
-          "page": 51
-        },
-        {
           "t": "list",
           "items": [
             {
@@ -1921,10 +1735,6 @@
               "level": 0
             }
           ],
-          "page": 52
-        },
-        {
-          "t": "figure",
           "page": 52
         },
         {
@@ -1960,11 +1770,11 @@
         },
         {
           "t": "figure",
-          "page": 53
-        },
-        {
-          "t": "figure",
-          "page": 54
+          "page": 54,
+          "src": "kb/figures/econ-13/p54-replaced.webp",
+          "width": 707,
+          "height": 169,
+          "replaced": true
         }
       ]
     },
@@ -2009,10 +1819,6 @@
               "level": 1
             }
           ],
-          "page": 55
-        },
-        {
-          "t": "figure",
           "page": 55
         }
       ]
@@ -2074,10 +1880,6 @@
           "page": 56
         },
         {
-          "t": "figure",
-          "page": 56
-        },
-        {
           "t": "h3",
           "text": "3. Least successful",
           "page": 57
@@ -2116,10 +1918,6 @@
           "page": 57
         },
         {
-          "t": "figure",
-          "page": 57
-        },
-        {
           "t": "h3",
           "text": "5. Other successful EE as a part of clinical trials requirements",
           "page": 58
@@ -2137,15 +1935,10 @@
             }
           ],
           "page": 58
-        },
-        {
-          "t": "figure",
-          "page": 58
         }
       ]
     }
   ],
-  "back": [],
   "generated": {
     "by": "converter",
     "date": "2026-12-29",

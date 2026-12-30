@@ -12,6 +12,7 @@ import { classify } from '../converter/stages/classify.mjs';
 import { clean } from '../converter/stages/clean.mjs';
 import { outline } from '../converter/stages/outline.mjs';
 import { readJson, writeJson } from '../lib/files.mjs';
+import { extractFigures, placeFigures, removeUnshown } from './figures.mjs';
 
 export const digest = sections => createHash('sha256').update(JSON.stringify(sections)).digest('hex').slice(0, 16);
 
@@ -31,10 +32,10 @@ export function lessonList(root) {
   });
 }
 
-// Every slide is shown as its page image. A page of a section gets its image after
-// the text taken from it; a page outside the sections (an agenda slide between two
-// of them) opens the section after it; the cover and contents before the first
-// section and the closing slides after the last one go to `front` and `back`.
+// Marks where each page's pictures go: after the text taken from that page. A page
+// outside the sections (an agenda slide between two of them) opens the section
+// after it; the cover and contents before the first section and the closing
+// slides after the last one go to `front` and `back`, which the book leaves out.
 export function withAllPages(chapter) {
   const total = chapter.source.pages;
   const inSections = new Set(chapter.sections.flatMap(section => section.pages));
@@ -64,11 +65,14 @@ export function withAllPages(chapter) {
   return { ...chapter, front, back };
 }
 
-export async function convertChapter(root, lesson) {
+// With `writeFigures`, also crops the pictures into kb/figures.
+export async function convertChapter(root, lesson, { writeFigures = false } = {}) {
   const bytes = new Uint8Array(readFileSync(join(root, 'lessons', lesson.dir, lesson.pdf)));
   const ir = classify(clean(await readPdf(bytes)));
-  const { sections, front, back } = withAllPages({ source: { pages: ir.pages.length }, sections: toBook(outline(ir, { week: lesson.week })) });
-  return { sections, front, back, pages: ir.pages.length };
+  const marked = withAllPages({ source: { pages: ir.pages.length }, sections: toBook(outline(ir, { week: lesson.week })) });
+  const { byPage, replaced } = await extractFigures(root, lesson, { write: writeFigures });
+  const { sections } = placeFigures(marked, byPage);
+  return { sections, replaced, pages: ir.pages.length };
 }
 
 // Writes every chapter. Returns one line per lesson for the command output.
@@ -80,7 +84,7 @@ export async function convertChapters(root, { force = false, only, date = new Da
     const path = join(root, 'content/kb', lesson.course, `${lesson.slug}.json`);
     const previous = existsSync(path) ? readJson(path) : undefined;
     if (previous && isEdited(previous) && !force) { lines.push(`${lesson.dir}\t건너뜀: 고친 장입니다(--force로 덮어씀)`); continue; }
-    const { sections, front, back, pages } = await convertChapter(root, lesson);
+    const { sections, pages } = await convertChapter(root, lesson, { writeFigures: true });
     const sum = digest(sections);
     const same = previous?.generated?.digest === sum;
     const chapter = {
@@ -91,13 +95,12 @@ export async function convertChapters(root, { force = false, only, date = new Da
       status: 'draft',
       mode: 'verbatim',
       source: { dir: lesson.dir, pdf: lesson.pdf, pages },
-      front,
       sections,
-      back,
       generated: { by: 'converter', date: same ? previous.generated.date : date, digest: sum },
       updated: same ? previous.updated : date,
     };
     writeJson(path, chapter);
+    removeUnshown(root, chapter);
     const stats = bookStats(sections);
     lines.push(`${lesson.dir}\t${same ? '그대로' : '새로 씀'}\t절 ${stats.sections}, 제목 ${stats.headings}, 그림 ${stats.figures}, 표 ${stats.tables}, 코드 ${stats.code}, 반복 줄 ${stats.repeatedLines}`);
   }

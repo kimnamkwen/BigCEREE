@@ -10,11 +10,6 @@
     "pdf": "bios-05-slides.pdf",
     "pages": 25
   },
-  "front": [
-    1,
-    2,
-    3
-  ],
   "sections": [
     {
       "id": "section-2",
@@ -27,10 +22,6 @@
       ],
       "basis": "number",
       "body": [
-        {
-          "t": "figure",
-          "page": 4
-        },
         {
           "t": "h3",
           "text": "1. 확률표본",
@@ -65,10 +56,6 @@
           "page": 5
         },
         {
-          "t": "figure",
-          "page": 5
-        },
-        {
           "t": "h4",
           "text": "2. 단순확률표본",
           "page": 6
@@ -95,10 +82,6 @@
               "level": 0
             }
           ],
-          "page": 6
-        },
-        {
-          "t": "figure",
           "page": 6
         },
         {
@@ -138,10 +121,6 @@
             }
           ],
           "page": 7
-        },
-        {
-          "t": "figure",
-          "page": 7
         }
       ]
     },
@@ -173,7 +152,10 @@
         },
         {
           "t": "figure",
-          "page": 8
+          "page": 8,
+          "src": "kb/figures/bios-05/p08-1.webp",
+          "width": 743,
+          "height": 410
         },
         {
           "t": "h3",
@@ -182,7 +164,10 @@
         },
         {
           "t": "figure",
-          "page": 9
+          "page": 9,
+          "src": "kb/figures/bios-05/p09-1.webp",
+          "width": 745,
+          "height": 134
         },
         {
           "t": "h3",
@@ -191,7 +176,10 @@
         },
         {
           "t": "figure",
-          "page": 10
+          "page": 10,
+          "src": "kb/figures/bios-05/p10-1.webp",
+          "width": 743,
+          "height": 104
         },
         {
           "t": "h3",
@@ -219,10 +207,6 @@
         {
           "t": "p",
           "text": "표본을 복원하거나 무한모집단에서 뽑는다는 것을 전제함.",
-          "page": 11
-        },
-        {
-          "t": "figure",
           "page": 11
         },
         {
@@ -274,7 +258,10 @@
         },
         {
           "t": "figure",
-          "page": 12
+          "page": 12,
+          "src": "kb/figures/bios-05/p12-1.webp",
+          "width": 743,
+          "height": 351
         },
         {
           "t": "h3",
@@ -295,7 +282,10 @@
         },
         {
           "t": "figure",
-          "page": 13
+          "page": 13,
+          "src": "kb/figures/bios-05/p13-1.webp",
+          "width": 184,
+          "height": 102
         },
         {
           "t": "h3",
@@ -319,10 +309,6 @@
               "level": 0
             }
           ],
-          "page": 14
-        },
-        {
-          "t": "figure",
           "page": 14
         }
       ]
@@ -365,10 +351,6 @@
           "page": 15
         },
         {
-          "t": "figure",
-          "page": 15
-        },
-        {
           "t": "h3",
           "text": "2. 공식",
           "page": 16
@@ -396,7 +378,10 @@
         },
         {
           "t": "figure",
-          "page": 16
+          "page": 16,
+          "src": "kb/figures/bios-05/p16-1.webp",
+          "width": 391,
+          "height": 357
         },
         {
           "t": "h3",
@@ -417,10 +402,6 @@
               "tex": "x_2 = 105"
             }
           ]
-        },
-        {
-          "t": "figure",
-          "page": 17
         }
       ]
     },
@@ -451,10 +432,6 @@
               "level": 0
             }
           ],
-          "page": 18
-        },
-        {
-          "t": "figure",
           "page": 18
         },
         {
@@ -506,7 +483,10 @@
         },
         {
           "t": "figure",
-          "page": 19
+          "page": 19,
+          "src": "kb/figures/bios-05/p19-1.webp",
+          "width": 743,
+          "height": 369
         },
         {
           "t": "h3",
@@ -523,10 +503,6 @@
               "tex": "p = 0.08"
             }
           ]
-        },
-        {
-          "t": "figure",
-          "page": 20
         }
       ]
     },
@@ -590,10 +566,6 @@
           "page": 21
         },
         {
-          "t": "figure",
-          "page": 21
-        },
-        {
           "t": "h3",
           "text": "2. 공식",
           "page": 22
@@ -621,7 +593,10 @@
         },
         {
           "t": "figure",
-          "page": 22
+          "page": 22,
+          "src": "kb/figures/bios-05/p22-1.webp",
+          "width": 743,
+          "height": 383
         },
         {
           "t": "h3",
@@ -630,7 +605,10 @@
         },
         {
           "t": "figure",
-          "page": 23
+          "page": 23,
+          "src": "kb/figures/bios-05/p23-1.webp",
+          "width": 731,
+          "height": 107
         }
       ]
     },
@@ -645,10 +623,6 @@
         {
           "t": "p",
           "text": "R coding",
-          "page": 24
-        },
-        {
-          "t": "figure",
           "page": 24
         }
       ]
@@ -678,12 +652,14 @@
         },
         {
           "t": "figure",
-          "page": 25
+          "page": 25,
+          "src": "kb/figures/bios-05/p25-1.webp",
+          "width": 765,
+          "height": 373
         }
       ]
     }
   ],
-  "back": [],
   "generated": {
     "by": "converter",
     "date": "2026-12-29",

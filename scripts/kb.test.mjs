@@ -27,11 +27,16 @@ test('a chapter reads as headings and text, not a run of slides', async () => {
   // A sub-heading repeated on every slide of a section is written once.
   const process = sections[1].body.filter(node => node.t === 'h3');
   assert.deepEqual(process.map(node => node.text), ['1. 가설 검정의 과정']);
-  // Every slide is shown as its page image, after the text taken from it.
-  const figures = sections.flatMap(section => section.body.filter(node => node.t === 'figure').map(node => node.page));
-  assert.ok(figures.includes(19) && figures.includes(14));
-  const process14 = sections[1].body;
-  assert.ok(process14.findIndex(node => node.t === 'figure' && node.page === 14) > process14.findLastIndex(node => node.page === 14 && node.t !== 'figure'));
+  // Pictures are cropped out of the slides and follow the text of their page;
+  // no slide is shown whole.
+  const figures = sections.flatMap(section => section.body.filter(node => node.t === 'figure'));
+  assert.ok(figures.length > 0 && figures.every(node => /^kb\/figures\/bios-08\/p\d{2}-\d+\.webp$/.test(node.src) && node.width > 0 && node.height > 0));
+  for (const section of sections) {
+    for (const figure of section.body.filter(node => node.t === 'figure')) {
+      const at = section.body.indexOf(figure);
+      assert.ok(at > section.body.findLastIndex(node => node.page === figure.page && node.t !== 'figure') || !section.body.some(node => node.page === figure.page && node.t !== 'figure'));
+    }
+  }
   // Lists that go on over a page break stay one list.
   const lists = first.body.filter(node => node.t === 'list');
   assert.ok(lists.every((list, i) => i === 0 || first.body[first.body.indexOf(list) - 1].t !== 'list'));

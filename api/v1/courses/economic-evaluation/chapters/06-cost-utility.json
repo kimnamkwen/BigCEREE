@@ -10,12 +10,6 @@
     "pdf": "econ-06-slides.pdf",
     "pages": 25
   },
-  "front": [
-    1,
-    2,
-    3,
-    4
-  ],
   "sections": [
     {
       "id": "section-1",
@@ -62,10 +56,6 @@
           "page": 5
         },
         {
-          "t": "figure",
-          "page": 5
-        },
-        {
           "t": "list",
           "items": [
             {
@@ -94,10 +84,6 @@
           "page": 6
         },
         {
-          "t": "figure",
-          "page": 6
-        },
-        {
           "t": "h3",
           "text": "2. CUA 개발 배경",
           "page": 7
@@ -122,10 +108,6 @@
               "level": 0
             }
           ],
-          "page": 7
-        },
-        {
-          "t": "figure",
           "page": 7
         },
         {
@@ -176,10 +158,6 @@
           "page": 8
         },
         {
-          "t": "figure",
-          "page": 8
-        },
-        {
           "t": "h3",
           "text": "5. CUA가 필요한 경우",
           "page": 9
@@ -204,10 +182,6 @@
               "level": 0
             }
           ],
-          "page": 9
-        },
-        {
-          "t": "figure",
           "page": 9
         }
       ]
@@ -267,10 +241,6 @@
           "page": 10
         },
         {
-          "t": "figure",
-          "page": 10
-        },
-        {
           "t": "list",
           "items": [
             {
@@ -286,10 +256,6 @@
               "level": 0
             }
           ],
-          "page": 11
-        },
-        {
-          "t": "figure",
           "page": 11
         },
         {
@@ -378,10 +344,6 @@
           "page": 12
         },
         {
-          "t": "figure",
-          "page": 12
-        },
-        {
           "t": "h5",
           "text": "3. Continuity of preferences",
           "page": 13
@@ -431,10 +393,6 @@
           "page": 13
         },
         {
-          "t": "figure",
-          "page": 13
-        },
-        {
           "t": "h3",
           "text": "2. Utility, Value, Preference",
           "page": 14
@@ -472,15 +430,19 @@
         },
         {
           "t": "figure",
-          "page": 14
+          "page": 15,
+          "src": "kb/figures/econ-06/p15-replaced.webp",
+          "width": 677,
+          "height": 278,
+          "replaced": true
         },
         {
           "t": "figure",
-          "page": 15
-        },
-        {
-          "t": "figure",
-          "page": 16
+          "page": 16,
+          "src": "kb/figures/econ-06/p16-replaced.webp",
+          "width": 677,
+          "height": 278,
+          "replaced": true
         },
         {
           "t": "h3",
@@ -520,10 +482,6 @@
           "page": 17
         },
         {
-          "t": "figure",
-          "page": 17
-        },
-        {
           "t": "h5",
           "text": "2. 측정 방법",
           "page": 18
@@ -554,15 +512,19 @@
         },
         {
           "t": "figure",
-          "page": 18
+          "page": 19,
+          "src": "kb/figures/econ-06/p19-replaced.webp",
+          "width": 677,
+          "height": 278,
+          "replaced": true
         },
         {
           "t": "figure",
-          "page": 19
-        },
-        {
-          "t": "figure",
-          "page": 20
+          "page": 20,
+          "src": "kb/figures/econ-06/p20-replaced.webp",
+          "width": 677,
+          "height": 278,
+          "replaced": true
         }
       ]
     },
@@ -608,10 +570,6 @@
           "page": 21
         },
         {
-          "t": "figure",
-          "page": 21
-        },
-        {
           "t": "h4",
           "text": "2. National Tariff",
           "page": 22
@@ -628,10 +586,6 @@
               "level": 0
             }
           ],
-          "page": 22
-        },
-        {
-          "t": "figure",
           "page": 22
         }
       ]
@@ -700,10 +654,6 @@
           "page": 23
         },
         {
-          "t": "figure",
-          "page": 23
-        },
-        {
           "t": "h4",
           "text": "3. Quality weight 측정 방법",
           "page": 24
@@ -728,16 +678,15 @@
         },
         {
           "t": "figure",
-          "page": 24
-        },
-        {
-          "t": "figure",
-          "page": 25
+          "page": 25,
+          "src": "kb/figures/econ-06/p25-replaced.webp",
+          "width": 677,
+          "height": 278,
+          "replaced": true
         }
       ]
     }
   ],
-  "back": [],
   "generated": {
     "by": "converter",
     "date": "2026-12-29",

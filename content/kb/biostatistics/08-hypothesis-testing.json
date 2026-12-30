@@ -10,11 +10,6 @@
     "pdf": "bios-08-slides.pdf",
     "pages": 23
   },
-  "front": [
-    1,
-    2,
-    3
-  ],
   "sections": [
     {
       "id": "section-1",
@@ -28,10 +23,6 @@
       ],
       "basis": "number",
       "body": [
-        {
-          "t": "figure",
-          "page": 4
-        },
         {
           "t": "h3",
           "text": "1. 가설 검정 개념",
@@ -111,10 +102,6 @@
           "page": 5
         },
         {
-          "t": "figure",
-          "page": 5
-        },
-        {
           "t": "h3",
           "text": "2. 1종 오류, 2종 오류",
           "page": 6
@@ -163,10 +150,6 @@
               "level": 0
             }
           ],
-          "page": 6
-        },
-        {
-          "t": "figure",
           "page": 6
         },
         {
@@ -233,11 +216,10 @@
         },
         {
           "t": "figure",
-          "page": 7
-        },
-        {
-          "t": "figure",
-          "page": 8
+          "page": 8,
+          "src": "kb/figures/bios-08/p08-1.webp",
+          "width": 503,
+          "height": 459
         }
       ]
     },
@@ -284,10 +266,6 @@
           "page": 9
         },
         {
-          "t": "figure",
-          "page": 9
-        },
-        {
           "t": "h4",
           "text": "2. 가정(Assumption)",
           "page": 10
@@ -304,10 +282,6 @@
               "level": 0
             }
           ],
-          "page": 10
-        },
-        {
-          "t": "figure",
           "page": 10
         },
         {
@@ -345,10 +319,6 @@
               ]
             }
           ],
-          "page": 11
-        },
-        {
-          "t": "figure",
           "page": 11
         },
         {
@@ -399,10 +369,6 @@
           "page": 12
         },
         {
-          "t": "figure",
-          "page": 12
-        },
-        {
           "t": "h4",
           "text": "검정통계량",
           "page": 13
@@ -430,7 +396,10 @@
         },
         {
           "t": "figure",
-          "page": 13
+          "page": 13,
+          "src": "kb/figures/bios-08/p13-1.webp",
+          "width": 743,
+          "height": 210
         },
         {
           "t": "h4",
@@ -449,10 +418,6 @@
               "level": 0
             }
           ],
-          "page": 14
-        },
-        {
-          "t": "figure",
           "page": 14
         },
         {
@@ -501,10 +466,6 @@
           "page": 15
         },
         {
-          "t": "figure",
-          "page": 15
-        },
-        {
           "t": "h4",
           "text": "7. 검정통계량의 산출",
           "page": 16
@@ -517,10 +478,6 @@
               "level": 0
             }
           ],
-          "page": 16
-        },
-        {
-          "t": "figure",
           "page": 16
         },
         {
@@ -540,10 +497,6 @@
               "level": 0
             }
           ],
-          "page": 17
-        },
-        {
-          "t": "figure",
           "page": 17
         },
         {
@@ -581,11 +534,11 @@
         },
         {
           "t": "figure",
-          "page": 18
-        },
-        {
-          "t": "figure",
-          "page": 19
+          "page": 19,
+          "src": "kb/figures/bios-08/p19-replaced.webp",
+          "width": 707,
+          "height": 272,
+          "replaced": true
         }
       ]
     },
@@ -648,10 +601,6 @@
           "page": 20
         },
         {
-          "t": "figure",
-          "page": 20
-        },
-        {
           "t": "h4",
           "text": "3. Matrix(행렬)",
           "page": 21
@@ -694,10 +643,6 @@
           "page": 21
         },
         {
-          "t": "figure",
-          "page": 21
-        },
-        {
           "t": "h4",
           "text": "5. Dataframe",
           "page": 22
@@ -729,10 +674,6 @@
               "level": 0
             }
           ],
-          "page": 22
-        },
-        {
-          "t": "figure",
           "page": 22
         },
         {
@@ -774,15 +715,10 @@
             }
           ],
           "page": 23
-        },
-        {
-          "t": "figure",
-          "page": 23
         }
       ]
     }
   ],
-  "back": [],
   "generated": {
     "by": "converter",
     "date": "2026-12-29",

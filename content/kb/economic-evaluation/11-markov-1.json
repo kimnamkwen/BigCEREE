@@ -10,12 +10,6 @@
     "pdf": "econ-11-slides.pdf",
     "pages": 38
   },
-  "front": [
-    1,
-    2,
-    3,
-    4
-  ],
   "sections": [
     {
       "id": "introduction",
@@ -58,7 +52,10 @@
         },
         {
           "t": "figure",
-          "page": 5
+          "page": 5,
+          "src": "kb/figures/econ-11/p05-1.webp",
+          "width": 748,
+          "height": 114
         },
         {
           "t": "h3",
@@ -67,7 +64,10 @@
         },
         {
           "t": "figure",
-          "page": 6
+          "page": 6,
+          "src": "kb/figures/econ-11/p06-1.webp",
+          "width": 598,
+          "height": 359
         },
         {
           "t": "h3",
@@ -94,7 +94,10 @@
         },
         {
           "t": "figure",
-          "page": 7
+          "page": 7,
+          "src": "kb/figures/econ-11/p07-1.webp",
+          "width": 504,
+          "height": 336
         },
         {
           "t": "list",
@@ -108,7 +111,10 @@
         },
         {
           "t": "figure",
-          "page": 8
+          "page": 8,
+          "src": "kb/figures/econ-11/p08-1.webp",
+          "width": 561,
+          "height": 374
         },
         {
           "t": "h3",
@@ -163,7 +169,10 @@
         },
         {
           "t": "figure",
-          "page": 9
+          "page": 9,
+          "src": "kb/figures/econ-11/p09-1.webp",
+          "width": 186,
+          "height": 269
         }
       ]
     },
@@ -191,10 +200,6 @@
       ],
       "basis": "number",
       "body": [
-        {
-          "t": "figure",
-          "page": 10
-        },
         {
           "t": "list",
           "items": [
@@ -227,10 +232,6 @@
               "level": 0
             }
           ],
-          "page": 11
-        },
-        {
-          "t": "figure",
           "page": 11
         },
         {
@@ -287,7 +288,10 @@
         },
         {
           "t": "figure",
-          "page": 12
+          "page": 12,
+          "src": "kb/figures/econ-11/p12-1.webp",
+          "width": 315,
+          "height": 189
         },
         {
           "t": "h3",
@@ -349,10 +353,6 @@
           "page": 13
         },
         {
-          "t": "figure",
-          "page": 13
-        },
-        {
           "t": "h4",
           "text": "3. 경로의 근거 Labelling",
           "page": 14
@@ -382,7 +382,10 @@
         },
         {
           "t": "figure",
-          "page": 14
+          "page": 14,
+          "src": "kb/figures/econ-11/p14-1.webp",
+          "width": 372,
+          "height": 223
         },
         {
           "t": "h3",
@@ -413,19 +416,27 @@
         },
         {
           "t": "figure",
-          "page": 15
+          "page": 16,
+          "src": "kb/figures/econ-11/p16-replaced.webp",
+          "width": 664,
+          "height": 150,
+          "replaced": true
         },
         {
           "t": "figure",
-          "page": 16
+          "page": 17,
+          "src": "kb/figures/econ-11/p17-replaced.webp",
+          "width": 311,
+          "height": 132,
+          "replaced": true
         },
         {
           "t": "figure",
-          "page": 17
-        },
-        {
-          "t": "figure",
-          "page": 18
+          "page": 18,
+          "src": "kb/figures/econ-11/p18-replaced.webp",
+          "width": 302,
+          "height": 133,
+          "replaced": true
         },
         {
           "t": "h3",
@@ -483,10 +494,6 @@
           "page": 19
         },
         {
-          "t": "figure",
-          "page": 19
-        },
-        {
           "t": "h4",
           "text": "2. Fundamental matrix solution",
           "page": 20
@@ -529,7 +536,17 @@
         },
         {
           "t": "figure",
-          "page": 20
+          "page": 20,
+          "src": "kb/figures/econ-11/p20-1.webp",
+          "width": 288,
+          "height": 144
+        },
+        {
+          "t": "figure",
+          "page": 20,
+          "src": "kb/figures/econ-11/p20-2.webp",
+          "width": 372,
+          "height": 223
         },
         {
           "t": "list",
@@ -582,7 +599,17 @@
         },
         {
           "t": "figure",
-          "page": 21
+          "page": 21,
+          "src": "kb/figures/econ-11/p21-1.webp",
+          "width": 344,
+          "height": 86
+        },
+        {
+          "t": "figure",
+          "page": 21,
+          "src": "kb/figures/econ-11/p21-2.webp",
+          "width": 272,
+          "height": 272
         },
         {
           "t": "h4",
@@ -644,11 +671,11 @@
         },
         {
           "t": "figure",
-          "page": 22
-        },
-        {
-          "t": "figure",
-          "page": 23
+          "page": 23,
+          "src": "kb/figures/econ-11/p23-replaced.webp",
+          "width": 754,
+          "height": 346,
+          "replaced": true
         },
         {
           "t": "h4",
@@ -703,11 +730,11 @@
         },
         {
           "t": "figure",
-          "page": 24
-        },
-        {
-          "t": "figure",
-          "page": 25
+          "page": 25,
+          "src": "kb/figures/econ-11/p25-replaced.webp",
+          "width": 333,
+          "height": 130,
+          "replaced": true
         },
         {
           "t": "h3",
@@ -770,10 +797,6 @@
             }
           ],
           "page": 26
-        },
-        {
-          "t": "figure",
-          "page": 26
         }
       ]
     },
@@ -789,10 +812,6 @@
       ],
       "basis": "number",
       "body": [
-        {
-          "t": "figure",
-          "page": 27
-        },
         {
           "t": "h3",
           "text": "1. 장점",
@@ -810,10 +829,6 @@
               "level": 0
             }
           ],
-          "page": 28
-        },
-        {
-          "t": "figure",
           "page": 28
         },
         {
@@ -842,7 +857,17 @@
         },
         {
           "t": "figure",
-          "page": 29
+          "page": 29,
+          "src": "kb/figures/econ-11/p29-1.webp",
+          "width": 472,
+          "height": 157
+        },
+        {
+          "t": "figure",
+          "page": 29,
+          "src": "kb/figures/econ-11/p29-2.webp",
+          "width": 265,
+          "height": 220
         },
         {
           "t": "h4",
@@ -865,11 +890,18 @@
         },
         {
           "t": "figure",
-          "page": 30
+          "page": 30,
+          "src": "kb/figures/econ-11/p30-1.webp",
+          "width": 285,
+          "height": 238
         },
         {
           "t": "figure",
-          "page": 31
+          "page": 31,
+          "src": "kb/figures/econ-11/p31-replaced.webp",
+          "width": 677,
+          "height": 129,
+          "replaced": true
         }
       ]
     },
@@ -887,10 +919,6 @@
       ],
       "basis": "number",
       "body": [
-        {
-          "t": "figure",
-          "page": 32
-        },
         {
           "t": "h3",
           "text": "1. Determine health states",
@@ -916,7 +944,10 @@
         },
         {
           "t": "figure",
-          "page": 33
+          "page": 33,
+          "src": "kb/figures/econ-11/p33-1.webp",
+          "width": 358,
+          "height": 179
         },
         {
           "t": "h3",
@@ -962,11 +993,11 @@
         },
         {
           "t": "figure",
-          "page": 34
-        },
-        {
-          "t": "figure",
-          "page": 35
+          "page": 35,
+          "src": "kb/figures/econ-11/p35-replaced.webp",
+          "width": 677,
+          "height": 132,
+          "replaced": true
         },
         {
           "t": "h3",
@@ -975,7 +1006,10 @@
         },
         {
           "t": "figure",
-          "page": 36
+          "page": 36,
+          "src": "kb/figures/econ-11/p36-1.webp",
+          "width": 206,
+          "height": 206
         },
         {
           "t": "h3",
@@ -984,21 +1018,19 @@
         },
         {
           "t": "figure",
-          "page": 37
+          "page": 37,
+          "src": "kb/figures/econ-11/p37-1.webp",
+          "width": 701,
+          "height": 421
         },
         {
           "t": "h3",
           "text": "7. Sensitivity analysis and others",
           "page": 38
-        },
-        {
-          "t": "figure",
-          "page": 38
         }
       ]
     }
   ],
-  "back": [],
   "generated": {
     "by": "converter",
     "date": "2026-12-29",

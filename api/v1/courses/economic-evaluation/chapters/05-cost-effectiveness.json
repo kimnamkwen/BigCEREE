@@ -10,12 +10,6 @@
     "pdf": "econ-05-slides.pdf",
     "pages": 34
   },
-  "front": [
-    1,
-    2,
-    3,
-    4
-  ],
   "sections": [
     {
       "id": "section-1",
@@ -52,10 +46,6 @@
               "level": 1
             }
           ],
-          "page": 5
-        },
-        {
-          "t": "figure",
           "page": 5
         },
         {
@@ -102,10 +92,6 @@
           "page": 6
         },
         {
-          "t": "figure",
-          "page": 6
-        },
-        {
           "t": "h3",
           "text": "3. 결과 지표",
           "page": 7
@@ -126,10 +112,6 @@
               "level": 0
             }
           ],
-          "page": 7
-        },
-        {
-          "t": "figure",
           "page": 7
         }
       ]
@@ -202,10 +184,6 @@
           "page": 8
         },
         {
-          "t": "figure",
-          "page": 8
-        },
-        {
           "t": "h4",
           "text": "3. 중간 결과(intermediate outcome) 지표 사용 가능",
           "page": 9
@@ -234,11 +212,11 @@
         },
         {
           "t": "figure",
-          "page": 9
-        },
-        {
-          "t": "figure",
-          "page": 10
+          "page": 10,
+          "src": "kb/figures/econ-05/p10-replaced.webp",
+          "width": 677,
+          "height": 130,
+          "replaced": true
         },
         {
           "t": "h3",
@@ -265,10 +243,6 @@
               "level": 0
             }
           ],
-          "page": 11
-        },
-        {
-          "t": "figure",
           "page": 11
         },
         {
@@ -300,11 +274,11 @@
         },
         {
           "t": "figure",
-          "page": 12
-        },
-        {
-          "t": "figure",
-          "page": 13
+          "page": 13,
+          "src": "kb/figures/econ-05/p13-replaced.webp",
+          "width": 677,
+          "height": 134,
+          "replaced": true
         },
         {
           "t": "h3",
@@ -343,10 +317,6 @@
               "level": 1
             }
           ],
-          "page": 14
-        },
-        {
-          "t": "figure",
           "page": 14
         },
         {
@@ -393,10 +363,6 @@
           "page": 15
         },
         {
-          "t": "figure",
-          "page": 15
-        },
-        {
           "t": "h3",
           "text": "7. 메타분석",
           "page": 16
@@ -434,11 +400,11 @@
         },
         {
           "t": "figure",
-          "page": 16
-        },
-        {
-          "t": "figure",
-          "page": 17
+          "page": 17,
+          "src": "kb/figures/econ-05/p17-replaced.webp",
+          "width": 677,
+          "height": 134,
+          "replaced": true
         },
         {
           "t": "h4",
@@ -480,10 +446,6 @@
           "page": 18
         },
         {
-          "t": "figure",
-          "page": 18
-        },
-        {
           "t": "h4",
           "text": "3. 이질성(Heterogeneity)",
           "page": 19
@@ -522,11 +484,11 @@
         },
         {
           "t": "figure",
-          "page": 19
-        },
-        {
-          "t": "figure",
-          "page": 20
+          "page": 20,
+          "src": "kb/figures/econ-05/p20-replaced.webp",
+          "width": 677,
+          "height": 132,
+          "replaced": true
         },
         {
           "t": "list",
@@ -552,10 +514,6 @@
               "level": 2
             }
           ],
-          "page": 21
-        },
-        {
-          "t": "figure",
           "page": 21
         },
         {
@@ -589,10 +547,6 @@
           "page": 22
         },
         {
-          "t": "figure",
-          "page": 22
-        },
-        {
           "t": "list",
           "items": [
             {
@@ -612,10 +566,6 @@
               "level": 1
             }
           ],
-          "page": 23
-        },
-        {
-          "t": "figure",
           "page": 23
         },
         {
@@ -649,10 +599,6 @@
           "page": 24
         },
         {
-          "t": "figure",
-          "page": 24
-        },
-        {
           "t": "h3",
           "text": "8. 효과의 할인",
           "page": 25
@@ -682,10 +628,6 @@
               "level": 0
             }
           ],
-          "page": 25
-        },
-        {
-          "t": "figure",
           "page": 25
         },
         {
@@ -724,10 +666,6 @@
           "page": 26
         },
         {
-          "t": "figure",
-          "page": 26
-        },
-        {
           "t": "list",
           "items": [
             {
@@ -739,10 +677,6 @@
               "level": 0
             }
           ],
-          "page": 27
-        },
-        {
-          "t": "figure",
           "page": 27
         },
         {
@@ -774,10 +708,6 @@
               "level": 0
             }
           ],
-          "page": 28
-        },
-        {
-          "t": "figure",
           "page": 28
         }
       ]
@@ -874,10 +804,6 @@
           "page": 29
         },
         {
-          "t": "figure",
-          "page": 29
-        },
-        {
           "t": "h3",
           "text": "2. ICER의 계산",
           "page": 30
@@ -919,15 +845,19 @@
         },
         {
           "t": "figure",
-          "page": 30
+          "page": 31,
+          "src": "kb/figures/econ-05/p31-replaced.webp",
+          "width": 677,
+          "height": 132,
+          "replaced": true
         },
         {
           "t": "figure",
-          "page": 31
-        },
-        {
-          "t": "figure",
-          "page": 32
+          "page": 32,
+          "src": "kb/figures/econ-05/p32-replaced.webp",
+          "width": 677,
+          "height": 134,
+          "replaced": true
         },
         {
           "t": "h3",
@@ -999,10 +929,6 @@
             }
           ],
           "page": 33
-        },
-        {
-          "t": "figure",
-          "page": 33
         }
       ]
     },
@@ -1036,15 +962,10 @@
             }
           ],
           "page": 34
-        },
-        {
-          "t": "figure",
-          "page": 34
         }
       ]
     }
   ],
-  "back": [],
   "generated": {
     "by": "converter",
     "date": "2026-12-29",

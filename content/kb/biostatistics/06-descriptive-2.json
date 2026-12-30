@@ -10,11 +10,6 @@
     "pdf": "bios-06-slides.pdf",
     "pages": 21
   },
-  "front": [
-    1,
-    2,
-    3
-  ],
   "sections": [
     {
       "id": "section-1",
@@ -77,10 +72,6 @@
               "level": 0
             }
           ],
-          "page": 4
-        },
-        {
-          "t": "figure",
           "page": 4
         },
         {
@@ -147,7 +138,10 @@
         },
         {
           "t": "figure",
-          "page": 5
+          "page": 5,
+          "src": "kb/figures/bios-06/p05-1.webp",
+          "width": 124,
+          "height": 82
         },
         {
           "t": "h3",
@@ -198,10 +192,6 @@
             }
           ],
           "page": 6
-        },
-        {
-          "t": "figure",
-          "page": 6
         }
       ]
     },
@@ -223,7 +213,10 @@
         },
         {
           "t": "figure",
-          "page": 7
+          "page": 7,
+          "src": "kb/figures/bios-06/p07-1.webp",
+          "width": 661,
+          "height": 422
         },
         {
           "t": "formula",
@@ -234,7 +227,10 @@
         },
         {
           "t": "figure",
-          "page": 8
+          "page": 8,
+          "src": "kb/figures/bios-06/p08-1.webp",
+          "width": 732,
+          "height": 391
         }
       ]
     },
@@ -299,10 +295,6 @@
               ]
             }
           ],
-          "page": 9
-        },
-        {
-          "t": "figure",
           "page": 9
         },
         {
@@ -375,7 +367,17 @@
         },
         {
           "t": "figure",
-          "page": 10
+          "page": 10,
+          "src": "kb/figures/bios-06/p10-1.webp",
+          "width": 107,
+          "height": 92
+        },
+        {
+          "t": "figure",
+          "page": 10,
+          "src": "kb/figures/bios-06/p10-2.webp",
+          "width": 258,
+          "height": 84
         },
         {
           "t": "h3",
@@ -407,10 +409,6 @@
               "level": 0
             }
           ],
-          "page": 11
-        },
-        {
-          "t": "figure",
           "page": 11
         },
         {
@@ -470,7 +468,10 @@
         },
         {
           "t": "figure",
-          "page": 12
+          "page": 12,
+          "src": "kb/figures/bios-06/p12-1.webp",
+          "width": 160,
+          "height": 52
         },
         {
           "t": "h4",
@@ -518,10 +519,6 @@
             }
           ],
           "page": 13
-        },
-        {
-          "t": "figure",
-          "page": 13
         }
       ]
     },
@@ -550,7 +547,10 @@
         },
         {
           "t": "figure",
-          "page": 14
+          "page": 14,
+          "src": "kb/figures/bios-06/p14-1.webp",
+          "width": 743,
+          "height": 364
         },
         {
           "t": "formula",
@@ -568,7 +568,10 @@
         },
         {
           "t": "figure",
-          "page": 15
+          "page": 15,
+          "src": "kb/figures/bios-06/p15-1.webp",
+          "width": 743,
+          "height": 433
         }
       ]
     },
@@ -597,7 +600,10 @@
         },
         {
           "t": "figure",
-          "page": 16
+          "page": 16,
+          "src": "kb/figures/bios-06/p16-1.webp",
+          "width": 743,
+          "height": 433
         },
         {
           "t": "formula",
@@ -608,7 +614,10 @@
         },
         {
           "t": "figure",
-          "page": 17
+          "page": 17,
+          "src": "kb/figures/bios-06/p17-1.webp",
+          "width": 743,
+          "height": 375
         }
       ]
     },
@@ -624,7 +633,10 @@
       "body": [
         {
           "t": "figure",
-          "page": 18
+          "page": 18,
+          "src": "kb/figures/bios-06/p18-1.webp",
+          "width": 743,
+          "height": 236
         },
         {
           "t": "formula",
@@ -642,7 +654,10 @@
         },
         {
           "t": "figure",
-          "page": 19
+          "page": 19,
+          "src": "kb/figures/bios-06/p19-1.webp",
+          "width": 743,
+          "height": 254
         },
         {
           "t": "formula",
@@ -653,7 +668,10 @@
         },
         {
           "t": "figure",
-          "page": 20
+          "page": 20,
+          "src": "kb/figures/bios-06/p20-1.webp",
+          "width": 742,
+          "height": 395
         }
       ]
     },
@@ -669,15 +687,10 @@
           "t": "p",
           "text": "R coding",
           "page": 21
-        },
-        {
-          "t": "figure",
-          "page": 21
         }
       ]
     }
   ],
-  "back": [],
   "generated": {
     "by": "converter",
     "date": "2026-12-29",

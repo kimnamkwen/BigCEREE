@@ -10,12 +10,6 @@
     "pdf": "econ-09-slides.pdf",
     "pages": 32
   },
-  "front": [
-    1,
-    2,
-    3,
-    4
-  ],
   "sections": [
     {
       "id": "decision-analysis",
@@ -53,10 +47,6 @@
           "page": 5
         },
         {
-          "t": "figure",
-          "page": 5
-        },
-        {
           "t": "h3",
           "text": "2. Decision analysis",
           "page": 6
@@ -77,10 +67,6 @@
               "level": 0
             }
           ],
-          "page": 6
-        },
-        {
-          "t": "figure",
           "page": 6
         },
         {
@@ -180,10 +166,6 @@
           "page": 7
         },
         {
-          "t": "figure",
-          "page": 7
-        },
-        {
           "t": "h3",
           "text": "4. Expected value에 의한 의사결정",
           "page": 8
@@ -204,10 +186,6 @@
               "level": 0
             }
           ],
-          "page": 8
-        },
-        {
-          "t": "figure",
           "page": 8
         },
         {
@@ -251,10 +229,6 @@
               "level": 0
             }
           ],
-          "page": 9
-        },
-        {
-          "t": "figure",
           "page": 9
         }
       ]
@@ -305,10 +279,6 @@
               "level": 0
             }
           ],
-          "page": 10
-        },
-        {
-          "t": "figure",
           "page": 10
         },
         {
@@ -374,11 +344,11 @@
         },
         {
           "t": "figure",
-          "page": 11
-        },
-        {
-          "t": "figure",
-          "page": 12
+          "page": 12,
+          "src": "kb/figures/econ-09/p12-replaced.webp",
+          "width": 677,
+          "height": 132,
+          "replaced": true
         },
         {
           "t": "h3",
@@ -435,10 +405,6 @@
           "page": 13
         },
         {
-          "t": "figure",
-          "page": 13
-        },
-        {
           "t": "h4",
           "text": "4. Continuous vs. Discrete",
           "page": 14
@@ -474,17 +440,16 @@
           "page": 14
         },
         {
-          "t": "figure",
-          "page": 14
-        },
-        {
           "t": "h3",
           "text": "4. Simulation Model의 분류",
           "page": 15
         },
         {
           "t": "figure",
-          "page": 15
+          "page": 15,
+          "src": "kb/figures/econ-09/p15-1.webp",
+          "width": 743,
+          "height": 328
         }
       ]
     },
@@ -526,10 +491,6 @@
           "page": 16
         },
         {
-          "t": "figure",
-          "page": 16
-        },
-        {
           "t": "h3",
           "text": "2. 주요 Sub-types",
           "page": 17
@@ -550,10 +511,6 @@
               "level": 0
             }
           ],
-          "page": 17
-        },
-        {
-          "t": "figure",
           "page": 17
         },
         {
@@ -589,10 +546,6 @@
           "page": 18
         },
         {
-          "t": "figure",
-          "page": 18
-        },
-        {
           "t": "h4",
           "text": "2. 특성",
           "page": 19
@@ -613,10 +566,6 @@
               "level": 0
             }
           ],
-          "page": 19
-        },
-        {
-          "t": "figure",
           "page": 19
         },
         {
@@ -643,10 +592,6 @@
           "page": 20
         },
         {
-          "t": "figure",
-          "page": 20
-        },
-        {
           "t": "h3",
           "text": "4. Discrete Event Simulation(DES) Models",
           "page": 21
@@ -667,10 +612,6 @@
               "level": 0
             }
           ],
-          "page": 21
-        },
-        {
-          "t": "figure",
           "page": 21
         },
         {
@@ -703,10 +644,6 @@
             }
           ],
           "page": 22
-        },
-        {
-          "t": "figure",
-          "page": 22
         }
       ]
     },
@@ -723,17 +660,16 @@
       "basis": "number",
       "body": [
         {
-          "t": "figure",
-          "page": 23
-        },
-        {
           "t": "h3",
           "text": "1. Trade-offs in Model Selection",
           "page": 24
         },
         {
           "t": "figure",
-          "page": 24
+          "page": 24,
+          "src": "kb/figures/econ-09/p24-1.webp",
+          "width": 752,
+          "height": 284
         },
         {
           "t": "h3",
@@ -772,7 +708,11 @@
         },
         {
           "t": "figure",
-          "page": 25
+          "page": 26,
+          "src": "kb/figures/econ-09/p26-replaced.webp",
+          "width": 677,
+          "height": 132,
+          "replaced": true
         },
         {
           "t": "h3",
@@ -781,11 +721,10 @@
         },
         {
           "t": "figure",
-          "page": 26
-        },
-        {
-          "t": "figure",
-          "page": 27
+          "page": 27,
+          "src": "kb/figures/econ-09/p27-1.webp",
+          "width": 743,
+          "height": 452
         }
       ]
     },
@@ -834,16 +773,16 @@
         },
         {
           "t": "figure",
-          "page": 28
+          "page": 29,
+          "src": "kb/figures/econ-09/p29-replaced.webp",
+          "width": 679,
+          "height": 155,
+          "replaced": true
         },
         {
           "t": "h3",
           "text": "2. Decision tree의 사례",
           "page": 30
-        },
-        {
-          "t": "figure",
-          "page": 29
         },
         {
           "t": "list",
@@ -857,7 +796,10 @@
         },
         {
           "t": "figure",
-          "page": 30
+          "page": 30,
+          "src": "kb/figures/econ-09/p30-1.webp",
+          "width": 712,
+          "height": 399
         },
         {
           "t": "h3",
@@ -919,10 +861,6 @@
           "page": 31
         },
         {
-          "t": "figure",
-          "page": 31
-        },
-        {
           "t": "h4",
           "text": "3. Conduct the base case analysis",
           "page": 32
@@ -963,15 +901,10 @@
             }
           ],
           "page": 32
-        },
-        {
-          "t": "figure",
-          "page": 32
         }
       ]
     }
   ],
-  "back": [],
   "generated": {
     "by": "converter",
     "date": "2026-12-29",

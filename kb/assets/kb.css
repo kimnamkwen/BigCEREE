@@ -110,7 +110,9 @@ a { color: var(--primary); }
 .kb-main li:has(.mfrac), .kb-main p:has(.mfrac) { line-height: 2.1; margin: 6px 0; }
 .kb-note { font-size: 0.88rem; color: var(--muted) !important; }
 .kb-figure { margin: 14px 0 20px; }
-.kb-figure img { display: block; width: 100%; max-width: 720px; height: auto; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+.kb-figure img { display: block; max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+/* What is left of a page replaced for the public PDF: the notice has its own box. */
+.kb-replaced img { border: 0; border-radius: 0; }
 .kb-figure figcaption { margin-top: 4px; color: var(--muted); font-size: 0.84rem; }
 
 .kb-chapter-foot { margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.9rem; }
