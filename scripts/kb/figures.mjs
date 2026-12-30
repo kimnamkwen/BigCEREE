@@ -219,7 +219,9 @@ export function placeFigures(chapter, byPage, texts = {}) {
         const all = squeeze([block.text, ...(block.items ?? []).map(item => item.text)].join(' '));
         // Skip what is already there, and a subheading equal to the one before.
         if (all && present.includes(all)) return false;
-        if (block.t === 'h3' && squeeze(body.filter(node => node.t === 'h3' && node.page <= page).at(-1)?.text ?? '') === all) return false;
+        // A subheading repeated on every slide of a section: the section title or an earlier subheading.
+        const bare = text => squeeze(String(text ?? '').replace(/^\s*\(?\d{1,2}[.)]\s*/, ''));
+        if (/^h[345]$/.test(block.t) && [section.title, ...body.filter(node => /^h[345]$/.test(node.t) && node.page <= page).map(node => node.text)].some(text => bare(text) === bare(block.text))) return false;
         return true;
       });
       if (!fresh.length) continue;

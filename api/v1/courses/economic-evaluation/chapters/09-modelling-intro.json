@@ -801,11 +801,6 @@
           "kind": "diagram"
         },
         {
-          "t": "h3",
-          "text": "3. 모델의 선택",
-          "page": 27
-        },
-        {
           "t": "figure",
           "page": 27,
           "src": "kb/figures/econ-09/p27-1.webp",
@@ -1023,11 +1018,6 @@
           "original": true,
           "kind": "diagram",
           "rebuilt": "svg"
-        },
-        {
-          "t": "h3",
-          "text": "2. Decision tree의 사례",
-          "page": 30
         },
         {
           "t": "list",

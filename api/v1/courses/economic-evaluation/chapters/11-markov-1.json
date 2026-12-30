@@ -532,6 +532,11 @@
       "basis": "number",
       "body": [
         {
+          "t": "h3",
+          "text": "Markov model building 순서",
+          "page": 11
+        },
+        {
           "t": "list",
           "items": [
             {
@@ -1949,12 +1954,6 @@
             }
           ],
           "page": 24
-        },
-        {
-          "t": "h4",
-          "text": "4. Monte Carlo simulation",
-          "page": 25,
-          "from": "original"
         },
         {
           "t": "figure",

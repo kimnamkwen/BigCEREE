@@ -437,12 +437,6 @@
           "page": 13
         },
         {
-          "t": "h3",
-          "text": "2. Six study design issues",
-          "page": 14,
-          "from": "original"
-        },
-        {
           "t": "figure",
           "page": 14,
           "src": "kb/figures/econ-13/p14-original.webp",
@@ -647,6 +641,22 @@
             }
           ],
           "page": 19
+        },
+        {
+          "t": "diagram",
+          "spec": {
+            "type": "timeline",
+            "title": "발톱 하나당 치료 비용과 지불의사",
+            "gap": 150,
+            "points": [
+              "$0",
+              "$5.67",
+              "$8.88",
+              "$100"
+            ]
+          },
+          "page": 19,
+          "from": "image"
         },
         {
           "t": "h4",
@@ -1774,12 +1784,6 @@
             }
           ],
           "page": 53
-        },
-        {
-          "t": "h3",
-          "text": "2. Six study design issues",
-          "page": 54,
-          "from": "original"
         },
         {
           "t": "p",

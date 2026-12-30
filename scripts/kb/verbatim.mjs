@@ -11,11 +11,12 @@ import { join } from 'node:path';
 import { readPdf } from '../converter/adapters/pdf.mjs';
 import { convertChapter, lessonList } from './chapters.mjs';
 
-// Every text line of the PDF, so a line the converter dropped (a heading, a number)
-// can still be restored from the source.
+// Every text line of the PDF, so a line the converter dropped (a heading, a number,
+// the end of a wrapped sentence) can still be restored from the source.
 export async function pdfLines(root, lesson) {
   const ir = await readPdf(new Uint8Array(readFileSync(join(root, 'lessons', lesson.dir, lesson.pdf))));
-  return ir.pages.flatMap(page => page.items.map(item => item.text));
+  // Each line, and each page's lines run together (a sentence that wraps over lines).
+  return ir.pages.flatMap(page => [...page.items.map(item => item.text), page.items.map(item => item.text).join('')]);
 }
 
 const squeeze = text => String(text).replace(/\s+/g, '');

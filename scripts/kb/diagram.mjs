@@ -4,7 +4,7 @@
 //   tree   decision tree: { root } where a node is
 //          { kind: 'decision' | 'chance' | 'terminal' | 'end', label?, value?, children?: [{ edge?, p?, node }] }
 //          ('end' is a plain line end; `valueHeader` titles the column of terminal values)
-//   states state transition diagram: { nodes: [{ id, label, sub?, x, y, tone? }], edges: [{ from, to, label?, both?, dashed? }],
+//   states state transition diagram: { nodes: [{ id, label, sub?, x, y, tone? }], edges: [{ from, to, label?, both?, dashed?, offset? }],
 //          loops?: [id | { id, side?, label? }], notes?: [{ x, y, text, box? }] }
 //   flow   flowchart on a grid: { nodes: [{ id, label, x, y, shape?: 'box' | 'pill' | 'diamond', w?, h?, tone? }],
 //          edges: [{ from, to, label?, both?, down?, route? }], col?, row? }
@@ -109,7 +109,7 @@ function states(spec, id) {
     const [ax, ay] = at(a); const [bx, by] = at(b);
     const sa = size(a); const sb = size(b);
     // Two arrows between the same pair are drawn side by side.
-    const shift = edge.both ? 0 : (spec.edges.some(other => other.from === edge.to && other.to === edge.from) ? 6 : 0);
+    const shift = edge.offset ?? (edge.both ? 0 : (spec.edges.some(other => other.from === edge.to && other.to === edge.from) ? 6 : 0));
     const len = Math.hypot(bx - ax, by - ay) || 1;
     const nx = (-(by - ay) / len) * shift; const ny = ((bx - ax) / len) * shift;
     const [x1, y1] = border(ax, ay, sa.rx, sa.ry, bx, by);

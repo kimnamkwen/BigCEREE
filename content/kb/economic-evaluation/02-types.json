@@ -730,6 +730,120 @@
           "rebuilt": "text"
         },
         {
+          "t": "chart",
+          "spec": {
+            "type": "line",
+            "title": "침 치료 여부에 따른 QOL과 생존 기간",
+            "x": [
+              0,
+              12
+            ],
+            "y": [
+              0,
+              1
+            ],
+            "yTicks": [
+              0,
+              0.8,
+              0.9,
+              1
+            ],
+            "format": 2,
+            "xTicks": [],
+            "yLabel": "QOL",
+            "xLabel": "Life years (Quantity of Life)",
+            "series": [
+              {
+                "name": "Without Acupuncture",
+                "step": true,
+                "points": [
+                  [
+                    0,
+                    0.8
+                  ],
+                  [
+                    5,
+                    0.8
+                  ],
+                  [
+                    5,
+                    0
+                  ]
+                ],
+                "label": {
+                  "text": "Without Acupuncture",
+                  "at": [
+                    0.2,
+                    0.8
+                  ],
+                  "dx": 0,
+                  "dy": 14
+                }
+              },
+              {
+                "name": "With Acupuncture",
+                "step": true,
+                "dashed": true,
+                "points": [
+                  [
+                    0,
+                    0.9
+                  ],
+                  [
+                    9,
+                    0.9
+                  ],
+                  [
+                    9,
+                    0
+                  ]
+                ],
+                "label": {
+                  "text": "With Acupuncture",
+                  "at": [
+                    0.2,
+                    0.9
+                  ],
+                  "dx": 0,
+                  "dy": -10
+                }
+              }
+            ],
+            "notes": [
+              {
+                "x": 2.3,
+                "y": 0.6,
+                "text": "Increased Quality: 0.8 → 0.9"
+              },
+              {
+                "x": 7,
+                "y": 0.45,
+                "text": "Increased Quantity"
+              },
+              {
+                "x": 5,
+                "y": -0.06,
+                "text": "Time 1 dead"
+              },
+              {
+                "x": 9,
+                "y": -0.06,
+                "text": "Time 2 dead"
+              },
+              {
+                "x": 11.8,
+                "y": 0.97,
+                "text": "Perfect Health = 1",
+                "anchor": "end"
+              }
+            ],
+            "legend": false
+          },
+          "caption": "개념도. 시점(Time 1, Time 2)의 위치는 예시",
+          "page": 21,
+          "from": "image"
+        },
+        {
           "t": "formula",
           "text": "",
           "tex": "\\text{QALY} = \\text{효용} \\times \\text{생존연수}",
@@ -906,6 +1020,101 @@
           "page": 25
         },
         {
+          "t": "chart",
+          "spec": {
+            "type": "line",
+            "title": "Time trade-off",
+            "x": [
+              0,
+              10
+            ],
+            "y": [
+              0,
+              1.1
+            ],
+            "yTicks": [
+              0,
+              1
+            ],
+            "xTicks": [],
+            "yLabel": "QOL",
+            "xLabel": "time",
+            "legend": false,
+            "series": [
+              {
+                "name": "완전한 건강",
+                "step": true,
+                "points": [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    6,
+                    1
+                  ],
+                  [
+                    6,
+                    0
+                  ]
+                ],
+                "label": {
+                  "text": "완전한 건강 (1)",
+                  "at": [
+                    0.3,
+                    1
+                  ],
+                  "dx": 0,
+                  "dy": -10
+                }
+              },
+              {
+                "name": "상태 i",
+                "step": true,
+                "dashed": true,
+                "points": [
+                  [
+                    0,
+                    0.6
+                  ],
+                  [
+                    9,
+                    0.6
+                  ],
+                  [
+                    9,
+                    0
+                  ]
+                ],
+                "label": {
+                  "text": "State i",
+                  "at": [
+                    6.4,
+                    0.6
+                  ],
+                  "dx": 0,
+                  "dy": -10
+                }
+              }
+            ],
+            "notes": [
+              {
+                "x": 6,
+                "y": -0.06,
+                "text": "x Years"
+              },
+              {
+                "x": 9,
+                "y": -0.06,
+                "text": "t Years"
+              }
+            ]
+          },
+          "caption": "개념도. U(i) × t년 = x년 × 1, 상태 i의 높이와 연수는 예시",
+          "page": 25,
+          "from": "image"
+        },
+        {
           "t": "h5",
           "text": "3. Standard gambling",
           "page": 26
@@ -929,6 +1138,50 @@
             }
           ],
           "page": 26
+        },
+        {
+          "t": "diagram",
+          "spec": {
+            "type": "tree",
+            "title": "Standard gambling",
+            "root": {
+              "kind": "decision",
+              "label": "SG",
+              "children": [
+                {
+                  "edge": "선택1",
+                  "node": {
+                    "kind": "chance",
+                    "children": [
+                      {
+                        "edge": "확률 p",
+                        "node": {
+                          "kind": "terminal",
+                          "label": "완전한 건강상태 t년"
+                        }
+                      },
+                      {
+                        "edge": "확률 1-p",
+                        "node": {
+                          "kind": "terminal",
+                          "label": "즉시 사망"
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "edge": "선택2",
+                  "node": {
+                    "kind": "terminal",
+                    "label": "A 상태 t년"
+                  }
+                }
+              ]
+            }
+          },
+          "page": 26,
+          "from": "image"
         },
         {
           "t": "h3",

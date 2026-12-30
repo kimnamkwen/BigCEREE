@@ -296,9 +296,76 @@
           "page": 12
         },
         {
+          "t": "diagram",
+          "spec": {
+            "type": "states",
+            "title": "역 인과관계: 앉아 있는 습관과 비만",
+            "col": 260,
+            "nodes": [
+              {
+                "id": "a",
+                "label": "의자에 오래 앉아 있는\n습관",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "b",
+                "label": "비만",
+                "x": 1,
+                "y": 0
+              }
+            ],
+            "edges": [
+              {
+                "from": "a",
+                "to": "b"
+              }
+            ]
+          },
+          "page": 12,
+          "from": "image"
+        },
+        {
           "t": "p",
           "text": "Hulley et al. Designing Clinical research, Wolters Kluwer, 2015",
           "page": 13
+        },
+        {
+          "t": "diagram",
+          "spec": {
+            "type": "states",
+            "title": "커피와 심근경색의 관계",
+            "col": 260,
+            "nodes": [
+              {
+                "id": "c",
+                "label": "커피",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "m",
+                "label": "심근경색",
+                "x": 1,
+                "y": 0
+              }
+            ],
+            "edges": [
+              {
+                "from": "c",
+                "to": "m",
+                "both": true,
+                "offset": -8
+              },
+              {
+                "from": "c",
+                "to": "m",
+                "offset": 8
+              }
+            ]
+          },
+          "page": 13,
+          "from": "image"
         },
         {
           "t": "figure",
@@ -607,7 +674,7 @@
               "level": 0
             },
             {
-              "text": "환자군 연구(Case series study) 근거수준 낮음",
+              "text": "환자군 연구(Case series study)",
               "level": 0
             },
             {
@@ -627,11 +694,17 @@
               "level": 0
             },
             {
-              "text": "체계적 문헌고찰, Meta 분석 근거수준 높음",
+              "text": "체계적 문헌고찰, Meta 분석",
               "level": 0
             }
           ],
           "page": 29
+        },
+        {
+          "t": "p",
+          "page": 29,
+          "text": "근거수준 낮음 → 근거수준 높음",
+          "from": "image"
         },
         {
           "t": "figure",
