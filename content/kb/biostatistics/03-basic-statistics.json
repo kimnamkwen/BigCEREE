@@ -551,12 +551,182 @@
           "page": 11
         },
         {
+          "t": "chart",
+          "page": 11,
+          "from": "image",
+          "spec": {
+            "type": "bar",
+            "title": "계급별 빈도수 (빈도가 큰 순서)",
+            "categories": [
+              "26",
+              "28",
+              "22",
+              "20",
+              "30",
+              "24",
+              "16",
+              "18",
+              "32",
+              "34",
+              "기타"
+            ],
+            "values": [
+              14,
+              12,
+              11,
+              8,
+              8,
+              7,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "yMax": 16,
+            "yLabel": "빈도수",
+            "xLabel": "계급"
+          },
+          "caption": "도수분포표의 빈도수로 그림. 누적 %는 아래 그래프"
+        },
+        {
+          "t": "chart",
+          "spec": {
+            "type": "line",
+            "title": "누적 %",
+            "x": [
+              0.5,
+              11.5
+            ],
+            "y": [
+              0,
+              1
+            ],
+            "format": "%",
+            "yLabel": "누적 %",
+            "xTicks": [],
+            "legend": false,
+            "series": [
+              {
+                "name": "누적 %",
+                "markers": true,
+                "points": [
+                  [
+                    1,
+                    0.23329999999999998
+                  ],
+                  [
+                    2,
+                    0.43329999999999996
+                  ],
+                  [
+                    3,
+                    0.6167
+                  ],
+                  [
+                    4,
+                    0.75
+                  ],
+                  [
+                    5,
+                    0.8833
+                  ],
+                  [
+                    6,
+                    1
+                  ],
+                  [
+                    7,
+                    1
+                  ],
+                  [
+                    8,
+                    1
+                  ],
+                  [
+                    9,
+                    1
+                  ],
+                  [
+                    10,
+                    1
+                  ],
+                  [
+                    11,
+                    1
+                  ]
+                ]
+              }
+            ],
+            "notes": [
+              {
+                "x": 1,
+                "y": -0.07,
+                "text": "26"
+              },
+              {
+                "x": 2,
+                "y": -0.07,
+                "text": "28"
+              },
+              {
+                "x": 3,
+                "y": -0.07,
+                "text": "22"
+              },
+              {
+                "x": 4,
+                "y": -0.07,
+                "text": "20"
+              },
+              {
+                "x": 5,
+                "y": -0.07,
+                "text": "30"
+              },
+              {
+                "x": 6,
+                "y": -0.07,
+                "text": "24"
+              },
+              {
+                "x": 7,
+                "y": -0.07,
+                "text": "16"
+              },
+              {
+                "x": 8,
+                "y": -0.07,
+                "text": "18"
+              },
+              {
+                "x": 9,
+                "y": -0.07,
+                "text": "32"
+              },
+              {
+                "x": 10,
+                "y": -0.07,
+                "text": "34"
+              },
+              {
+                "x": 11,
+                "y": -0.07,
+                "text": "기타"
+              }
+            ]
+          },
+          "page": 11,
+          "from": "image"
+        },
+        {
           "t": "figure",
           "page": 11,
           "src": "kb/figures/bios-03/p11-1.webp",
           "width": 755,
           "height": 421,
-          "kind": "chart"
+          "kind": "chart",
+          "rebuilt": "svg"
         },
         {
           "t": "h3",
@@ -1558,12 +1728,85 @@
           "page": 31
         },
         {
+          "t": "table",
+          "rows": [
+            [
+              "연령",
+              "빈도",
+              "누적 %"
+            ],
+            [
+              "6",
+              "1",
+              "20.00%"
+            ],
+            [
+              "8",
+              "1",
+              "40.00%"
+            ],
+            [
+              "10",
+              "1",
+              "60.00%"
+            ],
+            [
+              "12",
+              "1",
+              "80.00%"
+            ],
+            [
+              "14",
+              "1",
+              "100.00%"
+            ],
+            [
+              "평균 10",
+              "",
+              ""
+            ],
+            [
+              "분산 8",
+              "",
+              ""
+            ]
+          ],
+          "page": 31,
+          "from": "image"
+        },
+        {
+          "t": "chart",
+          "page": 31,
+          "from": "image",
+          "spec": {
+            "type": "bar",
+            "title": "모집단의 분포 (연령 6, 8, 10, 12, 14)",
+            "categories": [
+              "6",
+              "8",
+              "10",
+              "12",
+              "14"
+            ],
+            "values": [
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "yMax": 1.5,
+            "yLabel": "빈도수"
+          }
+        },
+        {
           "t": "figure",
           "page": 31,
           "src": "kb/figures/bios-03/p31-1.webp",
           "width": 680,
           "height": 381,
-          "kind": "chart"
+          "kind": "chart",
+          "rebuilt": "svg"
         },
         {
           "t": "h3",
@@ -1585,12 +1828,127 @@
           "from": "image"
         },
         {
+          "t": "table",
+          "rows": [
+            [
+              "2차 추출 \\ 1차 추출",
+              "6",
+              "8",
+              "10",
+              "12",
+              "14"
+            ],
+            [
+              "6",
+              "6",
+              "7",
+              "8",
+              "9",
+              "10"
+            ],
+            [
+              "8",
+              "7",
+              "8",
+              "9",
+              "10",
+              "11"
+            ],
+            [
+              "10",
+              "8",
+              "9",
+              "10",
+              "11",
+              "12"
+            ],
+            [
+              "12",
+              "9",
+              "10",
+              "11",
+              "12",
+              "13"
+            ],
+            [
+              "14",
+              "10",
+              "11",
+              "12",
+              "13",
+              "14"
+            ]
+          ],
+          "page": 32,
+          "from": "image"
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "표본 평균 10"
+            },
+            {
+              "text": "표본 분산 4"
+            },
+            {
+              "text": "표준 오차 (SE) = \\frac{\\sigma}{\\sqrt{n}}, 표본 분산 = \\frac{\\sigma^2}{n}",
+              "math": [
+                {
+                  "text": "\\frac{\\sigma}{\\sqrt{n}}",
+                  "tex": "\\frac{\\sigma}{\\sqrt{n}}"
+                },
+                {
+                  "text": "\\frac{\\sigma^2}{n}",
+                  "tex": "\\frac{\\sigma^2}{n}"
+                }
+              ]
+            }
+          ],
+          "page": 32,
+          "from": "image"
+        },
+        {
+          "t": "chart",
+          "page": 32,
+          "from": "image",
+          "spec": {
+            "type": "bar",
+            "title": "크기 2인 표본평균의 분포",
+            "categories": [
+              "6",
+              "7",
+              "8",
+              "9",
+              "10",
+              "11",
+              "12",
+              "13",
+              "14"
+            ],
+            "values": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              4,
+              3,
+              2,
+              1
+            ],
+            "yMax": 6,
+            "yLabel": "빈도수"
+          }
+        },
+        {
           "t": "figure",
           "page": 32,
           "src": "kb/figures/bios-03/p32-1.webp",
           "width": 743,
           "height": 405,
-          "kind": "chart"
+          "kind": "chart",
+          "rebuilt": "svg"
         },
         {
           "t": "h3",
@@ -1633,13 +1991,72 @@
           ]
         },
         {
+          "t": "chart",
+          "page": 33,
+          "from": "image",
+          "spec": {
+            "type": "bar",
+            "title": "모집단의 분포 (연령 6, 8, 10, 12, 14)",
+            "categories": [
+              "6",
+              "8",
+              "10",
+              "12",
+              "14"
+            ],
+            "values": [
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "yMax": 1.5,
+            "yLabel": "빈도수"
+          }
+        },
+        {
+          "t": "chart",
+          "spec": {
+            "type": "bar",
+            "title": "크기 2인 표본평균의 분포",
+            "categories": [
+              "6",
+              "7",
+              "8",
+              "9",
+              "10",
+              "11",
+              "12",
+              "13",
+              "14"
+            ],
+            "values": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              4,
+              3,
+              2,
+              1
+            ],
+            "yMax": 6,
+            "yLabel": "빈도수"
+          },
+          "page": 33,
+          "from": "image"
+        },
+        {
           "t": "figure",
           "page": 33,
           "src": "kb/figure-parts/bios-03/p33-1-1.webp",
           "width": 730,
           "height": 181,
           "kind": "chart",
-          "partOf": "kb/figures/bios-03/p33-1.webp"
+          "partOf": "kb/figures/bios-03/p33-1.webp",
+          "rebuilt": "svg"
         },
         {
           "t": "figure",
@@ -2042,13 +2459,101 @@
           "from": "image"
         },
         {
+          "t": "chart",
+          "page": 42,
+          "from": "image",
+          "spec": {
+            "type": "fn",
+            "title": "정규분포에서 평균으로부터 표준편차 1, 2, 3배 안의 비율",
+            "x": [
+              -3.5,
+              3.5
+            ],
+            "y": [
+              0,
+              0.45
+            ],
+            "xTicks": [
+              -3,
+              -2,
+              -1,
+              0,
+              1,
+              2,
+              3
+            ],
+            "xFormat": 0,
+            "yTicks": [
+              0,
+              0.1,
+              0.2,
+              0.3,
+              0.4
+            ],
+            "legend": false,
+            "series": [
+              {
+                "fn": "normal",
+                "params": {
+                  "mu": 0,
+                  "sigma": 1
+                },
+                "name": "정규분포"
+              }
+            ],
+            "bands": [
+              {
+                "from": -3,
+                "to": 3,
+                "opacity": 0.08
+              },
+              {
+                "from": -2,
+                "to": 2,
+                "opacity": 0.1
+              },
+              {
+                "from": -1,
+                "to": 1,
+                "opacity": 0.14,
+                "label": "68%",
+                "labelY": 0.2
+              }
+            ],
+            "notes": [
+              {
+                "x": -1.5,
+                "y": 0.05,
+                "text": "95%"
+              },
+              {
+                "x": 1.5,
+                "y": 0.05,
+                "text": "95%"
+              },
+              {
+                "x": -2.6,
+                "y": 0.03,
+                "text": "99%"
+              },
+              {
+                "x": 2.6,
+                "y": 0.03,
+                "text": "99%"
+              }
+            ],
+            "xLabel": "μ로부터 떨어진 표준편차(σ)의 수"
+          }
+        },
+        {
           "t": "figure",
           "page": 42,
           "src": "kb/figure-parts/bios-03/p42-1-2.webp",
           "width": 428,
           "height": 231,
           "kind": "chart",
-          "partOf": "kb/figures/bios-03/p42-1.webp"
+          "partOf": "kb/figures/bios-03/p42-1.webp",
+          "rebuilt": "svg"
         },
         {
           "t": "figure",
@@ -2138,12 +2643,61 @@
           "rebuilt": "text"
         },
         {
+          "t": "chart",
+          "page": 43,
+          "from": "image",
+          "spec": {
+            "type": "fn",
+            "title": "표준정규분포",
+            "x": [
+              -4,
+              4
+            ],
+            "y": [
+              0,
+              0.5
+            ],
+            "xTicks": [
+              -4,
+              -3,
+              -2,
+              -1,
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "xFormat": 0,
+            "legend": false,
+            "series": [
+              {
+                "fn": "normal",
+                "params": {
+                  "mu": 0,
+                  "sigma": 1
+                },
+                "name": "표준정규분포",
+                "label": {
+                  "text": "f(x) = (1/√2π) e^(−x²/2)",
+                  "at": [
+                    0.6,
+                    0.38
+                  ],
+                  "dx": 8
+                }
+              }
+            ]
+          }
+        },
+        {
           "t": "figure",
           "page": 43,
           "src": "kb/figures/bios-03/p43-2.webp",
           "width": 265,
           "height": 172,
-          "kind": "chart"
+          "kind": "chart",
+          "rebuilt": "svg"
         }
       ]
     },

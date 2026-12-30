@@ -27,8 +27,12 @@ function textBlock(x, y, text, { anchor = 'middle', size = 13, cls = 'kb-dg-text
 
 const marker = id => `<defs><marker id="${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="kb-dg-head"/></marker></defs>`;
 
+// Lines and arrowheads drawn right even when the page stylesheet is missing or
+// an old copy is cached; kb.css adds the theme colours on top.
+const BASE = '<style>:where(.kb-dg-line){fill:none;stroke:#334155;stroke-width:1.3}:where(.kb-dg-dashed){stroke-dasharray:4 3}:where(.kb-dg-head){fill:#334155}:where(.kb-dg-text,.kb-dg-label){fill:#334155}:where(.kb-dg-sub){fill:#556274}:where(.kb-dg-chance,.kb-dg-state,.kb-dg-box){fill:#fff;stroke:#0369a1;stroke-width:1.4}:where(.kb-dg-decision){fill:#0369a1}:where(.kb-dg-terminal){fill:#2f9e44}</style>';
+
 function svg(width, height, body, title, x0 = 0, y0 = 0) {
-  return `<svg class="kb-diagram-svg" viewBox="${Math.floor(x0)} ${Math.floor(y0)} ${Math.ceil(width)} ${Math.ceil(height)}" width="${Math.ceil(width)}" height="${Math.ceil(height)}" role="img" aria-label="${esc(title)}" xmlns="http://www.w3.org/2000/svg">${body}</svg>`;
+  return `<svg class="kb-diagram-svg" viewBox="${Math.floor(x0)} ${Math.floor(y0)} ${Math.ceil(width)} ${Math.ceil(height)}" width="${Math.ceil(width)}" height="${Math.ceil(height)}" role="img" aria-label="${esc(title)}" xmlns="http://www.w3.org/2000/svg">${BASE}${body}</svg>`;
 }
 
 function tree(spec, id) {

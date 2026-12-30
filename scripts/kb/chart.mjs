@@ -9,6 +9,7 @@
 //   fn      like line, but each series is { name, fn, params, from?, to? } sampled at build time;
 //           fn is one of normal, f, logistic, weibullHazard; `bands` shade [from, to] under the first series,
 //           `marks` draw labelled vertical lines.
+//   dots    { groups: [{ name, values }], y: [min, max], yLabel? } with each group's mean
 //   forest  { rows: [{ label, est, lo, hi, note? }], ref: 1, log?: true, x: [min, max], xLabel? }
 import { createHash } from 'node:crypto';
 
@@ -142,13 +143,31 @@ function forest(spec) {
   return svg(width, height, body, spec.title ?? '위험비');
 }
 
+// Points per group with the group mean: { groups: [{ name, values }], yLabel?, y: [min, max] }.
+function dots(spec) {
+  const width = spec.width ?? Math.max(320, spec.groups.length * 90 + 80);
+  const f = frame({ width, height: 280, x: [0, spec.groups.length], y: spec.y, yLabel: spec.yLabel, xLabel: spec.xLabel, xTicks: [] });
+  let body = f.body;
+  spec.groups.forEach((group, i) => {
+    const cx = f.sx(i + 0.5);
+    const mean = group.values.reduce((a, b) => a + b, 0) / group.values.length;
+    body += `<line x1="${cx - 22}" x2="${cx + 22}" y1="${f.sy(mean)}" y2="${f.sy(mean)}" stroke="${COLORS[1]}" stroke-width="2"><title>${esc(`${group.name} 평균: ${fmt(mean, 2)}`)}</title></line>`;
+    group.values.forEach((v, k) => { body += `<circle class="kb-ch-dot" cx="${cx + ((k % 3) - 1) * 7}" cy="${f.sy(v)}" r="5" fill="${COLORS[0]}"><title>${esc(`${group.name}: ${v}`)}</title></circle>`; });
+    body += text(cx, f.height - f.m.bottom + 14, group.name, { size: 11, cls: 'kb-ch-axis' });
+    body += text(cx + 26, f.sy(mean), fmt(mean, 1), { anchor: 'start', size: 11 });
+  });
+  body += `<line x1="${f.width - 150}" x2="${f.width - 132}" y1="${f.m.top + 6}" y2="${f.m.top + 6}" stroke="${COLORS[1]}" stroke-width="2"/>` + text(f.width - 126, f.m.top + 6, '그룹 평균', { anchor: 'start', size: 12 });
+  return svg(f.width, f.height, body, spec.title ?? '점그래프');
+}
+
 export function chartSvg(spec) {
   const id = `kb-ch-${createHash('sha1').update(JSON.stringify(spec)).digest('hex').slice(0, 8)}`;
   switch (spec.type) {
     case 'bar': return bar(spec);
     case 'line': case 'fn': return line(spec, id);
     case 'forest': return forest(spec);
+    case 'dots': return dots(spec);
     default: throw new Error(`알 수 없는 그래프 종류입니다: ${spec.type}`);
   }
 }
-export const CHART_TYPES = new Set(['bar', 'line', 'fn', 'forest']);
+export const CHART_TYPES = new Set(['bar', 'line', 'fn', 'forest', 'dots']);

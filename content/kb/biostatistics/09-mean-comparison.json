@@ -445,12 +445,87 @@
           "rebuilt": "text"
         },
         {
+          "t": "chart",
+          "page": 14,
+          "from": "image",
+          "spec": {
+            "type": "fn",
+            "title": "양측검정의 수용역과 기각역 (α = 0.05)",
+            "x": [
+              -3.5,
+              3.5
+            ],
+            "y": [
+              0,
+              0.45
+            ],
+            "xTicks": [
+              -1.96,
+              0,
+              1.96
+            ],
+            "xFormat": 2,
+            "yTicks": [
+              0,
+              0.1,
+              0.2,
+              0.3,
+              0.4
+            ],
+            "legend": false,
+            "series": [
+              {
+                "fn": "normal",
+                "params": {
+                  "mu": 0,
+                  "sigma": 1
+                },
+                "name": "표준정규분포"
+              }
+            ],
+            "bands": [
+              {
+                "from": -1.96,
+                "to": 1.96,
+                "opacity": 0.12,
+                "label": "수용역 95%",
+                "labelY": 0.15
+              },
+              {
+                "from": -3.5,
+                "to": -1.96,
+                "color": 1,
+                "opacity": 0.35
+              },
+              {
+                "from": 1.96,
+                "to": 3.5,
+                "color": 1,
+                "opacity": 0.35
+              }
+            ],
+            "notes": [
+              {
+                "x": -2.8,
+                "y": 0.06,
+                "text": "기각역"
+              },
+              {
+                "x": 2.8,
+                "y": 0.06,
+                "text": "기각역"
+              }
+            ]
+          }
+        },
+        {
           "t": "figure",
           "page": 14,
           "src": "kb/figures/bios-09/p14-2.webp",
           "width": 303,
           "height": 159,
-          "kind": "chart"
+          "kind": "chart",
+          "rebuilt": "svg"
         },
         {
           "t": "figure",

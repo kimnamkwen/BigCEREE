@@ -384,12 +384,75 @@
           "page": 9
         },
         {
+          "t": "chart",
+          "page": 9,
+          "from": "image",
+          "spec": {
+            "type": "dots",
+            "title": "치료 그룹별 체중(g)과 그룹 평균",
+            "y": [
+              0,
+              140
+            ],
+            "yLabel": "체중 (g)",
+            "groups": [
+              {
+                "name": "1",
+                "values": [
+                  117.5,
+                  113.8,
+                  104.4
+                ]
+              },
+              {
+                "name": "2",
+                "values": [
+                  48.9,
+                  50.4,
+                  58.9
+                ]
+              },
+              {
+                "name": "3",
+                "values": [
+                  70.4,
+                  86.9
+                ]
+              },
+              {
+                "name": "4",
+                "values": [
+                  87.7,
+                  67.3
+                ]
+              },
+              {
+                "name": "Total",
+                "values": [
+                  117.5,
+                  113.8,
+                  104.4,
+                  48.9,
+                  50.4,
+                  58.9,
+                  70.4,
+                  86.9,
+                  87.7,
+                  67.3
+                ]
+              }
+            ]
+          },
+          "caption": "분산분석 예제 표의 체중으로 그림"
+        },
+        {
           "t": "figure",
           "page": 9,
           "src": "kb/figures/bios-10/p09-1.webp",
           "width": 413,
           "height": 215,
-          "kind": "chart"
+          "kind": "chart",
+          "rebuilt": "svg"
         },
         {
           "t": "figure",
@@ -464,12 +527,60 @@
           "rebuilt": "table"
         },
         {
+          "t": "chart",
+          "page": 11,
+          "from": "image",
+          "spec": {
+            "type": "fn",
+            "title": "F 분포의 확률밀도함수와 누적분포함수 (df1 = 3, df2 = 9)",
+            "x": [
+              0,
+              20
+            ],
+            "y": [
+              0,
+              1
+            ],
+            "xTicks": [
+              0,
+              5,
+              10,
+              15,
+              20
+            ],
+            "xFormat": 0,
+            "xLabel": "x value",
+            "series": [
+              {
+                "fn": "f",
+                "params": {
+                  "d1": 3,
+                  "d2": 9
+                },
+                "from": 0.01,
+                "name": "PDF"
+              },
+              {
+                "fn": "fCdf",
+                "params": {
+                  "d1": 3,
+                  "d2": 9
+                },
+                "from": 0.01,
+                "name": "CDF",
+                "dashed": true
+              }
+            ]
+          }
+        },
+        {
           "t": "figure",
           "page": 11,
           "src": "kb/figures/bios-10/p11-1.webp",
           "width": 441,
           "height": 203,
-          "kind": "chart"
+          "kind": "chart",
+          "rebuilt": "svg"
         },
         {
           "t": "h3",

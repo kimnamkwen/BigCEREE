@@ -151,12 +151,99 @@
           "from": "image"
         },
         {
+          "t": "h4",
+          "text": "1. 모집단의 분포 vs 표본의 분포",
+          "page": 8,
+          "from": "image"
+        },
+        {
+          "t": "chart",
+          "page": 8,
+          "from": "image",
+          "spec": {
+            "type": "bar",
+            "title": "모집단의 분포 (연령 6, 8, 10, 12, 14)",
+            "categories": [
+              "6",
+              "8",
+              "10",
+              "12",
+              "14"
+            ],
+            "values": [
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "yMax": 1.5,
+            "yLabel": "빈도수"
+          }
+        },
+        {
+          "t": "chart",
+          "spec": {
+            "type": "bar",
+            "title": "크기 2인 표본평균의 분포",
+            "categories": [
+              "6",
+              "7",
+              "8",
+              "9",
+              "10",
+              "11",
+              "12",
+              "13",
+              "14"
+            ],
+            "values": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              4,
+              3,
+              2,
+              1
+            ],
+            "yMax": 6,
+            "yLabel": "빈도수"
+          },
+          "page": 8,
+          "from": "image"
+        },
+        {
+          "t": "h4",
+          "text": "2. 표준오차 공식",
+          "page": 8,
+          "from": "image"
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "표본표준분산의 제곱근 \\sqrt{\\frac{\\sigma^2}{n}} = \\frac{\\sigma}{\\sqrt{n}}",
+              "math": [
+                {
+                  "text": "\\sqrt{\\frac{\\sigma^2}{n}} = \\frac{\\sigma}{\\sqrt{n}}",
+                  "tex": "\\sqrt{\\frac{\\sigma^2}{n}} = \\frac{\\sigma}{\\sqrt{n}}"
+                }
+              ]
+            }
+          ],
+          "page": 8,
+          "from": "image"
+        },
+        {
           "t": "figure",
           "page": 8,
           "src": "kb/figures/bios-05/p08-1.webp",
           "width": 743,
           "height": 410,
-          "kind": "chart"
+          "kind": "chart",
+          "rebuilt": "svg"
         },
         {
           "t": "h3",

@@ -845,12 +845,119 @@
           "page": 21
         },
         {
+          "t": "chart",
+          "page": 21,
+          "from": "image",
+          "spec": {
+            "type": "fn",
+            "title": "Weibull 분포의 위험함수 h(t) = λγt^(γ−1) (λ = 1)",
+            "x": [
+              0,
+              1.6
+            ],
+            "y": [
+              0,
+              4
+            ],
+            "xTicks": [
+              0,
+              0.5,
+              1,
+              1.5
+            ],
+            "xFormat": 1,
+            "xLabel": "Time",
+            "yLabel": "Hazard rate",
+            "legend": false,
+            "series": [
+              {
+                "fn": "weibullHazard",
+                "params": {
+                  "lambda": 1,
+                  "gamma": 3
+                },
+                "from": 0.01,
+                "to": 1.15,
+                "name": "γ > 2",
+                "label": {
+                  "text": "γ > 2 (γ = 3)",
+                  "at": [
+                    1.15,
+                    3.97
+                  ],
+                  "dx": -6,
+                  "anchor": "end"
+                }
+              },
+              {
+                "fn": "weibullHazard",
+                "params": {
+                  "lambda": 1,
+                  "gamma": 2
+                },
+                "from": 0.01,
+                "name": "γ = 2",
+                "label": {
+                  "text": "γ = 2",
+                  "at": [
+                    1.6,
+                    3.2
+                  ],
+                  "dx": -4,
+                  "anchor": "end",
+                  "dy": -10
+                }
+              },
+              {
+                "fn": "weibullHazard",
+                "params": {
+                  "lambda": 1,
+                  "gamma": 1
+                },
+                "from": 0.01,
+                "name": "γ = 1",
+                "label": {
+                  "text": "γ = 1",
+                  "at": [
+                    1.6,
+                    1
+                  ],
+                  "dx": -4,
+                  "anchor": "end",
+                  "dy": -10
+                }
+              },
+              {
+                "fn": "weibullHazard",
+                "params": {
+                  "lambda": 1,
+                  "gamma": 0.5
+                },
+                "from": 0.02,
+                "name": "0 < γ < 1",
+                "label": {
+                  "text": "0 < γ < 1 (γ = 0.5)",
+                  "at": [
+                    1.6,
+                    0.4
+                  ],
+                  "dx": -4,
+                  "anchor": "end",
+                  "dy": -10
+                }
+              }
+            ]
+          },
+          "caption": "λ = 1일 때의 모양. 슬라이드의 손글씨 메모: γ가 클수록 위험 증가(HR↑), γ < 1이면 위험 감소(HR↓)"
+        },
+        {
           "t": "figure",
           "page": 21,
           "src": "kb/figures/econ-12/p21-1.webp",
           "width": 378,
           "height": 224,
-          "kind": "chart"
+          "kind": "chart",
+          "rebuilt": "svg"
         },
         {
           "t": "figure",
