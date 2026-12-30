@@ -218,32 +218,53 @@
           "page": 12
         },
         {
-          "t": "formula",
-          "text": "",
-          "tex": "\\mathrm{SSA} = \\sum_{j=1}^{k} n_j (\\bar{x}_{\\cdot j} - \\bar{x}_{\\cdot\\cdot})^2 = \\sum_{j=1}^{k} \\frac{T_{\\cdot j}^2}{n_j} - \\frac{T_{\\cdot\\cdot}^2}{N}",
+          "t": "table",
           "page": 12,
-          "from": "image"
-        },
-        {
-          "t": "formula",
-          "text": "",
-          "tex": "\\mathrm{SSW} = \\sum_{j=1}^{k} \\sum_{i=1}^{n_i} (x_{ij} - \\bar{x}_{\\cdot j})^2 = \\sum_{j=1}^{k} \\sum_{i=1}^{n_i} x_{ij}^2 - \\sum_{j=1}^{k} \\frac{(T_{\\cdot j})^2}{n_j}",
-          "page": 12,
-          "from": "image"
-        },
-        {
-          "t": "formula",
-          "text": "",
-          "tex": "\\mathrm{SST} = \\sum_{j=1}^{k} \\sum_{i=1}^{n_i} (x_{ij} - \\bar{x})^2",
-          "page": 12,
-          "from": "image"
-        },
-        {
-          "t": "formula",
-          "text": "",
-          "tex": "\\mathrm{MSA} = \\frac{\\mathrm{SSA}}{k-1}, \\quad \\mathrm{MSW} = \\frac{\\mathrm{SSW}}{N-k}, \\quad \\mathrm{V.R} = \\frac{\\mathrm{MSA}}{\\mathrm{MSW}}",
-          "page": 12,
-          "from": "image"
+          "from": "image",
+          "rows": [
+            [
+              "요인",
+              "자승합",
+              "자유도",
+              "평균자승",
+              "분산비"
+            ],
+            [
+              "집단간",
+              "\\mathrm{SSA} = \\sum_{j=1}^{k} n_j (\\bar{x}_{\\cdot j} - \\bar{x}_{\\cdot\\cdot})^2 = \\sum_{j=1}^{k} \\frac{T_{\\cdot j}^2}{n_j} - \\frac{T_{\\cdot\\cdot}^2}{N}",
+              "k-1",
+              "MSA = SSA/(k-1)",
+              "V.R= MSA/MSW"
+            ],
+            [
+              "집단내",
+              "\\mathrm{SSW} = \\sum_{j=1}^{k} \\sum_{i=1}^{n_i} (x_{ij} - \\bar{x}_{\\cdot j})^2 = \\sum_{j=1}^{k} \\sum_{i=1}^{n_i} x_{ij}^2 - \\sum_{j=1}^{k} \\frac{(T_{\\cdot j})^2}{n_j}",
+              "N-k",
+              "MSW=SSW/(N-k)",
+              ""
+            ],
+            [
+              "합계",
+              "\\mathrm{SST} = \\sum_{j=1}^{k} \\sum_{i=1}^{n_i} (x_{ij} - \\bar{x})^2",
+              "N-1",
+              "",
+              ""
+            ]
+          ],
+          "math": [
+            {
+              "text": "\\mathrm{SSA} = \\sum_{j=1}^{k} n_j (\\bar{x}_{\\cdot j} - \\bar{x}_{\\cdot\\cdot})^2 = \\sum_{j=1}^{k} \\frac{T_{\\cdot j}^2}{n_j} - \\frac{T_{\\cdot\\cdot}^2}{N}",
+              "tex": "\\mathrm{SSA} = \\sum_{j=1}^{k} n_j (\\bar{x}_{\\cdot j} - \\bar{x}_{\\cdot\\cdot})^2 = \\sum_{j=1}^{k} \\frac{T_{\\cdot j}^2}{n_j} - \\frac{T_{\\cdot\\cdot}^2}{N}"
+            },
+            {
+              "text": "\\mathrm{SSW} = \\sum_{j=1}^{k} \\sum_{i=1}^{n_i} (x_{ij} - \\bar{x}_{\\cdot j})^2 = \\sum_{j=1}^{k} \\sum_{i=1}^{n_i} x_{ij}^2 - \\sum_{j=1}^{k} \\frac{(T_{\\cdot j})^2}{n_j}",
+              "tex": "\\mathrm{SSW} = \\sum_{j=1}^{k} \\sum_{i=1}^{n_i} (x_{ij} - \\bar{x}_{\\cdot j})^2 = \\sum_{j=1}^{k} \\sum_{i=1}^{n_i} x_{ij}^2 - \\sum_{j=1}^{k} \\frac{(T_{\\cdot j})^2}{n_j}"
+            },
+            {
+              "text": "\\mathrm{SST} = \\sum_{j=1}^{k} \\sum_{i=1}^{n_i} (x_{ij} - \\bar{x})^2",
+              "tex": "\\mathrm{SST} = \\sum_{j=1}^{k} \\sum_{i=1}^{n_i} (x_{ij} - \\bar{x})^2"
+            }
+          ]
         },
         {
           "t": "figure",
@@ -251,7 +272,8 @@
           "src": "kb/figures/bios-10/p12-1.webp",
           "width": 705,
           "height": 357,
-          "kind": "table"
+          "kind": "table",
+          "rebuilt": "table"
         },
         {
           "t": "h4",
@@ -394,12 +416,52 @@
           "kind": "screen"
         },
         {
+          "t": "table",
+          "page": 10,
+          "from": "image",
+          "rows": [
+            [
+              "",
+              "Sum of S",
+              "df",
+              "MSS",
+              "F-value",
+              "p-value"
+            ],
+            [
+              "Model",
+              "5295.544",
+              "3",
+              "1765.181",
+              "21.45719",
+              "0.000166"
+            ],
+            [
+              "Error",
+              "493.5917",
+              "6",
+              "82.26528",
+              "",
+              ""
+            ],
+            [
+              "Total",
+              "5789.136",
+              "9",
+              "",
+              "",
+              ""
+            ]
+          ]
+        },
+        {
           "t": "figure",
           "page": 10,
           "src": "kb/figures/bios-10/p10-4.webp",
           "width": 459,
           "height": 99,
-          "kind": "table"
+          "kind": "table",
+          "rebuilt": "table"
         },
         {
           "t": "figure",

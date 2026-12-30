@@ -39,7 +39,7 @@
           "src": "kb/figures/econ-01/p05-1.webp",
           "width": 785,
           "height": 294,
-          "kind": "table"
+          "kind": "diagram"
         },
         {
           "t": "h3",
@@ -421,13 +421,168 @@
           "page": 15
         },
         {
+          "t": "p",
+          "page": 16,
+          "from": "image",
+          "text": "Cost effectiveness analysis of antihypertensive drugs –S.Y.Kim et al. Korean Health Economic Review, Vol.6(1), 2000."
+        },
+        {
+          "t": "h4",
+          "page": 16,
+          "from": "image",
+          "text": "Incremental cost effectiveness(life year gained) ratio of all alternatives (Table 11)"
+        },
+        {
+          "t": "table",
+          "page": 16,
+          "from": "image",
+          "rows": [
+            [
+              "대안 약물",
+              "효과 (E)",
+              "비용(C)",
+              "ΔE (년)",
+              "ΔC",
+              "ΔC/ΔE"
+            ],
+            [
+              "HCTZ",
+              "0.2063",
+              "1,267,336",
+              "0.2063",
+              "1,267,336",
+              "6,143,170"
+            ],
+            [
+              "ATEN",
+              "0.2082",
+              "2,354,462",
+              "0.0019",
+              "1,087,126",
+              "572,171,579"
+            ],
+            [
+              "DOXA",
+              "0.2439",
+              "3,504,692",
+              "0.0357",
+              "1,150,230",
+              "32,219,328"
+            ],
+            [
+              "NFED",
+              "0.2825",
+              "2,467,250",
+              "0.0386",
+              "-1,037,442",
+              "-26,876,736"
+            ],
+            [
+              "LOSA",
+              "0.4010",
+              "4,899,913",
+              "0.1185",
+              "2,432,663",
+              "20,528,802"
+            ],
+            [
+              "CAPT",
+              "0.4363",
+              "3,394,082",
+              "0.0353",
+              "-1,505,831",
+              "-42,658,102"
+            ]
+          ]
+        },
+        {
           "t": "figure",
           "page": 16,
           "src": "kb/figures/econ-01/p16-original.webp",
           "width": 751,
           "height": 377,
           "original": true,
-          "kind": "table"
+          "kind": "table",
+          "rebuilt": "table"
+        },
+        {
+          "t": "h4",
+          "page": 17,
+          "from": "image",
+          "text": "Cost Effectiveness Ratio and Life Year per $1 Million(Sources : Russel)"
+        },
+        {
+          "t": "p",
+          "page": 17,
+          "from": "image",
+          "text": "$1 Million = 100,000"
+        },
+        {
+          "t": "table",
+          "page": 17,
+          "from": "image",
+          "rows": [
+            [
+              "Intervention",
+              "순위",
+              "cost/Year",
+              "Life years/$1M"
+            ],
+            [
+              "1. Propranolol U.S. pop.",
+              "5",
+              "19,700",
+              "51"
+            ],
+            [
+              "2. Pap smear every 3 years",
+              "6",
+              "27,500",
+              "36"
+            ],
+            [
+              "3. Bypass surgery, left main disease, middle aged men",
+              "4",
+              "10,800",
+              "93"
+            ],
+            [
+              "4. Lovastatin low-risk men aged 35-44 with no heart disease",
+              "",
+              "",
+              "1"
+            ],
+            [
+              "5. Influenza vaccine for person aged over 65",
+              "1",
+              "130",
+              "7,750"
+            ],
+            [
+              "6. Coronary Care U for low risk patients",
+              "",
+              "",
+              "2"
+            ],
+            [
+              "7. Thyroid screening every 5 years for women",
+              "3",
+              "10,300",
+              "98"
+            ],
+            [
+              "8. Total hip arthroplasty for osteoarthritis of hip white men aged 85",
+              "2",
+              "6,064",
+              "165"
+            ],
+            [
+              "9. Tetanus booster every 10 years",
+              "",
+              "",
+              "4"
+            ]
+          ]
         },
         {
           "t": "figure",
@@ -436,7 +591,8 @@
           "width": 777,
           "height": 459,
           "original": true,
-          "kind": "table"
+          "kind": "table",
+          "rebuilt": "table"
         },
         {
           "t": "figure",
@@ -579,12 +735,101 @@
           "page": 22
         },
         {
+          "t": "table",
+          "page": 22,
+          "from": "image",
+          "rows": [
+            [
+              "1. Research Interest",
+              "",
+              "",
+              ""
+            ],
+            [
+              "질환",
+              "",
+              "",
+              ""
+            ],
+            [
+              "행위",
+              "",
+              "",
+              ""
+            ],
+            [
+              "비교 대안",
+              "",
+              "",
+              ""
+            ],
+            [
+              "이유",
+              "현황",
+              "",
+              ""
+            ],
+            [
+              "",
+              "관점",
+              "",
+              ""
+            ],
+            [
+              "기타",
+              "",
+              "",
+              ""
+            ]
+          ]
+        },
+        {
           "t": "figure",
           "page": 22,
           "src": "kb/figures/econ-01/p22-1.webp",
           "width": 750,
           "height": 368,
-          "kind": "table"
+          "kind": "table",
+          "rebuilt": "table"
+        },
+        {
+          "t": "table",
+          "page": 23,
+          "from": "image",
+          "rows": [
+            [
+              "2. Research Question",
+              ""
+            ],
+            [
+              "Patient",
+              ""
+            ],
+            [
+              "Intervention",
+              ""
+            ],
+            [
+              "Comparator",
+              ""
+            ],
+            [
+              "Outcome",
+              ""
+            ],
+            [
+              "Setting",
+              ""
+            ],
+            [
+              "Study Design",
+              ""
+            ],
+            [
+              "References",
+              ""
+            ]
+          ]
         },
         {
           "t": "figure",
@@ -592,7 +837,79 @@
           "src": "kb/figures/econ-01/p23-1.webp",
           "width": 760,
           "height": 370,
-          "kind": "table"
+          "kind": "table",
+          "rebuilt": "table"
+        },
+        {
+          "t": "table",
+          "page": 24,
+          "from": "image",
+          "rows": [
+            [
+              "Research Question Evaluation Form",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "Feasibility",
+              "1점",
+              "2점",
+              "3점",
+              "4점",
+              "5점"
+            ],
+            [
+              "Interesting",
+              "1점",
+              "2점",
+              "3점",
+              "4점",
+              "5점"
+            ],
+            [
+              "Novel",
+              "1점",
+              "2점",
+              "3점",
+              "4점",
+              "5점"
+            ],
+            [
+              "G.F.C",
+              "1점",
+              "2점",
+              "3점",
+              "4점",
+              "5점"
+            ],
+            [
+              "Ethical",
+              "1점",
+              "2점",
+              "3점",
+              "4점",
+              "5점"
+            ],
+            [
+              "Relevant",
+              "1점",
+              "2점",
+              "3점",
+              "4점",
+              "5점"
+            ],
+            [
+              "기타",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ]
+          ]
         },
         {
           "t": "figure",
@@ -600,7 +917,65 @@
           "src": "kb/figures/econ-01/p24-1.webp",
           "width": 668,
           "height": 463,
-          "kind": "table"
+          "kind": "table",
+          "rebuilt": "table"
+        },
+        {
+          "t": "table",
+          "page": 25,
+          "from": "image",
+          "rows": [
+            [
+              "3. Study Plan(Systematic Review)",
+              "",
+              ""
+            ],
+            [
+              "검색엔진",
+              "국내",
+              "국외"
+            ],
+            [
+              "검색전략",
+              "",
+              ""
+            ],
+            [
+              "검색식",
+              "",
+              ""
+            ],
+            [
+              "검색결과",
+              "",
+              ""
+            ],
+            [
+              "질평가",
+              "",
+              ""
+            ],
+            [
+              "논문선정",
+              "",
+              ""
+            ],
+            [
+              "모델추출",
+              "",
+              ""
+            ],
+            [
+              "논문정리",
+              "",
+              ""
+            ],
+            [
+              "기타",
+              "",
+              ""
+            ]
+          ]
         },
         {
           "t": "figure",
@@ -608,7 +983,76 @@
           "src": "kb/figures/econ-01/p25-1.webp",
           "width": 668,
           "height": 470,
-          "kind": "table"
+          "kind": "table",
+          "rebuilt": "table"
+        },
+        {
+          "t": "h4",
+          "page": 26,
+          "from": "image",
+          "text": "4. Study Plan(Modelling)"
+        },
+        {
+          "t": "table",
+          "page": 26,
+          "from": "image",
+          "rows": [
+            [
+              "항목",
+              "",
+              ""
+            ],
+            [
+              "분석전략",
+              "",
+              ""
+            ],
+            [
+              "모델개발",
+              "",
+              ""
+            ],
+            [
+              "모수설정",
+              "",
+              ""
+            ],
+            [
+              "기저분석",
+              "",
+              ""
+            ],
+            [
+              "민감도 분석항목",
+              "",
+              ""
+            ],
+            [
+              "민감도 분석",
+              "",
+              ""
+            ],
+            [
+              "정보가치 분석",
+              "",
+              ""
+            ],
+            [
+              "결과고찰",
+              "",
+              ""
+            ],
+            [
+              "논문정리",
+              "",
+              ""
+            ],
+            [
+              "기타",
+              "",
+              ""
+            ]
+          ]
         },
         {
           "t": "figure",
@@ -616,7 +1060,8 @@
           "src": "kb/figures/econ-01/p26-1.webp",
           "width": 628,
           "height": 466,
-          "kind": "table"
+          "kind": "table",
+          "rebuilt": "table"
         },
         {
           "t": "h3",

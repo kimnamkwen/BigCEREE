@@ -551,13 +551,91 @@
           "kind": "screen"
         },
         {
+          "t": "table",
+          "page": 24,
+          "from": "image",
+          "rows": [
+            [
+              "",
+              "A",
+              "B",
+              "C",
+              "D",
+              "Optimal choice",
+              "Maximum net-benefit",
+              "Opportunity loss"
+            ],
+            [
+              "Iteration 1",
+              "9",
+              "12",
+              "14",
+              "8",
+              "C",
+              "14",
+              "2"
+            ],
+            [
+              "Iteration 2",
+              "12",
+              "10",
+              "8",
+              "7",
+              "A",
+              "12",
+              "2"
+            ],
+            [
+              "Iteration 3",
+              "14",
+              "20",
+              "15",
+              "12",
+              "B",
+              "20",
+              "0"
+            ],
+            [
+              "Iteration 4",
+              "11",
+              "10",
+              "12",
+              "9",
+              "C",
+              "12",
+              "2"
+            ],
+            [
+              "Iteration 5",
+              "14",
+              "13",
+              "11",
+              "10",
+              "A",
+              "14",
+              "1"
+            ],
+            [
+              "Expectation",
+              "12",
+              "13",
+              "12",
+              "9",
+              "",
+              "14.4",
+              "1.4"
+            ]
+          ]
+        },
+        {
           "t": "figure",
           "page": 24,
           "src": "kb/figures/econ-10/p24-original.webp",
           "width": 732,
           "height": 299,
           "original": true,
-          "kind": "table"
+          "kind": "table",
+          "rebuilt": "table"
         }
       ]
     }

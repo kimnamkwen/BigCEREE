@@ -571,18 +571,53 @@
           "from": "image"
         },
         {
-          "t": "formula",
-          "text": "",
-          "tex": "\\begin{aligned} \\mathrm{SSM} &= \\hat{\\beta}_1^2 (n-1) S_x^2 \\\\ \\mathrm{SSR} &= \\sum (Y - \\hat{Y})^2 \\\\ \\mathrm{SST} &= \\sum (Y - \\bar{Y})^2 \\end{aligned}",
+          "t": "table",
           "page": 13,
-          "from": "image"
-        },
-        {
-          "t": "formula",
-          "text": "",
-          "tex": "\\mathrm{MSM} = \\frac{\\mathrm{SSM}}{1}, \\quad \\mathrm{MSR} = \\frac{\\mathrm{SSR}}{N-2}, \\quad \\mathrm{V.R} = \\frac{\\mathrm{MSM}}{\\mathrm{MSR}}",
-          "page": 13,
-          "from": "image"
+          "from": "image",
+          "rows": [
+            [
+              "요인",
+              "자승합",
+              "자유도",
+              "평균자승",
+              "분산비(V.R.)"
+            ],
+            [
+              "Model",
+              "\\mathrm{SSM} = \\hat{\\beta}_1^2 (n-1) S_x^2",
+              "1",
+              "MSM = SSM/1",
+              "V.R= MSM/MSR"
+            ],
+            [
+              "Residual",
+              "\\mathrm{SSR} = \\sum (Y - \\hat{Y})^2",
+              "N-2",
+              "MSR=SSR/(N-2)",
+              ""
+            ],
+            [
+              "Total",
+              "\\mathrm{SST} = \\sum (Y - \\bar{Y})^2",
+              "N-1",
+              "",
+              ""
+            ]
+          ],
+          "math": [
+            {
+              "text": "\\mathrm{SSM} = \\hat{\\beta}_1^2 (n-1) S_x^2",
+              "tex": "\\mathrm{SSM} = \\hat{\\beta}_1^2 (n-1) S_x^2"
+            },
+            {
+              "text": "\\mathrm{SSR} = \\sum (Y - \\hat{Y})^2",
+              "tex": "\\mathrm{SSR} = \\sum (Y - \\hat{Y})^2"
+            },
+            {
+              "text": "\\mathrm{SST} = \\sum (Y - \\bar{Y})^2",
+              "tex": "\\mathrm{SST} = \\sum (Y - \\bar{Y})^2"
+            }
+          ]
         },
         {
           "t": "list",
@@ -636,7 +671,8 @@
           "src": "kb/figures/bios-11/p13-3.webp",
           "width": 572,
           "height": 148,
-          "kind": "table"
+          "kind": "table",
+          "rebuilt": "table"
         },
         {
           "t": "h3",

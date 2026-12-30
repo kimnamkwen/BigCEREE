@@ -58,7 +58,13 @@
 <p class="kb-source"><a href="../../../lessons/econ-12/econ-12-slides.pdf#page=5" target="_blank" rel="noopener">원본 5쪽</a></p>
 <h3 id="transition-probabilities-1" data-page="5">Transition Matrix</h3>
 <ul data-page="5"><li>Well to Well : 질병 예방 – 역학 연구</li><li>Well to Disease : 질병 유병 – 코호트, 레지스트리, 임상시험</li><li>Disease to Dead : 사망 – 임상시험, 코호트, 레지스트리, 사망통계</li></ul>
-<figure class="kb-figure" data-page="5"><img src="../../../kb/figures/econ-12/p05-1.webp" alt="Transition Matrix 그림" loading="lazy" width="548" height="186"><figcaption>원본 5쪽</figcaption></figure>
+<div class="kb-table" data-page="5"><table>
+<thead><tr><th>Transition from</th><th>Transition To: Well</th><th>Transition To: Disease</th><th>Transition To: Dead</th></tr></thead>
+<tbody><tr><td>Well</td><td>0.6</td><td>0.3</td><td>0.1</td></tr>
+<tr><td>Disease</td><td>0</td><td>0.8</td><td>0.2</td></tr>
+<tr><td>Dead</td><td>0</td><td>0</td><td>1</td></tr></tbody>
+</table></div>
+<details class="kb-source-figure"><summary>원본 그림 (5쪽)</summary><figure class="kb-figure" data-page="5"><img src="../../../kb/figures/econ-12/p05-1.webp" alt="Transition Matrix 그림" loading="lazy" width="548" height="186"><figcaption>원본 5쪽</figcaption></figure></details>
 </section>
 <section class="kb-section" aria-labelledby="rates-vs-probabilities">
 <h2 id="rates-vs-probabilities"><span class="kb-num">2.</span> Rates vs. Probabilities</h2>
@@ -155,9 +161,31 @@
 <h4 id="weibull-4" data-page="22"><span class="kb-num">2.</span> 분석 결과(Stata)</h4>
 <ul data-page="22"><li>국외 역학 논문의 결과를 활용한 전이확률 추정 결과</li></ul>
 <details class="kb-source-figure"><summary>원본 그림 (22쪽)</summary><figure class="kb-figure" data-page="22"><img src="../../../kb/figures/econ-12/p22-1.webp" alt="2. 분석 결과(Stata) 그림" loading="lazy" width="448" height="34"><figcaption>원본 22쪽</figcaption></figure></details>
-<figure class="kb-figure" data-page="23"><img src="../../../kb/figures/econ-12/p23-1.webp" alt="2. 분석 결과(Stata) 그림" loading="lazy" width="552" height="182"><figcaption>원본 23쪽</figcaption></figure>
+<p data-page="23">Log likelihood -262.00507</p>
+<div class="kb-table" data-page="23"><table>
+<thead><tr><th></th><th>Coef</th><th>SE</th><th>z</th><th>P &gt;z</th><th>95% CI</th><th></th></tr></thead>
+<tbody><tr><td>_con</td><td>-8.058897</td><td>0.6855026</td><td>-11.71</td><td>0</td><td>-9.372457</td><td>-6.68534</td></tr>
+<tr><td>/ln_p</td><td>-0.3040257</td><td>0.126</td><td>-2.4</td><td>0.0016</td><td>-0.5525507</td><td>-0.0555</td></tr>
+<tr><td>p</td><td>0.7378419</td><td>0.0935589</td><td></td><td></td><td>0.5754801</td><td>0.946011</td></tr>
+<tr><td>1/p</td><td>1.355304</td><td>0.171536</td><td></td><td></td><td>1.05707</td><td>1.73768</td></tr></tbody>
+</table></div>
+<ul data-page="23"><li>계산</li><li>람다 = 0.000316275</li><li>감마= 0.7378419</li></ul>
+<details class="kb-source-figure"><summary>원본 그림 (23쪽)</summary><figure class="kb-figure" data-page="23"><img src="../../../kb/figures/econ-12/p23-1.webp" alt="2. 분석 결과(Stata) 그림" loading="lazy" width="552" height="182"><figcaption>원본 23쪽</figcaption></figure></details>
 <figure class="kb-figure" data-page="23"><img src="../../../kb/figures/econ-12/p23-2.webp" alt="2. 분석 결과(Stata) 그림" loading="lazy" width="334" height="235"><figcaption>원본 23쪽</figcaption></figure>
-<figure class="kb-figure" data-page="23"><img src="../../../kb/figures/econ-12/p23-3.webp" alt="2. 분석 결과(Stata) 그림" loading="lazy" width="372" height="231"><figcaption>원본 23쪽</figcaption></figure>
+<div class="kb-table" data-page="23"><table>
+<thead><tr><th>Year</th><th>day</th><th>unit= day</th><th>Transition probability(Year)</th><th></th></tr></thead>
+<tbody><tr><td>1</td><td>365</td><td>365</td><td>0.024283</td><td>2.43%</td></tr>
+<tr><td>2</td><td>730</td><td></td><td>0.01628</td><td>1.63%</td></tr>
+<tr><td>3</td><td>1095</td><td></td><td>0.014195</td><td>1.42%</td></tr>
+<tr><td>4</td><td>1460</td><td></td><td>0.01299</td><td>1.30%</td></tr>
+<tr><td>5</td><td>1825</td><td></td><td>0.012162</td><td>1.22%</td></tr>
+<tr><td>6</td><td>2190</td><td></td><td>0.011539</td><td>1.15%</td></tr>
+<tr><td>7</td><td>2555</td><td></td><td>0.011046</td><td>1.10%</td></tr>
+<tr><td>8</td><td>2920</td><td></td><td>0.010641</td><td>1.06%</td></tr>
+<tr><td>9</td><td>3285</td><td></td><td>0.010299</td><td>1.03%</td></tr>
+<tr><td>10</td><td>3650</td><td></td><td>0.010004</td><td>1.00%</td></tr></tbody>
+</table></div>
+<details class="kb-source-figure"><summary>원본 그림 (23쪽)</summary><figure class="kb-figure" data-page="23"><img src="../../../kb/figures/econ-12/p23-3.webp" alt="2. 분석 결과(Stata) 그림" loading="lazy" width="372" height="231"><figcaption>원본 23쪽</figcaption></figure></details>
 </section>
 <section class="kb-section" aria-labelledby="markov-assumption">
 <h2 id="markov-assumption"><span class="kb-num">7.</span> Markov assumption 제약의 완화</h2>

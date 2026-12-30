@@ -446,12 +446,50 @@
           "page": 15
         },
         {
+          "t": "table",
+          "page": 15,
+          "from": "image",
+          "rows": [
+            [
+              "종류 기준",
+              "",
+              "정적",
+              "동적"
+            ],
+            [
+              "집단수준",
+              "결정적",
+              "정적-집단수준-결정적 모델: Decision Tree, Markov Cohort",
+              "동적-집단수준-결정적 모델: 감염병 전파역학, Dynamic Transmission Model"
+            ],
+            [
+              "",
+              "확률적",
+              "-",
+              "-"
+            ],
+            [
+              "개인수준",
+              "결정적",
+              "-",
+              "-"
+            ],
+            [
+              "",
+              "확률적",
+              "정적-개인수준-확률적 모델: Markov Simulation Model, 1st Order Monte-Carlo simulation",
+              "동적-집단수준-확률적 모델: Agent based modelling, Discrete event simulation"
+            ]
+          ]
+        },
+        {
           "t": "figure",
           "page": 15,
           "src": "kb/figures/econ-09/p15-1.webp",
           "width": 743,
           "height": 328,
-          "kind": "table"
+          "kind": "table",
+          "rebuilt": "table"
         }
       ]
     },
@@ -667,12 +705,50 @@
           "page": 24
         },
         {
+          "t": "table",
+          "page": 24,
+          "from": "image",
+          "rows": [
+            [
+              "Type1",
+              "Type2",
+              "Type3",
+              "Type4"
+            ],
+            [
+              "Deterministic",
+              "Deterministic",
+              "Stochastic",
+              "Stochastic"
+            ],
+            [
+              "Aggregate-level",
+              "Aggregate-level",
+              "Individual level",
+              "Individual level"
+            ],
+            [
+              "Static model",
+              "Dynamic model",
+              "Static model",
+              "Dynamic model"
+            ],
+            [
+              "Relative simple, Less costly, More Transparent",
+              "",
+              "",
+              "More complex, More costly, Better reflects the real world"
+            ]
+          ]
+        },
+        {
           "t": "figure",
           "page": 24,
           "src": "kb/figures/econ-09/p24-1.webp",
           "width": 752,
           "height": 284,
-          "kind": "table"
+          "kind": "table",
+          "rebuilt": "table"
         },
         {
           "t": "h3",

@@ -1604,12 +1604,60 @@
           "page": 70
         },
         {
+          "t": "table",
+          "page": 70,
+          "from": "image",
+          "rows": [
+            [
+              "항목",
+              "내용"
+            ],
+            [
+              "연구 개요",
+              ""
+            ],
+            [
+              "연구 질문",
+              ""
+            ],
+            [
+              "연구 의의",
+              ""
+            ],
+            [
+              "연구 디자인",
+              ""
+            ],
+            [
+              "연구 대상",
+              ""
+            ],
+            [
+              "변수: 예측 변수",
+              ""
+            ],
+            [
+              "변수: 평가 변수",
+              ""
+            ],
+            [
+              "변수: 혼란 변수",
+              ""
+            ],
+            [
+              "귀무가설, 대립가설",
+              ""
+            ]
+          ]
+        },
+        {
           "t": "figure",
           "page": 70,
           "src": "kb/figures/bios-04/p70-1.webp",
           "width": 727,
           "height": 287,
-          "kind": "table"
+          "kind": "table",
+          "rebuilt": "table"
         }
       ]
     },
@@ -1798,12 +1846,224 @@
           "page": 77
         },
         {
+          "t": "h4",
+          "page": 78,
+          "from": "image",
+          "text": "1. Baseline table"
+        },
+        {
+          "t": "table",
+          "page": 78,
+          "from": "image",
+          "rows": [
+            [
+              "",
+              "Treatment: Placebo(0)",
+              "Treatment: treatment (1)",
+              "Total",
+              "p-value"
+            ],
+            [
+              "Sex",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "Female (0)",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "Male (1)",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "Age",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "Mean (SD)",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "20-25",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "26-30",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "SES",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "상위층(1)",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "중위층(2)",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "하위층(3)",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "QOL",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "Mean (SD)",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "MMPI 1st visit",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "Mean (SD)",
+              "",
+              "",
+              "",
+              ""
+            ]
+          ]
+        },
+        {
           "t": "figure",
           "page": 78,
           "src": "kb/figures/bios-04/p78-1.webp",
           "width": 697,
           "height": 462,
-          "kind": "table"
+          "kind": "table",
+          "rebuilt": "table"
+        },
+        {
+          "t": "h4",
+          "page": 79,
+          "from": "image",
+          "text": "2. Correlation between quality of life, Treatment cost, MMPI"
+        },
+        {
+          "t": "table",
+          "page": 79,
+          "from": "image",
+          "rows": [
+            [
+              "",
+              "quality of life",
+              "cost",
+              "mmpi1"
+            ],
+            [
+              "quality of life",
+              "",
+              "",
+              ""
+            ],
+            [
+              "cost",
+              "",
+              "",
+              ""
+            ],
+            [
+              "mmpi1",
+              "",
+              "",
+              ""
+            ]
+          ]
+        },
+        {
+          "t": "h4",
+          "page": 79,
+          "from": "image",
+          "text": "3. MMPI score improvement for both groups"
+        },
+        {
+          "t": "table",
+          "page": 79,
+          "from": "image",
+          "rows": [
+            [
+              "",
+              "Placebo (0) Pre (m±SD)",
+              "Placebo (0) Post (m±SD)",
+              "p-value",
+              "treatment (1) Pre (m±SD)",
+              "treatment (1) Post (m±SD)",
+              "p-value",
+              "p-value (difference)"
+            ],
+            [
+              "MMPI",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "difference",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ]
+          ]
+        },
+        {
+          "t": "p",
+          "page": 79,
+          "from": "image",
+          "text": "Pre and post scores were analyzed using paired t test, and difference between pre and post scores of two groups were analyzed using student t test."
         },
         {
           "t": "figure",
@@ -1811,7 +2071,8 @@
           "src": "kb/figures/bios-04/p79-1.webp",
           "width": 611,
           "height": 461,
-          "kind": "table"
+          "kind": "table",
+          "rebuilt": "table"
         },
         {
           "t": "h3",

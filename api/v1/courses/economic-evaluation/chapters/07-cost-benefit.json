@@ -937,12 +937,89 @@
           "page": 36
         },
         {
+          "t": "table",
+          "page": 37,
+          "from": "image",
+          "rows": [
+            [
+              "시점과 프로그램 상태: 전",
+              "시점과 프로그램 상태: 후",
+              "수혜자 vs. 피해자",
+              "CV",
+              "EV"
+            ],
+            [
+              "No program",
+              "Program",
+              "Gain",
+              "A_1 WTP",
+              "A_3 WTA"
+            ],
+            [
+              "",
+              "",
+              "Loss",
+              "A_2 WTA",
+              "A_4 WTP"
+            ],
+            [
+              "Program",
+              "No Program",
+              "Loss",
+              "B_1 WTA",
+              "B_3 WTP"
+            ],
+            [
+              "",
+              "",
+              "Gain",
+              "B_2 WTP",
+              "B_4 WTA"
+            ]
+          ],
+          "math": [
+            {
+              "text": "A_1",
+              "tex": "A_1"
+            },
+            {
+              "text": "A_3",
+              "tex": "A_3"
+            },
+            {
+              "text": "A_2",
+              "tex": "A_2"
+            },
+            {
+              "text": "A_4",
+              "tex": "A_4"
+            },
+            {
+              "text": "B_1",
+              "tex": "B_1"
+            },
+            {
+              "text": "B_3",
+              "tex": "B_3"
+            },
+            {
+              "text": "B_2",
+              "tex": "B_2"
+            },
+            {
+              "text": "B_4",
+              "tex": "B_4"
+            }
+          ]
+        },
+        {
           "t": "figure",
           "page": 37,
           "src": "kb/figures/econ-07/p37-1.webp",
           "width": 743,
           "height": 367,
-          "kind": "table"
+          "kind": "table",
+          "rebuilt": "table"
         },
         {
           "t": "list",
