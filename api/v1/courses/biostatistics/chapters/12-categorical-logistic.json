@@ -340,6 +340,11 @@
           "page": 22
         },
         {
+          "t": "h3",
+          "text": "4. 로짓회귀분석",
+          "page": 23
+        },
+        {
           "t": "h4",
           "text": "1. 모형",
           "page": 23
@@ -369,15 +374,10 @@
           "t": "list",
           "items": [
             {
-              "text": "b1을 exp 하여 x1이 한 단위 증가할 때 종속변수의 승산이 몇 배 증가한다",
+              "text": "b1을 exp 하여 x1이 한 단위 증가할 때 종속변수의 승산이 몇 배 증가한다고 해석",
               "level": 0
             }
           ],
-          "page": 23
-        },
-        {
-          "t": "p",
-          "text": "고 해석",
           "page": 23
         },
         {
@@ -436,22 +436,18 @@
       "basis": "number",
       "body": [
         {
-          "t": "list",
-          "items": [
-            {
-              "text": "범주형 자료분석",
-              "level": 0
-            },
-            {
-              "text": "로짓회귀분석",
-              "level": 0
-            }
-          ],
+          "t": "h3",
+          "text": "범주형 자료분석",
           "page": 24
         },
         {
           "t": "figure",
           "page": 24
+        },
+        {
+          "t": "h3",
+          "text": "로짓회귀분석",
+          "page": 25
         },
         {
           "t": "figure",
@@ -470,6 +466,11 @@
   "math": {
     "by": "Claude Code (편집 시안)",
     "date": "2026-12-29"
+  },
+  "edited": {
+    "by": "Claude Code (편집 시안)",
+    "date": "2026-12-29",
+    "rules": "verbatim"
   },
   "practices": [
     "bios-12-1",

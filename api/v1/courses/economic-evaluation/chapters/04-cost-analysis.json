@@ -425,15 +425,15 @@
             },
             {
               "text": "병원비(hospital charge)는 시장 독점 상태와 교차 보조금 등을 반영하지 않음",
-              "level": 0
+              "level": 1
             },
             {
               "text": "의사 비용(fee)은 다른 행위에 비교한 상대적 기술 수준이나 시간 등을 완전히 반영 못함",
-              "level": 0
+              "level": 1
             },
             {
               "text": "약 수가는 제약회사와 정부의 협상에 의해 결정(R&D, 발견, 생산, 유통 비용 확인 안 됨)",
-              "level": 0
+              "level": 1
             },
             {
               "text": "이상의 한계에도 불구하고 시장 가격을 사용함",
@@ -460,11 +460,11 @@
             },
             {
               "text": "시장가격이 완전히 bias가 있다고 확신이 있는 경우",
-              "level": 0
+              "level": 1
             },
             {
               "text": "보정에 대한 명확하고 객관적인 방법이 있는 경우",
-              "level": 0
+              "level": 1
             }
           ],
           "page": 14
@@ -490,7 +490,7 @@
               "level": 0
             },
             {
-              "text": "department specific cost to charge ratio(CCR)를 사용한 경우 절대값의 차이는 바뀌었어도 절대값의 순서는 바뀌지 않았음. CCR의 계산 공식 = cost /charges",
+              "text": "CCR의 계산 공식 = cost /charges",
               "level": 0,
               "math": [
                 {
@@ -498,6 +498,10 @@
                   "tex": "\\frac{\\text{cost}}{\\text{charges}}"
                 }
               ]
+            },
+            {
+              "text": "department specific cost to charge ratio(CCR)를 사용한 경우 절대값의 차이는 바뀌었어도 절대값의 순서는 바뀌지 않았음.",
+              "level": 0
             },
             {
               "text": "다기관 연구, 다국가 연구에서 CCR을 반영하는 것이 연구에 영향을 줄 수 있음.",
@@ -519,17 +523,17 @@
           "page": 16
         },
         {
+          "t": "h3",
+          "text": "4. 비용 추적 기간",
+          "page": 19
+        },
+        {
           "t": "figure",
           "page": 17
         },
         {
           "t": "figure",
           "page": 18
-        },
-        {
-          "t": "h3",
-          "text": "4. 비용 추적 기간",
-          "page": 19
         },
         {
           "t": "list",
@@ -580,7 +584,7 @@
             },
             {
               "text": "고혈압 스크리닝 프로그램의 비용에 미래 발생할 항암화학요법 비용 추가할 것인가?",
-              "level": 0
+              "level": 1
             },
             {
               "text": "비용효용분석에서 모든 비용을 추가하고, 미래 발생하는 QALY를 모두 포함함",
@@ -598,8 +602,8 @@
           "page": 20
         },
         {
-          "t": "h4",
-          "text": "2. 후반에 발생하는 unrelated 보건의료비용의 추가 여부를 결정 원칙",
+          "t": "h5",
+          "text": "후반에 발생하는 unrelated 보건의료비용의 추가 여부를 결정 원칙",
           "page": 21
         },
         {

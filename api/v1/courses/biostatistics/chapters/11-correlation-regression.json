@@ -19,7 +19,7 @@
   "sections": [
     {
       "id": "section-1",
-      "title": "통계학과 의학연구 11. 상관분석 회귀분석",
+      "title": "상관분석",
       "pages": [
         5,
         6,
@@ -30,11 +30,6 @@
       "body": [
         {
           "t": "h3",
-          "text": "상관분석",
-          "page": 5
-        },
-        {
-          "t": "h4",
           "text": "개요",
           "page": 5
         },
@@ -43,15 +38,15 @@
           "items": [
             {
               "text": "두 연속 변수 사이의 선형의 상관관계 정도를 규명, 유의성 검정",
-              "level": 1
+              "level": 0
             },
             {
               "text": "상관계수(Correlation Coefficient)를 이용함",
-              "level": 1
+              "level": 0
             },
             {
               "text": "모집단 상관계수 ρ(rho), 표본 상관계수 r",
-              "level": 2,
+              "level": 1,
               "math": [
                 {
                   "text": "ρ",
@@ -61,7 +56,7 @@
             },
             {
               "text": "-1 ≤ ρ ≤ 1",
-              "level": 2,
+              "level": 1,
               "math": [
                 {
                   "text": "-1 ≤ ρ ≤ 1",
@@ -71,29 +66,15 @@
             },
             {
               "text": "부호 : 선형 상관 관계의 방향(정, 역)",
-              "level": 2
+              "level": 1
             },
             {
               "text": "크기 : 선형 상관 관계의 강도",
-              "level": 2
+              "level": 1
             },
             {
               "text": "상관계수 공식",
-              "level": 1
-            },
-            {
-              "text": "상관계수의 분포 : t 분포 (자유도 = n-2)",
-              "level": 1,
-              "math": [
-                {
-                  "text": "n-2",
-                  "tex": "n-2"
-                }
-              ]
-            },
-            {
-              "text": "상관계수의 검정 통계량",
-              "level": 1
+              "level": 0
             }
           ],
           "page": 5
@@ -104,6 +85,26 @@
           "tex": "r = \\frac{\\mathit{Cov}(X, Y)}{\\sqrt{\\mathit{Var}(X)\\,\\mathit{Var}(Y)}}",
           "page": 5,
           "from": "image"
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "상관계수의 분포 : t 분포 (자유도 = n-2)",
+              "level": 0,
+              "math": [
+                {
+                  "text": "n-2",
+                  "tex": "n-2"
+                }
+              ]
+            },
+            {
+              "text": "상관계수의 검정 통계량",
+              "level": 0
+            }
+          ],
+          "page": 5
         },
         {
           "t": "formula",
@@ -117,13 +118,8 @@
           "page": 5
         },
         {
-          "t": "list",
-          "items": [
-            {
-              "text": "Scatter plot",
-              "level": 0
-            }
-          ],
+          "t": "h3",
+          "text": "Scatter plot",
           "page": 6
         },
         {
@@ -131,34 +127,28 @@
           "page": 6
         },
         {
-          "t": "h4",
+          "t": "h3",
           "text": "가설 검정",
-          "page": 7
-        },
-        {
-          "t": "p",
-          "text": "1. 자료 (Data) : mmpi data의 cost와 qol 의 상관",
-          "strong": true,
-          "page": 7
-        },
-        {
-          "t": "p",
-          "text": "2. 가정(Assumption) : 정규성, 이변량 정규성(cost, qol 결합 분포), 등분산",
-          "strong": true,
-          "page": 7
-        },
-        {
-          "t": "p",
-          "text": "3. 가설(Hypothesis)",
-          "strong": true,
           "page": 7
         },
         {
           "t": "list",
           "items": [
             {
+              "text": "1. 자료 (Data) : mmpi data의 cost와 qol 의 상관",
+              "level": 0
+            },
+            {
+              "text": "2. 가정(Assumption) : 정규성, 이변량 정규성(cost, qol 결합 분포), 등분산",
+              "level": 0
+            },
+            {
+              "text": "3. 가설(Hypothesis)",
+              "level": 0
+            },
+            {
               "text": "귀무가설 (H0) : ρ = 0",
-              "level": 0,
+              "level": 1,
               "math": [
                 {
                   "text": "H0",
@@ -172,7 +162,7 @@
             },
             {
               "text": "대립가설 (HA) : ρ ≠ 0",
-              "level": 0,
+              "level": 1,
               "math": [
                 {
                   "text": "HA",
@@ -183,14 +173,12 @@
                   "tex": "\\rho \\neq 0"
                 }
               ]
+            },
+            {
+              "text": "4. 검정 통계량 :",
+              "level": 0
             }
           ],
-          "page": 7
-        },
-        {
-          "t": "p",
-          "text": "4. 검정 통계량 :",
-          "strong": true,
           "page": 7
         },
         {
@@ -201,16 +189,20 @@
           "from": "image"
         },
         {
-          "t": "p",
-          "text": "5. 검정통계량의 분포 : t – 분포(df = n-2)",
-          "strong": true,
-          "page": 7,
-          "math": [
+          "t": "list",
+          "items": [
             {
-              "text": "df = n-2",
-              "tex": "\\mathrm{df} = n-2"
+              "text": "5. 검정통계량의 분포 : t – 분포(df = n-2)",
+              "level": 0,
+              "math": [
+                {
+                  "text": "df = n-2",
+                  "tex": "\\mathrm{df} = n-2"
+                }
+              ]
             }
-          ]
+          ],
+          "page": 7
         },
         {
           "t": "formula",
@@ -220,27 +212,31 @@
           "from": "image"
         },
         {
-          "t": "p",
-          "text": "6. 결정 원칙 : a=0.05에서 t의 양측 검정",
-          "strong": true,
-          "page": 7,
-          "math": [
+          "t": "list",
+          "items": [
             {
-              "text": "a=0.05",
-              "tex": "\\alpha=0.05"
+              "text": "6. 결정 원칙 : a=0.05에서 t의 양측 검정",
+              "level": 0,
+              "math": [
+                {
+                  "text": "a=0.05",
+                  "tex": "\\alpha=0.05"
+                }
+              ]
+            },
+            {
+              "text": "7. 결정통계량의 산출 r = 0.286, t = 2.274, p-value = 0.0267",
+              "level": 0
+            },
+            {
+              "text": "8. 통계적 결정 : 귀무가설 기각",
+              "level": 0
+            },
+            {
+              "text": "9. 결론 : 상관계수는 0이 아님",
+              "level": 0
             }
-          ]
-        },
-        {
-          "t": "p",
-          "text": "7. 결정통계량의 산출 r = 0.286, t = 2.274, p-value = 0.0267",
-          "strong": true,
-          "page": 7
-        },
-        {
-          "t": "p",
-          "text": "8. 통계적 결정 : 귀무가설 기각, 9. 결론 : 상관계수는 0이 아님",
-          "strong": true,
+          ],
           "page": 7
         },
         {
@@ -260,7 +256,7 @@
     },
     {
       "id": "section-2",
-      "title": "기술통계1 12. 범주형자료분석 로짓회귀분석",
+      "title": "회귀분석",
       "pages": [
         9,
         10,
@@ -268,19 +264,12 @@
         12,
         13,
         14,
-        15,
-        16,
-        17
+        15
       ],
       "basis": "agenda",
       "body": [
         {
           "t": "h3",
-          "text": "회귀분석",
-          "page": 9
-        },
-        {
-          "t": "h4",
           "text": "개요",
           "page": 9
         },
@@ -288,7 +277,7 @@
           "t": "list",
           "items": [
             {
-              "text": "하나의 종속변수(반응 변수)와 하나 이상의 독립변수들(설명변수, 예측 변수) 사이의 연관성을 회귀 계수로 추정하고, 회귀방정식 모형의 유의성 과, 회귀계수의 유의성을 통계적으로 검정",
+              "text": "하나의 종속변수(반응 변수)와 하나 이상의 독립변수들(설명변수, 예측 변수) 사이의 연관성을 회귀 계수로 추정하고, 회귀방정식 모형의 유의성과, 회귀계수의 유의성을 통계적으로 검정",
               "level": 0
             },
             {
@@ -335,7 +324,7 @@
           "page": 9
         },
         {
-          "t": "h4",
+          "t": "h3",
           "text": "회귀분석 순서",
           "page": 10
         },
@@ -366,7 +355,7 @@
           "page": 10
         },
         {
-          "t": "h4",
+          "t": "h3",
           "text": "단순선형회귀분석의 가정",
           "page": 11
         },
@@ -397,7 +386,7 @@
           "page": 11
         },
         {
-          "t": "h4",
+          "t": "h3",
           "text": "회귀방정식 추정",
           "page": 12
         },
@@ -446,11 +435,6 @@
           "page": 12
         },
         {
-          "t": "p",
-          "text": "-",
-          "page": 12
-        },
-        {
           "t": "formula",
           "text": "",
           "tex": "\\begin{aligned} \\sum y_i &= na + b \\sum x_i \\\\ \\sum x_i y_i &= a \\sum x_i + b \\sum x_i^2 \\end{aligned}",
@@ -492,63 +476,8 @@
           "page": 12
         },
         {
-          "t": "p",
+          "t": "h3",
           "text": "방정식 전체의 설명력과 유의성 검정 : R square, F 검정",
-          "page": 13
-        },
-        {
-          "t": "p",
-          "text": "SSE",
-          "page": 13
-        },
-        {
-          "t": "p",
-          "text": "SSE SST",
-          "page": 13
-        },
-        {
-          "t": "p",
-          "text": "SSR",
-          "page": 13
-        },
-        {
-          "t": "p",
-          "text": "SSR",
-          "page": 13
-        },
-        {
-          "t": "p",
-          "text": "F-검정",
-          "page": 13
-        },
-        {
-          "t": "list",
-          "items": [
-            {
-              "text": "설명력 (R square) = SSM/SST",
-              "level": 0,
-              "math": [
-                {
-                  "text": "SSM/SST",
-                  "tex": "\\frac{\\mathrm{SSM}}{\\mathrm{SST}}"
-                }
-              ]
-            },
-            {
-              "text": "F 검정 : H0 : 모델의 모든 회귀계수는 0, HA : 적어도 1 이상은 0이 아님13",
-              "level": 0,
-              "math": [
-                {
-                  "text": "H0",
-                  "tex": "H_0"
-                },
-                {
-                  "text": "HA",
-                  "tex": "H_A"
-                }
-              ]
-            }
-          ],
           "page": 13
         },
         {
@@ -573,11 +502,41 @@
           "from": "image"
         },
         {
+          "t": "list",
+          "items": [
+            {
+              "text": "설명력 (R square) = SSM/SST",
+              "level": 0,
+              "math": [
+                {
+                  "text": "SSM/SST",
+                  "tex": "\\frac{\\mathrm{SSM}}{\\mathrm{SST}}"
+                }
+              ]
+            },
+            {
+              "text": "F 검정 : H0 : 모델의 모든 회귀계수는 0, HA : 적어도 1 이상은 0이 아님",
+              "level": 0,
+              "math": [
+                {
+                  "text": "H0",
+                  "tex": "H_0"
+                },
+                {
+                  "text": "HA",
+                  "tex": "H_A"
+                }
+              ]
+            }
+          ],
+          "page": 13
+        },
+        {
           "t": "figure",
           "page": 13
         },
         {
-          "t": "h4",
+          "t": "h3",
           "text": "회귀계수의 유의성 검정",
           "page": 14
         },
@@ -589,7 +548,7 @@
               "level": 0
             },
             {
-              "text": "회귀방정식 𝑌෡ = 𝛽 + 𝛽 𝑋𝑖 에서 회귀계수 𝛽 (기울기)에 대한 검증 𝑖 0 1 1",
+              "text": "회귀방정식 𝑌෡ = 𝛽 + 𝛽 𝑋𝑖 에서 회귀계수 𝛽 (기울기)에 대한 검증",
               "level": 0,
               "math": [
                 {
@@ -669,7 +628,7 @@
           "page": 14
         },
         {
-          "t": "h4",
+          "t": "h3",
           "text": "단순선형회귀분석 결과",
           "page": 15
         },
@@ -681,24 +640,21 @@
         {
           "t": "figure",
           "page": 15
-        },
+        }
+      ]
+    },
+    {
+      "id": "r-program",
+      "title": "R program",
+      "pages": [
+        16,
+        17
+      ],
+      "basis": "agenda",
+      "body": [
         {
           "t": "h3",
-          "text": "R program",
-          "page": 16
-        },
-        {
-          "t": "list",
-          "items": [
-            {
-              "text": "상관분석",
-              "level": 0
-            },
-            {
-              "text": "상관분석",
-              "level": 0
-            }
-          ],
+          "text": "상관분석",
           "page": 16
         },
         {
@@ -722,6 +678,11 @@
   "math": {
     "by": "Claude Code (편집 시안)",
     "date": "2026-12-29"
+  },
+  "edited": {
+    "by": "Claude Code (편집 시안)",
+    "date": "2026-12-29",
+    "rules": "verbatim"
   },
   "practices": [
     "bios-11-1",

@@ -61,7 +61,7 @@
               "level": 0
             },
             {
-              "text": "관상동맥경화증 환자의 PCI+RA vs. PCI+IVL 치료술 경제성평가(영국 SHOCKWAVE, https://shockwavemedical.com/en-eu/disease- states/cad-ivl/)",
+              "text": "관상동맥경화증 환자의 PCI+RA vs. PCI+IVL 치료술 경제성평가(영국 SHOCKWAVE, https://shockwavemedical.com/en-eu/disease-states/cad-ivl/)",
               "level": 0
             },
             {
@@ -82,38 +82,11 @@
       ]
     },
     {
-      "id": "section-2",
-      "title": "강의개요",
-      "pages": [
-        5,
-        6
-      ],
-      "basis": "number",
-      "body": [
-        {
-          "t": "figure",
-          "page": 5
-        },
-        {
-          "t": "list",
-          "items": [
-            {
-              "text": "Excel program",
-              "level": 0
-            }
-          ],
-          "page": 6
-        },
-        {
-          "t": "figure",
-          "page": 6
-        }
-      ]
-    },
-    {
       "id": "program",
       "title": "Program",
       "pages": [
+        5,
+        6,
         7,
         8,
         9,
@@ -123,26 +96,30 @@
       "basis": "number",
       "body": [
         {
-          "t": "list",
-          "items": [
-            {
-              "text": "Excel program",
-              "level": 0
-            }
-          ],
-          "page": 7
+          "t": "figure",
+          "page": 5
+        },
+        {
+          "t": "h3",
+          "text": "Excel program",
+          "page": 6
+        },
+        {
+          "t": "figure",
+          "page": 6
         },
         {
           "t": "figure",
           "page": 7
         },
         {
+          "t": "h3",
+          "text": "Endnote",
+          "page": 8
+        },
+        {
           "t": "list",
           "items": [
-            {
-              "text": "Endnote",
-              "level": 0
-            },
             {
               "text": "lib.pusan.ac.kr/medlib/",
               "level": 0
@@ -160,6 +137,11 @@
         },
         {
           "t": "h3",
+          "text": "R program",
+          "page": 10
+        },
+        {
+          "t": "h4",
           "text": "1. R",
           "page": 10
         },
@@ -193,16 +175,6 @@
           "page": 10
         },
         {
-          "t": "list",
-          "items": [
-            {
-              "text": "R program",
-              "level": 0
-            }
-          ],
-          "page": 11
-        },
-        {
           "t": "figure",
           "page": 11
         }
@@ -216,6 +188,11 @@
     "digest": "1aed75e2466ee1cd"
   },
   "updated": "2026-12-29",
+  "edited": {
+    "by": "Claude Code (편집 시안)",
+    "date": "2026-12-29",
+    "rules": "verbatim"
+  },
   "math": {
     "by": "Claude Code (편집 시안)",
     "date": "2026-12-29"

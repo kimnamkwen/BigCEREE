@@ -20,7 +20,7 @@
   "sections": [
     {
       "id": "section-1",
-      "title": "개요",
+      "title": "CBA 개념",
       "pages": [
         6,
         7,
@@ -141,11 +141,11 @@
               "level": 0
             },
             {
-              "text": "Zarnkeet al(1997) 60%가 benefit을 현금화하지 않음",
+              "text": "Zarnke et al(1997) 60%가 benefit을 현금화하지 않음",
               "level": 0
             },
             {
-              "text": "Cost saving만 가치를 부여하므로 자원 할당을 잘못 하는 결과를 초래할 수있음.",
+              "text": "Cost saving만 가치를 부여하므로 자원 할당을 잘못 하는 결과를 초래할 수 있음.",
               "level": 0
             }
           ],
@@ -680,7 +680,7 @@
               "level": 0
             },
             {
-              "text": "후생경제학에서 유래한 CBA의 이론적 토대와 일치하지 않는다는 점 (Mishan1971)",
+              "text": "후생경제학에서 유래한 CBA의 이론적 토대와 일치하지 않는다는 점 (Mishan 1971)",
               "level": 0
             },
             {
@@ -1032,7 +1032,7 @@
               "level": 0
             },
             {
-              "text": "심지어 10배까지 차이가 나는 경우도 있음 -> 소득효과만으로는 설명할 수없음",
+              "text": "심지어 10배까지 차이가 나는 경우도 있음 -> 소득효과만으로는 설명할 수 없음",
               "level": 0
             },
             {
@@ -1040,7 +1040,7 @@
               "level": 0
             },
             {
-              "text": "프로그램의 손실을 다른 걸로 대체하기가 어려울수록, 요구하는 보",
+              "text": "프로그램의 손실을 다른 걸로 대체하기가 어려울수록, 요구하는 보상의 정도는 높아질 것임.",
               "level": 1
             }
           ],
@@ -1051,11 +1051,6 @@
           "page": 38
         },
         {
-          "t": "p",
-          "text": "상의 정도는 높아질 것임.",
-          "page": 39
-        },
-        {
           "t": "list",
           "items": [
             {
@@ -1063,11 +1058,11 @@
               "level": 0
             },
             {
-              "text": "Kahnemanand Tversky, 1979 : 질문자와 응답자 간의 반응을 일종의 전략적 게임으로 생각해볼 수 있다. 응답자는 보상의 경우(WTA) 지불 능력에 구속되지 않기 때문에 더 높은 값을 부르는 경향이 있다",
+              "text": "Kahneman and Tversky, 1979 : 질문자와 응답자 간의 반응을 일종의 전략적 게임으로 생각해볼 수 있다. 응답자는 보상의 경우(WTA) 지불 능력에 구속되지 않기 때문에 더 높은 값을 부르는 경향이 있다",
               "level": 0
             },
             {
-              "text": "Gafniand Ravid,1989 : 대부분 사람들은 파는 것보다 사는 것에 익숙함.",
+              "text": "Gafni and Ravid, 1989 : 대부분 사람들은 파는 것보다 사는 것에 익숙함.",
               "level": 0
             }
           ],
@@ -1708,23 +1703,20 @@
             {
               "text": "describe all possible configurations of the characteristics and levels chosen",
               "level": 0
+            },
+            {
+              "text": "모든 attribute level의 조합.",
+              "level": 1
+            },
+            {
+              "text": "현실적으로 응답자의 인지적, 시간적 제약 때문에 모든 조합에 대해 질문하는 것은 힘듬",
+              "level": 1
+            },
+            {
+              "text": "짝 비교의 수를 줄이기 위해 orthogonal design 이용",
+              "level": 1
             }
           ],
-          "page": 61
-        },
-        {
-          "t": "p",
-          "text": "모든 attribute level의 조합.",
-          "page": 61
-        },
-        {
-          "t": "p",
-          "text": "현실적으로 응답자의 인지적, 시간적 제약 때문에 모든 조합에 대해 질문하는 것은 힘듬",
-          "page": 61
-        },
-        {
-          "t": "p",
-          "text": "짝 비교의 수를 줄이기 위해 orthogonal design 이용",
           "page": 61
         },
         {
@@ -1735,7 +1727,7 @@
           "t": "list",
           "items": [
             {
-              "text": "- Huber and Zwerina, 효율적 설계의 세 가지 특성 제시",
+              "text": "Huber and Zwerina, 효율적 설계의 세 가지 특성 제시",
               "level": 0
             },
             {

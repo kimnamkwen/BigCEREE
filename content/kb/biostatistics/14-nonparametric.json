@@ -50,64 +50,26 @@
               "level": 0
             },
             {
-              "text": "모수적 통계학은 표본이 속한 모집단에 대한 가정을 전제로 분석하는 통계",
+              "text": "모수적 통계학은 표본이 속한 모집단에 대한 가정을 전제로 분석하는 통계학",
               "level": 0
-            }
-          ],
-          "page": 4
-        },
-        {
-          "t": "p",
-          "text": "학",
-          "page": 4
-        },
-        {
-          "t": "list",
-          "items": [
+            },
             {
               "text": "비모수 통계학은 모집단들의 분포를 가정할 수 없는 경우에 사용됨",
               "level": 0
             },
             {
-              "text": "t-test의 경우 sample size가 30 이상이거나, 표본의 분포가 정규분포 한다는",
+              "text": "t-test의 경우 sample size가 30 이상이거나, 표본의 분포가 정규분포 한다는 가정에 위배되는 경우",
               "level": 0
-            }
-          ],
-          "page": 4
-        },
-        {
-          "t": "p",
-          "text": "가정에 위배되는 경우",
-          "page": 4
-        },
-        {
-          "t": "list",
-          "items": [
+            },
             {
-              "text": "모수적 추론이 가능한 경우에는 비모수적 방법을 사용하는 것은 바람직 하",
+              "text": "모수적 추론이 가능한 경우에는 비모수적 방법을 사용하는 것은 바람직 하지 않음.",
               "level": 0
-            }
-          ],
-          "page": 4
-        },
-        {
-          "t": "p",
-          "text": "지 않음.",
-          "page": 4
-        },
-        {
-          "t": "list",
-          "items": [
+            },
             {
-              "text": "단순히 서열을 취급하거나 분류하는 것이 목적이면 비모수적 계산법을 사",
+              "text": "단순히 서열을 취급하거나 분류하는 것이 목적이면 비모수적 계산법을 사용하는 것이 좋음.",
               "level": 0
             }
           ],
-          "page": 4
-        },
-        {
-          "t": "p",
-          "text": "용하는 것이 좋음.",
           "page": 4
         },
         {
@@ -147,15 +109,10 @@
           "t": "list",
           "items": [
             {
-              "text": "정규성, 공분산, 분포 등의 가정 없이 두 독립 표본이 평균이 같은 모집단에",
+              "text": "정규성, 공분산, 분포 등의 가정 없이 두 독립 표본이 평균이 같은 모집단에서 추출되었는지를 검정하는 방법",
               "level": 0
             }
           ],
-          "page": 5
-        },
-        {
-          "t": "p",
-          "text": "서 추출되었는지를 검정하는 방법",
           "page": 5
         },
         {
@@ -167,15 +124,10 @@
           "t": "list",
           "items": [
             {
-              "text": "반복된 샘플링을 통해서 얻어진 값들을 일렬로 배열해서 오차 범위를 파악",
+              "text": "반복된 샘플링을 통해서 얻어진 값들을 일렬로 배열해서 오차 범위를 파악하기 위한 기법",
               "level": 0
             }
           ],
-          "page": 5
-        },
-        {
-          "t": "p",
-          "text": "하기 위한 기법",
           "page": 5
         },
         {
@@ -241,11 +193,6 @@
           "page": 6
         },
         {
-          "t": "p",
-          "text": "k= 8 n= 20 Z= -0.67082 p= 0.251167",
-          "page": 7
-        },
-        {
           "t": "formula",
           "text": "",
           "tex": "H_0 : x = M_0, \\quad H_A : x \\ne M_0",
@@ -265,6 +212,11 @@
           "tex": "Z = \\frac{(k + 0.5) - 0.5 \\times n}{\\sqrt{0.5^2 \\times n}} \\sim N(0,1)",
           "page": 7,
           "from": "image"
+        },
+        {
+          "t": "p",
+          "text": "k= 8 n= 20 Z= -0.67082 p= 0.251167",
+          "page": 7
         },
         {
           "t": "figure",
@@ -322,10 +274,6 @@
             {
               "text": "변수는 최소 구간척도(interval scale)로 되어 있어야 함.",
               "level": 0
-            },
-            {
-              "text": "Signed rank test",
-              "level": 0
             }
           ],
           "page": 8
@@ -333,6 +281,11 @@
         {
           "t": "figure",
           "page": 8
+        },
+        {
+          "t": "h4",
+          "text": "2. 공식",
+          "page": 9
         },
         {
           "t": "formula",
@@ -381,16 +334,6 @@
           "page": 9
         },
         {
-          "t": "p",
-          "text": "W= 7 ExpW= 39 Xbar-U= 32 sigw = 12.73447 z= 2.512865 z= -2.51287",
-          "page": 10
-        },
-        {
-          "t": "p",
-          "text": "p value= 0.011976",
-          "page": 10
-        },
-        {
           "t": "formula",
           "text": "",
           "tex": "\\sigma_W = \\sqrt{\\frac{n(n+1)(2n+1)}{24} - \\frac{t^3 - t}{48}}",
@@ -405,57 +348,17 @@
           "from": "image"
         },
         {
+          "t": "p",
+          "text": "W= 7 ExpW= 39 Xbar-U= 32 sigw = 12.73447 z= 2.512865 z= -2.51287 p value= 0.011976",
+          "page": 10
+        },
+        {
           "t": "figure",
           "page": 10
         },
         {
           "t": "h3",
-          "text": "3. Rank sum test",
-          "page": 11
-        },
-        {
-          "t": "table",
-          "rows": [
-            [
-              "U1=",
-              "6"
-            ],
-            [
-              "U2=",
-              "10"
-            ],
-            [
-              "U =",
-              "6"
-            ],
-            [
-              "n1=",
-              "4"
-            ],
-            [
-              "n2=",
-              "4"
-            ],
-            [
-              "muU=",
-              "8"
-            ]
-          ],
-          "page": 11
-        },
-        {
-          "t": "p",
-          "text": "sigmaU= 3.464102",
-          "page": 11
-        },
-        {
-          "t": "p",
-          "text": "z= -0.57735",
-          "page": 11
-        },
-        {
-          "t": "h4",
-          "text": "0.324605",
+          "text": "Rank sum test",
           "page": 11
         },
         {
@@ -501,38 +404,81 @@
           "from": "image"
         },
         {
+          "t": "table",
+          "rows": [
+            [
+              "U1=",
+              "6"
+            ],
+            [
+              "U2=",
+              "10"
+            ],
+            [
+              "U =",
+              "6"
+            ],
+            [
+              "n1=",
+              "4"
+            ],
+            [
+              "n2=",
+              "4"
+            ],
+            [
+              "muU=",
+              "8"
+            ],
+            [
+              "sigmaU=",
+              "3.464102"
+            ],
+            [
+              "z=",
+              "-0.57735"
+            ],
+            [
+              "",
+              "0.324605"
+            ]
+          ],
+          "page": 11
+        },
+        {
           "t": "figure",
           "page": 11
         },
         {
-          "t": "p",
+          "t": "h3",
           "text": "모수적 검정 vs. 비모수 검정",
           "page": 12
         },
         {
-          "t": "p",
-          "text": "모수적 검정 비모수 검정",
-          "page": 12
-        },
-        {
-          "t": "p",
-          "text": "Paired t test Signed rank test",
-          "page": 12
-        },
-        {
-          "t": "p",
-          "text": "Independent t test Wilcoxon rank sum test",
-          "page": 12
-        },
-        {
-          "t": "p",
-          "text": "ANOVA Kruskal-Wallis",
-          "page": 12
-        },
-        {
-          "t": "p",
-          "text": "Pearson correlation Spearman correlation",
-          "page": 12
+          "t": "table",
+          "page": 12,
+          "rows": [
+            [
+              "모수적 검정",
+              "비모수 검정"
+            ],
+            [
+              "Paired t test",
+              "Signed rank test"
+            ],
+            [
+              "Independent t test",
+              "Wilcoxon rank sum test"
+            ],
+            [
+              "ANOVA",
+              "Kruskal-Wallis"
+            ],
+            [
+              "Pearson correlation",
+              "Spearman correlation"
+            ]
+          ]
         },
         {
           "t": "figure",
@@ -591,10 +537,6 @@
             {
               "text": "정보의 소스 : 선행연구 (논문, Pilot study)",
               "level": 1
-            },
-            {
-              "text": "개요",
-              "level": 0
             }
           ],
           "page": 13
@@ -604,18 +546,8 @@
           "page": 13
         },
         {
-          "t": "p",
-          "text": "독립된 두 그룹의 평균 차이를 검정하기 위한 임상시험 표본 수",
-          "page": 14
-        },
-        {
-          "t": "list",
-          "items": [
-            {
-              "text": "표본 수 계산 식",
-              "level": 0
-            }
-          ],
+          "t": "h4",
+          "text": "표본 수 계산 식",
           "page": 14
         },
         {
@@ -671,13 +603,32 @@
           "page": 15
         },
         {
-          "t": "p",
-          "text": "alpha alpha/2 beta 0.05 0.025 0.200",
-          "page": 15
+          "t": "formula",
+          "text": "",
+          "tex": "SD_{\\text{pooled}} = \\sqrt{\\frac{(SD_1^2 + SD_2^2)}{2}}",
+          "page": 15,
+          "from": "image"
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "n_1 \\ge \\frac{2(z_{\\alpha/2} + z_\\beta)^2 \\sigma^2}{(\\mu_1 - \\mu_2)^2}",
+          "page": 15,
+          "from": "image"
         },
         {
           "t": "table",
           "rows": [
+            [
+              "alpha",
+              "alpha/2",
+              "beta"
+            ],
+            [
+              "0.05",
+              "0.025",
+              "0.200"
+            ],
             [
               "mean group1=",
               "u1",
@@ -702,47 +653,8 @@
           "page": 15
         },
         {
-          "t": "formula",
-          "text": "",
-          "tex": "SD_{\\text{pooled}} = \\sqrt{\\frac{(SD_1^2 + SD_2^2)}{2}}",
-          "page": 15,
-          "from": "image"
-        },
-        {
-          "t": "formula",
-          "text": "",
-          "tex": "n_1 \\ge \\frac{2(z_{\\alpha/2} + z_\\beta)^2 \\sigma^2}{(\\mu_1 - \\mu_2)^2}",
-          "page": 15,
-          "from": "image"
-        },
-        {
           "t": "figure",
           "page": 15
-        },
-        {
-          "t": "list",
-          "items": [
-            {
-              "text": "표본 수 계산 실습",
-              "level": 0
-            }
-          ],
-          "page": 16
-        },
-        {
-          "t": "p",
-          "text": "독립된 두 그룹의 평균 차이를 검정하기 위한 임상시험 표본 수",
-          "page": 16
-        },
-        {
-          "t": "list",
-          "items": [
-            {
-              "text": "표본 수 계산",
-              "level": 0
-            }
-          ],
-          "page": 16
         },
         {
           "t": "figure",
@@ -762,17 +674,12 @@
       "basis": "number",
       "body": [
         {
-          "t": "list",
-          "items": [
-            {
-              "text": "임상시험 통계 분석 실습",
-              "level": 0
-            }
-          ],
+          "t": "h3",
+          "text": "임상시험 통계 분석 실습",
           "page": 17
         },
         {
-          "t": "h3",
+          "t": "h4",
           "text": "1. Baseline characteristics",
           "page": 17
         },
@@ -781,17 +688,7 @@
           "page": 17
         },
         {
-          "t": "list",
-          "items": [
-            {
-              "text": "임상시험 통계 분석 실습",
-              "level": 0
-            }
-          ],
-          "page": 18
-        },
-        {
-          "t": "p",
+          "t": "h4",
           "text": "Table 2. Correlation between quality of life, Treatment cost, MMPI",
           "page": 18
         },
@@ -800,17 +697,7 @@
           "page": 18
         },
         {
-          "t": "list",
-          "items": [
-            {
-              "text": "임상시험 통계 분석 실습",
-              "level": 0
-            }
-          ],
-          "page": 19
-        },
-        {
-          "t": "p",
+          "t": "h4",
           "text": "Table 3. MMPI score improvement for both groups",
           "page": 19
         },
@@ -819,51 +706,43 @@
           "page": 19
         },
         {
-          "t": "list",
-          "items": [
-            {
-              "text": "임상시험 통계 분석 실습",
-              "level": 0
-            }
-          ],
-          "page": 20
-        },
-        {
-          "t": "p",
+          "t": "h4",
           "text": "Table 4. Sample size calculation using G-power program",
           "page": 20
         },
         {
-          "t": "p",
-          "text": "Primary endpoint : MMPI difference",
-          "page": 20
-        },
-        {
-          "t": "p",
-          "text": "Alpha = 0.05",
+          "t": "list",
           "page": 20,
-          "math": [
+          "items": [
+            {
+              "text": "Primary endpoint : MMPI difference",
+              "level": 0
+            },
             {
               "text": "Alpha = 0.05",
-              "tex": "\\alpha = 0.05"
-            }
-          ]
-        },
-        {
-          "t": "p",
-          "text": "Beta = 0.2",
-          "page": 20,
-          "math": [
+              "level": 0,
+              "math": [
+                {
+                  "text": "Alpha = 0.05",
+                  "tex": "\\alpha = 0.05"
+                }
+              ]
+            },
             {
               "text": "Beta = 0.2",
-              "tex": "\\beta = 0.2"
+              "level": 0,
+              "math": [
+                {
+                  "text": "Beta = 0.2",
+                  "tex": "\\beta = 0.2"
+                }
+              ]
+            },
+            {
+              "text": "Drop out rate = 0.1",
+              "level": 0
             }
           ]
-        },
-        {
-          "t": "p",
-          "text": "Drop out rate = 0.1",
-          "page": 20
         },
         {
           "t": "figure",
@@ -882,5 +761,10 @@
   "math": {
     "by": "Claude Code (편집 시안)",
     "date": "2026-12-29"
+  },
+  "edited": {
+    "by": "Claude Code (편집 시안)",
+    "date": "2026-12-29",
+    "rules": "verbatim"
   }
 }

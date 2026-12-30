@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { convertChapter, convertChapters, isEdited, lessonList } from './kb/chapters.mjs';
 import { buildSite } from './kb/site.mjs';
 import { checkContent } from './kb/validate.mjs';
-import { foreignText } from './kb/verbatim.mjs';
+import { foreignText, pdfLines } from './kb/verbatim.mjs';
 import { readJson, writeJson } from './lib/files.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
@@ -70,7 +70,7 @@ test('edited chapters use only text the converter found in the PDF', async () =>
     const chapter = readJson(join(root, 'content/kb', lesson.course, `${lesson.slug}.json`));
     if (!chapter.edited) continue;
     assert.equal(chapter.mode, 'verbatim');
-    assert.deepEqual(foreignText(chapter, await convertChapter(root, lesson)), [], lesson.dir);
+    assert.deepEqual(foreignText(chapter, await convertChapter(root, lesson), await pdfLines(root, lesson)), [], lesson.dir);
   }
 });
 

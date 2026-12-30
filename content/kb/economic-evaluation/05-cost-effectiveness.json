@@ -33,23 +33,25 @@
           "page": 5
         },
         {
-          "t": "p",
-          "text": "결과 지표가 자연단위(natural unit)",
-          "page": 5
-        },
-        {
-          "t": "p",
-          "text": "예: 혈압감소(mmHg), 혈당 감소, 혈중콜레스테롤 농도 감소, 합병증 발생률 감소, 연장된 수명…",
-          "page": 5
-        },
-        {
-          "t": "p",
-          "text": "제한점: 결과 지표가 동일한 것이어야 비교가 가능.",
-          "page": 5
-        },
-        {
-          "t": "p",
-          "text": "건강개선 프로그램과 환경개선 프로그램등 다른 공공 프로그램의 직접 비교가 어려움",
+          "t": "list",
+          "items": [
+            {
+              "text": "결과 지표가 자연단위(natural unit)",
+              "level": 0
+            },
+            {
+              "text": "예: 혈압감소(mmHg), 혈당 감소, 혈중콜레스테롤 농도 감소, 합병증 발생률 감소, 연장된 수명…",
+              "level": 1
+            },
+            {
+              "text": "제한점: 결과 지표가 동일한 것이어야 비교가 가능.",
+              "level": 0
+            },
+            {
+              "text": "건강개선 프로그램과 환경개선 프로그램등 다른 공공 프로그램의 직접 비교가 어려움",
+              "level": 1
+            }
+          ],
           "page": 5
         },
         {
@@ -77,20 +79,19 @@
           "page": 6
         },
         {
-          "t": "p",
-          "text": "서로 다른 대안에 대해 발생하는 비용과 결과를 나열. 각 항목을 합할 필요 없음",
-          "page": 6
-        },
-        {
           "t": "list",
           "items": [
             {
-              "text": "> 의사결정자에게 결과 제출",
+              "text": "서로 다른 대안에 대해 발생하는 비용과 결과를 나열. 각 항목을 합할 필요 없음",
               "level": 0
             },
             {
+              "text": "> 의사결정자에게 결과 제출",
+              "level": 1
+            },
+            {
               "text": "> 의사결정자가 각각의 측면을 비교, trade-off",
-              "level": 0
+              "level": 1
             }
           ],
           "page": 6
@@ -110,18 +111,21 @@
           "page": 7
         },
         {
-          "t": "p",
-          "text": "결과(outcome) 지표는 치료의 궁극적 목표 달성 정도를 잘 반영할 수 있는 것이어야 함",
-          "page": 7
-        },
-        {
-          "t": "p",
-          "text": "임상적 효과의 개선으로 연결되기 어려운 단순한 생화학적 표지의 변화는 결과지표로 부적절",
-          "page": 7
-        },
-        {
-          "t": "p",
-          "text": "임상시험 기간 동안 측정하기 어려운 Final intended outcome을 추정하기 위하여 modeling을 함",
+          "t": "list",
+          "items": [
+            {
+              "text": "결과(outcome) 지표는 치료의 궁극적 목표 달성 정도를 잘 반영할 수 있는 것이어야 함",
+              "level": 0
+            },
+            {
+              "text": "임상적 효과의 개선으로 연결되기 어려운 단순한 생화학적 표지의 변화는 결과지표로 부적절",
+              "level": 0
+            },
+            {
+              "text": "임상시험 기간 동안 측정하기 어려운 Final intended outcome을 추정하기 위하여 modeling을 함",
+              "level": 0
+            }
+          ],
           "page": 7
         },
         {
@@ -273,23 +277,25 @@
           "page": 12
         },
         {
-          "t": "p",
-          "text": "기존 의학 문헌으로 부터 자료를 구할 때, 감안해야 할 세 가지 이슈:",
-          "page": 12
-        },
-        {
-          "t": "p",
-          "text": "1. 질(quality): 무작위 할당이 가장 중요. 그러나 경제성 평가엔 RCT뿐 아니라 다양한 자료원 필요",
-          "page": 12
-        },
-        {
-          "t": "p",
-          "text": "2. 적절성(relevance): 임상자료와 현재 분석대상이 되는 상황이 얼마나 가까운지. 질을 판단하는 기준과 적절성을 판단하는 기준, 서로 모순될 수도 (efficacy vs effectiveness)",
-          "page": 12
-        },
-        {
-          "t": "p",
-          "text": "3. 포괄성(comprehensiveness): 경제성 평가에 사용된 임상자료가 의학 문헌 전체를 대표한다 할 수 있는가?",
+          "t": "list",
+          "items": [
+            {
+              "text": "기존 의학 문헌으로 부터 자료를 구할 때, 감안해야 할 세 가지 이슈:",
+              "level": 0
+            },
+            {
+              "text": "1. 질(quality): 무작위 할당이 가장 중요. 그러나 경제성 평가엔 RCT뿐 아니라 다양한 자료원 필요",
+              "level": 1
+            },
+            {
+              "text": "2. 적절성(relevance): 임상자료와 현재 분석대상이 되는 상황이 얼마나 가까운지. 질을 판단하는 기준과 적절성을 판단하는 기준, 서로 모순될 수도 (efficacy vs effectiveness)",
+              "level": 1
+            },
+            {
+              "text": "3. 포괄성(comprehensiveness): 경제성 평가에 사용된 임상자료가 의학 문헌 전체를 대표한다 할 수 있는가?",
+              "level": 1
+            }
+          ],
           "page": 12
         },
         {
@@ -531,19 +537,19 @@
             },
             {
               "text": "Random effect model을 사용하였다고 하여, heterogeneity 문제가 해결되는 것은 아니며",
-              "level": 0
+              "level": 1
             },
             {
               "text": "Heterogeneity가 발생한 원인을 찾기 위한 다각도의 노력이 필요",
-              "level": 0
+              "level": 1
             },
             {
               "text": "Subgroup analysis",
-              "level": 1
+              "level": 2
             },
             {
               "text": "Meta regression 등",
-              "level": 1
+              "level": 2
             }
           ],
           "page": 21
@@ -573,11 +579,11 @@
             },
             {
               "text": "좀 더 보수적 접근",
-              "level": 0
+              "level": 1
             },
             {
               "text": "Random effect model의 신뢰 구간이 좀 더 넓게 나타남",
-              "level": 0
+              "level": 1
             }
           ],
           "page": 22
@@ -599,11 +605,11 @@
             },
             {
               "text": "Fixed effect model인 경우 sample size가 큰 연구에 보다 많은 가중치가 주어지는 반면",
-              "level": 0
+              "level": 1
             },
             {
               "text": "Random effect model인 경우 between study variance가 큰 경우는, sample size가 큰 연구나, 작은 연구나 비슷한 가중치가 주어짐",
-              "level": 0
+              "level": 1
             }
           ],
           "page": 23
@@ -708,7 +714,7 @@
             },
             {
               "text": "미래의 건강한 시간을 위하여 현재의 건강상태나 다른 재화 혹은 서비스의 감소를 감수한다.",
-              "level": 0
+              "level": 1
             },
             {
               "text": "항상 의사결정을 미루게 된다.",
@@ -757,7 +763,7 @@
             },
             {
               "text": "최근 비용, 효과 모두 3.5%의 율로 할인하도록 가이드라인 수정",
-              "level": 0
+              "level": 1
             },
             {
               "text": "우리나라 의약품 경제성평가 할인율은 4.5%(2021년)",
@@ -802,7 +808,7 @@
             },
             {
               "text": "C0/E0 vs. C1/E1",
-              "level": 0,
+              "level": 1,
               "math": [
                 {
                   "text": "C0/E0",
@@ -820,7 +826,7 @@
             },
             {
               "text": "ICER = (C1-C0)/(E1-E0)",
-              "level": 0,
+              "level": 1,
               "math": [
                 {
                   "text": "ICER = (C1-C0)/(E1-E0)",
@@ -830,7 +836,7 @@
             },
             {
               "text": "C1: 평가대상 프로그램의 비용 C0: 비교 프로그램의 비용",
-              "level": 0,
+              "level": 2,
               "math": [
                 {
                   "text": "C1",
@@ -844,7 +850,7 @@
             },
             {
               "text": "E1: 평가대상 프로그램의 효과 E0: 비교 프로그램의 효과",
-              "level": 0,
+              "level": 2,
               "math": [
                 {
                   "text": "E1",
@@ -893,6 +899,10 @@
               "level": 0
             },
             {
+              "text": "Strongly dominated: 해당대안보다 효과는 크면서 비용은 더 같거나 작은 대안이 존재할 때",
+              "level": 1
+            },
+            {
               "text": "순서대로 ICER을 구한다",
               "level": 0
             },
@@ -901,12 +911,8 @@
               "level": 0
             },
             {
-              "text": "Strongly dominated: 해당대안보다 효과는 크면서 비용은 더 같거나 작은 대안이 존재할 때",
-              "level": 0
-            },
-            {
               "text": "Weakly dominated: 해당 대안보다 효과가 더 크면서 ICER은 더 작아지는",
-              "level": 0
+              "level": 1
             }
           ],
           "page": 30
@@ -925,7 +931,7 @@
         },
         {
           "t": "h3",
-          "text": "2. 순편익(Net benefits) 계산",
+          "text": "순편익(Net benefits) 계산",
           "page": 33
         },
         {
@@ -943,7 +949,7 @@
             },
             {
               "text": "NT∆E - ∆C > 0",
-              "level": 0,
+              "level": 1,
               "math": [
                 {
                   "text": "NT∆E - ∆C > 0",
@@ -963,7 +969,7 @@
             },
             {
               "text": "NMB = NT∆E - ∆C>0 : cost-effective",
-              "level": 0,
+              "level": 1,
               "math": [
                 {
                   "text": "NMB = NT∆E - ∆C>0",
@@ -983,7 +989,7 @@
             },
             {
               "text": "NHB = ∆E-(∆C/NT)>0: cost-effective",
-              "level": 0,
+              "level": 1,
               "math": [
                 {
                   "text": "NHB = ∆E-(∆C/NT)>0",
@@ -1014,18 +1020,21 @@
           "page": 34
         },
         {
-          "t": "h4",
-          "text": "1. 공유 신청을 하세요.",
-          "page": 34
-        },
-        {
-          "t": "h4",
-          "text": "2. RI를 작성하세요.",
-          "page": 34
-        },
-        {
-          "t": "h4",
-          "text": "3. RQ를 작성하세요.",
+          "t": "list",
+          "items": [
+            {
+              "text": "1. 공유 신청을 하세요.",
+              "level": 0
+            },
+            {
+              "text": "2. RI를 작성하세요.",
+              "level": 0
+            },
+            {
+              "text": "3. RQ를 작성하세요.",
+              "level": 0
+            }
+          ],
           "page": 34
         },
         {

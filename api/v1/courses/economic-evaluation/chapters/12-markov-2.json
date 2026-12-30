@@ -122,7 +122,7 @@
             },
             {
               "text": "예 : 100명의 환자를 추적했을 때 5년 동안의 사건 발생 건이 10건 발생했다면 발생 확률(probability)은 0.1임. 이에 대한 1년 동안 발생한 전이확률을 계산한다면? 0.02가 아님.",
-              "level": 0
+              "level": 1
             }
           ],
           "page": 7
@@ -171,11 +171,6 @@
           "tex": "p = 1 - \\exp(-rt)"
         },
         {
-          "t": "p",
-          "text": "p = probability, r = rate, t = time",
-          "page": 9
-        },
-        {
           "t": "formula",
           "text": "r = -[ln (1-p)]/t",
           "page": 9,
@@ -195,11 +190,11 @@
             },
             {
               "text": "1년 간의 rate로 바꿈",
-              "level": 0
+              "level": 1
             },
             {
               "text": "1년 간의 probability로 전환",
-              "level": 0
+              "level": 1
             }
           ],
           "page": 9
@@ -245,7 +240,7 @@
               "level": 0
             },
             {
-              "text": "rate 값이므로 transition probability에 투입하기 위해서는 분석 결과에서 추정된 값을 직접 공식에 넣어서 각 시점의 값들을 테이블로 도출해서 사용,",
+              "text": "rate 값이므로 transition probability에 투입하기 위해서는 분석 결과에서 추정된 값을 직접 공식에 넣어서 각 시점의 값들을 테이블로 도출해서 사용",
               "level": 0
             }
           ],
@@ -305,7 +300,7 @@
           "t": "list",
           "items": [
             {
-              "text": "단면조사, 레지스트리연구, 코호트 연구의 결과로 추정값을 도출,",
+              "text": "단면조사, 레지스트리연구, 코호트 연구의 결과로 추정값을 도출",
               "level": 0
             },
             {
@@ -491,7 +486,7 @@
         },
         {
           "t": "h4",
-          "text": "1. 함수 정리",
+          "text": "함수 정리",
           "page": 17
         },
         {
@@ -575,7 +570,7 @@
         },
         {
           "t": "h4",
-          "text": "1. 함수들 간 연관성",
+          "text": "함수들 간 연관성",
           "page": 18
         },
         {
@@ -702,9 +697,7 @@
       "pages": [
         21,
         22,
-        23,
-        24,
-        25
+        23
       ],
       "basis": "number",
       "body": [
@@ -723,26 +716,6 @@
             {
               "text": "함수 모형 :",
               "level": 0
-            },
-            {
-              "text": "r (감마) : shape parameter",
-              "level": 1,
-              "math": [
-                {
-                  "text": "r",
-                  "tex": "\\gamma"
-                }
-              ]
-            },
-            {
-              "text": "r (람다) : scale parameter",
-              "level": 1,
-              "math": [
-                {
-                  "text": "r",
-                  "tex": "\\lambda"
-                }
-              ]
             }
           ],
           "page": 21
@@ -753,6 +726,32 @@
           "tex": "\\begin{array}{l} h(t) = \\lambda \\gamma t^{\\gamma - 1} \\\\ S(t) = \\exp\\{-\\lambda t^{\\gamma}\\} \\\\ H(t) = \\lambda t^{\\gamma} \\end{array}",
           "page": 21,
           "from": "image"
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "r (감마) : shape parameter",
+              "level": 0,
+              "math": [
+                {
+                  "text": "r",
+                  "tex": "\\gamma"
+                }
+              ]
+            },
+            {
+              "text": "r (람다) : scale parameter",
+              "level": 0,
+              "math": [
+                {
+                  "text": "r",
+                  "tex": "\\lambda"
+                }
+              ]
+            }
+          ],
+          "page": 21
         },
         {
           "t": "figure",
@@ -811,14 +810,6 @@
         {
           "t": "figure",
           "page": 23
-        },
-        {
-          "t": "figure",
-          "page": 24
-        },
-        {
-          "t": "figure",
-          "page": 25
         }
       ]
     },
@@ -826,10 +817,20 @@
       "id": "markov-assumption",
       "title": "Markov assumption 제약의 완화",
       "pages": [
+        24,
+        25,
         26
       ],
       "basis": "number",
       "body": [
+        {
+          "t": "figure",
+          "page": 24
+        },
+        {
+          "t": "figure",
+          "page": 25
+        },
         {
           "t": "h3",
           "text": "3. Micro-simulation",

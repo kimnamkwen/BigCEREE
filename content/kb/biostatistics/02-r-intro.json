@@ -81,7 +81,7 @@
       "body": [
         {
           "t": "h3",
-          "text": "1. 의학분야 통계분석 프로그램",
+          "text": "의학분야 통계분석 프로그램",
           "page": 6
         },
         {
@@ -120,8 +120,50 @@
         },
         {
           "t": "h3",
-          "text": "1. R program 소개",
+          "text": "R program 소개",
           "page": 7
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "R is a language and environment for statistical computing and graphics",
+              "level": 0
+            },
+            {
+              "text": "두 명의 저자(Robert Gentleman과 Ross Ihaka) 이름 맨 앞 철자, 1976년 Bell Lab에서 개발된 ‘S’ 언어의 이름에서",
+              "level": 0
+            },
+            {
+              "text": "R is available as Free Software under the terms of the Free Software Foundation's GNU General Public License in source code form",
+              "level": 0
+            },
+            {
+              "text": "“GNU”라는 이름은 “GNU's Not Unix!”라는 문장의 재귀적 약어",
+              "level": 1
+            },
+            {
+              "text": "GNU는 자유 소프트웨어를 뜻함",
+              "level": 1
+            },
+            {
+              "text": "프로그램을 어떠한 목적으로도 실행할 수 있는 자유",
+              "level": 2
+            },
+            {
+              "text": "자신의 필요에 맞게 개작할 수 있는 자유",
+              "level": 2
+            },
+            {
+              "text": "복제물을 재 배포할 수 있는 자유",
+              "level": 2
+            }
+          ],
+          "page": 8
+        },
+        {
+          "t": "figure",
+          "page": 8
         },
         {
           "t": "list",
@@ -145,42 +187,6 @@
             {
               "text": "5. 프로그램 개발 및 조작을 위한 프로그래밍 언어로서 S지원",
               "level": 0
-            },
-            {
-              "text": "두 명의 저자(Robert Gentleman과 Ross Ihaka) 이름 맨 앞 철자, 1976년 Bell Lab에서 개발된 ‘S’ 언어의 이름에서",
-              "level": 0
-            },
-            {
-              "text": "R is a language and environment for statistical computing and graphics",
-              "level": 0
-            },
-            {
-              "text": "R is available as Free Software under the terms of the Free Software",
-              "level": 0
-            },
-            {
-              "text": "Foundation's GNU General Public License in source code form",
-              "level": 0
-            },
-            {
-              "text": "“GNU”라는 이름은 “GNU's Not Unix!”라는 문장의 재귀적 약어",
-              "level": 0
-            },
-            {
-              "text": "GNU는 자유 소프트웨어를 뜻함",
-              "level": 0
-            },
-            {
-              "text": "프로그램을 어떠한 목적으로도 실행할 수 있는 자유",
-              "level": 0
-            },
-            {
-              "text": "자신의 필요에 맞게 개작할 수 있는 자유",
-              "level": 0
-            },
-            {
-              "text": "복제물을 재 배포할 수 있는 자유",
-              "level": 0
             }
           ],
           "page": 7
@@ -190,32 +196,8 @@
           "page": 7
         },
         {
-          "t": "figure",
-          "page": 8
-        },
-        {
-          "t": "p",
-          "text": "1.",
-          "page": 9
-        },
-        {
-          "t": "list",
-          "items": [
-            {
-              "text": "R studio",
-              "level": 0
-            }
-          ],
-          "page": 9
-        },
-        {
-          "t": "p",
-          "text": "스크립트",
-          "page": 9
-        },
-        {
-          "t": "p",
-          "text": "콘솔",
+          "t": "h4",
+          "text": "R studio",
           "page": 9
         },
         {
@@ -228,7 +210,7 @@
         },
         {
           "t": "h3",
-          "text": "1. Data type",
+          "text": "Data type",
           "page": 11
         },
         {
@@ -267,7 +249,7 @@
         },
         {
           "t": "h3",
-          "text": "2. Library",
+          "text": "Library",
           "page": 12
         },
         {
@@ -288,7 +270,17 @@
             {
               "text": "Install.packages()",
               "level": 1
-            },
+            }
+          ],
+          "page": 12
+        },
+        {
+          "t": "figure",
+          "page": 12
+        },
+        {
+          "t": "list",
+          "items": [
             {
               "text": "Tidyverse",
               "level": 0
@@ -330,11 +322,7 @@
               "level": 1
             }
           ],
-          "page": 12
-        },
-        {
-          "t": "figure",
-          "page": 12
+          "page": 13
         },
         {
           "t": "figure",
@@ -342,7 +330,7 @@
         },
         {
           "t": "h3",
-          "text": "3. R program 실습",
+          "text": "R program 실습",
           "page": 14
         },
         {
@@ -359,6 +347,11 @@
     "digest": "b2687bd4b520417a"
   },
   "updated": "2026-12-29",
+  "edited": {
+    "by": "Claude Code (편집 시안)",
+    "date": "2026-12-29",
+    "rules": "verbatim"
+  },
   "math": {
     "by": "Claude Code (편집 시안)",
     "date": "2026-12-29"

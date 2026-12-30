@@ -397,6 +397,49 @@
           "page": 13
         },
         {
+          "t": "h4",
+          "text": "QALY (Quality Adjusted Life Year)",
+          "page": 20
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "First introduced",
+              "level": 0
+            },
+            {
+              "text": "Herbert Klarman et al.(1966) Chronic renal failure study",
+              "level": 1
+            },
+            {
+              "text": "Kidney transplant vs. dialysis – QALY of transplant is 25% better than dialysis",
+              "level": 1
+            },
+            {
+              "text": "Benefit",
+              "level": 0
+            },
+            {
+              "text": "Can capture both Increased quality of life (quality) and Decreased mortality (quantity)",
+              "level": 1
+            },
+            {
+              "text": "Can compare beyond the same disease : Hypertension control vs. DM control.",
+              "level": 1
+            }
+          ],
+          "page": 20
+        },
+        {
+          "t": "figure",
+          "page": 20
+        },
+        {
+          "t": "figure",
+          "page": 21
+        },
+        {
           "t": "figure",
           "page": 14
         },
@@ -435,52 +478,15 @@
           "page": 19
         },
         {
-          "t": "list",
-          "items": [
-            {
-              "text": "QALY (Quality Adjusted Life Year)",
-              "level": 0
-            },
-            {
-              "text": "First introduced",
-              "level": 1
-            },
-            {
-              "text": "Herbert Klarman et al.(1966) Chronic renal failure study",
-              "level": 2
-            },
-            {
-              "text": "Kidney transplant vs. dialysis – QALY of transplant is 25% better than dialysis",
-              "level": 2
-            },
-            {
-              "text": "Benefit",
-              "level": 1
-            },
-            {
-              "text": "Can capture both Increased quality of life (quality) and Decreased mortality (quantity)",
-              "level": 2
-            },
-            {
-              "text": "Can compare beyond the same disease : Hypertension control vs. DM control.",
-              "level": 2
-            }
-          ],
-          "page": 20
-        },
-        {
-          "t": "figure",
-          "page": 20
-        },
-        {
-          "t": "figure",
-          "page": 21
+          "t": "h4",
+          "text": "QOL (Quality of Life)",
+          "page": 22
         },
         {
           "t": "list",
           "items": [
             {
-              "text": "QOL (Quality of Life) Measuring Preference (utility, value, preference)",
+              "text": "Measuring Preference (utility, value, preference)",
               "level": 0
             },
             {
@@ -518,7 +524,7 @@
           "page": 24
         },
         {
-          "t": "h4",
+          "t": "h5",
           "text": "2. Time trade-off",
           "page": 25
         },
@@ -557,7 +563,7 @@
           "page": 25
         },
         {
-          "t": "h4",
+          "t": "h5",
           "text": "3. Standard gambling",
           "page": 26
         },
@@ -657,35 +663,36 @@
           "page": 31
         },
         {
+          "t": "h4",
+          "text": "Health benefit calculation methods",
+          "page": 32
+        },
+        {
           "t": "list",
           "items": [
             {
-              "text": "Health benefit calculation methods",
+              "text": "Human capital approach",
               "level": 0
             },
             {
-              "text": "Human capital approach",
-              "level": 1
-            },
-            {
               "text": "Using labor statistic results",
-              "level": 2
+              "level": 1
             },
             {
               "text": "Revealed preference approach",
-              "level": 1
+              "level": 0
             },
             {
               "text": "Health insurance data and the decision",
-              "level": 2
-            },
-            {
-              "text": "Contingent valuation approach",
               "level": 1
             },
             {
+              "text": "Contingent valuation approach",
+              "level": 0
+            },
+            {
               "text": "Willingness to pay method",
-              "level": 2
+              "level": 1
             }
           ],
           "page": 32
@@ -695,7 +702,7 @@
           "page": 32
         },
         {
-          "t": "h4",
+          "t": "h5",
           "text": "1. The human capital approach",
           "page": 33
         },
@@ -738,7 +745,7 @@
           "page": 34
         },
         {
-          "t": "h4",
+          "t": "h5",
           "text": "2. Revealed preference studies",
           "page": 35
         },
@@ -785,7 +792,7 @@
           "page": 37
         },
         {
-          "t": "h4",
+          "t": "h5",
           "text": "3 Contingent valuation studies",
           "page": 38
         },
@@ -882,20 +889,6 @@
           "page": 40
         },
         {
-          "t": "list",
-          "items": [
-            {
-              "text": "Analysis using patient level data and survey : RCT piggyback, pragmatic RCT",
-              "level": 0
-            },
-            {
-              "text": "Analysis using decision analytic modelling : Decision tree, Markov modelling",
-              "level": 0
-            }
-          ],
-          "page": 40
-        },
-        {
           "t": "figure",
           "page": 40
         },
@@ -930,11 +923,6 @@
       ],
       "basis": "number",
       "body": [
-        {
-          "t": "h3",
-          "text": "논문 검색 및 리뷰 주제",
-          "page": 45
-        },
         {
           "t": "list",
           "items": [

@@ -322,7 +322,7 @@
           "t": "list",
           "items": [
             {
-              "text": "Well -> Disease,",
+              "text": "Well -> Disease",
               "level": 0
             },
             {
@@ -559,10 +559,6 @@
                   "tex": "p_k"
                 }
               ]
-            },
-            {
-              "text": "Fundamental Matrix solution",
-              "level": 0
             }
           ],
           "page": 21
@@ -573,6 +569,16 @@
           "tex": "\\begin{bmatrix} 1 & 0 & 0 \\end{bmatrix} \\begin{bmatrix} 0.3 & 0.5 & 0.2 \\\\ 0.4 & 0.2 & 0.4 \\\\ 0 & 0 & 1 \\end{bmatrix} = \\begin{bmatrix} 0.3 & 0.5 & 0.2 \\end{bmatrix}",
           "page": 21,
           "from": "image"
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "Fundamental Matrix solution",
+              "level": 0
+            }
+          ],
+          "page": 21
         },
         {
           "t": "figure",

@@ -41,7 +41,7 @@ function withMath(text, math = []) {
   }
   return html + esc(text.slice(cursor));
 }
-const hasMath = chapter => chapter.sections.some(section => section.body.some(node => node.tex || node.math || node.items?.some(item => item.math)));
+const hasMath = chapter => chapter.sections.some(section => section.body.some(node => node.tex || node.math?.length || node.items?.some(item => item.math)));
 
 // Practice notes may hold <sup> and <sub>; everything else is escaped.
 const noteHtml = text => esc(text).replace(/&lt;(\/?)(sup|sub)&gt;/g, '<$1$2>');
@@ -112,7 +112,9 @@ function nodeHtml(node, chapter, rootPath, ids) {
     case 'list': return listHtml(node.items).replace(/^<ul>/, `<ul${src}>`);
     case 'table': {
       const [head, ...rows] = node.rows;
-      return `<div class="kb-table"${src}><table>\n<thead><tr>${head.map(cell => `<th>${esc(cell)}</th>`).join('')}</tr></thead>\n<tbody>${rows.map(row => `<tr>${row.map(cell => `<td>${esc(cell)}</td>`).join('')}</tr>`).join('\n')}</tbody>\n</table></div>\n`;
+      // A table's `math` entries apply to the cells that hold their piece of text.
+      const cellHtml = cell => withMath(cell, (node.math ?? []).filter(entry => cell.includes(entry.text)));
+      return `<div class="kb-table"${src}><table>\n<thead><tr>${head.map(cell => `<th>${cellHtml(cell)}</th>`).join('')}</tr></thead>\n<tbody>${rows.map(row => `<tr>${row.map(cell => `<td>${cellHtml(cell)}</td>`).join('')}</tr>`).join('\n')}</tbody>\n</table></div>\n`;
     }
     case 'code': return `<pre class="kb-code"${src}><code>${esc(node.text)}</code></pre>\n`;
     case 'formula': return node.tex

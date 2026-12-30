@@ -57,6 +57,11 @@
           "page": 5
         },
         {
+          "t": "h3",
+          "text": "2. Decision analysis",
+          "page": 6
+        },
+        {
           "t": "list",
           "items": [
             {
@@ -770,13 +775,13 @@
           "page": 25
         },
         {
-          "t": "figure",
-          "page": 26
-        },
-        {
           "t": "h3",
           "text": "3. 모델의 선택",
           "page": 27
+        },
+        {
+          "t": "figure",
+          "page": 26
         },
         {
           "t": "figure",
@@ -832,13 +837,13 @@
           "page": 28
         },
         {
-          "t": "figure",
-          "page": 29
-        },
-        {
           "t": "h3",
           "text": "2. Decision tree의 사례",
           "page": 30
+        },
+        {
+          "t": "figure",
+          "page": 29
         },
         {
           "t": "list",

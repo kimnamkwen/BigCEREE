@@ -61,7 +61,7 @@ export function checkChapter(chapter, root, where) {
         if (problem) say(`${section.id}: LaTeX 오류(${node.page}쪽): ${problem}`);
       }
       if (node.t === 'formula' && !node.text && !(node.tex && node.from === 'image')) say(`${section.id}: 글 없는 수식은 tex와 from: "image"가 있어야 합니다`);
-      if (node.t !== 'figure') mathProblems(node.text, node.math, text => say(`${section.id}: ${text}`));
+      if (node.t !== 'figure') mathProblems(node.t === 'table' ? node.rows.flat().join('\n') : node.text, node.math, text => say(`${section.id}: ${text}`));
       for (const item of node.items ?? []) mathProblems(item.text, item.math, text => say(`${section.id}: ${text}`));
       if (node.page !== undefined && !(Number.isInteger(node.page) && node.page >= 1 && node.page <= chapter.source.pages)) say(`${section.id}: 쪽 번호가 범위 밖입니다: ${node.page}`);
     }

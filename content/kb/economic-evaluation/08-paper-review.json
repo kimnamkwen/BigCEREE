@@ -94,8 +94,7 @@
       "id": "sketching-the-model",
       "title": "Sketching the model",
       "pages": [
-        8,
-        9
+        8
       ],
       "basis": "agenda",
       "body": [
@@ -107,12 +106,17 @@
         {
           "t": "figure",
           "page": 8
-        },
-        {
-          "t": "h3",
-          "text": "발표 논문 토론",
-          "page": 9
-        },
+        }
+      ]
+    },
+    {
+      "id": "paper-discussion",
+      "title": "발표 논문 토론",
+      "pages": [
+        9
+      ],
+      "basis": "agenda",
+      "body": [
         {
           "t": "figure",
           "page": 9
