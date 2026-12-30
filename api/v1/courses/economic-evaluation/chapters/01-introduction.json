@@ -235,26 +235,26 @@
         {
           "t": "figure",
           "page": 10,
-          "src": "kb/figures/econ-01/p10-replaced.webp",
-          "width": 677,
-          "height": 190,
-          "replaced": true
+          "src": "kb/figures/econ-01/p10-original.webp",
+          "width": 671,
+          "height": 411,
+          "original": true
         },
         {
           "t": "figure",
           "page": 11,
-          "src": "kb/figures/econ-01/p11-replaced.webp",
-          "width": 677,
-          "height": 188,
-          "replaced": true
+          "src": "kb/figures/econ-01/p11-original.webp",
+          "width": 680,
+          "height": 428,
+          "original": true
         },
         {
           "t": "figure",
           "page": 12,
-          "src": "kb/figures/econ-01/p12-replaced.webp",
-          "width": 677,
-          "height": 188,
-          "replaced": true
+          "src": "kb/figures/econ-01/p12-original.webp",
+          "width": 636,
+          "height": 430,
+          "original": true
         },
         {
           "t": "h3",
@@ -415,26 +415,26 @@
         {
           "t": "figure",
           "page": 16,
-          "src": "kb/figures/econ-01/p16-replaced.webp",
-          "width": 677,
-          "height": 157,
-          "replaced": true
+          "src": "kb/figures/econ-01/p16-original.webp",
+          "width": 751,
+          "height": 377,
+          "original": true
         },
         {
           "t": "figure",
           "page": 17,
-          "src": "kb/figures/econ-01/p17-replaced.webp",
-          "width": 733,
-          "height": 425,
-          "replaced": true
+          "src": "kb/figures/econ-01/p17-original.webp",
+          "width": 777,
+          "height": 459,
+          "original": true
         },
         {
           "t": "figure",
           "page": 18,
-          "src": "kb/figures/econ-01/p18-replaced.webp",
-          "width": 707,
-          "height": 392,
-          "replaced": true
+          "src": "kb/figures/econ-01/p18-original.webp",
+          "width": 747,
+          "height": 396,
+          "original": true
         },
         {
           "t": "h3",

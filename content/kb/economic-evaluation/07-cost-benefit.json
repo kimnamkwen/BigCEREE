@@ -112,10 +112,10 @@
         {
           "t": "figure",
           "page": 8,
-          "src": "kb/figures/econ-07/p08-replaced.webp",
-          "width": 677,
-          "height": 257,
-          "replaced": true
+          "src": "kb/figures/econ-07/p08-original.webp",
+          "width": 744,
+          "height": 431,
+          "original": true
         },
         {
           "t": "h4",
@@ -143,10 +143,10 @@
         {
           "t": "figure",
           "page": 10,
-          "src": "kb/figures/econ-07/p10-replaced.webp",
-          "width": 677,
-          "height": 257,
-          "replaced": true
+          "src": "kb/figures/econ-07/p10-original.webp",
+          "width": 743,
+          "height": 406,
+          "original": true
         },
         {
           "t": "h3",
@@ -474,10 +474,10 @@
         {
           "t": "figure",
           "page": 19,
-          "src": "kb/figures/econ-07/p19-replaced.webp",
-          "width": 677,
-          "height": 257,
-          "replaced": true
+          "src": "kb/figures/econ-07/p19-original.webp",
+          "width": 737,
+          "height": 324,
+          "original": true
         },
         {
           "t": "h4",
@@ -517,10 +517,10 @@
         {
           "t": "figure",
           "page": 21,
-          "src": "kb/figures/econ-07/p21-replaced.webp",
-          "width": 677,
-          "height": 257,
-          "replaced": true
+          "src": "kb/figures/econ-07/p21-original.webp",
+          "width": 738,
+          "height": 379,
+          "original": true
         },
         {
           "t": "h4",
@@ -708,10 +708,10 @@
         {
           "t": "figure",
           "page": 28,
-          "src": "kb/figures/econ-07/p28-replaced.webp",
-          "width": 679,
-          "height": 260,
-          "replaced": true
+          "src": "kb/figures/econ-07/p28-original.webp",
+          "width": 739,
+          "height": 463,
+          "original": true
         },
         {
           "t": "h3",
@@ -748,10 +748,10 @@
         {
           "t": "figure",
           "page": 30,
-          "src": "kb/figures/econ-07/p30-replaced.webp",
-          "width": 677,
-          "height": 260,
-          "replaced": true
+          "src": "kb/figures/econ-07/p30-original.webp",
+          "width": 744,
+          "height": 258,
+          "original": true
         },
         {
           "t": "h4",
@@ -884,10 +884,10 @@
         {
           "t": "figure",
           "page": 35,
-          "src": "kb/figures/econ-07/p35-replaced.webp",
-          "width": 677,
-          "height": 257,
-          "replaced": true
+          "src": "kb/figures/econ-07/p35-original.webp",
+          "width": 735,
+          "height": 443,
+          "original": true
         },
         {
           "t": "h4",
@@ -1029,10 +1029,10 @@
         {
           "t": "figure",
           "page": 41,
-          "src": "kb/figures/econ-07/p41-replaced.webp",
-          "width": 677,
-          "height": 260,
-          "replaced": true
+          "src": "kb/figures/econ-07/p41-original.webp",
+          "width": 737,
+          "height": 433,
+          "original": true
         }
       ]
     },
@@ -1158,26 +1158,26 @@
         {
           "t": "figure",
           "page": 45,
-          "src": "kb/figures/econ-07/p45-replaced.webp",
-          "width": 677,
-          "height": 257,
-          "replaced": true
+          "src": "kb/figures/econ-07/p45-original.webp",
+          "width": 740,
+          "height": 417,
+          "original": true
         },
         {
           "t": "figure",
           "page": 46,
-          "src": "kb/figures/econ-07/p46-replaced.webp",
-          "width": 677,
-          "height": 257,
-          "replaced": true
+          "src": "kb/figures/econ-07/p46-original.webp",
+          "width": 715,
+          "height": 178,
+          "original": true
         },
         {
           "t": "figure",
           "page": 47,
-          "src": "kb/figures/econ-07/p47-replaced.webp",
-          "width": 679,
-          "height": 260,
-          "replaced": true
+          "src": "kb/figures/econ-07/p47-original.webp",
+          "width": 555,
+          "height": 454,
+          "original": true
         },
         {
           "t": "h3",
@@ -1310,10 +1310,10 @@
         {
           "t": "figure",
           "page": 52,
-          "src": "kb/figures/econ-07/p52-replaced.webp",
-          "width": 677,
-          "height": 262,
-          "replaced": true
+          "src": "kb/figures/econ-07/p52-original.webp",
+          "width": 733,
+          "height": 417,
+          "original": true
         },
         {
           "t": "h4",
@@ -1631,18 +1631,18 @@
         {
           "t": "figure",
           "page": 63,
-          "src": "kb/figures/econ-07/p63-replaced.webp",
-          "width": 677,
-          "height": 257,
-          "replaced": true
+          "src": "kb/figures/econ-07/p63-original.webp",
+          "width": 683,
+          "height": 356,
+          "original": true
         },
         {
           "t": "figure",
           "page": 64,
-          "src": "kb/figures/econ-07/p64-replaced.webp",
-          "width": 679,
-          "height": 260,
-          "replaced": true
+          "src": "kb/figures/econ-07/p64-original.webp",
+          "width": 689,
+          "height": 270,
+          "original": true
         },
         {
           "t": "h3",
@@ -1706,18 +1706,18 @@
         {
           "t": "figure",
           "page": 67,
-          "src": "kb/figures/econ-07/p67-replaced.webp",
-          "width": 679,
-          "height": 260,
-          "replaced": true
+          "src": "kb/figures/econ-07/p67-original.webp",
+          "width": 420,
+          "height": 458,
+          "original": true
         },
         {
           "t": "figure",
           "page": 68,
-          "src": "kb/figures/econ-07/p68-replaced.webp",
-          "width": 679,
-          "height": 260,
-          "replaced": true
+          "src": "kb/figures/econ-07/p68-original.webp",
+          "width": 345,
+          "height": 419,
+          "original": true
         }
       ]
     }

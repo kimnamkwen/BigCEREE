@@ -127,7 +127,7 @@ function nodeHtml(node, chapter, rootPath, ids) {
       // The nearest heading tells a screen reader what the picture is about.
       const about = ids.heading ?? chapter.title;
       const caption = inReview(chapter) ? `<figcaption>원본 ${node.page}쪽</figcaption>` : '';
-      return `<figure class="kb-figure${node.replaced ? ' kb-replaced' : ''}"${src}><img src="${rootPath}${node.src}" alt="${esc(about)} 그림" loading="lazy" width="${node.width}" height="${node.height}">${caption}</figure>\n`;
+      return `<figure class="kb-figure${node.replaced ? ' kb-replaced' : ''}${node.original ? ' kb-original' : ''}"${src}><img src="${rootPath}${node.src}" alt="${esc(about)} 그림" loading="lazy" width="${node.width}" height="${node.height}">${caption}</figure>\n`;
     }
     default: return node.strong ? `<p${src}><strong>${withMath(node.text, node.math)}</strong></p>\n` : `<p${src}>${withMath(node.text, node.math)}</p>\n`;
   }

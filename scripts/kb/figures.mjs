@@ -5,11 +5,15 @@
 // with a notice ('교재 참조' and where the original came from); from it the book
 // keeps the notice and what is drawn under it (or, with no notice, what is under
 // the slide title), marked `replaced: true` so it can be rebuilt as text later.
+// When the lecture's original slides are at
+// .materials/<course>/<NN>/source/original.pdf (not in the repository), a
+// replaced page is cropped from the matching original slide instead, from where
+// its notice begins, and marked `original: true`.
 // Left out: a picture drawn in the same place on three or more pages (a slide
 // title or decoration drawn as an image).
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { cropBoxes, cropReplaced, imageBoxes } from '../converter/figures.mjs';
+import { cropBoxes, cropOriginal, cropReplaced, imageBoxes } from '../converter/figures.mjs';
 
 const pad = n => String(n).padStart(2, '0');
 const WHOLE_SLIDE = 0.85;
@@ -17,6 +21,43 @@ const REPEATED = 3;
 // Crops come from a render 1600px wide and are shown at half size, so a figure
 // keeps the size it had on a slide about 800px wide.
 const RENDER_WIDTH = 1600;
+
+async function pageWords(pdf) {
+  const pages = [];
+  for (let n = 1; n <= pdf.numPages; n++) {
+    const content = await (await pdf.getPage(n)).getTextContent();
+    pages.push(new Set(content.items.flatMap(item => item.str.split(/\s+/)).filter(word => word.length > 1)));
+  }
+  return pages;
+}
+
+// Public page number -> original page number. Pages with text are matched by
+// shared words; a replaced page (no text) follows the page before it.
+export function mapPages(publicWords, originalWords) {
+  const map = {};
+  let last = { n: 0, m: 0 };
+  publicWords.forEach((words, i) => {
+    const n = i + 1;
+    const expected = last.m + (n - last.n);
+    if (words.size >= 3) {
+      const score = (other) => {
+        let shared = 0;
+        for (const word of words) if (other.has(word)) shared++;
+        return shared / Math.max(words.size, other.size);
+      };
+      let best = { m: 0, score: 0 };
+      originalWords.forEach((other, j) => { const value = score(other); if (value > best.score) best = { m: j + 1, score: value }; });
+      // A slide repeated in the lecture (an agenda page) matches several pages:
+      // keep the one in order when it scores nearly as well.
+      const inOrder = originalWords[expected - 1] ? score(originalWords[expected - 1]) : 0;
+      if (inOrder >= 0.5 && inOrder >= best.score - 0.1) best = { m: expected, score: inOrder };
+      if (best.score >= 0.5) { map[n] = best.m; last = { n, m: best.m }; return; }
+    }
+    const m = expected;
+    if (m >= 1 && m <= originalWords.length) map[n] = m;
+  });
+  return map;
+}
 
 // Returns { byPage: { [page]: [{ src, width, height, replaced? }] }, replaced: [page] }.
 // With `write`, also renders the crops into kb/figures/<dir>. A replaced page's
@@ -28,8 +69,12 @@ export async function extractFigures(root, lesson, { write = false } = {}) {
   const found = {};
   const replaced = [];
   const byPage = {};
+  const originalPath = join(root, '.materials', lesson.course, pad(lesson.week), 'source', 'original.pdf');
+  const originalTask = write && existsSync(originalPath) ? getDocument({ data: new Uint8Array(readFileSync(originalPath)), isEvalSupported: false, useSystemFonts: true, verbosity: VerbosityLevel.ERRORS }) : null;
   try {
     const pdf = await task.promise;
+    const original = originalTask ? await originalTask.promise : null;
+    const toOriginal = original ? mapPages(await pageWords(pdf), await pageWords(original)) : {};
     for (let n = 1; n <= pdf.numPages; n++) {
       const page = await pdf.getPage(n);
       const hasText = (await page.getTextContent()).items.some(item => item.str.trim());
@@ -50,6 +95,17 @@ export async function extractFigures(root, lesson, { write = false } = {}) {
         if (!write) continue;
         const rest = await cropReplaced(await pdf.getPage(Number(n)), { width: RENDER_WIDTH, quality: 82 });
         if (!rest) continue;
+        if (toOriginal[n]) {
+          const page = await original.getPage(toOriginal[n]);
+          const back = await cropOriginal(page, rest.box[1], { width: RENDER_WIDTH, quality: 82 });
+          if (back) {
+            const { width, height } = page.getViewport({ scale: 1 });
+            const src = `kb/figures/${lesson.dir}/p${pad(Number(n))}-original.webp`;
+            writeFileSync(join(root, src), back.webp);
+            byPage[n] = [{ src, width: Math.round(back.box[2] * RENDER_WIDTH / 2), height: Math.round(back.box[3] * RENDER_WIDTH * (height / width) / 2), original: true }];
+            continue;
+          }
+        }
         const src = `kb/figures/${lesson.dir}/p${pad(Number(n))}-replaced.webp`;
         writeFileSync(join(root, src), rest.webp);
         byPage[n] = [{ src, width: Math.round(rest.box[2] * RENDER_WIDTH / 2), height: Math.round(rest.box[3] * RENDER_WIDTH * ratio / 2), replaced: true }];
@@ -65,6 +121,7 @@ export async function extractFigures(root, lesson, { write = false } = {}) {
     }
   } finally {
     await task.destroy();
+    await originalTask?.destroy();
   }
   return { byPage, replaced };
 }

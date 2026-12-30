@@ -891,18 +891,18 @@
         {
           "t": "figure",
           "page": 24,
-          "src": "kb/figures/econ-12/p24-replaced.webp",
-          "width": 705,
-          "height": 140,
-          "replaced": true
+          "src": "kb/figures/econ-12/p24-original.webp",
+          "width": 714,
+          "height": 206,
+          "original": true
         },
         {
           "t": "figure",
           "page": 25,
-          "src": "kb/figures/econ-12/p25-replaced.webp",
+          "src": "kb/figures/econ-12/p25-original.webp",
           "width": 580,
-          "height": 131,
-          "replaced": true
+          "height": 273,
+          "original": true
         },
         {
           "t": "h3",

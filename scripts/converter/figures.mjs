@@ -99,6 +99,30 @@ function replacedRegion(canvas) {
   return [l / width, t / height, (r - l) / width, (b - t) / height];
 }
 
+// Everything drawn from `top` (a fraction of the page height) down, leaving out
+// the page number. Used on an original slide to take back what a replaced page
+// covered. Returns a box as fractions of the page, or null.
+function regionBelow(canvas, top) {
+  const { width, height } = canvas;
+  const { data } = canvas.getContext('2d').getImageData(0, 0, width, height);
+  const inked = (x, y) => { const i = (y * width + x) * 4; return data[i] + data[i + 1] + data[i + 2] < 690; };
+  const pageNumber = (x, y) => x > width * 0.88 && y > height * 0.91;
+  const rowInked = y => { for (let x = 0; x < width; x++) if (inked(x, y) && !pageNumber(x, y)) return true; return false; };
+  let start = Math.round(top * height);
+  // A line cut by `top` is kept whole.
+  while (start > 0 && rowInked(start - 1)) start--;
+  let left = width; let right = 0; let bottom = 0;
+  for (let y = start; y < height; y++) {
+    for (let x = 0; x < width; x++) {
+      if (inked(x, y) && !pageNumber(x, y)) { bottom = Math.max(bottom, y); left = Math.min(left, x); right = Math.max(right, x); }
+    }
+  }
+  if (bottom <= start) return null;
+  const margin = Math.round(width * 0.006);
+  const l = Math.max(0, left - margin); const r = Math.min(width, right + margin); const b = Math.min(height, bottom + margin);
+  return [l / width, start / height, (r - l) / width, (b - start) / height];
+}
+
 function crop(canvas, [l, t, w, h], quality) {
   const x = Math.floor(l * canvas.width);
   const y = Math.floor(t * canvas.height);
@@ -119,5 +143,12 @@ export async function cropBoxes(page, boxes, { width = 2200, quality = 85 } = {}
 export async function cropReplaced(page, { width = 2200, quality = 85 } = {}) {
   const canvas = await renderPage(page, width);
   const box = replacedRegion(canvas);
+  return box ? { box, webp: await crop(canvas, box, quality) } : null;
+}
+
+// Crops an original slide from where its replaced page's notice begins.
+export async function cropOriginal(page, top, { width = 2200, quality = 85 } = {}) {
+  const canvas = await renderPage(page, width);
+  const box = regionBelow(canvas, top);
   return box ? { box, webp: await crop(canvas, box, quality) } : null;
 }
