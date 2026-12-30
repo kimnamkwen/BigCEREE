@@ -915,12 +915,125 @@
           "kind": "screen"
         },
         {
+          "t": "chart",
+          "page": 21,
+          "from": "image",
+          "spec": {
+            "type": "line",
+            "title": "Life Table Survival Curve by Treatment Group",
+            "x": [
+              0,
+              36
+            ],
+            "y": [
+              0,
+              1
+            ],
+            "xLabel": "Time",
+            "yLabel": "Survival Probability",
+            "xTicks": [
+              0,
+              5,
+              10,
+              15,
+              20,
+              25,
+              30,
+              35
+            ],
+            "series": [
+              {
+                "name": "Rx0",
+                "points": [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    4,
+                    0.6667
+                  ],
+                  [
+                    8,
+                    0.381
+                  ],
+                  [
+                    12,
+                    0.1905
+                  ],
+                  [
+                    16,
+                    0.1429
+                  ],
+                  [
+                    20,
+                    0.0952
+                  ],
+                  [
+                    24,
+                    0
+                  ]
+                ],
+                "step": true
+              },
+              {
+                "name": "Rx1",
+                "points": [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    4,
+                    0.8049
+                  ],
+                  [
+                    8,
+                    0.7494
+                  ],
+                  [
+                    12,
+                    0.6245
+                  ],
+                  [
+                    16,
+                    0.5551
+                  ],
+                  [
+                    20,
+                    0.3965
+                  ],
+                  [
+                    24,
+                    0.3172
+                  ],
+                  [
+                    28,
+                    0.3172
+                  ],
+                  [
+                    32,
+                    0.3172
+                  ],
+                  [
+                    36,
+                    0.3172
+                  ]
+                ],
+                "step": true
+              }
+            ]
+          },
+          "caption": "생명표(13쪽)의 Survival 값으로 그림"
+        },
+        {
           "t": "figure",
           "page": 21,
           "src": "kb/figures/bios-13/p21-1.webp",
           "width": 712,
           "height": 459,
-          "kind": "chart"
+          "kind": "chart",
+          "rebuilt": "svg"
         },
         {
           "t": "list",
@@ -1201,12 +1314,61 @@
           "kind": "chart"
         },
         {
+          "t": "chart",
+          "page": 28,
+          "from": "image",
+          "spec": {
+            "type": "forest",
+            "title": "Hazard ratio",
+            "log": true,
+            "ref": 1,
+            "x": [
+              0.1,
+              10
+            ],
+            "xTicks": [
+              0.1,
+              0.5,
+              1,
+              2,
+              5,
+              10
+            ],
+            "xLabel": "Hazard ratio (로그 눈금)",
+            "rows": [
+              {
+                "label": "rx (N=42)",
+                "est": 0.29,
+                "lo": 0.12,
+                "hi": 0.67,
+                "note": "p = 0.004"
+              },
+              {
+                "label": "sex (N=42)",
+                "est": 0.93,
+                "lo": 0.4,
+                "hi": 2.18,
+                "note": "p = 0.872"
+              },
+              {
+                "label": "logwbc (N=42)",
+                "est": 4.98,
+                "lo": 2.65,
+                "hi": 9.37,
+                "note": "p < 0.001"
+              }
+            ]
+          },
+          "caption": "# Events: 32; Global p-value (Log-Rank): 1.3983e-09; AIC: 156.4; Concordance Index: 0.84"
+        },
+        {
           "t": "figure",
           "page": 28,
           "src": "kb/figures/bios-13/p28-1.webp",
           "width": 674,
           "height": 459,
-          "kind": "chart"
+          "kind": "chart",
+          "rebuilt": "svg"
         }
       ]
     },

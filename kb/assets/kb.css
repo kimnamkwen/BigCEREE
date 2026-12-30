@@ -143,6 +143,18 @@ a { color: var(--primary); }
 .kb-dg-venn-1 { fill: #2f9e44; stroke: #2f9e44; }
 .kb-dg-venn-2 { fill: #e8590c; stroke: #e8590c; }
 .kb-dg-venn-3 { fill: #1c7ed6; stroke: #1c7ed6; }
+/* Charts redrawn from known values (scripts/kb/chart.mjs). */
+.kb-chart-svg { display: block; max-width: 100%; height: auto; }
+@media (max-width: 640px) { .kb-chart-svg { max-width: none; } }
+.kb-ch-text { fill: var(--text); font-family: inherit; }
+.kb-ch-axis { fill: var(--muted); font-family: inherit; }
+.kb-ch-grid { stroke: var(--line); stroke-width: 1; }
+.kb-ch-base { stroke: #94a3b8; stroke-width: 1; }
+.kb-ch-line { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.kb-ch-hit { fill: none; stroke: transparent; stroke-width: 12; }
+.kb-ch-dot { stroke: var(--card); stroke-width: 2; }
+.kb-ch-ci { stroke-width: 2; }
+.kb-ch-mark { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 3 3; }
 /* The cropped original of a rebuilt picture, shown folded while a chapter is in review. */
 .kb-source-figure { margin: 6px 0 16px; font-size: 0.86rem; }
 .kb-source-figure summary { cursor: pointer; color: var(--muted); }

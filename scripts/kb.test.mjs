@@ -109,7 +109,7 @@ test('diagrams redrawn from pictures keep their labels as text', () => {
         const labels = JSON.stringify(node.spec).match(/"(?:label|edge)":"([^"\\]{3,})"/g)?.map(found => found.split('":"')[1].slice(0, -1).split('\\n')[0]) ?? [];
         for (const label of labels.slice(0, 5)) assert.ok(svg.includes(label.replace(/&/g, '&amp;')), `${lesson.dir} ${node.page}쪽: ${label}`);
       }
-      for (const figure of section.body.filter(item => item.rebuilt === 'svg')) assert.ok(section.body.some(item => item.t === 'diagram' && item.page === figure.page), figure.src);
+      for (const figure of section.body.filter(item => item.rebuilt === 'svg')) assert.ok(section.body.some(item => ['diagram', 'chart'].includes(item.t) && item.page === figure.page), figure.src);
     }
   }
   assert.ok(count >= 25);

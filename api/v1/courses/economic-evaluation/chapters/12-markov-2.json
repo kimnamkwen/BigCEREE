@@ -1000,12 +1000,98 @@
           "rebuilt": "table"
         },
         {
+          "t": "chart",
+          "page": 23,
+          "from": "image",
+          "spec": {
+            "type": "line",
+            "title": "Weibull Model Transition Probability",
+            "x": [
+              0,
+              12
+            ],
+            "y": [
+              0,
+              0.03
+            ],
+            "format": "%",
+            "xTicks": [
+              0,
+              2,
+              4,
+              6,
+              8,
+              10,
+              12
+            ],
+            "yTicks": [
+              0,
+              0.005,
+              0.01,
+              0.015,
+              0.02,
+              0.025,
+              0.03
+            ],
+            "series": [
+              {
+                "name": "Transition probability",
+                "markers": true,
+                "points": [
+                  [
+                    1,
+                    0.024283
+                  ],
+                  [
+                    2,
+                    0.01628
+                  ],
+                  [
+                    3,
+                    0.014195
+                  ],
+                  [
+                    4,
+                    0.01299
+                  ],
+                  [
+                    5,
+                    0.012162
+                  ],
+                  [
+                    6,
+                    0.011539
+                  ],
+                  [
+                    7,
+                    0.011046
+                  ],
+                  [
+                    8,
+                    0.010641
+                  ],
+                  [
+                    9,
+                    0.010299
+                  ],
+                  [
+                    10,
+                    0.010004
+                  ]
+                ]
+              }
+            ]
+          },
+          "caption": "아래 표의 연도별 전이확률로 그림"
+        },
+        {
           "t": "figure",
           "page": 23,
           "src": "kb/figures/econ-12/p23-2.webp",
           "width": 334,
           "height": 235,
-          "kind": "chart"
+          "kind": "chart",
+          "rebuilt": "svg"
         },
         {
           "t": "table",

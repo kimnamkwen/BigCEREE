@@ -1,0 +1,154 @@
+// Draws a chart block (`{ t: 'chart', spec }`) as inline SVG at build time, for
+// slide charts whose values are known (from a table on the slides) or whose curve
+// is a known formula. Follows the dataviz rules: one y axis, thin marks (bars at
+// most 24px with 4px rounded tops, 2px lines), a recessive grid, categorical
+// colours in fixed order, text in text colours, and a hover title on every mark.
+// Spec types:
+//   bar     { categories, values, name?, xLabel?, yLabel?, format? }
+//   line    { series: [{ name, points: [[x, y]], step?, dashed? }], x: [min, max], y: [min, max], xLabel?, yLabel?, format?, xTicks?, yTicks? }
+//   fn      like line, but each series is { name, fn, params, from?, to? } sampled at build time;
+//           fn is one of normal, f, logistic, weibullHazard; `bands` shade [from, to] under the first series,
+//           `marks` draw labelled vertical lines.
+//   forest  { rows: [{ label, est, lo, hi, note? }], ref: 1, log?: true, x: [min, max], xLabel? }
+import { createHash } from 'node:crypto';
+
+const COLORS = ['#257de0', '#f47230', '#00b894', '#f2a600'];
+const esc = text => String(text ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const text = (x, y, value, { anchor = 'middle', size = 12, cls = 'kb-ch-text', baseline = 'middle', rotate } = {}) =>
+  `<text class="${cls}" x="${x}" y="${y}" text-anchor="${anchor}" dominant-baseline="${baseline}" font-size="${size}"${rotate ? ` transform="rotate(${rotate} ${x} ${y})"` : ''}>${esc(value)}</text>`;
+const fmt = (value, format) => {
+  if (format === '%') return `${(value * 100).toFixed(value < 0.1 ? 1 : 0)}%`;
+  if (format === '%2') return `${(value * 100).toFixed(2)}%`;
+  if (typeof format === 'number') return value.toFixed(format);
+  return String(Math.round(value * 1000) / 1000);
+};
+function ticks(min, max, count = 5) {
+  const step0 = (max - min) / count;
+  const mag = 10 ** Math.floor(Math.log10(step0));
+  const step = [1, 2, 2.5, 5, 10].map(m => m * mag).find(s => s >= step0) ?? step0;
+  const out = [];
+  for (let v = Math.ceil(min / step) * step; v <= max + step * 1e-9; v += step) out.push(Math.round(v / step) * step);
+  return out;
+}
+
+// Densities and curves the slides draw.
+const lgamma = (z) => {
+  const g = 7; const c = [0.99999999999980993, 676.5203681218851, -1259.1392167224028, 771.32342877765313, -176.61502916214059, 12.507343278686905, -0.13857109526572012, 9.9843695780195716e-6, 1.5056327351493116e-7];
+  if (z < 0.5) return Math.log(Math.PI / Math.sin(Math.PI * z)) - lgamma(1 - z);
+  z -= 1; let x = c[0]; for (let i = 1; i < g + 2; i++) x += c[i] / (z + i);
+  const t = z + g + 0.5; return 0.5 * Math.log(2 * Math.PI) + (z + 0.5) * Math.log(t) - t + Math.log(x);
+};
+const FN = {
+  normal: ({ mu = 0, sigma = 1 }) => x => Math.exp(-((x - mu) ** 2) / (2 * sigma * sigma)) / (sigma * Math.sqrt(2 * Math.PI)),
+  f: ({ d1, d2 }) => x => (x <= 0 ? 0 : Math.exp(0.5 * d1 * Math.log(d1 * x) + 0.5 * d2 * Math.log(d2) - 0.5 * (d1 + d2) * Math.log(d1 * x + d2) - Math.log(x) - (lgamma(d1 / 2) + lgamma(d2 / 2) - lgamma((d1 + d2) / 2)))),
+  fCdf: ({ d1, d2 }) => { const pdf = FN.f({ d1, d2 }); return x => { let sum = 0; const n = 400; const h = x / n; for (let i = 1; i <= n; i++) sum += (pdf(h * (i - 0.5))) * h; return sum; }; },
+  logistic: ({ mu = 0, s = 1 }) => x => 1 / (1 + Math.exp(-(x - mu) / s)),
+  weibullHazard: ({ lambda = 1, gamma }) => t => lambda * gamma * t ** (gamma - 1),
+};
+
+function frame({ width = 520, height = 300, x, y, xLabel, yLabel, format, xTicks, yTicks, xFormat }) {
+  const m = { top: 16, right: 18, bottom: xLabel ? 46 : 30, left: yLabel ? 62 : 46 };
+  const sx = v => m.left + ((v - x[0]) / (x[1] - x[0])) * (width - m.left - m.right);
+  const sy = v => height - m.bottom - ((v - y[0]) / (y[1] - y[0])) * (height - m.top - m.bottom);
+  let body = '';
+  for (const t of yTicks ?? ticks(y[0], y[1])) {
+    body += `<line class="kb-ch-grid" x1="${m.left}" x2="${width - m.right}" y1="${sy(t)}" y2="${sy(t)}"/>` + text(m.left - 6, sy(t), fmt(t, format), { anchor: 'end', size: 11, cls: 'kb-ch-axis' });
+  }
+  for (const t of xTicks ?? ticks(x[0], x[1], 6)) body += text(sx(t), height - m.bottom + 14, fmt(t, xFormat), { size: 11, cls: 'kb-ch-axis' });
+  body += `<line class="kb-ch-base" x1="${m.left}" x2="${width - m.right}" y1="${sy(y[0])}" y2="${sy(y[0])}"/>`;
+  if (xLabel) body += text((m.left + width - m.right) / 2, height - 10, xLabel, { size: 12, cls: 'kb-ch-axis' });
+  if (yLabel) body += text(14, (m.top + height - m.bottom) / 2, yLabel, { size: 12, cls: 'kb-ch-axis', rotate: -90 });
+  return { body, sx, sy, m, width, height };
+}
+
+const svg = (width, height, body, title) => `<svg class="kb-chart-svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" role="img" aria-label="${esc(title)}" xmlns="http://www.w3.org/2000/svg">${body}</svg>`;
+
+function legend(series, x, y) {
+  // Only for two or more series: a short swatch and the name in text colour.
+  if (series.length < 2) return '';
+  return series.map((s, i) => `<line x1="${x}" x2="${x + 18}" y1="${y + i * 18}" y2="${y + i * 18}" stroke="${COLORS[i]}" stroke-width="2"${s.dashed ? ' stroke-dasharray="5 3"' : ''}/>` + text(x + 24, y + i * 18, s.name, { anchor: 'start', size: 12 })).join('');
+}
+
+function bar(spec) {
+  const width = spec.width ?? Math.max(320, spec.categories.length * 44 + 80);
+  const max = spec.yMax ?? Math.max(...spec.values) * 1.15;
+  const f = frame({ width, height: 260, x: [0, spec.categories.length], y: [0, max], xLabel: spec.xLabel, yLabel: spec.yLabel, format: spec.format, xTicks: [] });
+  const band = (f.width - f.m.left - f.m.right) / spec.categories.length;
+  const w = Math.min(24, band * 0.6);
+  let body = f.body;
+  spec.categories.forEach((cat, i) => {
+    const v = spec.values[i]; const cx = f.sx(i + 0.5); const top = f.sy(v); const base = f.sy(0);
+    const h = base - top; const r = Math.min(4, h);
+    if (h > 0) body += `<path class="kb-ch-bar" fill="${COLORS[0]}" d="M${cx - w / 2},${base} V${top + r} Q${cx - w / 2},${top} ${cx - w / 2 + r},${top} H${cx + w / 2 - r} Q${cx + w / 2},${top} ${cx + w / 2},${top + r} V${base} Z"><title>${esc(`${cat}: ${fmt(v, spec.format)}`)}</title></path>`;
+    body += text(cx, base + 14, cat, { size: 11, cls: 'kb-ch-axis' });
+    if (spec.labels !== false) body += text(cx, top - 8, fmt(v, spec.format), { size: 11 });
+  });
+  return svg(f.width, f.height, body, spec.title ?? '막대그래프');
+}
+
+function line(spec, id) {
+  const width = spec.width ?? 520; const height = spec.height ?? 300;
+  const series = spec.type === 'fn' ? spec.series.map((s) => {
+    const fn = FN[s.fn](s.params ?? {}); const from = s.from ?? spec.x[0]; const to = s.to ?? spec.x[1];
+    const n = 160; return { ...s, points: Array.from({ length: n + 1 }, (_, i) => { const x = from + ((to - from) * i) / n; return [x, fn(x)]; }) };
+  }) : spec.series;
+  const f = frame({ width, height, x: spec.x, y: spec.y, xLabel: spec.xLabel, yLabel: spec.yLabel, format: spec.format, xTicks: spec.xTicks, yTicks: spec.yTicks, xFormat: spec.xFormat });
+  let body = `<defs><clipPath id="${id}-c"><rect x="${f.m.left}" y="${f.m.top}" width="${f.width - f.m.left - f.m.right}" height="${f.height - f.m.top - f.m.bottom}"/></clipPath></defs>` + f.body;
+  // Shaded areas under the first series, e.g. 95% of a normal curve.
+  for (const band of spec.bands ?? []) {
+    const pts = series[0].points.filter(([x]) => x >= band.from && x <= band.to);
+    if (pts.length) body += `<path class="kb-ch-band" clip-path="url(#${id}-c)" fill="${COLORS[band.color ?? 0]}" fill-opacity="${band.opacity ?? 0.16}" d="M${f.sx(pts[0][0])},${f.sy(0)} ${pts.map(([x, y]) => `L${f.sx(x)},${f.sy(y)}`).join(' ')} L${f.sx(pts.at(-1)[0])},${f.sy(0)} Z"/>`;
+    if (band.label) body += text(f.sx((band.from + band.to) / 2), f.sy(band.labelY ?? (spec.y[1] * 0.12)), band.label, { size: 12 });
+  }
+  series.forEach((s, i) => {
+    const color = COLORS[s.color ?? i];
+    let d = '';
+    s.points.forEach(([x, y], k) => {
+      if (k === 0) d += `M${f.sx(x)},${f.sy(y)}`;
+      else if (s.step) d += ` H${f.sx(x)} V${f.sy(y)}`;
+      else d += ` L${f.sx(x)},${f.sy(y)}`;
+    });
+    body += `<path class="kb-ch-line" clip-path="url(#${id}-c)" stroke="${color}"${s.dashed ? ' stroke-dasharray="5 3"' : ''} d="${d}"/>`;
+    if (s.markers) for (const [x, y] of s.points) body += `<circle class="kb-ch-dot" cx="${f.sx(x)}" cy="${f.sy(y)}" r="4" fill="${color}"><title>${esc(`${s.name ? `${s.name}, ` : ''}${fmt(x, spec.xFormat)}: ${fmt(y, spec.format)}`)}</title></circle>`;
+    else body += `<path class="kb-ch-hit" d="${d}"><title>${esc(s.name ?? '')}</title></path>`;
+    if (s.label) { const [lx, ly] = s.label.at ?? s.points.at(-1); body += text(f.sx(lx) + (s.label.dx ?? 6), f.sy(ly) + (s.label.dy ?? 0), s.label.text ?? s.name, { anchor: s.label.anchor ?? 'start', size: 12 }); }
+  });
+  for (const mark of spec.marks ?? []) {
+    body += `<line class="kb-ch-mark" x1="${f.sx(mark.x)}" x2="${f.sx(mark.x)}" y1="${f.m.top}" y2="${f.sy(spec.y[0])}"/>`;
+    if (mark.label) body += text(f.sx(mark.x), f.m.top + 6, mark.label, { size: 11 });
+  }
+  for (const note of spec.notes ?? []) body += text(f.sx(note.x), f.sy(note.y), note.text, { size: 12, anchor: note.anchor ?? 'middle' });
+  if (spec.legend !== false) body += legend(series.filter(s => !s.label), f.width - f.m.right - 120, f.m.top + 8);
+  return svg(f.width, f.height, body, spec.title ?? '그래프');
+}
+
+function forest(spec) {
+  const rowH = 44; const width = spec.width ?? 560; const height = 40 + spec.rows.length * rowH + 40;
+  const left = 150; const right = width - 150;
+  const tx = v => (spec.log ? Math.log(v) : v);
+  const sx = v => left + ((tx(v) - tx(spec.x[0])) / (tx(spec.x[1]) - tx(spec.x[0]))) * (right - left);
+  let body = `<line class="kb-ch-mark" x1="${sx(spec.ref)}" x2="${sx(spec.ref)}" y1="24" y2="${height - 40}"/>`;
+  spec.rows.forEach((row, i) => {
+    const y = 40 + i * rowH + rowH / 2;
+    body += text(12, y, row.label, { anchor: 'start', size: 13 });
+    body += `<line class="kb-ch-ci" x1="${sx(row.lo)}" x2="${sx(row.hi)}" y1="${y}" y2="${y}" stroke="${COLORS[0]}"/>`;
+    body += `<rect x="${sx(row.est) - 5}" y="${y - 5}" width="10" height="10" fill="${COLORS[0]}" class="kb-ch-dot"><title>${esc(`${row.label}: ${row.est} (${row.lo}–${row.hi})`)}</title></rect>`;
+    body += text(right + 12, y, `${row.est} (${row.lo}–${row.hi})`, { anchor: 'start', size: 12 });
+    if (row.note) body += text(width - 12, y, row.note, { anchor: 'end', size: 12, cls: 'kb-ch-axis' });
+  });
+  for (const t of spec.xTicks ?? [spec.x[0], spec.ref, spec.x[1]]) body += text(sx(t), height - 26, t, { size: 11, cls: 'kb-ch-axis' });
+  body += `<line class="kb-ch-base" x1="${left}" x2="${right}" y1="${height - 40}" y2="${height - 40}"/>`;
+  if (spec.xLabel) body += text((left + right) / 2, height - 8, spec.xLabel, { size: 12, cls: 'kb-ch-axis' });
+  return svg(width, height, body, spec.title ?? '위험비');
+}
+
+export function chartSvg(spec) {
+  const id = `kb-ch-${createHash('sha1').update(JSON.stringify(spec)).digest('hex').slice(0, 8)}`;
+  switch (spec.type) {
+    case 'bar': return bar(spec);
+    case 'line': case 'fn': return line(spec, id);
+    case 'forest': return forest(spec);
+    default: throw new Error(`알 수 없는 그래프 종류입니다: ${spec.type}`);
+  }
+}
+export const CHART_TYPES = new Set(['bar', 'line', 'fn', 'forest']);
