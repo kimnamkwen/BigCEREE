@@ -625,20 +625,32 @@
       "basis": "number",
       "body": [
         {
+          "t": "h3",
+          "text": "Individual economic decision",
+          "page": 10,
+          "from": "original"
+        },
+        {
           "t": "figure",
           "page": 10,
           "src": "kb/figures/econ-01/p10-original.webp",
           "width": 671,
-          "height": 452,
+          "height": 411,
           "original": true,
           "kind": "screen"
+        },
+        {
+          "t": "h3",
+          "text": "Social economic decision",
+          "page": 11,
+          "from": "original"
         },
         {
           "t": "figure",
           "page": 11,
           "src": "kb/figures/econ-01/p11-original.webp",
           "width": 680,
-          "height": 455,
+          "height": 428,
           "original": true,
           "kind": "screen"
         },
@@ -647,7 +659,7 @@
           "page": 12,
           "src": "kb/figures/econ-01/p12-original.webp",
           "width": 636,
-          "height": 458,
+          "height": 430,
           "original": true,
           "kind": "screen"
         },
@@ -883,11 +895,17 @@
           ]
         },
         {
+          "t": "h3",
+          "text": "Example – Competing choice",
+          "page": 16,
+          "from": "original"
+        },
+        {
           "t": "figure",
           "page": 16,
           "src": "kb/figures/econ-01/p16-original.webp",
           "width": 751,
-          "height": 410,
+          "height": 369,
           "original": true,
           "kind": "table",
           "rebuilt": "table"
@@ -972,21 +990,29 @@
           ]
         },
         {
-          "t": "figure",
+          "t": "h3",
+          "text": "Example – Shopping Spree",
           "page": 17,
-          "src": "kb/figures/econ-01/p17-original.webp",
-          "width": 777,
-          "height": 493,
-          "original": true,
-          "kind": "table",
-          "rebuilt": "table"
+          "from": "original"
+        },
+        {
+          "t": "h3",
+          "text": "경제성평가 vs. RCT",
+          "page": 18,
+          "from": "original"
+        },
+        {
+          "t": "p",
+          "text": "Drummond et al. Methods for the Economic evaluation of",
+          "page": 18,
+          "from": "original"
         },
         {
           "t": "figure",
           "page": 18,
           "src": "kb/figures/econ-01/p18-original.webp",
           "width": 747,
-          "height": 487,
+          "height": 396,
           "original": true,
           "kind": "table"
         },

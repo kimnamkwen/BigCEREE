@@ -429,20 +429,32 @@
           "page": 14
         },
         {
+          "t": "h4",
+          "text": "2. 선호의 측정 방법",
+          "page": 15,
+          "from": "original"
+        },
+        {
           "t": "figure",
           "page": 15,
           "src": "kb/figures/econ-06/p15-original.webp",
-          "width": 663,
-          "height": 469,
+          "width": 646,
+          "height": 376,
           "original": true,
           "kind": "table"
+        },
+        {
+          "t": "h4",
+          "text": "3. Risk Attitude(Toprrance, 1995)",
+          "page": 16,
+          "from": "original"
         },
         {
           "t": "figure",
           "page": 16,
           "src": "kb/figures/econ-06/p16-original.webp",
-          "width": 621,
-          "height": 486,
+          "width": 590,
+          "height": 390,
           "original": true,
           "kind": "chart"
         },
@@ -570,21 +582,33 @@
           "caption": "Standard gamble for a chronic health state preferred to death (Drummond 4판 Fig. 6.2 참고)"
         },
         {
+          "t": "h4",
+          "text": "2. Standard gambling",
+          "page": 19,
+          "from": "original"
+        },
+        {
           "t": "figure",
           "page": 19,
           "src": "kb/figures/econ-06/p19-original.webp",
-          "width": 744,
-          "height": 476,
+          "width": 739,
+          "height": 374,
           "original": true,
           "kind": "diagram",
           "rebuilt": "svg"
         },
         {
+          "t": "h4",
+          "text": "3. Time trade off",
+          "page": 20,
+          "from": "original"
+        },
+        {
           "t": "figure",
           "page": 20,
           "src": "kb/figures/econ-06/p20-original.webp",
-          "width": 700,
-          "height": 475,
+          "width": 695,
+          "height": 368,
           "original": true,
           "kind": "chart"
         }
@@ -739,11 +763,17 @@
           "page": 24
         },
         {
+          "t": "h3",
+          "text": "2. 계산",
+          "page": 25,
+          "from": "original"
+        },
+        {
           "t": "figure",
           "page": 25,
           "src": "kb/figures/econ-06/p25-original.webp",
-          "width": 685,
-          "height": 440,
+          "width": 659,
+          "height": 353,
           "original": true,
           "kind": "chart"
         }

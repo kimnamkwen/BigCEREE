@@ -211,11 +211,17 @@
           "page": 9
         },
         {
+          "t": "h4",
+          "text": "4. Examples of effectiveness measures used in CEA",
+          "page": 10,
+          "from": "original"
+        },
+        {
           "t": "figure",
           "page": 10,
           "src": "kb/figures/econ-05/p10-original.webp",
           "width": 746,
-          "height": 431,
+          "height": 332,
           "original": true,
           "kind": "table"
         },
@@ -274,11 +280,17 @@
           "page": 12
         },
         {
+          "t": "h3",
+          "text": "4. Level of evidence and Grade of Recom.",
+          "page": 13,
+          "from": "original"
+        },
+        {
           "t": "figure",
           "page": 13,
           "src": "kb/figures/econ-05/p13-original.webp",
           "width": 748,
-          "height": 471,
+          "height": 424,
           "original": true,
           "kind": "table"
         },
@@ -405,7 +417,7 @@
           "page": 17,
           "src": "kb/figures/econ-05/p17-original.webp",
           "width": 476,
-          "height": 459,
+          "height": 410,
           "original": true,
           "kind": "chart"
         },
@@ -489,8 +501,8 @@
           "t": "figure",
           "page": 20,
           "src": "kb/figures/econ-05/p20-original.webp",
-          "width": 742,
-          "height": 491,
+          "width": 739,
+          "height": 446,
           "original": true,
           "kind": "screen"
         },
@@ -852,7 +864,7 @@
           "page": 31,
           "src": "kb/figures/econ-05/p31-original.webp",
           "width": 738,
-          "height": 420,
+          "height": 375,
           "original": true,
           "kind": "table"
         },
@@ -861,7 +873,7 @@
           "page": 32,
           "src": "kb/figures/econ-05/p32-original.webp",
           "width": 690,
-          "height": 468,
+          "height": 425,
           "original": true,
           "kind": "chart"
         },

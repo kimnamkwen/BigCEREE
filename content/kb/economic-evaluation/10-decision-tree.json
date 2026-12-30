@@ -205,11 +205,17 @@
           "caption": "Evans 등, Economic Evaluation of Oral Sumatriptan Compared with Oral Caffeine/Ergotamine for Migraine"
         },
         {
+          "t": "h3",
+          "text": "2. Decision tree의 사례",
+          "page": 6,
+          "from": "original"
+        },
+        {
           "t": "figure",
           "page": 6,
           "src": "kb/figures/econ-10/p06-original.webp",
           "width": 651,
-          "height": 492,
+          "height": 461,
           "original": true,
           "kind": "diagram",
           "rebuilt": "svg"
@@ -518,11 +524,17 @@
       "basis": "number",
       "body": [
         {
+          "t": "h3",
+          "text": "1. 질환 정의 (Sue Goldie’s and Lee Lecture)",
+          "page": 10,
+          "from": "original"
+        },
+        {
           "t": "figure",
           "page": 10,
           "src": "kb/figures/econ-10/p10-original.webp",
           "width": 766,
-          "height": 253,
+          "height": 221,
           "original": true,
           "kind": "screen"
         },
@@ -1414,11 +1426,21 @@
           ]
         },
         {
+          "t": "list",
+          "items": [
+            {
+              "text": "정보의 가치에 의한 사회적 편익"
+            }
+          ],
+          "page": 24,
+          "from": "original"
+        },
+        {
           "t": "figure",
           "page": 24,
           "src": "kb/figures/econ-10/p24-original.webp",
-          "width": 738,
-          "height": 365,
+          "width": 732,
+          "height": 299,
           "original": true,
           "kind": "table",
           "rebuilt": "table"

@@ -347,7 +347,7 @@
           "page": 12,
           "src": "kb/figures/econ-09/p12-original.webp",
           "width": 753,
-          "height": 446,
+          "height": 409,
           "original": true,
           "kind": "table"
         },
@@ -786,11 +786,17 @@
           "page": 25
         },
         {
+          "t": "h3",
+          "text": "3. 모델의 선택",
+          "page": 26,
+          "from": "original"
+        },
+        {
           "t": "figure",
           "page": 26,
           "src": "kb/figures/econ-09/p26-original.webp",
-          "width": 720,
-          "height": 458,
+          "width": 705,
+          "height": 404,
           "original": true,
           "kind": "diagram"
         },
@@ -1003,11 +1009,17 @@
           "caption": "Evans 등, Economic Evaluation of Oral Sumatriptan Compared with Oral Caffeine/Ergotamine for Migraine"
         },
         {
+          "t": "h3",
+          "text": "2. Decision tree의 사례",
+          "page": 29,
+          "from": "original"
+        },
+        {
           "t": "figure",
           "page": 29,
           "src": "kb/figures/econ-09/p29-original.webp",
           "width": 651,
-          "height": 492,
+          "height": 461,
           "original": true,
           "kind": "diagram",
           "rebuilt": "svg"

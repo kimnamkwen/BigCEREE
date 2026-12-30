@@ -437,11 +437,17 @@
           "page": 13
         },
         {
+          "t": "h3",
+          "text": "2. Six study design issues",
+          "page": 14,
+          "from": "original"
+        },
+        {
           "t": "figure",
           "page": 14,
           "src": "kb/figures/econ-13/p14-original.webp",
-          "width": 766,
-          "height": 474,
+          "width": 765,
+          "height": 422,
           "original": true,
           "kind": "chart"
         },
@@ -1770,11 +1776,23 @@
           "page": 53
         },
         {
+          "t": "h3",
+          "text": "2. Six study design issues",
+          "page": 54,
+          "from": "original"
+        },
+        {
+          "t": "p",
+          "text": "6. What should we do if the full benefit and cost of the therapy are not expected to be observed during the period of observation in the",
+          "page": 54,
+          "from": "original"
+        },
+        {
           "t": "figure",
           "page": 54,
           "src": "kb/figures/econ-13/p54-original.webp",
-          "width": 723,
-          "height": 503,
+          "width": 639,
+          "height": 360,
           "original": true,
           "kind": "table"
         }

@@ -172,11 +172,27 @@
           "page": 7
         },
         {
+          "t": "h4",
+          "text": "5. 연구 결과에 대한 분석 관점의 영향",
+          "page": 8,
+          "from": "original"
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "지역관리 프로그램이 비용 측면에서는 비싸지만 사회적 비용과 프로그램 에 따른 환자들의 생산성 개선을 고려하면 오히려 더 싼 프로그램으로 추정"
+            }
+          ],
+          "page": 8,
+          "from": "original"
+        },
+        {
           "t": "figure",
           "page": 8,
           "src": "kb/figures/econ-04/p08-original.webp",
-          "width": 725,
-          "height": 499,
+          "width": 578,
+          "height": 325,
           "original": true,
           "kind": "table"
         },
@@ -478,29 +494,64 @@
           "page": 15
         },
         {
+          "t": "h4",
+          "text": "3. Cost와 Charge의 차이 분석",
+          "page": 16,
+          "from": "original"
+        },
+        {
           "t": "figure",
           "page": 16,
           "src": "kb/figures/econ-04/p16-original.webp",
-          "width": 731,
-          "height": 434,
+          "width": 727,
+          "height": 341,
           "original": true,
           "kind": "table"
+        },
+        {
+          "t": "h3",
+          "text": "4. 비용 추적 기간",
+          "page": 17,
+          "from": "original"
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "비용 자료의 추적은 비용 추적의 대상 뿐만 아니라 기간도 설정해야 함."
+            }
+          ],
+          "page": 17,
+          "from": "original"
         },
         {
           "t": "figure",
           "page": 17,
           "src": "kb/figures/econ-04/p17-original.webp",
-          "width": 704,
-          "height": 477,
+          "width": 645,
+          "height": 368,
           "original": true,
           "kind": "table"
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "비용 자료의 추적 기간이 잘못 설정되면 분석 결과에 오류가 발생"
+            },
+            {
+              "text": "CABG vs. PTCA(Percutaneous transluminal coronary angioplasty)에서 퇴원 시에는 CABG가 더 비용이 많이 들지만, 추적 관찰을 시행하면 비용이 같아지는 결과"
+            }
+          ],
+          "page": 18,
+          "from": "original"
         },
         {
           "t": "figure",
           "page": 18,
           "src": "kb/figures/econ-04/p18-original.webp",
-          "width": 710,
-          "height": 488,
+          "width": 487,
+          "height": 307,
           "original": true,
           "kind": "chart"
         },
@@ -726,56 +777,169 @@
           "page": 25
         },
         {
+          "t": "h3",
+          "text": "7. 평균 비용과 한계 비용의 의미",
+          "page": 26,
+          "from": "original"
+        },
+        {
           "t": "figure",
           "page": 26,
           "src": "kb/figures/econ-04/p26-original.webp",
           "width": 713,
-          "height": 436,
+          "height": 391,
           "original": true,
           "kind": "table"
+        },
+        {
+          "t": "p",
+          "text": "각각의 개별적인 두가지 이상의 프로그램에 대해 비교를 할 때 비용이 더( 덜) 나가는 대안을 찾는 질문",
+          "page": 27,
+          "from": "original"
         },
         {
           "t": "figure",
           "page": 27,
           "src": "kb/figures/econ-04/p27-original.webp",
-          "width": 719,
-          "height": 495,
+          "width": 459,
+          "height": 361,
           "original": true,
           "kind": "chart"
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "비용 변화를 조사할 때 평균 비용과 한계비용은 차이가 있음."
+            },
+            {
+              "text": "입원 일수가 추가됨에 따라 발생하는 추가 비용은 평균 비용보다는 적게 발생함. 역으로 비용 절감도 입원 일수 감소에 의한 비용 절감은 한계비 용으로 평균비용보다 적게 나타남."
+            }
+          ],
+          "page": 28,
+          "from": "original"
         },
         {
           "t": "figure",
           "page": 28,
           "src": "kb/figures/econ-04/p28-original.webp",
-          "width": 730,
-          "height": 498,
+          "width": 535,
+          "height": 288,
           "original": true,
           "kind": "chart"
+        },
+        {
+          "t": "h3",
+          "text": "8. 경상비용(분배비용)의 처리 방법",
+          "page": 29,
+          "from": "original"
+        },
+        {
+          "t": "h4",
+          "text": "1. Direct allocation",
+          "page": 29,
+          "from": "original"
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "경상비 발생 부서의 상호작용을 무시하고 분석"
+            }
+          ],
+          "page": 29,
+          "from": "original"
+        },
+        {
+          "t": "h4",
+          "text": "2. Step-down allocation",
+          "page": 29,
+          "from": "original"
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "경상비 발생 부서의 상호작용을 일부 보정"
+            }
+          ],
+          "page": 29,
+          "from": "original"
+        },
+        {
+          "t": "h4",
+          "text": "3. Step-down allocation with iteration",
+          "page": 29,
+          "from": "original"
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "경상비 발생에 대한 완전 보정"
+            }
+          ],
+          "page": 29,
+          "from": "original"
+        },
+        {
+          "t": "h4",
+          "text": "4. Simultaneous allocation",
+          "page": 29,
+          "from": "original"
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "경상비 발생에 대한 완전 보정"
+            }
+          ],
+          "page": 29,
+          "from": "original"
+        },
+        {
+          "t": "h4",
+          "text": "5. 가장 쉬운 방법",
+          "page": 29,
+          "from": "original"
         },
         {
           "t": "figure",
           "page": 29,
           "src": "kb/figures/econ-04/p29-original.webp",
-          "width": 683,
-          "height": 494,
+          "width": 682,
+          "height": 93,
           "original": true,
           "kind": "table"
+        },
+        {
+          "t": "h3",
+          "text": "비용 측정의 정교성",
+          "page": 30,
+          "from": "original"
         },
         {
           "t": "figure",
           "page": 30,
           "src": "kb/figures/econ-04/p30-original.webp",
-          "width": 601,
-          "height": 488,
+          "width": 595,
+          "height": 440,
           "original": true,
           "kind": "text"
+        },
+        {
+          "t": "h3",
+          "text": "비용 추정 모델링 사례",
+          "page": 31,
+          "from": "original"
         },
         {
           "t": "figure",
           "page": 31,
           "src": "kb/figures/econ-04/p31-original.webp",
           "width": 753,
-          "height": 479,
+          "height": 436,
           "original": true,
           "kind": "screen"
         }

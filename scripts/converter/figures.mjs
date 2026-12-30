@@ -147,27 +147,54 @@ export async function cropReplaced(page, { width = 2200, quality = 85 } = {}) {
 }
 
 // Crops an original slide from where its replaced page's notice begins.
-export async function cropOriginal(page, top, { width = 2200, quality = 85, publicPage } = {}) {
+export async function cropOriginal(page, top, { width = 2200, quality = 85, blank = [] } = {}) {
   const canvas = await renderPage(page, width);
-  // With the public page, start where the two first differ: the original's
-  // withheld content often begins above the notice that replaced it.
-  if (publicPage) top = Math.min(top, await firstDifference(canvas, await renderPage(publicPage, width)) ?? top);
+  // Lines that are written out as text are painted over so the crop does not repeat them.
+  const context = canvas.getContext('2d');
+  context.fillStyle = '#fff';
+  for (const [l, t, w, h] of blank) context.fillRect(l * canvas.width - 3, t * canvas.height - 3, w * canvas.width + 6, h * canvas.height + 6);
   const box = regionBelow(canvas, top);
   return box ? { box, webp: await crop(canvas, box, quality) } : null;
 }
 
-// First row (below the slide title, as a fraction of the height) where two renders
-// of the same slide differ in more than a few pixels; null if they never do.
-async function firstDifference(a, b) {
-  const w = Math.min(a.width, b.width); const h = Math.min(a.height, b.height);
-  const da = a.getContext('2d').getImageData(0, 0, w, h).data; const db = b.getContext('2d').getImageData(0, 0, w, h).data;
-  for (let y = Math.round(h * 0.12); y < h; y++) {
-    let differ = 0;
-    for (let x = 0; x < w; x++) {
-      const i = (y * w + x) * 4;
-      if (Math.abs(da[i] + da[i + 1] + da[i + 2] - db[i] - db[i + 1] - db[i + 2]) > 150) differ++;
-    }
-    if (differ > w * 0.01) return y / h;
+// Grey levels of a page render, averaged over cells of `cell` pixels so that the
+// anti-aliasing of a raster copy and of the vector original does not count.
+async function cells(page, width = 640, cell = 4) {
+  const canvas = await renderPage(page, width);
+  const { data } = canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height);
+  const cw = Math.floor(canvas.width / cell); const ch = Math.floor(canvas.height / cell);
+  const out = new Float32Array(cw * ch);
+  for (let y = 0; y < ch * cell; y++) for (let x = 0; x < cw * cell; x++) {
+    const i = (y * canvas.width + x) * 4;
+    out[Math.floor(y / cell) * cw + Math.floor(x / cell)] += (data[i] + data[i + 1] + data[i + 2]) / 3 / (cell * cell);
   }
-  return null;
+  return { out, cw, ch };
 }
+
+// For a replaced page: which text lines of the original are still visible on the
+// public page (they become text), and where the withheld part begins (it is
+// cropped). `lines` are the original page's text lines with boxes as fractions.
+export async function splitReplaced(originalPage, publicPage, lines) {
+  const a = await cells(originalPage); const b = await cells(publicPage);
+  const { cw, ch } = a;
+  const at = (img, x, y) => img.out[y * cw + x];
+  const boxDiff = ([l, t, w, h]) => {
+    let sum = 0; let n = 0;
+    for (let y = Math.max(0, Math.floor(t * ch)); y < Math.min(ch, Math.ceil((t + h) * ch)); y++) {
+      for (let x = Math.max(0, Math.floor(l * cw)); x < Math.min(cw, Math.ceil((l + w) * cw)); x++) { sum += Math.abs(at(a, x, y) - at(b, x, y)); n++; }
+    }
+    return n ? sum / n : 0;
+  };
+  const kept = lines.filter(line => boxDiff(line.box) < 14);
+  const keptRow = y => kept.some(line => y >= Math.floor(line.box[1] * ch) - 1 && y <= Math.ceil((line.box[1] + line.box[3]) * ch) + 1);
+  let top = null;
+  for (let y = Math.round(ch * 0.12); y < Math.round(ch * 0.9) && top === null; y++) {
+    if (keptRow(y)) continue;
+    let differ = 0;
+    for (let x = 0; x < cw; x++) if (Math.abs(at(a, x, y) - at(b, x, y)) > 40) differ++;
+    if (differ > cw * 0.02) top = y / ch;
+  }
+  return { kept, top };
+}
+
+

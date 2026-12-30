@@ -13,7 +13,9 @@
 // title or decoration drawn as an image).
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { cropBoxes, cropOriginal, cropReplaced, imageBoxes } from '../converter/figures.mjs';
+import { cropBoxes, cropOriginal, cropReplaced, imageBoxes, splitReplaced } from '../converter/figures.mjs';
+import { readPdf } from '../converter/adapters/pdf.mjs';
+import { joinWrapped } from '../converter/text.mjs';
 
 const pad = n => String(n).padStart(2, '0');
 const WHOLE_SLIDE = 0.85;
@@ -59,7 +61,8 @@ export function mapPages(publicWords, originalWords) {
   return map;
 }
 
-// Returns { byPage: { [page]: [{ src, width, height, replaced? }] }, replaced: [page] }.
+// Returns { byPage: { [page]: [{ src, width, height, replaced? }] }, replaced: [page], texts: { [page]: [line] } }.
+// `texts` are the lines of an original slide still visible on its replaced page.
 // With `write`, also renders the crops into kb/figures/<dir>. A replaced page's
 // crop needs a render to find, so without `write` it gets no figure.
 export async function extractFigures(root, lesson, { write = false } = {}) {
@@ -69,12 +72,14 @@ export async function extractFigures(root, lesson, { write = false } = {}) {
   const found = {};
   const replaced = [];
   const byPage = {};
+  const texts = {};
   const originalPath = join(root, '.materials', lesson.course, pad(lesson.week), 'source', 'original.pdf');
   const originalTask = write && existsSync(originalPath) ? getDocument({ data: new Uint8Array(readFileSync(originalPath)), isEvalSupported: false, useSystemFonts: true, verbosity: VerbosityLevel.ERRORS }) : null;
   try {
     const pdf = await task.promise;
     const original = originalTask ? await originalTask.promise : null;
     const toOriginal = original ? mapPages(await pageWords(pdf), await pageWords(original)) : {};
+    const originalLines = original ? (await readPdf(new Uint8Array(readFileSync(originalPath)))).pages : [];
     for (let n = 1; n <= pdf.numPages; n++) {
       const page = await pdf.getPage(n);
       const hasText = (await page.getTextContent()).items.some(item => item.str.trim());
@@ -97,7 +102,12 @@ export async function extractFigures(root, lesson, { write = false } = {}) {
         if (!rest) continue;
         if (toOriginal[n]) {
           const page = await original.getPage(toOriginal[n]);
-          const back = await cropOriginal(page, rest.box[1], { width: RENDER_WIDTH, quality: 82, publicPage: await pdf.getPage(Number(n)) });
+          // The slide title (top) and page number (bottom) are not part of the content.
+          const lines = (originalLines[toOriginal[n] - 1]?.items ?? []).filter(item => item.box[1] > 0.1 && item.box[1] < 0.9);
+          const split = await splitReplaced(page, await pdf.getPage(Number(n)), lines);
+          if (split.kept.length) texts[n] = split.kept;
+          const back = split.top === null ? null : await cropOriginal(page, split.top, { width: RENDER_WIDTH, quality: 82, blank: split.kept.map(line => line.box) });
+          if (split.top === null) continue;
           if (back) {
             const { width, height } = page.getViewport({ scale: 1 });
             const src = `kb/figures/${lesson.dir}/p${pad(Number(n))}-original.webp`;
@@ -123,15 +133,47 @@ export async function extractFigures(root, lesson, { write = false } = {}) {
     await task.destroy();
     await originalTask?.destroy();
   }
-  return { byPage, replaced };
+  return { byPage, replaced, texts };
 }
 
 // Puts a page's figures where its old page figure stood (after the text taken
 // from that page), or after that page's last block. Front and back matter (the
 // cover, contents and closing slides) is not part of the book.
+const squeeze = text => String(text).replace(/[\s·•■\-]/g, '');
+const BULLET = /^[-•▪◦]\s*/;
+const STARTS = /^([-•▪◦■]|[①-⑳]|\d+[.)]|[가나다라마바사아자차카타파하][.)]\s|\(\d+\))/;
+
+// Blocks for the lines of an original slide that its replaced page still shows:
+// a ■ line is a subheading, a numbered line a smaller one, a dash line a list
+// item, and a line that does not start like that continues the one before.
+export function replacedBlocks(lines, page) {
+  const joined = [];
+  for (const line of lines) {
+    const text = line.text.trim();
+    if (!text) continue;
+    const last = joined.at(-1);
+    // A wrapped line: close below the last one, in the same type size, not starting a new item.
+    if (last && !STARTS.test(text) && Math.abs(line.box[1] - last.bottom) < line.box[3] * 1.2 && Math.abs(line.size - last.size) < last.size * 0.1) { last.text = joinWrapped(last.text, text); last.bottom = line.box[1] + line.box[3]; continue; }
+    joined.push({ text, bottom: line.box[1] + line.box[3], size: line.size });
+  }
+  const blocks = [];
+  for (const { text } of joined) {
+    if (text.startsWith('■')) blocks.push({ t: 'h3', text: text.replace(/^■\s*/, ''), page, from: 'original' });
+    else if (/^\d+[.)]\s/.test(text) && text.length < 60) blocks.push({ t: 'h4', text, page, from: 'original' });
+    else if (BULLET.test(text)) {
+      const last = blocks.at(-1);
+      if (last?.t === 'list') last.items.push({ text: text.replace(BULLET, '') });
+      else blocks.push({ t: 'list', items: [{ text: text.replace(BULLET, '') }], page, from: 'original' });
+    } else blocks.push({ t: 'p', text, page, from: 'original' });
+  }
+  return blocks;
+}
+
 // A figure's `kind` and `rebuilt` (set by review, not by the converter) stay
-// with its crop when the figures are placed again.
-export function placeFigures(chapter, byPage) {
+// with its crop when the figures are placed again. `texts` (lines of original
+// slides still visible on replaced pages) go in before that page's figures,
+// unless the chapter already holds the same text on that page.
+export function placeFigures(chapter, byPage, texts = {}) {
   const placed = new Set();
   const kept = {};
   for (const section of chapter.sections) {
@@ -155,6 +197,20 @@ export function placeFigures(chapter, byPage) {
       const nextPage = body.findIndex(node => node.page > page);
       const at = lastOfPage >= 0 ? lastOfPage + 1 : nextPage >= 0 ? nextPage : body.length;
       body.splice(at, 0, ...byPage[page].map(figure => ({ t: 'figure', page, ...withKept(figure) })));
+    }
+    for (const page of section.pages) {
+      if (!texts[page]) continue;
+      const present = squeeze(body.filter(node => node.page === page && node.t !== 'figure').map(node => [node.text, ...(node.items ?? []).map(item => item.text), ...(node.rows ?? []).flat()].join(' ')).join(' '));
+      const fresh = replacedBlocks(texts[page], page).filter((block) => {
+        const all = squeeze([block.text, ...(block.items ?? []).map(item => item.text)].join(' '));
+        // Skip what is already there, and a subheading equal to the one before.
+        if (all && present.includes(all)) return false;
+        if (block.t === 'h3' && squeeze(body.filter(node => node.t === 'h3' && node.page <= page).at(-1)?.text ?? '') === all) return false;
+        return true;
+      });
+      if (!fresh.length) continue;
+      const at = body.findIndex(node => node.page === page && node.t === 'figure');
+      body.splice(at >= 0 ? at : body.findLastIndex(node => node.page <= page) + 1, 0, ...fresh);
     }
     return { ...section, body };
   });

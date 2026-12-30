@@ -327,11 +327,29 @@
           "page": 13
         },
         {
+          "t": "h3",
+          "text": "2. CHEERS Checklist",
+          "page": 14,
+          "from": "original"
+        },
+        {
+          "t": "p",
+          "text": "1. https://www.equator-network.org/reporting-guidelines/cheers/",
+          "page": 14,
+          "from": "original"
+        },
+        {
+          "t": "h4",
+          "text": "2. https://don-husereau.shinyapps.io/CHEERS/",
+          "page": 14,
+          "from": "original"
+        },
+        {
           "t": "figure",
           "page": 14,
           "src": "kb/figures/econ-03/p14-original.webp",
-          "width": 686,
-          "height": 503,
+          "width": 681,
+          "height": 366,
           "original": true,
           "kind": "screen"
         },
@@ -742,11 +760,49 @@
           "page": 26
         },
         {
+          "t": "h3",
+          "text": "1. 검색 전략 계획",
+          "page": 27,
+          "from": "original"
+        },
+        {
+          "t": "h4",
+          "text": "1. 검색식",
+          "page": 27,
+          "from": "original"
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "PICOT-SD"
+            }
+          ],
+          "page": 27,
+          "from": "original"
+        },
+        {
+          "t": "h4",
+          "text": "2. 검색필터",
+          "page": 27,
+          "from": "original"
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "Economic Evaluations & Models - PubMed - Search Filters Database - Canada's Drug Agency"
+            }
+          ],
+          "page": 27,
+          "from": "original"
+        },
+        {
           "t": "figure",
           "page": 27,
           "src": "kb/figures/econ-03/p27-original.webp",
-          "width": 546,
-          "height": 504,
+          "width": 503,
+          "height": 285,
           "original": true,
           "kind": "screen"
         }
@@ -839,20 +895,61 @@
           "kind": "screen"
         },
         {
+          "t": "h4",
+          "text": "2. NHS EED",
+          "page": 31,
+          "from": "original"
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "https://www.crd.york.ac.uk/CRDWeb/ResultsPage.asp"
+            }
+          ],
+          "page": 31,
+          "from": "original"
+        },
+        {
           "t": "figure",
           "page": 31,
           "src": "kb/figures/econ-03/p31-original.webp",
-          "width": 526,
-          "height": 504,
+          "width": 513,
+          "height": 376,
           "original": true,
           "kind": "screen"
+        },
+        {
+          "t": "h4",
+          "text": "3. Consensus",
+          "page": 32,
+          "from": "original"
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "https://consensus.app/"
+            },
+            {
+              "text": "인공지능 기반 논문 검색, 한글 사용 가능, 검색 논문 사용 Chat GPT 연계 보고서 작성"
+            },
+            {
+              "text": "Can acupuncture reduce obesity?"
+            },
+            {
+              "text": "Is acupuncture cost-effective compared with usual care for treating low back pain?"
+            }
+          ],
+          "page": 32,
+          "from": "original"
         },
         {
           "t": "figure",
           "page": 32,
           "src": "kb/figures/econ-03/p32-original.webp",
-          "width": 731,
-          "height": 504,
+          "width": 529,
+          "height": 140,
           "original": true,
           "kind": "screen"
         },

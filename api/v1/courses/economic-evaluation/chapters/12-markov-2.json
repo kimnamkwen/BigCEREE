@@ -1376,11 +1376,33 @@
           }
         },
         {
+          "t": "h3",
+          "text": "1. Markov Assumption",
+          "page": 24,
+          "from": "original"
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "No memory : 과거에 환자에게서 무슨 일이 발생했는지에 대한 기억이 없음"
+            },
+            {
+              "text": "많은 연구들에서 문제가 되지 않을 수 있음"
+            },
+            {
+              "text": "Cancer model에서처럼 과거에 환자가 Local, Regional 어느 state에서 얼마 나 머물렀는가 등은 현재 state에서 remission state(관해 상태)로 전이되는데 영향을 줄 수 있음."
+            }
+          ],
+          "page": 24,
+          "from": "original"
+        },
+        {
           "t": "figure",
           "page": 24,
           "src": "kb/figures/econ-12/p24-original.webp",
-          "width": 721,
-          "height": 467,
+          "width": 497,
+          "height": 183,
           "original": true,
           "kind": "diagram",
           "rebuilt": "svg"
@@ -1536,11 +1558,30 @@
           }
         },
         {
+          "t": "h3",
+          "text": "2. semi-Markov processes",
+          "page": 25,
+          "from": "original"
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "Build memory : State를 추가해서 memory를 구축함"
+            },
+            {
+              "text": "Tunnel state : Markov model에 memory를 추가해서 time-dependency를 도입"
+            }
+          ],
+          "page": 25,
+          "from": "original"
+        },
+        {
           "t": "figure",
           "page": 25,
           "src": "kb/figures/econ-12/p25-original.webp",
-          "width": 725,
-          "height": 423,
+          "width": 580,
+          "height": 273,
           "original": true,
           "kind": "diagram",
           "rebuilt": "svg"

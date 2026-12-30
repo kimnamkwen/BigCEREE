@@ -270,11 +270,17 @@
           "tex": "[(W+V+S_1+S_2+S_3+S_4)]-(C_1+C_2+C_3+C_4)]"
         },
         {
+          "t": "h3",
+          "text": "Key distinction between CBA and CEA/CUA",
+          "page": 10,
+          "from": "original"
+        },
+        {
           "t": "figure",
           "page": 10,
           "src": "kb/figures/econ-02/p10-original.webp",
           "width": 742,
-          "height": 368,
+          "height": 324,
           "original": true,
           "kind": "text"
         },
@@ -405,7 +411,7 @@
           "page": 14,
           "src": "kb/figures/econ-02/p14-original.webp",
           "width": 734,
-          "height": 495,
+          "height": 448,
           "original": true,
           "kind": "text",
           "rebuilt": "text"
@@ -489,8 +495,8 @@
           "t": "figure",
           "page": 15,
           "src": "kb/figures/econ-02/p15-original.webp",
-          "width": 614,
-          "height": 500,
+          "width": 561,
+          "height": 453,
           "original": true,
           "kind": "table",
           "rebuilt": "table"
@@ -538,8 +544,8 @@
           "t": "figure",
           "page": 16,
           "src": "kb/figures/econ-02/p16-original.webp",
-          "width": 667,
-          "height": 493,
+          "width": 624,
+          "height": 446,
           "original": true,
           "kind": "table",
           "rebuilt": "table"
@@ -579,8 +585,8 @@
           "t": "figure",
           "page": 17,
           "src": "kb/figures/econ-02/p17-original.webp",
-          "width": 706,
-          "height": 396,
+          "width": 654,
+          "height": 348,
           "original": true,
           "kind": "text",
           "rebuilt": "text"
@@ -633,8 +639,8 @@
           "t": "figure",
           "page": 19,
           "src": "kb/figures/econ-02/p19-original.webp",
-          "width": 663,
-          "height": 499,
+          "width": 623,
+          "height": 452,
           "original": true,
           "kind": "table",
           "rebuilt": "table"
@@ -779,8 +785,8 @@
           "t": "figure",
           "page": 18,
           "src": "kb/figures/econ-02/p18-original.webp",
-          "width": 696,
-          "height": 420,
+          "width": 653,
+          "height": 373,
           "original": true,
           "kind": "table",
           "rebuilt": "table"
@@ -813,19 +819,19 @@
           "page": 22
         },
         {
+          "t": "p",
+          "text": "Methods of measuring preference",
+          "page": 23,
+          "from": "original"
+        },
+        {
           "t": "figure",
           "page": 23,
           "src": "kb/figures/econ-02/p23-original.webp",
-          "width": 635,
-          "height": 496,
+          "width": 605,
+          "height": 404,
           "original": true,
           "kind": "table"
-        },
-        {
-          "t": "h4",
-          "page": 24,
-          "from": "image",
-          "text": "■ Cost utility analysis"
         },
         {
           "t": "list",
@@ -863,16 +869,6 @@
           "height": 537,
           "kind": "diagram",
           "partOf": "kb/figures/econ-02/p24-original.webp"
-        },
-        {
-          "t": "figure",
-          "page": 24,
-          "src": "kb/figures/econ-02/p24-original.webp",
-          "width": 703,
-          "height": 537,
-          "original": true,
-          "kind": "text",
-          "rebuilt": "text"
         },
         {
           "t": "h5",
@@ -935,29 +931,65 @@
           "page": 26
         },
         {
+          "t": "h3",
+          "text": "Cost utility analysis Multi-attribute utility instrument (MAUI)",
+          "page": 27,
+          "from": "original"
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "EQ-5D"
+            }
+          ],
+          "page": 27,
+          "from": "original"
+        },
+        {
           "t": "figure",
           "page": 27,
           "src": "kb/figures/econ-02/p27-original.webp",
-          "width": 612,
-          "height": 503,
+          "width": 491,
+          "height": 431,
           "original": true,
           "kind": "screen"
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "HUI-Ⅲ"
+            }
+          ],
+          "page": 28,
+          "from": "original"
         },
         {
           "t": "figure",
           "page": 28,
           "src": "kb/figures/econ-02/p28-original.webp",
-          "width": 570,
-          "height": 503,
+          "width": 363,
+          "height": 380,
           "original": true,
           "kind": "screen"
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "HUI-Ⅲ"
+            }
+          ],
+          "page": 29,
+          "from": "original"
         },
         {
           "t": "figure",
           "page": 29,
           "src": "kb/figures/econ-02/p29-original.webp",
-          "width": 559,
-          "height": 503,
+          "width": 331,
+          "height": 418,
           "original": true,
           "kind": "screen"
         },
@@ -969,11 +1001,21 @@
           "from": "image"
         },
         {
+          "t": "list",
+          "items": [
+            {
+              "text": "HUI-Ⅲ"
+            }
+          ],
+          "page": 30,
+          "from": "original"
+        },
+        {
           "t": "figure",
           "page": 30,
           "src": "kb/figures/econ-02/p30-original.webp",
           "width": 800,
-          "height": 405,
+          "height": 218,
           "original": true,
           "kind": "screen"
         },
@@ -1096,7 +1138,7 @@
           "page": 34,
           "src": "kb/figures/econ-02/p34-original.webp",
           "width": 721,
-          "height": 387,
+          "height": 320,
           "original": true,
           "kind": "text"
         },
@@ -1140,7 +1182,7 @@
           "page": 36,
           "src": "kb/figures/econ-02/p36-original.webp",
           "width": 754,
-          "height": 317,
+          "height": 245,
           "original": true,
           "kind": "text"
         },
@@ -1149,7 +1191,7 @@
           "page": 37,
           "src": "kb/figures/econ-02/p37-original.webp",
           "width": 731,
-          "height": 440,
+          "height": 398,
           "original": true,
           "kind": "text"
         },
@@ -1259,29 +1301,53 @@
           "kind": "screen"
         },
         {
+          "t": "h3",
+          "text": "EE alongside Clinical Trial",
+          "page": 41,
+          "from": "original"
+        },
+        {
+          "t": "p",
+          "text": "Thomas et. al : Randomised controlled trial of a short course of traditional acupuncture compared with usual care for persistent non-specific low back pain, BMJ, 2006.",
+          "page": 41,
+          "from": "original"
+        },
+        {
           "t": "figure",
           "page": 41,
           "src": "kb/figures/econ-02/p41-original.webp",
-          "width": 756,
-          "height": 463,
+          "width": 498,
+          "height": 370,
           "original": true,
           "kind": "screen"
+        },
+        {
+          "t": "p",
+          "text": "Ratcliffe et. al : A randomised controlled trial of acupuncture care for persistent low back pain: cost effectiveness analysis, BMJ, 2006.",
+          "page": 42,
+          "from": "original"
         },
         {
           "t": "figure",
           "page": 42,
           "src": "kb/figures/econ-02/p42-original.webp",
-          "width": 756,
-          "height": 461,
+          "width": 544,
+          "height": 359,
           "original": true,
           "kind": "screen"
+        },
+        {
+          "t": "p",
+          "text": "Thomas et. al. Ratcllffe et.Al.",
+          "page": 43,
+          "from": "original"
         },
         {
           "t": "figure",
           "page": 43,
           "src": "kb/figures/econ-02/p43-original.webp",
           "width": 768,
-          "height": 503,
+          "height": 472,
           "original": true,
           "kind": "screen"
         },

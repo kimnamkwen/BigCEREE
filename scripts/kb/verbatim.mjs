@@ -19,9 +19,10 @@ export async function pdfLines(root, lesson) {
 }
 
 const squeeze = text => String(text).replace(/\s+/g, '');
-// Blocks marked `from: "image"` were read off a picture on the slide (no text
-// layer to check against); they are checked by people instead.
-export const texts = chapter => chapter.sections.flatMap(section => [section.title, ...section.body.filter(node => node.from !== 'image').flatMap((node) => {
+// Blocks marked `from: "image"` were read off a picture on the slide, and blocks
+// marked `from: "original"` come from the lecture's original slides (kept out of
+// the repository); there is no public text to check them against, so people do.
+export const texts = chapter => chapter.sections.flatMap(section => [section.title, ...section.body.filter(node => node.from !== 'image' && node.from !== 'original').flatMap((node) => {
   if (node.t === 'list') return node.items.map(item => item.text);
   if (node.t === 'table') return node.rows.flat();
   return node.text === undefined ? [] : [node.text];

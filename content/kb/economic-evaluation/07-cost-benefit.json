@@ -114,7 +114,7 @@
           "page": 8,
           "src": "kb/figures/econ-07/p08-original.webp",
           "width": 744,
-          "height": 472,
+          "height": 431,
           "original": true,
           "kind": "text"
         },
@@ -146,7 +146,7 @@
           "page": 10,
           "src": "kb/figures/econ-07/p10-original.webp",
           "width": 743,
-          "height": 454,
+          "height": 407,
           "original": true,
           "kind": "text"
         },
@@ -478,7 +478,7 @@
           "page": 19,
           "src": "kb/figures/econ-07/p19-original.webp",
           "width": 737,
-          "height": 373,
+          "height": 325,
           "original": true,
           "kind": "text"
         },
@@ -521,8 +521,8 @@
           "t": "figure",
           "page": 21,
           "src": "kb/figures/econ-07/p21-original.webp",
-          "width": 750,
-          "height": 425,
+          "width": 738,
+          "height": 379,
           "original": true,
           "kind": "text"
         },
@@ -714,7 +714,7 @@
           "page": 28,
           "src": "kb/figures/econ-07/p28-original.webp",
           "width": 739,
-          "height": 496,
+          "height": 463,
           "original": true,
           "kind": "text"
         },
@@ -754,8 +754,8 @@
           "t": "figure",
           "page": 30,
           "src": "kb/figures/econ-07/p30-original.webp",
-          "width": 751,
-          "height": 301,
+          "width": 744,
+          "height": 258,
           "original": true,
           "kind": "text"
         },
@@ -893,7 +893,7 @@
           "page": 35,
           "src": "kb/figures/econ-07/p35-original.webp",
           "width": 735,
-          "height": 488,
+          "height": 443,
           "original": true,
           "kind": "text"
         },
@@ -1117,7 +1117,7 @@
           "page": 41,
           "src": "kb/figures/econ-07/p41-original.webp",
           "width": 737,
-          "height": 477,
+          "height": 434,
           "original": true,
           "kind": "table"
         }
@@ -1247,16 +1247,32 @@
           "page": 45,
           "src": "kb/figures/econ-07/p45-original.webp",
           "width": 740,
-          "height": 462,
+          "height": 417,
           "original": true,
           "kind": "table"
+        },
+        {
+          "t": "h4",
+          "text": "4. Ex ante question vs. Ex post question",
+          "page": 46,
+          "from": "original"
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "W** 조사에서 개인 부담의 건강보험, 수혜 등을 고려해서 질문 형식에 따 른 결과 차이"
+            }
+          ],
+          "page": 46,
+          "from": "original"
         },
         {
           "t": "figure",
           "page": 46,
           "src": "kb/figures/econ-07/p46-original.webp",
-          "width": 726,
-          "height": 361,
+          "width": 715,
+          "height": 178,
           "original": true,
           "kind": "text"
         },
@@ -1265,7 +1281,7 @@
           "page": 47,
           "src": "kb/figures/econ-07/p47-original.webp",
           "width": 555,
-          "height": 500,
+          "height": 454,
           "original": true,
           "kind": "text"
         },
@@ -1398,11 +1414,17 @@
           "page": 51
         },
         {
+          "t": "h4",
+          "text": "3. 입찰형 질문(Bidding)",
+          "page": 52,
+          "from": "original"
+        },
+        {
           "t": "figure",
           "page": 52,
           "src": "kb/figures/econ-07/p52-original.webp",
           "width": 733,
-          "height": 504,
+          "height": 417,
           "original": true,
           "kind": "table"
         },
@@ -1720,11 +1742,27 @@
           "page": 62
         },
         {
+          "t": "p",
+          "text": "4. Preferences for the scenarios need to be elicited using discrete choices",
+          "page": 63,
+          "from": "original"
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "‘Prefer neither’, 혹은 ‘non-participation’ option 포함"
+            }
+          ],
+          "page": 63,
+          "from": "original"
+        },
+        {
           "t": "figure",
           "page": 63,
           "src": "kb/figures/econ-07/p63-original.webp",
           "width": 683,
-          "height": 490,
+          "height": 356,
           "original": true,
           "kind": "screen"
         },
@@ -1732,8 +1770,8 @@
           "t": "figure",
           "page": 64,
           "src": "kb/figures/econ-07/p64-original.webp",
-          "width": 690,
-          "height": 306,
+          "width": 689,
+          "height": 270,
           "original": true,
           "kind": "table"
         },
@@ -1800,8 +1838,8 @@
           "t": "figure",
           "page": 67,
           "src": "kb/figures/econ-07/p67-original.webp",
-          "width": 550,
-          "height": 501,
+          "width": 420,
+          "height": 458,
           "original": true,
           "kind": "screen"
         },
@@ -1809,8 +1847,8 @@
           "t": "figure",
           "page": 68,
           "src": "kb/figures/econ-07/p68-original.webp",
-          "width": 551,
-          "height": 480,
+          "width": 457,
+          "height": 437,
           "original": true,
           "kind": "screen"
         }
