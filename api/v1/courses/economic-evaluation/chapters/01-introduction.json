@@ -1003,24 +1003,50 @@
         },
         {
           "t": "p",
-          "text": "Drummond et al. Methods for the Economic evaluation of",
+          "text": "Drummond et al. Methods for the Economic evaluation of health care programmes",
           "page": 18,
           "from": "original"
         },
         {
           "t": "p",
-          "text": "Drummond et al. Methods for the Economic evaluation of health care programmes",
           "page": 18,
-          "from": "original"
+          "from": "image",
+          "text": "가로는 대안들의 비용과 결과를 모두 살펴보는지(Are both costs and consequences of the alternatives examined?), 세로는 두 개 이상의 대안을 비교하는지(Is there comparison of two or more alternatives?)를 나타낸다."
+        },
+        {
+          "t": "table",
+          "page": 18,
+          "from": "image",
+          "rows": [
+            [
+              "대안 비교 ↓ / 비용과 결과 →",
+              "No: Only consequence",
+              "No: Only cost",
+              "Yes"
+            ],
+            [
+              "No",
+              "Outcome description",
+              "Cost description",
+              "Cost-outcome description"
+            ],
+            [
+              "Yes",
+              "R.C.T",
+              "Cost analysis",
+              "Full economic evaluation (CEA, CUA, CBA)"
+            ]
+          ]
         },
         {
           "t": "figure",
           "page": 18,
           "src": "kb/figures/econ-01/p18-original.webp",
           "width": 747,
-          "height": 396,
+          "height": 339,
           "original": true,
-          "kind": "table"
+          "kind": "table",
+          "rebuilt": "table"
         },
         {
           "t": "h3",

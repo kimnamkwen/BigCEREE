@@ -1792,13 +1792,82 @@
           "from": "original"
         },
         {
+          "t": "p",
+          "page": 54,
+          "from": "image",
+          "text": "Table 2.1 Cost-effectiveness evaluated by years of follow-up within the trial and by projected years (Glick 외). 원 슬라이드는 5년의 점추정치와 20년의 신뢰구간에 표시를 했다."
+        },
+        {
+          "t": "table",
+          "page": 54,
+          "from": "image",
+          "rows": [
+            [
+              "Years of follow-up",
+              "Point estimate",
+              "95% CI"
+            ],
+            [
+              "Within the trial",
+              "",
+              ""
+            ],
+            [
+              "1",
+              "Dominated",
+              "168,884 to Dominated"
+            ],
+            [
+              "2",
+              "282,857",
+              "45,577 to Dominated"
+            ],
+            [
+              "3",
+              "73,529",
+              "Dominates to Dominated"
+            ],
+            [
+              "4",
+              "12,074",
+              "Dominates to Dominated"
+            ],
+            [
+              "5",
+              "15,258",
+              "Dominates to 122,772"
+            ],
+            [
+              "Longer-term projection",
+              "",
+              ""
+            ],
+            [
+              "10",
+              "12,246",
+              "Dominates to 42,263"
+            ],
+            [
+              "15",
+              "8578",
+              "Dominates to 26,721"
+            ],
+            [
+              "20",
+              "7320",
+              "681 to 21,841"
+            ]
+          ]
+        },
+        {
           "t": "figure",
           "page": 54,
           "src": "kb/figures/econ-13/p54-original.webp",
           "width": 639,
           "height": 360,
           "original": true,
-          "kind": "table"
+          "kind": "table",
+          "rebuilt": "table"
         }
       ]
     },

@@ -343,13 +343,51 @@
           "page": 11
         },
         {
+          "t": "table",
+          "page": 12,
+          "from": "image",
+          "rows": [
+            [
+              "구분",
+              "",
+              "",
+              "특징"
+            ],
+            [
+              "Non-mathematical",
+              "",
+              "",
+              "No use of mathematical language. Rarely applied to health economic evaluations"
+            ],
+            [
+              "Mathematical",
+              "Empirical",
+              "",
+              "Used in trial-based economic evaluations, e.g. performed alongside a randomized clinical trial or an observational study"
+            ],
+            [
+              "Mathematical",
+              "Theoretical",
+              "'Decision analytic'",
+              "Most frequently used form of models in health economic evaluations. Often use simulation techniques. Can be categorized depending on the presence of various dimensions (attributes), e.g. type 1 through type 6 (figure 2)"
+            ],
+            [
+              "Mathematical",
+              "Theoretical",
+              "'Other'",
+              "Examples include: simple calculation of incidence, estimation of outcomes using a mathematical function (e.g. a dose-response curve), statistical model (e.g. a regression model)"
+            ]
+          ]
+        },
+        {
           "t": "figure",
           "page": 12,
           "src": "kb/figures/econ-09/p12-original.webp",
           "width": 753,
           "height": 409,
           "original": true,
-          "kind": "table"
+          "kind": "table",
+          "rebuilt": "table"
         },
         {
           "t": "h3",

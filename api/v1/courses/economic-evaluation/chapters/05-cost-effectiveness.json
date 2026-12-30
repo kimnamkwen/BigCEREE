@@ -217,13 +217,51 @@
           "from": "original"
         },
         {
+          "t": "table",
+          "page": 10,
+          "from": "image",
+          "rows": [
+            [
+              "Study reference",
+              "Clinical field",
+              "Effectiveness measure"
+            ],
+            [
+              "Logan et al. (1981)",
+              "Treatment of hypertension",
+              "mmHg blood pressure reduction"
+            ],
+            [
+              "Schulman et al. (1990)",
+              "Treatment of hypercholesterolaemia",
+              "Percentage serum cholesterol reduction"
+            ],
+            [
+              "Hull et al. (1981)",
+              "Diagnosis of DVT",
+              "Cases of DVT detected"
+            ],
+            [
+              "Sculpher and Buxton (1993)",
+              "Asthma",
+              "Episode-free days"
+            ],
+            [
+              "Mart et al. (1995)",
+              "Thrombolysis",
+              "Years of life gained"
+            ]
+          ]
+        },
+        {
           "t": "figure",
           "page": 10,
           "src": "kb/figures/econ-05/p10-original.webp",
           "width": 746,
           "height": 332,
           "original": true,
-          "kind": "table"
+          "kind": "table",
+          "rebuilt": "table"
         },
         {
           "t": "h3",
@@ -286,13 +324,51 @@
           "from": "original"
         },
         {
+          "t": "table",
+          "page": 13,
+          "from": "image",
+          "rows": [
+            [
+              "Level of evidence",
+              "근거",
+              "Grade of recommendation"
+            ],
+            [
+              "Level I",
+              "Large randomized trials with clear-cut results (and low risk of error)",
+              "Grade A"
+            ],
+            [
+              "Level II",
+              "Small randomized trials with uncertain results (and moderate to high risk of error)",
+              "Grade B"
+            ],
+            [
+              "Level III",
+              "Non-randomized, contemporaneous controls",
+              "Grade C"
+            ],
+            [
+              "Level IV",
+              "Non-randomized, historical controls",
+              "Grade D"
+            ],
+            [
+              "Level V",
+              "No controls, case series only",
+              "Grade E"
+            ]
+          ]
+        },
+        {
           "t": "figure",
           "page": 13,
           "src": "kb/figures/econ-05/p13-original.webp",
           "width": 748,
           "height": 424,
           "original": true,
-          "kind": "table"
+          "kind": "table",
+          "rebuilt": "table"
         },
         {
           "t": "h3",
@@ -860,13 +936,81 @@
           "page": 30
         },
         {
+          "t": "table",
+          "page": 31,
+          "from": "image",
+          "rows": [
+            [
+              "대안",
+              "C (만원)",
+              "E (QALYs)",
+              "ΔC",
+              "ΔE",
+              "ICER (ΔC/ΔE)",
+              "ICER (열등대안 제외)"
+            ],
+            [
+              "A",
+              "1,000",
+              "0.5",
+              "1,000",
+              "0.5",
+              "2,000",
+              "2,000"
+            ],
+            [
+              "B",
+              "1,500",
+              "0.7",
+              "500",
+              "0.2",
+              "2,500",
+              "2,500"
+            ],
+            [
+              "C",
+              "2,000",
+              "0.7",
+              "–",
+              "–",
+              "–",
+              "strongly dominated"
+            ],
+            [
+              "D",
+              "2,500",
+              "0.9",
+              "1,000",
+              "0.2",
+              "5,000",
+              "Weakly dominated"
+            ],
+            [
+              "E",
+              "2,800",
+              "1.0",
+              "300 (1,300*)",
+              "0.1 (0.3)",
+              "3,000",
+              "4,333*"
+            ]
+          ]
+        },
+        {
+          "t": "p",
+          "page": 31,
+          "from": "image",
+          "text": "*: 열등대안은 제외한 상태에서 다시 계산한 값"
+        },
+        {
           "t": "figure",
           "page": 31,
           "src": "kb/figures/econ-05/p31-original.webp",
           "width": 738,
           "height": 375,
           "original": true,
-          "kind": "table"
+          "kind": "table",
+          "rebuilt": "table"
         },
         {
           "t": "figure",

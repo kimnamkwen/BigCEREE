@@ -276,13 +276,64 @@
           "from": "original"
         },
         {
+          "t": "h4",
+          "page": 10,
+          "from": "image",
+          "text": "Box 2.7 The key distinctions between CBA and CEA/CUA"
+        },
+        {
+          "t": "p",
+          "page": 10,
+          "from": "image",
+          "text": "CBA"
+        },
+        {
+          "t": "list",
+          "page": 10,
+          "from": "image",
+          "items": [
+            {
+              "text": "후생경제학적 이론에 기초함"
+            },
+            {
+              "text": "외부의 기준 없이 프로그램의 가치를 판단할 수 있음."
+            },
+            {
+              "text": "새로운 프로그램까지 예산을 증액할 수 있을 지 판단할 수 있음."
+            }
+          ]
+        },
+        {
+          "t": "p",
+          "page": 10,
+          "from": "image",
+          "text": "CEA/CUA"
+        },
+        {
+          "t": "list",
+          "page": 10,
+          "from": "image",
+          "items": [
+            {
+              "text": "주어진 예산 하에서 의사결정자들이 결과를 극대화하기 위해 사용됨."
+            },
+            {
+              "text": "외부 기준에 의해서 프로그램의 가치 여부가 판단됨. (Ex: budget constraint or threshold cost-effectiveness ratio)"
+            },
+            {
+              "text": "예산의 확장의 결정은 보건의료 이외 분야의 기회비용을 고려해야 함."
+            }
+          ]
+        },
+        {
           "t": "figure",
           "page": 10,
           "src": "kb/figures/econ-02/p10-original.webp",
           "width": 742,
           "height": 324,
           "original": true,
-          "kind": "text"
+          "kind": "text",
+          "rebuilt": "text"
         },
         {
           "t": "h3",
@@ -405,12 +456,6 @@
           "page": 14,
           "from": "image",
           "text": "Witt : KIOM Lecture"
-        },
-        {
-          "t": "p",
-          "text": "Witt : KIOM Lecture 14",
-          "page": 14,
-          "from": "original"
         },
         {
           "t": "figure",
@@ -945,13 +990,36 @@
           "from": "original"
         },
         {
+          "t": "table",
+          "page": 23,
+          "from": "image",
+          "rows": [
+            [
+              "Response method",
+              "Question framing: Certainty (values)",
+              "Question framing: Uncertainty (utility)"
+            ],
+            [
+              "Scaling",
+              "(1) Rating scale, Category scale, Visual analogue scale, Ratio scale",
+              "(2)"
+            ],
+            [
+              "Choice",
+              "(3) Time trade-off, Paired comparison, Equivalence, Person trade-off",
+              "(4) Standard gambling"
+            ]
+          ]
+        },
+        {
           "t": "figure",
           "page": 23,
           "src": "kb/figures/econ-02/p23-original.webp",
           "width": 605,
           "height": 404,
           "original": true,
-          "kind": "table"
+          "kind": "table",
+          "rebuilt": "table"
         },
         {
           "t": "list",
@@ -1209,8 +1277,8 @@
           "t": "figure",
           "page": 27,
           "src": "kb/figures/econ-02/p27-original.webp",
-          "width": 491,
-          "height": 431,
+          "width": 386,
+          "height": 422,
           "original": true,
           "kind": "screen"
         },
@@ -1393,13 +1461,48 @@
           "page": 33
         },
         {
+          "t": "h4",
+          "page": 34,
+          "from": "image",
+          "text": "Box 7.4. Cost-benefit analysis using human capital method : rubella vaccination"
+        },
+        {
+          "t": "p",
+          "page": 34,
+          "from": "image",
+          "text": "This study examined costs and consequences of providing rubella vaccination. The consequences were conceptualized as those costs that would be avoided with the vaccination programme."
+        },
+        {
+          "t": "list",
+          "page": 34,
+          "from": "image",
+          "items": [
+            {
+              "text": "program consequence : 급성 및 선천성 루벨라 증후군과 관련된 의료비용예방 + 장애와 조산 사망에 따른 경제적 생산성 감소 예방"
+            },
+            {
+              "text": "생산성 감소 : 루벨라 백신이 효과가 없었다면 손실되었을 ① 평균 수명 연장, ② 수입 추정량으로 계산"
+            },
+            {
+              "text": "cost of the program - $ 28 937 400, 생산성 감소의 가치 - $ 9 521 200"
+            }
+          ]
+        },
+        {
+          "t": "p",
+          "page": 34,
+          "from": "image",
+          "text": "(Schoenbaum et al. 1976)"
+        },
+        {
           "t": "figure",
           "page": 34,
           "src": "kb/figures/econ-02/p34-original.webp",
           "width": 721,
           "height": 320,
           "original": true,
-          "kind": "text"
+          "kind": "text",
+          "rebuilt": "text"
         },
         {
           "t": "h5",
@@ -1437,13 +1540,83 @@
           "page": 35
         },
         {
+          "t": "h4",
+          "page": 36,
+          "from": "image",
+          "text": "Box 7.6. Value of statistical life"
+        },
+        {
+          "t": "p",
+          "page": 36,
+          "from": "image",
+          "text": "Wage-risk example"
+        },
+        {
+          "t": "p",
+          "page": 36,
+          "from": "image",
+          "text": "A와 B의 직업은 동일함. 단, A에 종사하는 사람들의 연간 치명손상위험이 더 높음. A에 종사하는 사람의 연간 직업 관련 사망이 인구 10 000명당 1명이 더 높음, 그리고 A에 종사하는 사람들이 B에 종사하는 사람들에 비해 연간 $ 500이상 더 받음. 년간 위험율을 1/10 000로 줄이기 위해 각각 $500달러를 포기한 B 직업에 종사하는 사람들의 Statistical life의 가치는 $5 000 000임."
+        },
+        {
           "t": "figure",
           "page": 36,
           "src": "kb/figures/econ-02/p36-original.webp",
           "width": 754,
           "height": 245,
           "original": true,
-          "kind": "text"
+          "kind": "text",
+          "rebuilt": "text"
+        },
+        {
+          "t": "h4",
+          "page": 37,
+          "from": "image",
+          "text": "Box 7.7. Value of a statistical life : road safety contingent valuation example"
+        },
+        {
+          "t": "list",
+          "page": 37,
+          "from": "image",
+          "items": [
+            {
+              "text": "당신이 차를 구매한다고 가정하자. 당신이 원하면, 추가 비용으로 차에 적합한 새로운 안전장치를 장착할 수 있다. 다음 질문은 이런 다른 형태들의 안전장치들을 구입하는데 얼마나 많은 추가 비용을 부담할 준비가 되어 있는가에 대한 질문이다. 당신은 개인적으로 얼마나 비싸게 구매할 수 있는가를 염두에 두라."
+            },
+            {
+              "text": "자동차 사고에 의한 사망률은 100 000명당 10명임. 만일 안전장치를 달면 사망률이 100 000명당 5명으로 떨어짐. 이런 장치를 개인적으로 얼마에 구입할 지를 고려하고, 당신이 이 장치를 장착하는 데 최대한 지불 용의가 있는 비용은?"
+            }
+          ]
+        },
+        {
+          "t": "p",
+          "page": 37,
+          "from": "image",
+          "text": "Hypothetical Example"
+        },
+        {
+          "t": "list",
+          "page": 37,
+          "from": "image",
+          "items": [
+            {
+              "text": "안전장치가 없는 현재 사망 위험 = 10 in 100 000"
+            },
+            {
+              "text": "안전장치를 단 새로운 사망 위험 = 5 in 100 000"
+            },
+            {
+              "text": "사망 감소(dR) = 5 in 100 000"
+            },
+            {
+              "text": "최대 지불용이(dV) = £50"
+            }
+          ]
+        },
+        {
+          "t": "formula",
+          "page": 37,
+          "from": "image",
+          "text": "",
+          "tex": "\\text{묵시적인 생명의 가치} = \\frac{dV}{dR} = \\frac{\\pounds 50}{5 \\times 10^{-5}} = \\pounds 1{,}000{,}000"
         },
         {
           "t": "figure",
@@ -1452,7 +1625,8 @@
           "width": 731,
           "height": 398,
           "original": true,
-          "kind": "text"
+          "kind": "text",
+          "rebuilt": "text"
         },
         {
           "t": "h5",

@@ -152,7 +152,8 @@ export async function cropOriginal(page, top, { width = 2200, quality = 85, blan
   // Lines that are written out as text are painted over so the crop does not repeat them.
   const context = canvas.getContext('2d');
   context.fillStyle = '#fff';
-  for (const [l, t, w, h] of blank) context.fillRect(l * canvas.width - 3, t * canvas.height - 3, w * canvas.width + 6, h * canvas.height + 6);
+  // Descenders reach below a line's box, so the bottom gets a third of its height more.
+  for (const [l, t, w, h] of blank) context.fillRect(l * canvas.width - 3, t * canvas.height - 3, w * canvas.width + 6, h * canvas.height * 1.35 + 6);
   const box = regionBelow(canvas, top);
   return box ? { box, webp: await crop(canvas, box, quality) } : null;
 }

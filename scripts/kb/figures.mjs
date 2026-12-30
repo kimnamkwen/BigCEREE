@@ -105,10 +105,12 @@ export async function extractFigures(root, lesson, { write = false } = {}) {
           // The slide title (top) and page number (bottom right) are not part of the
           // content; a line near the bottom edge still is.
           const pageNumber = item => item.box[0] > 0.85 && item.box[1] > 0.88 && /^\d+$/.test(item.text.trim());
-          const lines = (originalLines[toOriginal[n] - 1]?.items ?? []).filter(item => item.box[1] > 0.1 && !pageNumber(item));
+          const items = originalLines[toOriginal[n] - 1]?.items ?? [];
+          const lines = items.filter(item => item.box[1] > 0.1 && !pageNumber(item));
+          const numbers = items.filter(pageNumber).map(item => item.box);
           const split = await splitReplaced(page, await pdf.getPage(Number(n)), lines);
           if (split.kept.length) texts[n] = split.kept;
-          const back = split.top === null ? null : await cropOriginal(page, split.top, { width: RENDER_WIDTH, quality: 82, blank: split.kept.map(line => line.box) });
+          const back = split.top === null ? null : await cropOriginal(page, split.top, { width: RENDER_WIDTH, quality: 82, blank: [...split.kept.map(line => line.box), ...numbers] });
           if (split.top === null) continue;
           if (back) {
             const { width, height } = page.getViewport({ scale: 1 });

@@ -435,13 +435,42 @@
           "from": "original"
         },
         {
+          "t": "p",
+          "page": 15,
+          "from": "image",
+          "text": "Table 6.1 Methods of measuring preferences"
+        },
+        {
+          "t": "table",
+          "page": 15,
+          "from": "image",
+          "rows": [
+            [
+              "Response method",
+              "Question framing: Certainty (values)",
+              "Question framing: Uncertainty (utilities)"
+            ],
+            [
+              "Scaling",
+              "(1) Rating scale, Category scaling, Visual analogue scale, Ratio scale",
+              "(2)"
+            ],
+            [
+              "Choice",
+              "(3) Time trade-off, Paired comparison, Equivalence, Person trade-off",
+              "(4) Standard gamble"
+            ]
+          ]
+        },
+        {
           "t": "figure",
           "page": 15,
           "src": "kb/figures/econ-06/p15-original.webp",
           "width": 646,
           "height": 376,
           "original": true,
-          "kind": "table"
+          "kind": "table",
+          "rebuilt": "table"
         },
         {
           "t": "h4",
