@@ -1336,12 +1336,121 @@
           "rebuilt": "tex"
         },
         {
+          "t": "chart",
+          "page": 14,
+          "from": "image",
+          "spec": {
+            "type": "fn",
+            "title": "유의수준과 검정력",
+            "x": [
+              -3.2,
+              5.2
+            ],
+            "y": [
+              0,
+              0.42
+            ],
+            "xTicks": [
+              -3,
+              -2,
+              -1,
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "yTicks": [
+              0,
+              0.1,
+              0.2,
+              0.3
+            ],
+            "format": 1,
+            "xFormat": 0,
+            "legend": false,
+            "width": 560,
+            "series": [
+              {
+                "name": "귀무가설",
+                "fn": "normal",
+                "params": {
+                  "mu": 0,
+                  "sigma": 1
+                },
+                "color": 1
+              },
+              {
+                "name": "대립가설",
+                "fn": "normal",
+                "params": {
+                  "mu": 2.8,
+                  "sigma": 1
+                },
+                "dashed": true
+              }
+            ],
+            "bands": [
+              {
+                "from": -3.2,
+                "to": 1.98729,
+                "series": 1,
+                "color": 0,
+                "opacity": 0.3
+              },
+              {
+                "from": 1.98729,
+                "to": 5.2,
+                "series": 0,
+                "color": 1,
+                "opacity": 0.35
+              }
+            ],
+            "marks": [
+              {
+                "x": -1.98729
+              },
+              {
+                "x": 1.98729,
+                "label": "critical t = 1.98729"
+              }
+            ],
+            "notes": [
+              {
+                "x": 1.6,
+                "y": 0.08,
+                "text": "β"
+              },
+              {
+                "x": 2.5,
+                "y": 0.07,
+                "text": "α/2"
+              },
+              {
+                "x": -0.9,
+                "y": 0.36,
+                "text": "귀무가설",
+                "anchor": "end"
+              },
+              {
+                "x": 3.7,
+                "y": 0.36,
+                "text": "대립가설",
+                "anchor": "start"
+              }
+            ]
+          },
+          "caption": "개념도. t 분포 대신 정규분포로 그렸고, 대립가설의 위치는 예시"
+        },
+        {
           "t": "figure",
           "page": 14,
           "src": "kb/figures/bios-14/p14-4.webp",
           "width": 480,
           "height": 183,
-          "kind": "chart"
+          "kind": "chart",
+          "rebuilt": "svg"
         },
         {
           "t": "figure",

@@ -7,7 +7,7 @@
 //   states state transition diagram: { nodes: [{ id, label, sub?, x, y, tone? }], edges: [{ from, to, label?, both?, dashed?, offset? }],
 //          loops?: [id | { id, side?, label? }], notes?: [{ x, y, text, box? }] }
 //   flow   flowchart on a grid: { nodes: [{ id, label, x, y, shape?: 'box' | 'pill' | 'diamond', w?, h?, tone? }],
-//          edges: [{ from, to, label?, both?, down?, route? }], col?, row? }
+//          edges: [{ from, to, label?, at?: [x, y], both?, down?, route? }], col?, row? }
 //   timeline ticks on a line: { points: [label], above?: [label], gap? }
 //   venn   three sets: { sets: [a, b, c], values: { a, b, c, ab, ac, bc, abc } }
 // Labels may hold line breaks (\n). Coordinates in states and flow are grid cells.
@@ -163,7 +163,7 @@ function flow(spec, id) {
   const at = node => [PAD + W(node) / 2 + node.x * COL, PAD + 20 + node.y * ROW];
   const byId = Object.fromEntries(spec.nodes.map(node => [node.id, node]));
   let body = marker(`${id}-a`);
-  let maxX = 0; let maxY = 0;
+  let maxX = 0; let maxY = 0; let minY = 0;
   for (const edge of spec.edges ?? []) {
     const a = byId[edge.from]; const b = byId[edge.to];
     if (!a || !b) throw new Error(`없는 상자로 가는 화살표: ${edge.from} -> ${edge.to}`);
@@ -176,8 +176,9 @@ function flow(spec, id) {
     else d = `M${ax + (bx > ax ? W(a) / 2 : -W(a) / 2)},${ay} H${bx} V${by + (by > ay ? -H(b) / 2 : H(b) / 2)}`;
     body += `<path class="kb-dg-line" d="${d}" marker-end="url(#${id}-a)"${edge.both ? ` marker-start="url(#${id}-a)"` : ''}/>`;
     if (edge.label) {
-      const lx = Math.abs(ax - bx) < 1 ? ax + 8 : (ax + bx) / 2; const ly = Math.abs(ax - bx) < 1 ? (ay + by) / 2 : ay - 9;
-      body += textBlock(lx, ly, edge.label, { size: 12, cls: 'kb-dg-sub', anchor: Math.abs(ax - bx) < 1 ? 'start' : 'middle' });
+      // `at` places a label by hand, in pixels, where the default spot would sit on a box or line.
+      const lx = edge.at ? edge.at[0] : Math.abs(ax - bx) < 1 ? ax + 8 : (ax + bx) / 2; const ly = edge.at ? edge.at[1] : Math.abs(ax - bx) < 1 ? (ay + by) / 2 : ay - 9;
+      body += textBlock(lx, ly, edge.label, { size: 12, cls: 'kb-dg-sub', anchor: edge.at || Math.abs(ax - bx) >= 1 ? 'middle' : 'start' });
     }
   }
   for (const node of spec.nodes) {
@@ -186,9 +187,11 @@ function flow(spec, id) {
     if (node.shape === 'diamond') body += `<path class="kb-dg-box${tone}" d="M${x},${y - h / 2 - 8} L${x + w / 2},${y} L${x},${y + h / 2 + 8} L${x - w / 2},${y} z"/>`;
     else body += `<rect class="kb-dg-box${tone}" x="${x - w / 2}" y="${y - h / 2}" width="${w}" height="${h}" rx="${node.shape === 'pill' ? h / 2 : 4}"/>`;
     body += textBlock(x, y, node.label, { size: 13, cls: 'kb-dg-label' });
-    maxX = Math.max(maxX, x + w / 2); maxY = Math.max(maxY, y + h / 2 + 8);
+    maxX = Math.max(maxX, x + w / 2); maxY = Math.max(maxY, y + h / 2 + 8); minY = Math.min(minY, y - h / 2 - 8);
   }
-  return svg(maxX + PAD, maxY + PAD, body, spec.title ?? '흐름도');
+  // A tall box in the first row reaches above the top margin; the picture grows to hold it.
+  const y0 = Math.min(0, minY - PAD);
+  return svg(maxX + PAD, maxY + PAD - y0, body, spec.title ?? '흐름도', 0, y0);
 }
 
 // A time line with labelled ticks: { points: [label], above?: [label between two ticks] }.

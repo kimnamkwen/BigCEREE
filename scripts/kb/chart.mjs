@@ -6,13 +6,16 @@
 // Spec types:
 //   bar     { categories, values, name?, xLabel?, yLabel?, format? }
 //   line    { series: [{ name, points: [[x, y, lo?, hi?]], step?, dashed?, markers?, hollow? }], x: [min, max], y: [min, max], xLabel?, yLabel?, format?, xTicks?, yTicks? }
-//           a point with lo and hi gets an error bar; `segments` draw guide lines
+//           a point with lo and hi gets an error bar, `line: false` draws the markers only; `segments` draw guide lines
 //           ({ from: [x, y], to: [x, y], dashed?, arrow?: 'end' | 'both' }) in the axis colour.
 //   fn      like line, but each series is { name, fn, params, from?, to? } sampled at build time;
 //           fn is one of normal, f, logistic, weibullHazard; `bands` shade [from, to] under the first series,
 //           `marks` draw labelled vertical lines.
 //   dots    { groups: [{ name, values }], y: [min, max], yLabel? } with each group's mean
 //   forest  { rows: [{ label, est, lo, hi, note? }], ref: 1, log?: true, x: [min, max], xLabel? }
+//   box     { groups: [{ name, min, q1, median, q3, max }], y: [min, max], yLabel? }
+// line and fn also take `polygons` ({ points, color?, opacity? }), shaded areas
+// drawn under the lines, and `bands` may name the series they shade under.
 import { createHash } from 'node:crypto';
 
 const COLORS = ['#257de0', '#f47230', '#00b894', '#f2a600'];
@@ -97,9 +100,10 @@ function line(spec, id) {
   }) : spec.series;
   const f = frame({ width, height, x: spec.x, y: spec.y, xLabel: spec.xLabel, yLabel: spec.yLabel, format: spec.format, xTicks: spec.xTicks, yTicks: spec.yTicks, xFormat: spec.xFormat });
   let body = `<defs><clipPath id="${id}-c"><rect x="${f.m.left}" y="${f.m.top}" width="${f.width - f.m.left - f.m.right}" height="${f.height - f.m.top - f.m.bottom}"/></clipPath></defs>` + f.body;
-  // Shaded areas under the first series, e.g. 95% of a normal curve.
+  for (const poly of spec.polygons ?? []) body += `<path class="kb-ch-band" clip-path="url(#${id}-c)" fill="${COLORS[poly.color ?? 0]}" fill-opacity="${poly.opacity ?? 0.16}" d="M${poly.points.map(([x, y]) => `${f.sx(x)},${f.sy(y)}`).join(' L')} Z"/>`;
+  // Shaded areas under a series (the first unless named), e.g. 95% of a normal curve.
   for (const band of spec.bands ?? []) {
-    const pts = series[0].points.filter(([x]) => x >= band.from && x <= band.to);
+    const pts = series[band.series ?? 0].points.filter(([x]) => x >= band.from && x <= band.to);
     if (pts.length) body += `<path class="kb-ch-band" clip-path="url(#${id}-c)" fill="${COLORS[band.color ?? 0]}" fill-opacity="${band.opacity ?? 0.16}" d="M${f.sx(pts[0][0])},${f.sy(0)} ${pts.map(([x, y]) => `L${f.sx(x)},${f.sy(y)}`).join(' ')} L${f.sx(pts.at(-1)[0])},${f.sy(0)} Z"/>`;
     if (band.label) body += text(f.sx((band.from + band.to) / 2), f.sy(band.labelY ?? (spec.y[1] * 0.12)), band.label, { size: 12 });
   }
@@ -111,7 +115,7 @@ function line(spec, id) {
       else if (s.step) d += ` H${f.sx(x)} V${f.sy(y)}`;
       else d += ` L${f.sx(x)},${f.sy(y)}`;
     });
-    body += `<path class="kb-ch-line" clip-path="url(#${id}-c)" stroke="${color}"${s.dashed ? ' stroke-dasharray="5 3"' : ''} d="${d}"/>`;
+    if (s.line !== false) body += `<path class="kb-ch-line" clip-path="url(#${id}-c)" stroke="${color}"${s.dashed ? ' stroke-dasharray="5 3"' : ''} d="${d}"/>`;
     for (const [x, , lo, hi] of s.points) if (hi !== undefined) body += `<path class="kb-ch-err" stroke="${color}" d="M${f.sx(x) - 4},${f.sy(lo)} H${f.sx(x) + 4} M${f.sx(x)},${f.sy(lo)} V${f.sy(hi)} M${f.sx(x) - 4},${f.sy(hi)} H${f.sx(x) + 4}"/>`;
     if (s.markers) for (const [x, y, lo, hi] of s.points) body += `<circle class="kb-ch-dot" cx="${f.sx(x)}" cy="${f.sy(y)}" r="4" fill="${color}"${s.hollow ? ` style="fill: var(--card); stroke: ${color}"` : ''}><title>${esc(`${s.name ? `${s.name}, ` : ''}${fmt(x, spec.xFormat)}: ${fmt(y, spec.format)}${hi !== undefined ? ` (${fmt(lo, spec.format)}~${fmt(hi, spec.format)})` : ''}`)}</title></circle>`;
     else body += `<path class="kb-ch-hit" d="${d}"><title>${esc(s.name ?? '')}</title></path>`;
@@ -154,6 +158,22 @@ function forest(spec) {
   return svg(width, height, body, spec.title ?? '위험비');
 }
 
+// Box plots: { groups: [{ name, min, q1, median, q3, max }], y: [min, max], yLabel? }.
+function box(spec) {
+  const width = spec.width ?? Math.max(320, spec.groups.length * 110 + 80);
+  const f = frame({ width, height: spec.height ?? 280, x: [0, spec.groups.length], y: spec.y, yLabel: spec.yLabel, xLabel: spec.xLabel, xTicks: [], yTicks: spec.yTicks });
+  let body = f.body;
+  spec.groups.forEach((g, i) => {
+    const cx = f.sx(i + 0.5); const w = 24;
+    const tip = `${g.name}: 최솟값 ${g.min}, Q1 ${g.q1}, 중앙값 ${g.median}, Q3 ${g.q3}, 최댓값 ${g.max}`;
+    body += `<path class="kb-ch-err" stroke="${COLORS[0]}" d="M${cx},${f.sy(g.max)} V${f.sy(g.q3)} M${cx},${f.sy(g.q1)} V${f.sy(g.min)} M${cx - 8},${f.sy(g.max)} H${cx + 8} M${cx - 8},${f.sy(g.min)} H${cx + 8}"/>`;
+    body += `<rect class="kb-ch-box" x="${cx - w}" y="${f.sy(g.q3)}" width="${w * 2}" height="${f.sy(g.q1) - f.sy(g.q3)}" rx="2" fill="${COLORS[0]}" fill-opacity="0.18" stroke="${COLORS[0]}"><title>${esc(tip)}</title></rect>`;
+    body += `<line x1="${cx - w}" x2="${cx + w}" y1="${f.sy(g.median)}" y2="${f.sy(g.median)}" stroke="${COLORS[0]}" stroke-width="2"/>`;
+    body += text(cx, f.height - f.m.bottom + 14, g.name, { size: 11, cls: 'kb-ch-axis' });
+  });
+  return svg(f.width, f.height, body, spec.title ?? '상자그림');
+}
+
 // Points per group with the group mean: { groups: [{ name, values }], yLabel?, y: [min, max] }.
 function dots(spec) {
   const width = spec.width ?? Math.max(320, spec.groups.length * 90 + 80);
@@ -178,7 +198,8 @@ export function chartSvg(spec) {
     case 'line': case 'fn': return line(spec, id);
     case 'forest': return forest(spec);
     case 'dots': return dots(spec);
+    case 'box': return box(spec);
     default: throw new Error(`알 수 없는 그래프 종류입니다: ${spec.type}`);
   }
 }
-export const CHART_TYPES = new Set(['bar', 'line', 'fn', 'forest', 'dots']);
+export const CHART_TYPES = new Set(['bar', 'line', 'fn', 'forest', 'dots', 'box']);

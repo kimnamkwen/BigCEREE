@@ -1538,12 +1538,159 @@
           "kind": "screen"
         },
         {
+          "t": "p",
+          "text": "status - ovals, transition - arrow, cycle - 3months",
+          "page": 28,
+          "from": "image"
+        },
+        {
+          "t": "diagram",
+          "page": 28,
+          "from": "image",
+          "spec": {
+            "type": "states",
+            "title": "Markov model of chronic low back pain",
+            "col": 230,
+            "nodes": [
+              {
+                "id": "a",
+                "label": "Acute LBP",
+                "sub": "cALBP, uALBP",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "c",
+                "label": "Chronic LBP",
+                "sub": "cCLBP, uCLBP",
+                "x": 1,
+                "y": 1
+              },
+              {
+                "id": "w",
+                "label": "Well",
+                "sub": "cWell, uWell",
+                "x": 0,
+                "y": 2
+              },
+              {
+                "id": "d",
+                "label": "Death",
+                "x": 2,
+                "y": 0,
+                "tone": "red"
+              }
+            ],
+            "edges": [
+              {
+                "from": "a",
+                "to": "c",
+                "label": "tATC"
+              },
+              {
+                "from": "a",
+                "to": "w",
+                "label": "tATW"
+              },
+              {
+                "from": "a",
+                "to": "d",
+                "label": "MP[sex,age]"
+              },
+              {
+                "from": "c",
+                "to": "d",
+                "label": "MP[sex,age]"
+              },
+              {
+                "from": "c",
+                "to": "w",
+                "label": "tCTW",
+                "offset": 7
+              },
+              {
+                "from": "w",
+                "to": "c",
+                "label": "tWTC",
+                "offset": 7
+              },
+              {
+                "from": "w",
+                "to": "d",
+                "label": "MP[sex,age]"
+              }
+            ],
+            "loops": [
+              {
+                "id": "c",
+                "side": "right",
+                "label": "tCTC"
+              },
+              {
+                "id": "w",
+                "side": "left",
+                "label": "tWTW"
+              }
+            ]
+          },
+          "caption": "Figure 1 Markov model of chronic low back pain"
+        },
+        {
+          "t": "table",
+          "rows": [
+            [
+              "Transition Matrix",
+              "aLBP",
+              "cLBP",
+              "Well",
+              "Death"
+            ],
+            [
+              "aLBP",
+              "–",
+              "tATC",
+              "tATW",
+              "MP"
+            ],
+            [
+              "cLBP",
+              "–",
+              "tCTC",
+              "tCTW",
+              "MP"
+            ],
+            [
+              "Well",
+              "–",
+              "tWTC",
+              "tWTW",
+              "MP"
+            ],
+            [
+              "Death",
+              "–",
+              "–",
+              "–",
+              "–"
+            ]
+          ],
+          "page": 28,
+          "from": "image"
+        },
+        {
+          "t": "p",
+          "text": "전이확률 변수는 t, 상태 비용 변수는 c, 상태 효용 변수는 u로 시작한다. 표의 –는 원 그림에서 색으로 칠한 칸이다.",
+          "page": 28,
+          "from": "image"
+        },
+        {
           "t": "figure",
           "page": 28,
           "src": "kb/figures/econ-01/p28-2.webp",
           "width": 479,
           "height": 302,
-          "kind": "diagram"
+          "kind": "diagram",
+          "rebuilt": "svg"
         }
       ]
     }

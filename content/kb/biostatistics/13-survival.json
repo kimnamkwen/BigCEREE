@@ -204,12 +204,290 @@
           "rebuilt": "svg"
         },
         {
+          "t": "p",
+          "text": "× event, ○ censored",
+          "page": 8,
+          "from": "image"
+        },
+        {
+          "t": "chart",
+          "page": 8,
+          "from": "image",
+          "spec": {
+            "type": "line",
+            "title": "모든 대상자의 추적이 같은 시점에서 시작되는 경우",
+            "x": [
+              -0.3,
+              11.6
+            ],
+            "y": [
+              0.4,
+              5.6
+            ],
+            "xTicks": [],
+            "yTicks": [],
+            "xLabel": "Time",
+            "legend": false,
+            "width": 360,
+            "height": 220,
+            "series": [
+              {
+                "name": "추적",
+                "line": false,
+                "points": [
+                  [
+                    0,
+                    1
+                  ]
+                ]
+              }
+            ],
+            "segments": [
+              {
+                "from": [
+                  0,
+                  5
+                ],
+                "to": [
+                  6.9,
+                  5
+                ]
+              },
+              {
+                "from": [
+                  0,
+                  4
+                ],
+                "to": [
+                  9.5,
+                  4
+                ]
+              },
+              {
+                "from": [
+                  0,
+                  3
+                ],
+                "to": [
+                  4.4,
+                  3
+                ]
+              },
+              {
+                "from": [
+                  0,
+                  2
+                ],
+                "to": [
+                  8.5,
+                  2
+                ]
+              },
+              {
+                "from": [
+                  0,
+                  1
+                ],
+                "to": [
+                  6.5,
+                  1
+                ]
+              },
+              {
+                "from": [
+                  10,
+                  0.4
+                ],
+                "to": [
+                  10,
+                  5.6
+                ]
+              }
+            ],
+            "notes": [
+              {
+                "x": 7.15,
+                "y": 5,
+                "text": "×",
+                "anchor": "start"
+              },
+              {
+                "x": 9.75,
+                "y": 4,
+                "text": "○",
+                "anchor": "start"
+              },
+              {
+                "x": 4.65,
+                "y": 3,
+                "text": "○",
+                "anchor": "start"
+              },
+              {
+                "x": 8.75,
+                "y": 2,
+                "text": "×",
+                "anchor": "start"
+              },
+              {
+                "x": 6.75,
+                "y": 1,
+                "text": "×",
+                "anchor": "start"
+              },
+              {
+                "x": 10.15,
+                "y": 0.6,
+                "text": "연구 종료시점",
+                "anchor": "start"
+              }
+            ]
+          },
+          "caption": "선의 길이와 위치는 원 그림에서 읽은 근삿값"
+        },
+        {
+          "t": "chart",
+          "spec": {
+            "type": "line",
+            "title": "모든 대상자의 추적이 각기 다른(calendar time) 시점에서부터 시작되는 경우",
+            "x": [
+              -0.3,
+              11.6
+            ],
+            "y": [
+              0.4,
+              5.6
+            ],
+            "xTicks": [],
+            "yTicks": [],
+            "xLabel": "Time",
+            "legend": false,
+            "width": 360,
+            "height": 220,
+            "series": [
+              {
+                "name": "추적",
+                "line": false,
+                "points": [
+                  [
+                    0,
+                    1
+                  ]
+                ]
+              }
+            ],
+            "segments": [
+              {
+                "from": [
+                  0,
+                  5
+                ],
+                "to": [
+                  7,
+                  5
+                ]
+              },
+              {
+                "from": [
+                  4.1,
+                  4
+                ],
+                "to": [
+                  9.7,
+                  4
+                ]
+              },
+              {
+                "from": [
+                  2.2,
+                  3
+                ],
+                "to": [
+                  4.5,
+                  3
+                ]
+              },
+              {
+                "from": [
+                  0,
+                  2
+                ],
+                "to": [
+                  8.6,
+                  2
+                ]
+              },
+              {
+                "from": [
+                  4.2,
+                  1
+                ],
+                "to": [
+                  6.7,
+                  1
+                ]
+              },
+              {
+                "from": [
+                  10,
+                  0.4
+                ],
+                "to": [
+                  10,
+                  5.6
+                ]
+              }
+            ],
+            "notes": [
+              {
+                "x": 7.25,
+                "y": 5,
+                "text": "×",
+                "anchor": "start"
+              },
+              {
+                "x": 9.95,
+                "y": 4,
+                "text": "○",
+                "anchor": "start"
+              },
+              {
+                "x": 4.75,
+                "y": 3,
+                "text": "○",
+                "anchor": "start"
+              },
+              {
+                "x": 8.85,
+                "y": 2,
+                "text": "×",
+                "anchor": "start"
+              },
+              {
+                "x": 6.95,
+                "y": 1,
+                "text": "×",
+                "anchor": "start"
+              },
+              {
+                "x": 10.15,
+                "y": 0.6,
+                "text": "연구 종료시점",
+                "anchor": "start"
+              }
+            ]
+          },
+          "page": 8,
+          "from": "image"
+        },
+        {
           "t": "figure",
           "page": 8,
           "src": "kb/figures/bios-13/p08-1.webp",
           "width": 752,
           "height": 272,
-          "kind": "chart"
+          "kind": "chart",
+          "rebuilt": "svg"
         },
         {
           "t": "h4",
@@ -836,11 +1114,332 @@
           "rebuilt": "text"
         },
         {
+          "t": "list",
+          "items": [
+            {
+              "text": "격자선에 cross 하는 사람만 분모에 들어감"
+            },
+            {
+              "text": "동그라미 표시 - censoring"
+            },
+            {
+              "text": "X 표시 - 사망 혹 event 발생"
+            }
+          ],
+          "page": 18,
+          "from": "image"
+        },
+        {
+          "t": "chart",
+          "page": 18,
+          "from": "image",
+          "spec": {
+            "type": "line",
+            "title": "환자별 추적",
+            "x": [
+              -0.6,
+              6.6
+            ],
+            "y": [
+              0.4,
+              5.6
+            ],
+            "xTicks": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "yTicks": [],
+            "xFormat": 0,
+            "xLabel": "시간(개월)",
+            "legend": false,
+            "width": 460,
+            "height": 240,
+            "series": [
+              {
+                "name": "추적",
+                "line": false,
+                "points": [
+                  [
+                    0,
+                    1
+                  ]
+                ]
+              }
+            ],
+            "segments": [
+              {
+                "from": [
+                  0,
+                  5
+                ],
+                "to": [
+                  3,
+                  5
+                ]
+              },
+              {
+                "from": [
+                  0,
+                  4
+                ],
+                "to": [
+                  5,
+                  4
+                ]
+              },
+              {
+                "from": [
+                  0,
+                  3
+                ],
+                "to": [
+                  4,
+                  3
+                ]
+              },
+              {
+                "from": [
+                  0,
+                  2
+                ],
+                "to": [
+                  1,
+                  2
+                ]
+              },
+              {
+                "from": [
+                  0,
+                  1
+                ],
+                "to": [
+                  6,
+                  1
+                ]
+              },
+              {
+                "from": [
+                  1,
+                  0.4
+                ],
+                "to": [
+                  1,
+                  5.4
+                ],
+                "dashed": true
+              },
+              {
+                "from": [
+                  2,
+                  0.4
+                ],
+                "to": [
+                  2,
+                  5.4
+                ],
+                "dashed": true
+              },
+              {
+                "from": [
+                  3,
+                  0.4
+                ],
+                "to": [
+                  3,
+                  5.4
+                ],
+                "dashed": true
+              },
+              {
+                "from": [
+                  4,
+                  0.4
+                ],
+                "to": [
+                  4,
+                  5.4
+                ],
+                "dashed": true
+              },
+              {
+                "from": [
+                  5,
+                  0.4
+                ],
+                "to": [
+                  5,
+                  5.4
+                ],
+                "dashed": true
+              },
+              {
+                "from": [
+                  6,
+                  0.4
+                ],
+                "to": [
+                  6,
+                  5.4
+                ],
+                "dashed": true
+              }
+            ],
+            "notes": [
+              {
+                "x": 3,
+                "y": 5,
+                "text": "×"
+              },
+              {
+                "x": 5,
+                "y": 4,
+                "text": "×"
+              },
+              {
+                "x": 4,
+                "y": 3,
+                "text": "○"
+              },
+              {
+                "x": 1,
+                "y": 2,
+                "text": "×"
+              },
+              {
+                "x": 6,
+                "y": 1,
+                "text": "○"
+              },
+              {
+                "x": -0.35,
+                "y": 5,
+                "text": "환자 1",
+                "anchor": "end"
+              },
+              {
+                "x": -0.35,
+                "y": 4,
+                "text": "환자 2",
+                "anchor": "end"
+              },
+              {
+                "x": -0.35,
+                "y": 3,
+                "text": "환자 3",
+                "anchor": "end"
+              },
+              {
+                "x": -0.35,
+                "y": 2,
+                "text": "환자 4",
+                "anchor": "end"
+              },
+              {
+                "x": -0.35,
+                "y": 1,
+                "text": "환자 5",
+                "anchor": "end"
+              }
+            ]
+          }
+        },
+        {
+          "t": "chart",
+          "spec": {
+            "type": "line",
+            "title": "Kaplan-Meier Curve",
+            "x": [
+              0,
+              6.6
+            ],
+            "y": [
+              0,
+              1.05
+            ],
+            "xTicks": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "yTicks": [
+              0,
+              0.2,
+              0.4,
+              0.6,
+              0.8,
+              1
+            ],
+            "format": 1,
+            "xFormat": 0,
+            "xLabel": "시간(개월)",
+            "yLabel": "생존율",
+            "legend": false,
+            "width": 460,
+            "height": 240,
+            "series": [
+              {
+                "name": "생존율",
+                "step": true,
+                "color": 1,
+                "points": [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    1,
+                    0.8
+                  ],
+                  [
+                    3,
+                    0.6
+                  ],
+                  [
+                    5,
+                    0.3
+                  ],
+                  [
+                    6,
+                    0.3
+                  ]
+                ]
+              }
+            ]
+          },
+          "page": 18,
+          "from": "image"
+        },
+        {
+          "t": "p",
+          "text": "각 개월의 생존율",
+          "page": 18,
+          "from": "image"
+        },
+        {
           "t": "formula",
           "text": "",
           "tex": "\\begin{aligned} \\text{1개월} &= \\frac{5-1}{5} = 0.8 \\\\ \\text{3개월} &= \\frac{4-1}{4} \\\\ \\text{5개월} &= \\frac{2-1}{2} \\end{aligned}",
           "page": 18,
           "from": "image"
+        },
+        {
+          "t": "p",
+          "page": 18,
+          "from": "image",
+          "text": "2개월, 4개월, 6개월 : censoring 되므로 계산 안함"
+        },
+        {
+          "t": "p",
+          "page": 18,
+          "from": "image",
+          "text": "6개월 누적 생존확률 : 조건부 확률이 됨. 각 개월의 확률을 곱해서 계산함."
         },
         {
           "t": "formula",
@@ -850,12 +1449,19 @@
           "from": "image"
         },
         {
+          "t": "p",
+          "page": 18,
+          "from": "image",
+          "text": "Median survival time : 생존 확률이 50%가 되는 시점"
+        },
+        {
           "t": "figure",
           "page": 18,
           "src": "kb/figures/bios-13/p18-1.webp",
           "width": 750,
           "height": 468,
-          "kind": "chart"
+          "kind": "chart",
+          "rebuilt": "svg"
         },
         {
           "t": "h3",

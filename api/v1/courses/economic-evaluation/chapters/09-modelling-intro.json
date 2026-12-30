@@ -830,13 +830,416 @@
           "from": "original"
         },
         {
+          "t": "diagram",
+          "page": 26,
+          "from": "image",
+          "spec": {
+            "type": "flow",
+            "title": "Schematic of choice of model type for evaluating health care interventions",
+            "col": 168,
+            "row": 96,
+            "w": 140,
+            "nodes": [
+              {
+                "id": "q1",
+                "label": "Queues, interaction\nbetween individuals,\nor a highly variable\nsystem?",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "q2",
+                "label": "Time to build and\nsimulation acceptable\nto model users?",
+                "x": 1,
+                "y": 0
+              },
+              {
+                "id": "des1",
+                "label": "Discrete event\nsimulation",
+                "x": 2,
+                "y": 0,
+                "tone": "green"
+              },
+              {
+                "id": "q3",
+                "label": "Can the model\nbe simplified?",
+                "x": 1,
+                "y": 1
+              },
+              {
+                "id": "ab",
+                "label": "Abandon",
+                "x": 2,
+                "y": 1,
+                "shape": "pill"
+              },
+              {
+                "id": "dt",
+                "label": "Decision tree",
+                "x": 3,
+                "y": 1,
+                "tone": "green"
+              },
+              {
+                "id": "q4",
+                "label": "Can patient path\nways be represented\nby a decision tree?",
+                "x": 0,
+                "y": 2
+              },
+              {
+                "id": "q5",
+                "label": "Is it a population\nmodel?",
+                "x": 1,
+                "y": 2
+              },
+              {
+                "id": "q6",
+                "label": "Is it a long term\nintervention?",
+                "x": 2,
+                "y": 2
+              },
+              {
+                "id": "q7",
+                "label": "Does intervention\nhappen more\nthan once?",
+                "x": 3,
+                "y": 2
+              },
+              {
+                "id": "q8",
+                "label": "Is error\nacceptable?",
+                "x": 3,
+                "y": 3
+              },
+              {
+                "id": "q9",
+                "label": "Is a Markov model\nquicker to build and\nan acceptable size?",
+                "x": 0,
+                "y": 4
+              },
+              {
+                "id": "mk",
+                "label": "Markov model",
+                "x": 1,
+                "y": 4,
+                "tone": "green"
+              },
+              {
+                "id": "q10",
+                "label": "Is the speed of the\nsimulation acceptable\nto model users?",
+                "x": 0,
+                "y": 5
+              },
+              {
+                "id": "des2",
+                "label": "Discrete event\nsimulation",
+                "x": 2,
+                "y": 5,
+                "tone": "green"
+              }
+            ],
+            "edges": [
+              {
+                "from": "q1",
+                "to": "q2",
+                "label": "Yes"
+              },
+              {
+                "from": "q2",
+                "to": "des1",
+                "label": "Yes"
+              },
+              {
+                "from": "q2",
+                "to": "q3",
+                "label": "No"
+              },
+              {
+                "from": "q3",
+                "to": "ab",
+                "label": "No"
+              },
+              {
+                "from": "q3",
+                "to": "q4",
+                "label": "Yes",
+                "at": [
+                  170,
+                  122
+                ]
+              },
+              {
+                "from": "q1",
+                "to": "q4",
+                "label": "No",
+                "at": [
+                  102,
+                  92
+                ]
+              },
+              {
+                "from": "q4",
+                "to": "q5",
+                "label": "Yes"
+              },
+              {
+                "from": "q5",
+                "to": "q6",
+                "label": "No"
+              },
+              {
+                "from": "q6",
+                "to": "q7",
+                "label": "No"
+              },
+              {
+                "from": "q7",
+                "to": "dt",
+                "label": "No"
+              },
+              {
+                "from": "q7",
+                "to": "q8",
+                "label": "Yes"
+              },
+              {
+                "from": "q8",
+                "to": "dt",
+                "label": "Yes",
+                "route": "M660,324 H676 V132 H660",
+                "at": [
+                  690,
+                  228
+                ]
+              },
+              {
+                "from": "q8",
+                "to": "q9",
+                "label": "No",
+                "at": [
+                  430,
+                  315
+                ]
+              },
+              {
+                "from": "q4",
+                "to": "q9",
+                "label": "No",
+                "at": [
+                  102,
+                  292
+                ]
+              },
+              {
+                "from": "q5",
+                "to": "q9",
+                "label": "Yes",
+                "down": true,
+                "at": [
+                  270,
+                  268
+                ]
+              },
+              {
+                "from": "q6",
+                "to": "q9",
+                "label": "Yes",
+                "down": true,
+                "at": [
+                  438,
+                  268
+                ]
+              },
+              {
+                "from": "q9",
+                "to": "mk",
+                "label": "Yes"
+              },
+              {
+                "from": "q9",
+                "to": "q10",
+                "label": "No"
+              },
+              {
+                "from": "q10",
+                "to": "des2",
+                "label": "Yes",
+                "at": [
+                  300,
+                  507
+                ]
+              },
+              {
+                "from": "q10",
+                "to": "mk",
+                "label": "No",
+                "route": "M156,500 H214 V437",
+                "at": [
+                  228,
+                  470
+                ]
+              }
+            ]
+          },
+          "caption": "Figure 5. 첫 질문은 원문의 \"Is the use of queues necessary, is interaction between individuals important or is the system highly variable?\"를 줄인 것"
+        },
+        {
           "t": "figure",
           "page": 26,
           "src": "kb/figures/econ-09/p26-original.webp",
           "width": 705,
           "height": 404,
           "original": true,
-          "kind": "diagram"
+          "kind": "diagram",
+          "rebuilt": "svg"
+        },
+        {
+          "t": "diagram",
+          "page": 27,
+          "from": "image",
+          "spec": {
+            "type": "flow",
+            "title": "Model type selection flowchart (sugar tax)",
+            "col": 180,
+            "row": 92,
+            "w": 150,
+            "nodes": [
+              {
+                "id": "mp",
+                "label": "Modelling problem",
+                "x": 0,
+                "y": 0,
+                "shape": "pill"
+              },
+              {
+                "id": "q1",
+                "label": "Is interaction\nbetween individuals\nimportant?",
+                "x": 0,
+                "y": 1
+              },
+              {
+                "id": "q2",
+                "label": "Is individual level\nmodelling needed?",
+                "x": 1,
+                "y": 1
+              },
+              {
+                "id": "sd",
+                "label": "System dynamics\nmodel or Markov\nchain model",
+                "x": 1,
+                "y": 0,
+                "tone": "green"
+              },
+              {
+                "id": "des",
+                "label": "Discrete event\nsimulation",
+                "x": 2,
+                "y": 1,
+                "tone": "green"
+              },
+              {
+                "id": "q3",
+                "label": "Is timing important\nfor costs or health\noutcomes?",
+                "x": 0,
+                "y": 2
+              },
+              {
+                "id": "q4",
+                "label": "Is the knowledge of\nvariability important?",
+                "x": 1,
+                "y": 2
+              },
+              {
+                "id": "q5",
+                "label": "Is patient\nheterogeneity\nimportant?",
+                "x": 2,
+                "y": 2
+              },
+              {
+                "id": "spl",
+                "label": "Simulation\npatient-level\nMarkov model",
+                "x": 3,
+                "y": 2,
+                "tone": "green"
+              },
+              {
+                "id": "dt",
+                "label": "Decision tree or\nComparative risk\nassessment",
+                "x": 0,
+                "y": 3,
+                "tone": "green"
+              },
+              {
+                "id": "mm",
+                "label": "Markov model\n(deterministic)",
+                "x": 1,
+                "y": 3,
+                "tone": "green"
+              },
+              {
+                "id": "smm",
+                "label": "Simulation\nMarkov model",
+                "x": 2,
+                "y": 3,
+                "tone": "orange"
+              }
+            ],
+            "edges": [
+              {
+                "from": "mp",
+                "to": "q1"
+              },
+              {
+                "from": "q1",
+                "to": "q2",
+                "label": "Yes"
+              },
+              {
+                "from": "q2",
+                "to": "sd",
+                "label": "No"
+              },
+              {
+                "from": "q2",
+                "to": "des",
+                "label": "Yes"
+              },
+              {
+                "from": "q1",
+                "to": "q3",
+                "label": "No"
+              },
+              {
+                "from": "q3",
+                "to": "q4",
+                "label": "Yes"
+              },
+              {
+                "from": "q3",
+                "to": "dt",
+                "label": "No"
+              },
+              {
+                "from": "q4",
+                "to": "q5",
+                "label": "Yes"
+              },
+              {
+                "from": "q4",
+                "to": "mm",
+                "label": "No"
+              },
+              {
+                "from": "q5",
+                "to": "spl",
+                "label": "Yes"
+              },
+              {
+                "from": "q5",
+                "to": "smm",
+                "label": "No"
+              }
+            ]
+          },
+          "caption": "Adapted from Brennan et al. 설탕세 평가에서 고른 모형(Simulation Markov model)을 다른 색으로 표시"
         },
         {
           "t": "figure",
@@ -844,7 +1247,8 @@
           "src": "kb/figures/econ-09/p27-1.webp",
           "width": 743,
           "height": 452,
-          "kind": "diagram"
+          "kind": "diagram",
+          "rebuilt": "svg"
         }
       ]
     },

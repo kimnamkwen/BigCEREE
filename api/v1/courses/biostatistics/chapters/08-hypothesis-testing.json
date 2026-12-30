@@ -215,12 +215,152 @@
           "page": 7
         },
         {
+          "t": "table",
+          "rows": [
+            [
+              "Result \\ Reality",
+              "H0 참",
+              "H0 거짓"
+            ],
+            [
+              "H0 수용",
+              "옳은 결정",
+              "2종 오류(β)"
+            ],
+            [
+              "H0 기각",
+              "1종 오류(α)",
+              "옳은 결정(1−β)"
+            ]
+          ],
+          "page": 8,
+          "from": "image"
+        },
+        {
+          "t": "chart",
+          "page": 8,
+          "from": "image",
+          "spec": {
+            "type": "fn",
+            "title": "귀무가설과 대립가설의 확률분포",
+            "x": [
+              -3.2,
+              5.2
+            ],
+            "y": [
+              0,
+              0.46
+            ],
+            "xTicks": [],
+            "yTicks": [],
+            "xLabel": "μ",
+            "legend": false,
+            "width": 560,
+            "series": [
+              {
+                "name": "귀무가설 확률분포",
+                "fn": "normal",
+                "params": {
+                  "mu": 0,
+                  "sigma": 1
+                },
+                "label": {
+                  "text": "귀무가설 확률분포",
+                  "at": [
+                    0,
+                    0.399
+                  ],
+                  "dx": 0,
+                  "dy": -10,
+                  "anchor": "middle"
+                }
+              },
+              {
+                "name": "대립가설 확률분포",
+                "fn": "normal",
+                "params": {
+                  "mu": 2.2,
+                  "sigma": 1
+                },
+                "color": 3,
+                "label": {
+                  "text": "대립가설 확률분포",
+                  "at": [
+                    2.2,
+                    0.399
+                  ],
+                  "dx": 0,
+                  "dy": -10,
+                  "anchor": "middle"
+                }
+              }
+            ],
+            "bands": [
+              {
+                "from": 1.4,
+                "to": 5.2,
+                "color": 0,
+                "opacity": 0.28
+              },
+              {
+                "from": -3.2,
+                "to": 1.4,
+                "series": 1,
+                "color": 3,
+                "opacity": 0.35
+              }
+            ],
+            "marks": [
+              {
+                "x": 1.4
+              },
+              {
+                "x": 0
+              }
+            ],
+            "notes": [
+              {
+                "x": 0,
+                "y": -0.03,
+                "text": "μ₀"
+              },
+              {
+                "x": 1.4,
+                "y": -0.03,
+                "text": "임계값"
+              },
+              {
+                "x": -1.6,
+                "y": 0.04,
+                "text": "채택역"
+              },
+              {
+                "x": 3.8,
+                "y": 0.04,
+                "text": "기각역"
+              },
+              {
+                "x": 2.1,
+                "y": 0.1,
+                "text": "α"
+              },
+              {
+                "x": 0.85,
+                "y": 0.1,
+                "text": "β"
+              }
+            ]
+          },
+          "caption": "개념도. α는 1종 오류, β는 2종 오류를 범할 확률, 두 분포의 위치는 예시"
+        },
+        {
           "t": "figure",
           "page": 8,
           "src": "kb/figures/bios-08/p08-1.webp",
           "width": 503,
           "height": 459,
-          "kind": "chart"
+          "kind": "chart",
+          "rebuilt": "svg"
         }
       ]
     },

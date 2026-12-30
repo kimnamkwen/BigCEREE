@@ -57,12 +57,98 @@
           "page": 5
         },
         {
+          "t": "chart",
+          "page": 5,
+          "from": "image",
+          "spec": {
+            "type": "box",
+            "title": "그룹별 mmpi1 (control, case)",
+            "y": [
+              48,
+              82
+            ],
+            "yTicks": [
+              50,
+              60,
+              70,
+              80
+            ],
+            "yLabel": "mmpi1",
+            "groups": [
+              {
+                "name": "control",
+                "min": 50,
+                "q1": 56,
+                "median": 63.5,
+                "q3": 70,
+                "max": 79
+              },
+              {
+                "name": "case",
+                "min": 50,
+                "q1": 58,
+                "median": 65,
+                "q3": 71,
+                "max": 78
+              }
+            ]
+          },
+          "caption": "값은 원 그림에서 읽은 근삿값"
+        },
+        {
+          "t": "chart",
+          "spec": {
+            "type": "box",
+            "title": "그룹별 mmpi1 (low, middle, high)",
+            "y": [
+              48,
+              82
+            ],
+            "yTicks": [
+              50,
+              60,
+              70,
+              80
+            ],
+            "yLabel": "mmpi1",
+            "groups": [
+              {
+                "name": "low",
+                "min": 50,
+                "q1": 60,
+                "median": 65,
+                "q3": 70,
+                "max": 79
+              },
+              {
+                "name": "middle",
+                "min": 51,
+                "q1": 57,
+                "median": 64,
+                "q3": 71,
+                "max": 78
+              },
+              {
+                "name": "high",
+                "min": 50,
+                "q1": 56,
+                "median": 59,
+                "q3": 71.5,
+                "max": 76
+              }
+            ]
+          },
+          "page": 5,
+          "from": "image"
+        },
+        {
           "t": "figure",
           "page": 5,
           "src": "kb/figures/bios-10/p05-1.webp",
           "width": 276,
           "height": 198,
-          "kind": "chart"
+          "kind": "chart",
+          "rebuilt": "svg"
         },
         {
           "t": "figure",

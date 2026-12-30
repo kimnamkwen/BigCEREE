@@ -489,13 +489,145 @@
           "page": 16
         },
         {
+          "t": "chart",
+          "page": 17,
+          "from": "image",
+          "spec": {
+            "type": "line",
+            "title": "메타분석 결과의 숲 그림",
+            "x": [
+              -1.6,
+              2.4
+            ],
+            "y": [
+              0.4,
+              5.6
+            ],
+            "xTicks": [],
+            "yTicks": [],
+            "legend": false,
+            "height": 260,
+            "series": [
+              {
+                "name": "연구별 효과",
+                "line": false,
+                "markers": true,
+                "points": [
+                  [
+                    0.66,
+                    5
+                  ],
+                  [
+                    0.16,
+                    4
+                  ],
+                  [
+                    0.76,
+                    3
+                  ],
+                  [
+                    0.16,
+                    2
+                  ]
+                ]
+              },
+              {
+                "name": "통합 효과",
+                "line": false,
+                "markers": true,
+                "color": 1,
+                "points": [
+                  [
+                    0.22,
+                    1
+                  ]
+                ]
+              }
+            ],
+            "segments": [
+              {
+                "from": [
+                  0,
+                  0.5
+                ],
+                "to": [
+                  0,
+                  5.5
+                ]
+              },
+              {
+                "from": [
+                  -0.5,
+                  5
+                ],
+                "to": [
+                  2,
+                  5
+                ]
+              },
+              {
+                "from": [
+                  -1.04,
+                  4
+                ],
+                "to": [
+                  1.36,
+                  4
+                ]
+              },
+              {
+                "from": [
+                  -0.2,
+                  3
+                ],
+                "to": [
+                  1.8,
+                  3
+                ]
+              },
+              {
+                "from": [
+                  -1.04,
+                  2
+                ],
+                "to": [
+                  1.36,
+                  2
+                ]
+              }
+            ],
+            "notes": [
+              {
+                "x": -1.5,
+                "y": 0.6,
+                "text": "Favours drug A",
+                "anchor": "start"
+              },
+              {
+                "x": 2.3,
+                "y": 0.6,
+                "text": "Favours drug B",
+                "anchor": "end"
+              },
+              {
+                "x": 0.45,
+                "y": 1,
+                "text": "통합 효과",
+                "anchor": "start"
+              }
+            ]
+          },
+          "caption": "개념도. 점은 연구별 효과, 가로선은 신뢰구간, 세로선은 효과 없음"
+        },
+        {
           "t": "figure",
           "page": 17,
           "src": "kb/figures/econ-05/p17-original.webp",
           "width": 476,
           "height": 410,
           "original": true,
-          "kind": "chart"
+          "kind": "chart",
+          "rebuilt": "svg"
         },
         {
           "t": "h4",
@@ -1013,13 +1145,179 @@
           "rebuilt": "table"
         },
         {
+          "t": "chart",
+          "page": 32,
+          "from": "image",
+          "spec": {
+            "type": "line",
+            "title": "비용효과 평면의 효율경계선",
+            "x": [
+              0,
+              10
+            ],
+            "y": [
+              0,
+              10.5
+            ],
+            "xTicks": [],
+            "yTicks": [],
+            "xLabel": "효과",
+            "yLabel": "비용",
+            "legend": false,
+            "height": 320,
+            "series": [
+              {
+                "name": "대안",
+                "line": false,
+                "markers": true,
+                "points": [
+                  [
+                    2.15,
+                    3.85
+                  ],
+                  [
+                    3.7,
+                    6
+                  ],
+                  [
+                    6.2,
+                    5.5
+                  ],
+                  [
+                    6.2,
+                    6.5
+                  ],
+                  [
+                    6.2,
+                    8.1
+                  ],
+                  [
+                    7.9,
+                    9.6
+                  ]
+                ]
+              }
+            ],
+            "segments": [
+              {
+                "from": [
+                  0,
+                  0
+                ],
+                "to": [
+                  2.15,
+                  3.85
+                ],
+                "dashed": true
+              },
+              {
+                "from": [
+                  2.15,
+                  3.85
+                ],
+                "to": [
+                  6.2,
+                  5.5
+                ],
+                "dashed": true
+              },
+              {
+                "from": [
+                  0,
+                  0
+                ],
+                "to": [
+                  6.2,
+                  5.5
+                ]
+              },
+              {
+                "from": [
+                  6.2,
+                  5.5
+                ],
+                "to": [
+                  7.9,
+                  9.6
+                ]
+              },
+              {
+                "from": [
+                  6.2,
+                  5.5
+                ],
+                "to": [
+                  6.2,
+                  8.1
+                ]
+              }
+            ],
+            "notes": [
+              {
+                "x": 2.15,
+                "y": 3.3,
+                "text": "A"
+              },
+              {
+                "x": 3.7,
+                "y": 6.6,
+                "text": "B: Dominated st."
+              },
+              {
+                "x": 6.5,
+                "y": 5.3,
+                "text": "C",
+                "anchor": "start"
+              },
+              {
+                "x": 6.5,
+                "y": 6.5,
+                "text": "D",
+                "anchor": "start"
+              },
+              {
+                "x": 6.5,
+                "y": 8.1,
+                "text": "E",
+                "anchor": "start"
+              },
+              {
+                "x": 8.2,
+                "y": 9.6,
+                "text": "F",
+                "anchor": "start"
+              },
+              {
+                "x": 0.6,
+                "y": 4.9,
+                "text": "A: Weakly dominated",
+                "anchor": "start"
+              },
+              {
+                "x": 0.6,
+                "y": 4.3,
+                "text": "(extended dominance)",
+                "anchor": "start"
+              },
+              {
+                "x": 3.4,
+                "y": 2.2,
+                "text": "효율경계선 O–C–F",
+                "anchor": "start"
+              }
+            ]
+          },
+          "caption": "개념도. 점의 위치는 예시"
+        },
+        {
           "t": "figure",
           "page": 32,
           "src": "kb/figures/econ-05/p32-original.webp",
           "width": 690,
           "height": 425,
           "original": true,
-          "kind": "chart"
+          "kind": "chart",
+          "rebuilt": "svg"
         },
         {
           "t": "h3",
