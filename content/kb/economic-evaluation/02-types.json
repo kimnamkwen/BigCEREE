@@ -675,12 +675,26 @@
           "page": 20
         },
         {
+          "t": "list",
+          "page": 21,
+          "from": "image",
+          "items": [
+            {
+              "text": "Increased Quality"
+            },
+            {
+              "text": "Increased Quantity"
+            }
+          ]
+        },
+        {
           "t": "figure",
           "page": 21,
           "src": "kb/figures/econ-02/p21-1.webp",
           "width": 172,
           "height": 77,
-          "kind": "diagram"
+          "kind": "diagram",
+          "rebuilt": "text"
         },
         {
           "t": "figure",
@@ -688,7 +702,8 @@
           "src": "kb/figures/econ-02/p21-2.webp",
           "width": 96,
           "height": 68,
-          "kind": "diagram"
+          "kind": "diagram",
+          "rebuilt": "text"
         },
         {
           "t": "figure",
@@ -696,7 +711,8 @@
           "src": "kb/figures/econ-02/p21-3.webp",
           "width": 184,
           "height": 77,
-          "kind": "diagram"
+          "kind": "diagram",
+          "rebuilt": "text"
         },
         {
           "t": "figure",
@@ -704,7 +720,8 @@
           "src": "kb/figures/econ-02/p21-4.webp",
           "width": 113,
           "height": 75,
-          "kind": "diagram"
+          "kind": "diagram",
+          "rebuilt": "text"
         },
         {
           "t": "formula",

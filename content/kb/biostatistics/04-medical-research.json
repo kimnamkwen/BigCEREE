@@ -239,12 +239,39 @@
           "page": 11
         },
         {
+          "t": "list",
+          "page": 11,
+          "from": "image",
+          "items": [
+            {
+              "text": "Error"
+            },
+            {
+              "text": "Bias"
+            },
+            {
+              "text": "Confounding factors, Effect modifier"
+            },
+            {
+              "text": "Effect – cause (Counterfactual)"
+            },
+            {
+              "text": "→ 위 네 가지: False",
+              "level": 1
+            },
+            {
+              "text": "Cause-effect : Truth"
+            }
+          ]
+        },
+        {
           "t": "figure",
           "page": 11,
           "src": "kb/figures/bios-04/p11-1.webp",
           "width": 696,
           "height": 293,
-          "kind": "diagram"
+          "kind": "diagram",
+          "rebuilt": "text"
         },
         {
           "t": "list",
@@ -2080,12 +2107,155 @@
           "page": 80
         },
         {
+          "t": "diagram",
+          "page": 80,
+          "from": "image",
+          "spec": {
+            "type": "flow",
+            "title": "임상시험 참여자 흐름 (CONSORT)",
+            "col": 230,
+            "row": 72,
+            "w": 200,
+            "nodes": [
+              {
+                "id": "en",
+                "label": "Enrollment",
+                "x": 0,
+                "y": 0,
+                "w": 120,
+                "shape": "pill",
+                "tone": "blue"
+              },
+              {
+                "id": "as",
+                "label": "Assessment for\neligibility (n=63)",
+                "x": 0.9,
+                "y": 0
+              },
+              {
+                "id": "ex",
+                "label": "Excluded (n=3)",
+                "x": 1.9,
+                "y": 0.9
+              },
+              {
+                "id": "ra",
+                "label": "Randomized (n=60)",
+                "x": 0.9,
+                "y": 1.8
+              },
+              {
+                "id": "p1",
+                "label": "Allocated to\nPlacebo group (n=30)",
+                "x": 0,
+                "y": 3
+              },
+              {
+                "id": "al",
+                "label": "Allocation",
+                "x": 1.13,
+                "y": 3,
+                "w": 110,
+                "shape": "pill",
+                "tone": "blue"
+              },
+              {
+                "id": "t1",
+                "label": "Allocated to\nTreatment group (n=30)",
+                "x": 1.8,
+                "y": 3
+              },
+              {
+                "id": "p2",
+                "label": "Lost to follow-up (n=0)",
+                "x": 0,
+                "y": 4
+              },
+              {
+                "id": "fu",
+                "label": "Follow up",
+                "x": 1.13,
+                "y": 4,
+                "w": 110,
+                "shape": "pill",
+                "tone": "blue"
+              },
+              {
+                "id": "t2",
+                "label": "Lost to follow-up (n=0)",
+                "x": 1.8,
+                "y": 4
+              },
+              {
+                "id": "p3",
+                "label": "Analysed (n=30)",
+                "x": 0,
+                "y": 5
+              },
+              {
+                "id": "an",
+                "label": "Analysis",
+                "x": 1.13,
+                "y": 5,
+                "w": 110,
+                "shape": "pill",
+                "tone": "blue"
+              },
+              {
+                "id": "t3",
+                "label": "Analysed (n=30)",
+                "x": 1.8,
+                "y": 5
+              }
+            ],
+            "edges": [
+              {
+                "from": "as",
+                "to": "ra",
+                "route": "M323,64 V146"
+              },
+              {
+                "from": "as",
+                "to": "ex",
+                "route": "M323,105 H430"
+              },
+              {
+                "from": "ra",
+                "to": "p1",
+                "down": true
+              },
+              {
+                "from": "ra",
+                "to": "t1",
+                "down": true
+              },
+              {
+                "from": "p1",
+                "to": "p2"
+              },
+              {
+                "from": "p2",
+                "to": "p3"
+              },
+              {
+                "from": "t1",
+                "to": "t2"
+              },
+              {
+                "from": "t2",
+                "to": "t3"
+              }
+            ]
+          }
+        },
+        {
           "t": "figure",
           "page": 80,
           "src": "kb/figures/bios-04/p80-1.webp",
           "width": 548,
           "height": 427,
-          "kind": "diagram"
+          "kind": "diagram",
+          "rebuilt": "svg"
         }
       ]
     }

@@ -1113,13 +1113,234 @@
       "basis": "number",
       "body": [
         {
+          "t": "diagram",
+          "page": 24,
+          "from": "image",
+          "spec": {
+            "type": "states",
+            "title": "전이확률이 이전 이력과 무관한 모형",
+            "col": 190,
+            "row": 90,
+            "nodes": [
+              {
+                "id": "l",
+                "label": "Local\nrecurrence",
+                "x": 0,
+                "y": 0,
+                "tone": "red"
+              },
+              {
+                "id": "g",
+                "label": "Regional\nrecurrence",
+                "x": 0,
+                "y": 1,
+                "tone": "yellow"
+              },
+              {
+                "id": "r",
+                "label": "Remission",
+                "x": 1,
+                "y": 0.5,
+                "tone": "green"
+              },
+              {
+                "id": "d",
+                "label": "Death",
+                "x": 2,
+                "y": 0.5,
+                "tone": "violet"
+              }
+            ],
+            "edges": [
+              {
+                "from": "l",
+                "to": "r",
+                "label": "T= 3 yrs"
+              },
+              {
+                "from": "g",
+                "to": "r",
+                "label": "T= 8 yrs",
+                "labelAt": [
+                  0,
+                  26
+                ]
+              },
+              {
+                "from": "r",
+                "to": "d",
+                "dashed": true
+              }
+            ],
+            "notes": [
+              {
+                "x": 1.75,
+                "y": 1.35,
+                "text": "Transition probabilities equal\nregardless of timings or\ndirections of earlier transitions",
+                "box": true
+              }
+            ]
+          }
+        },
+        {
           "t": "figure",
           "page": 24,
           "src": "kb/figures/econ-12/p24-original.webp",
           "width": 714,
           "height": 206,
           "original": true,
-          "kind": "diagram"
+          "kind": "diagram",
+          "rebuilt": "svg"
+        },
+        {
+          "t": "diagram",
+          "page": 25,
+          "from": "image",
+          "spec": {
+            "type": "states",
+            "title": "재발 유형과 경과 연수를 나눈 모형",
+            "col": 175,
+            "row": 110,
+            "nodes": [
+              {
+                "id": "l",
+                "label": "Local recurrence",
+                "x": 0,
+                "y": 0,
+                "tone": "red"
+              },
+              {
+                "id": "l1",
+                "label": "Remission",
+                "sub": "(Y1 LR)",
+                "x": 1,
+                "y": 0,
+                "tone": "green"
+              },
+              {
+                "id": "l2",
+                "label": "Remission",
+                "sub": "(Y2 LR)",
+                "x": 2,
+                "y": 0,
+                "tone": "green"
+              },
+              {
+                "id": "l3",
+                "label": "Remission",
+                "sub": "(Y>2 LR)",
+                "x": 3,
+                "y": 0,
+                "tone": "green"
+              },
+              {
+                "id": "d",
+                "label": "Death",
+                "x": 1.5,
+                "y": 1,
+                "tone": "violet"
+              },
+              {
+                "id": "g",
+                "label": "Regional\nrecurrence",
+                "x": 0,
+                "y": 2,
+                "tone": "yellow"
+              },
+              {
+                "id": "g1",
+                "label": "Remission",
+                "sub": "(Y1 RR)",
+                "x": 1,
+                "y": 2,
+                "tone": "orange"
+              },
+              {
+                "id": "g2",
+                "label": "Remission",
+                "sub": "(Y2 RR)",
+                "x": 2,
+                "y": 2,
+                "tone": "orange"
+              },
+              {
+                "id": "g3",
+                "label": "Remission",
+                "sub": "(Y>2 RR)",
+                "x": 3,
+                "y": 2,
+                "tone": "orange"
+              }
+            ],
+            "edges": [
+              {
+                "from": "l",
+                "to": "l1"
+              },
+              {
+                "from": "l1",
+                "to": "l2"
+              },
+              {
+                "from": "l2",
+                "to": "l3"
+              },
+              {
+                "from": "g",
+                "to": "g1"
+              },
+              {
+                "from": "g1",
+                "to": "g2"
+              },
+              {
+                "from": "g2",
+                "to": "g3"
+              },
+              {
+                "from": "l",
+                "to": "d"
+              },
+              {
+                "from": "l1",
+                "to": "d"
+              },
+              {
+                "from": "l2",
+                "to": "d"
+              },
+              {
+                "from": "l3",
+                "to": "d"
+              },
+              {
+                "from": "g",
+                "to": "d"
+              },
+              {
+                "from": "g1",
+                "to": "d"
+              },
+              {
+                "from": "g2",
+                "to": "d"
+              },
+              {
+                "from": "g3",
+                "to": "d"
+              }
+            ],
+            "loops": [
+              {
+                "id": "l3",
+                "side": "top"
+              },
+              {
+                "id": "g3",
+                "side": "top"
+              }
+            ]
+          }
         },
         {
           "t": "figure",
@@ -1128,7 +1349,8 @@
           "width": 580,
           "height": 273,
           "original": true,
-          "kind": "diagram"
+          "kind": "diagram",
+          "rebuilt": "svg"
         },
         {
           "t": "h3",

@@ -34,12 +34,252 @@
           "page": 5
         },
         {
+          "t": "diagram",
+          "page": 5,
+          "from": "image",
+          "spec": {
+            "type": "flow",
+            "title": "임상시험과 함께하는 보건경제 활동의 단계",
+            "col": 200,
+            "row": 52,
+            "nodes": [
+              {
+                "id": "hp",
+                "label": "Phase",
+                "x": 0,
+                "y": 0,
+                "w": 170
+              },
+              {
+                "id": "ha",
+                "label": "Health economic activity",
+                "x": 1,
+                "y": 0,
+                "w": 380
+              },
+              {
+                "id": "p1",
+                "label": "I. Health economic\ngroup activities for\neconomic evaluation\nalongside trials\nbefore funding\napproval",
+                "x": 0,
+                "y": 3,
+                "w": 170,
+                "h": 250,
+                "tone": "green"
+              },
+              {
+                "id": "p2",
+                "label": "Funding approved",
+                "x": 0,
+                "y": 6.5,
+                "w": 170,
+                "h": 94
+              },
+              {
+                "id": "p3",
+                "label": "II. Health economics\ngroup evaluation\nactivities alongside\ntrials during data\ncollection",
+                "x": 0,
+                "y": 10,
+                "w": 170,
+                "h": 250
+              },
+              {
+                "id": "p4",
+                "label": "III. Health economics\ngroup evaluation\nactivities alongside\ntrials after data\ncollection",
+                "x": 0,
+                "y": 14.5,
+                "w": 170,
+                "h": 198
+              },
+              {
+                "id": "a1",
+                "label": "Ensure sustainability of health economics group",
+                "x": 1,
+                "y": 1,
+                "w": 380
+              },
+              {
+                "id": "a2",
+                "label": "Discuss & agree role of health economists in specific RCT\nwith particular reference to securing research funding",
+                "x": 1,
+                "y": 2,
+                "w": 380
+              },
+              {
+                "id": "a3",
+                "label": "Select health economists to work on that RCT",
+                "x": 1,
+                "y": 3,
+                "w": 380
+              },
+              {
+                "id": "a4",
+                "label": "Systematic review of economic evaluation\nof specific policy, intervention or process",
+                "x": 1,
+                "y": 4,
+                "w": 380
+              },
+              {
+                "id": "a5",
+                "label": "Health economists contribute as full members of Trial\nDevelopment Group to developing grant application",
+                "x": 1,
+                "y": 5,
+                "w": 380
+              },
+              {
+                "id": "a6",
+                "label": "Trial funding approved",
+                "x": 1,
+                "y": 6,
+                "w": 380
+              },
+              {
+                "id": "a7",
+                "label": "Select health economists to join Trial Management Group",
+                "x": 1,
+                "y": 7,
+                "w": 380
+              },
+              {
+                "id": "a8",
+                "label": "Incorporate economic evaluation into paperless trial when\nnecessary",
+                "x": 1,
+                "y": 8,
+                "w": 380
+              },
+              {
+                "id": "a9",
+                "label": "Design and manage economic database",
+                "x": 1,
+                "y": 9,
+                "w": 380
+              },
+              {
+                "id": "a10",
+                "label": "Contemporaneous monitoring of economic data collection",
+                "x": 1,
+                "y": 10,
+                "w": 380
+              },
+              {
+                "id": "a11",
+                "label": "Update systematic review of economic evaluation\nof specific policy, intervention or process",
+                "x": 1,
+                "y": 11,
+                "w": 380
+              },
+              {
+                "id": "a12",
+                "label": "Report progress and interim results",
+                "x": 1,
+                "y": 12,
+                "w": 380
+              },
+              {
+                "id": "a13",
+                "label": "Economic & statistical analysis – incorporate general principles",
+                "x": 1,
+                "y": 13,
+                "w": 380
+              },
+              {
+                "id": "a14",
+                "label": "Undertake economic and statistical analyses",
+                "x": 1,
+                "y": 14,
+                "w": 380
+              },
+              {
+                "id": "a15",
+                "label": "Report and publish",
+                "x": 1,
+                "y": 15,
+                "w": 380
+              },
+              {
+                "id": "a16",
+                "label": "Undertake critical review",
+                "x": 1,
+                "y": 16,
+                "w": 380
+              }
+            ],
+            "edges": [
+              {
+                "from": "a1",
+                "to": "a2"
+              },
+              {
+                "from": "a2",
+                "to": "a3"
+              },
+              {
+                "from": "a3",
+                "to": "a4"
+              },
+              {
+                "from": "a4",
+                "to": "a5"
+              },
+              {
+                "from": "a5",
+                "to": "a6"
+              },
+              {
+                "from": "a6",
+                "to": "a7"
+              },
+              {
+                "from": "a7",
+                "to": "a8"
+              },
+              {
+                "from": "a8",
+                "to": "a9"
+              },
+              {
+                "from": "a9",
+                "to": "a10"
+              },
+              {
+                "from": "a10",
+                "to": "a11"
+              },
+              {
+                "from": "a11",
+                "to": "a12"
+              },
+              {
+                "from": "a12",
+                "to": "a13"
+              },
+              {
+                "from": "a13",
+                "to": "a14"
+              },
+              {
+                "from": "a14",
+                "to": "a15"
+              },
+              {
+                "from": "a15",
+                "to": "a16"
+              },
+              {
+                "from": "a16",
+                "to": "a1",
+                "route": "M216,868 H204 V88 H215"
+              }
+            ]
+          }
+        },
+        {
           "t": "figure",
           "page": 5,
           "src": "kb/figures/econ-01/p05-1.webp",
           "width": 785,
           "height": 294,
-          "kind": "diagram"
+          "kind": "diagram",
+          "rebuilt": "svg"
         },
         {
           "t": "h3",
@@ -93,12 +333,159 @@
           "page": 6
         },
         {
+          "t": "diagram",
+          "page": 7,
+          "from": "image",
+          "spec": {
+            "type": "flow",
+            "title": "임상연구팀과 경제성평가팀의 단계별 역할",
+            "col": 120,
+            "row": 62,
+            "nodes": [
+              {
+                "id": "h1",
+                "label": "임상연구팀",
+                "x": 1,
+                "y": 0,
+                "w": 300,
+                "tone": "blue"
+              },
+              {
+                "id": "h2",
+                "label": "경제성평가팀",
+                "x": 4,
+                "y": 0,
+                "w": 300,
+                "tone": "red"
+              },
+              {
+                "id": "s1",
+                "label": "준비\n단계",
+                "x": 0,
+                "y": 1,
+                "w": 70,
+                "shape": "pill",
+                "tone": "green"
+              },
+              {
+                "id": "a1",
+                "label": "임상연구의 계획",
+                "x": 1,
+                "y": 1,
+                "w": 300,
+                "tone": "blue"
+              },
+              {
+                "id": "b1",
+                "label": "경제성평가 선행연구에 대한 고찰 및\nSystematic Review",
+                "x": 4,
+                "y": 1,
+                "w": 300,
+                "tone": "orange"
+              },
+              {
+                "id": "s2",
+                "label": "기획\n단계",
+                "x": 0,
+                "y": 2,
+                "w": 70,
+                "shape": "pill",
+                "tone": "green"
+              },
+              {
+                "id": "a2",
+                "label": "경제성평가 연구계획서 증례보고서 개발",
+                "x": 1,
+                "y": 2,
+                "w": 300,
+                "tone": "blue"
+              },
+              {
+                "id": "b2",
+                "label": "경제성평가 연구계획서 증례보고서 개발",
+                "x": 4,
+                "y": 2,
+                "w": 300,
+                "tone": "orange"
+              },
+              {
+                "id": "s3",
+                "label": "수행\n단계",
+                "x": 0,
+                "y": 3,
+                "w": 70,
+                "shape": "pill",
+                "tone": "green"
+              },
+              {
+                "id": "a3",
+                "label": "임상연구의 수행",
+                "x": 1,
+                "y": 3,
+                "w": 300,
+                "tone": "blue"
+              },
+              {
+                "id": "b3",
+                "label": "임상연구 병행 경제성평가 수행",
+                "x": 4,
+                "y": 3,
+                "w": 300,
+                "tone": "orange"
+              },
+              {
+                "id": "b4",
+                "label": "모델링을 이용한 경제성평가",
+                "x": 4,
+                "y": 4,
+                "w": 300,
+                "tone": "orange"
+              },
+              {
+                "id": "s4",
+                "label": "종료\n단계",
+                "x": 0,
+                "y": 5,
+                "w": 70,
+                "shape": "pill",
+                "tone": "green"
+              },
+              {
+                "id": "z",
+                "label": "연구 대상 치료기술의 효과성 및 비용효과성에 근거 확보 및 치료기술의 보장성 강화",
+                "x": 1,
+                "y": 5,
+                "w": 660,
+                "tone": "green"
+              }
+            ],
+            "edges": [
+              {
+                "from": "a1",
+                "to": "b1",
+                "both": true
+              },
+              {
+                "from": "a2",
+                "to": "b2",
+                "both": true
+              },
+              {
+                "from": "a3",
+                "to": "b3",
+                "both": true
+              }
+            ]
+          }
+        },
+        {
           "t": "figure",
           "page": 7,
           "src": "kb/figures/econ-01/p07-1.webp",
           "width": 757,
           "height": 328,
-          "kind": "diagram"
+          "kind": "diagram",
+          "rebuilt": "svg"
         },
         {
           "t": "h3",

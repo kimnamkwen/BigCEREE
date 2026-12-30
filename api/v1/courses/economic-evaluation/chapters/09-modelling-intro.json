@@ -853,13 +853,164 @@
           "page": 28
         },
         {
+          "t": "diagram",
+          "page": 29,
+          "from": "image",
+          "spec": {
+            "type": "tree",
+            "title": "편두통 결정나무 (논문)",
+            "root": {
+              "kind": "decision",
+              "label": "Migraine attack",
+              "children": [
+                {
+                  "edge": "Sumatriptan",
+                  "node": {
+                    "kind": "chance",
+                    "children": [
+                      {
+                        "edge": "Relief (0.558)",
+                        "node": {
+                          "kind": "chance",
+                          "children": [
+                            {
+                              "edge": "No recurrence (0.594)",
+                              "node": {
+                                "kind": "terminal",
+                                "label": "A"
+                              }
+                            },
+                            {
+                              "edge": "Recurrence (0.406)",
+                              "node": {
+                                "kind": "terminal",
+                                "label": "B"
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "edge": "No relief (0.442)",
+                        "node": {
+                          "kind": "chance",
+                          "children": [
+                            {
+                              "edge": "Endures attack (0.92)",
+                              "node": {
+                                "kind": "terminal",
+                                "label": "C"
+                              }
+                            },
+                            {
+                              "edge": "ER (0.08)",
+                              "node": {
+                                "kind": "chance",
+                                "children": [
+                                  {
+                                    "edge": "Relief (0.998)",
+                                    "node": {
+                                      "kind": "terminal",
+                                      "label": "D"
+                                    }
+                                  },
+                                  {
+                                    "edge": "Hospitalisation (0.002)",
+                                    "node": {
+                                      "kind": "terminal",
+                                      "label": "E"
+                                    }
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "edge": "Caffeine/ergotamine",
+                  "node": {
+                    "kind": "chance",
+                    "children": [
+                      {
+                        "edge": "Relief (0.379)",
+                        "node": {
+                          "kind": "chance",
+                          "children": [
+                            {
+                              "edge": "No recurrence (0.703)",
+                              "node": {
+                                "kind": "terminal",
+                                "label": "F"
+                              }
+                            },
+                            {
+                              "edge": "Recurrence (0.297)",
+                              "node": {
+                                "kind": "terminal",
+                                "label": "G"
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "edge": "No relief (0.621)",
+                        "node": {
+                          "kind": "chance",
+                          "children": [
+                            {
+                              "edge": "Endures attack (0.92)",
+                              "node": {
+                                "kind": "terminal",
+                                "label": "H"
+                              }
+                            },
+                            {
+                              "edge": "ER (0.08)",
+                              "node": {
+                                "kind": "chance",
+                                "children": [
+                                  {
+                                    "edge": "Relief (0.998)",
+                                    "node": {
+                                      "kind": "terminal",
+                                      "label": "I"
+                                    }
+                                  },
+                                  {
+                                    "edge": "Hospitalisation (0.002)",
+                                    "node": {
+                                      "kind": "terminal",
+                                      "label": "J"
+                                    }
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          "caption": "Evans 등, Economic Evaluation of Oral Sumatriptan Compared with Oral Caffeine/Ergotamine for Migraine"
+        },
+        {
           "t": "figure",
           "page": 29,
           "src": "kb/figures/econ-09/p29-original.webp",
           "width": 651,
           "height": 461,
           "original": true,
-          "kind": "diagram"
+          "kind": "diagram",
+          "rebuilt": "svg"
         },
         {
           "t": "h3",
@@ -877,12 +1028,178 @@
           "page": 30
         },
         {
+          "t": "diagram",
+          "page": 30,
+          "from": "image",
+          "spec": {
+            "type": "tree",
+            "title": "편두통 결정나무",
+            "root": {
+              "kind": "decision",
+              "label": "Migrane attack",
+              "children": [
+                {
+                  "edge": "Sumatriptan",
+                  "node": {
+                    "kind": "chance",
+                    "children": [
+                      {
+                        "edge": "Relief",
+                        "p": "0.558",
+                        "node": {
+                          "kind": "chance",
+                          "children": [
+                            {
+                              "edge": "No recurrence",
+                              "p": "0.594",
+                              "node": {
+                                "kind": "terminal",
+                                "label": "16.10 \\ [1.00]"
+                              }
+                            },
+                            {
+                              "edge": "Recurrence",
+                              "p": "#",
+                              "node": {
+                                "kind": "terminal",
+                                "label": "32.20 \\ [0.90]"
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "edge": "No relief",
+                        "p": "#",
+                        "node": {
+                          "kind": "chance",
+                          "children": [
+                            {
+                              "edge": "Endures attack",
+                              "p": "0.920",
+                              "node": {
+                                "kind": "terminal",
+                                "label": "16.10 \\ [-0.30]"
+                              }
+                            },
+                            {
+                              "edge": "ER",
+                              "p": "0.08",
+                              "node": {
+                                "kind": "chance",
+                                "children": [
+                                  {
+                                    "edge": "Relief",
+                                    "p": "0.998",
+                                    "node": {
+                                      "kind": "terminal",
+                                      "label": "79.26 \\ 0.10"
+                                    }
+                                  },
+                                  {
+                                    "edge": "Hospitalisation",
+                                    "p": "#",
+                                    "node": {
+                                      "kind": "terminal",
+                                      "label": "1172.00 \\ [-0.30]"
+                                    }
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "edge": "Caffeine/ergotamine",
+                  "node": {
+                    "kind": "chance",
+                    "children": [
+                      {
+                        "edge": "Relief",
+                        "p": "0.379",
+                        "node": {
+                          "kind": "chance",
+                          "children": [
+                            {
+                              "edge": "No recurrence",
+                              "p": "0.703",
+                              "node": {
+                                "kind": "terminal",
+                                "label": "1.32 \\ [1.00]"
+                              }
+                            },
+                            {
+                              "edge": "Recurrence",
+                              "p": "#",
+                              "node": {
+                                "kind": "terminal",
+                                "label": "2.64 \\ [0.90]"
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "edge": "No relief",
+                        "p": "#",
+                        "node": {
+                          "kind": "chance",
+                          "children": [
+                            {
+                              "edge": "Endures attack",
+                              "p": "0.920",
+                              "node": {
+                                "kind": "terminal",
+                                "label": "1.32 \\ [-0.30]"
+                              }
+                            },
+                            {
+                              "edge": "ER",
+                              "p": "0.08",
+                              "node": {
+                                "kind": "chance",
+                                "children": [
+                                  {
+                                    "edge": "Relief",
+                                    "p": "0.998",
+                                    "node": {
+                                      "kind": "terminal",
+                                      "label": "79.26 \\ 0.10"
+                                    }
+                                  },
+                                  {
+                                    "edge": "Hospitalisation",
+                                    "p": "#",
+                                    "node": {
+                                      "kind": "terminal",
+                                      "label": "1172.00 \\ [-0.30]"
+                                    }
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
           "t": "figure",
           "page": 30,
           "src": "kb/figures/econ-09/p30-1.webp",
           "width": 712,
           "height": 399,
-          "kind": "diagram"
+          "kind": "diagram",
+          "rebuilt": "svg"
         },
         {
           "t": "h3",

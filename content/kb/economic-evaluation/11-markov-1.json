@@ -92,12 +92,101 @@
           "page": 6
         },
         {
+          "t": "diagram",
+          "page": 6,
+          "from": "image",
+          "spec": {
+            "type": "tree",
+            "title": "C형 간염 선별검사 결정나무",
+            "root": {
+              "kind": "decision",
+              "children": [
+                {
+                  "edge": "No Screen",
+                  "node": {
+                    "kind": "chance",
+                    "children": [
+                      {
+                        "edge": "Chronic HCV",
+                        "node": {
+                          "kind": "terminal",
+                          "label": "□"
+                        }
+                      },
+                      {
+                        "edge": "No HCV",
+                        "node": {
+                          "kind": "terminal",
+                          "label": "□"
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "edge": "Screen",
+                  "node": {
+                    "kind": "chance",
+                    "children": [
+                      {
+                        "edge": "Test Positive",
+                        "node": {
+                          "kind": "chance",
+                          "children": [
+                            {
+                              "edge": "Chronic HCV",
+                              "node": {
+                                "kind": "terminal",
+                                "label": "□"
+                              }
+                            },
+                            {
+                              "edge": "No HCV",
+                              "node": {
+                                "kind": "terminal",
+                                "label": "□"
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "edge": "Test Negative",
+                        "node": {
+                          "kind": "chance",
+                          "children": [
+                            {
+                              "edge": "Chronic HCV",
+                              "node": {
+                                "kind": "terminal",
+                                "label": "□"
+                              }
+                            },
+                            {
+                              "edge": "No HCV",
+                              "node": {
+                                "kind": "terminal",
+                                "label": "□"
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
           "t": "figure",
           "page": 6,
           "src": "kb/figures/econ-11/p06-1.webp",
           "width": 598,
           "height": 359,
-          "kind": "diagram"
+          "kind": "diagram",
+          "rebuilt": "svg"
         },
         {
           "t": "h3",
@@ -123,12 +212,102 @@
           "page": 7
         },
         {
+          "t": "diagram",
+          "page": 7,
+          "from": "image",
+          "spec": {
+            "type": "tree",
+            "title": "만성 C형 간염의 진행",
+            "root": {
+              "kind": "chance",
+              "label": "Chronic HCV",
+              "children": [
+                {
+                  "edge": "Progress",
+                  "node": {
+                    "kind": "chance",
+                    "children": [
+                      {
+                        "edge": "Cirrhosis",
+                        "node": {
+                          "kind": "chance",
+                          "children": [
+                            {
+                              "edge": "Decompensate",
+                              "node": {
+                                "kind": "chance",
+                                "children": [
+                                  {
+                                    "edge": "Variceal Bleeding",
+                                    "node": {
+                                      "kind": "chance",
+                                      "children": [
+                                        {
+                                          "edge": "Survive",
+                                          "node": {
+                                            "kind": "end"
+                                          }
+                                        },
+                                        {
+                                          "edge": "Die",
+                                          "node": {
+                                            "kind": "end"
+                                          }
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  {
+                                    "edge": "Encephalopathy",
+                                    "node": {
+                                      "kind": "end"
+                                    }
+                                  },
+                                  {
+                                    "edge": "Ascites",
+                                    "node": {
+                                      "kind": "end"
+                                    }
+                                  }
+                                ]
+                              }
+                            },
+                            {
+                              "edge": "No Decompensate",
+                              "node": {
+                                "kind": "end"
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "edge": "No Cirrhosis",
+                        "node": {
+                          "kind": "end"
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "edge": "No Progress",
+                  "node": {
+                    "kind": "end"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
           "t": "figure",
           "page": 7,
           "src": "kb/figures/econ-11/p07-1.webp",
           "width": 504,
           "height": 336,
-          "kind": "diagram"
+          "kind": "diagram",
+          "rebuilt": "svg"
         },
         {
           "t": "list",
@@ -141,12 +320,131 @@
           "page": 8
         },
         {
+          "t": "diagram",
+          "page": 8,
+          "from": "image",
+          "spec": {
+            "type": "tree",
+            "title": "해마다 반복되는 결정나무 (1st, 2nd, 3rd Year)",
+            "root": {
+              "kind": "chance",
+              "label": "Chronic HCV",
+              "children": [
+                {
+                  "edge": "No progress",
+                  "node": {
+                    "kind": "end"
+                  }
+                },
+                {
+                  "edge": "Progress",
+                  "node": {
+                    "kind": "chance",
+                    "children": [
+                      {
+                        "edge": "Cirrhosis 1st yr",
+                        "node": {
+                          "kind": "chance",
+                          "children": [
+                            {
+                              "edge": "Major Complications",
+                              "node": {
+                                "kind": "end",
+                                "label": "//"
+                              }
+                            },
+                            {
+                              "edge": "No Major Complications",
+                              "node": {
+                                "kind": "end",
+                                "label": "//"
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "edge": "No Cirrhosis",
+                        "node": {
+                          "kind": "chance",
+                          "children": [
+                            {
+                              "edge": "Cirrhosis 2nd yr",
+                              "node": {
+                                "kind": "chance",
+                                "children": [
+                                  {
+                                    "edge": "Major Complications",
+                                    "node": {
+                                      "kind": "end",
+                                      "label": "//"
+                                    }
+                                  },
+                                  {
+                                    "edge": "No Major Complications",
+                                    "node": {
+                                      "kind": "end",
+                                      "label": "//"
+                                    }
+                                  }
+                                ]
+                              }
+                            },
+                            {
+                              "edge": "No Cirrhosis",
+                              "node": {
+                                "kind": "chance",
+                                "children": [
+                                  {
+                                    "edge": "Cirrhosis 3rd yr",
+                                    "node": {
+                                      "kind": "chance",
+                                      "children": [
+                                        {
+                                          "edge": "Major Complications",
+                                          "node": {
+                                            "kind": "end",
+                                            "label": "//"
+                                          }
+                                        },
+                                        {
+                                          "edge": "No Major Complications",
+                                          "node": {
+                                            "kind": "end",
+                                            "label": "//"
+                                          }
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  {
+                                    "edge": "No Cirrhosis",
+                                    "node": {
+                                      "kind": "end",
+                                      "label": "//"
+                                    }
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
           "t": "figure",
           "page": 8,
           "src": "kb/figures/econ-11/p08-1.webp",
           "width": 561,
           "height": 374,
-          "kind": "diagram"
+          "kind": "diagram",
+          "rebuilt": "svg"
         },
         {
           "t": "h3",
@@ -320,12 +618,42 @@
           "page": 12
         },
         {
+          "t": "diagram",
+          "page": 12,
+          "from": "image",
+          "spec": {
+            "type": "states",
+            "title": "Markov 모형의 건강 상태",
+            "nodes": [
+              {
+                "id": "w",
+                "label": "Well",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "s",
+                "label": "Sick",
+                "x": 2,
+                "y": 0
+              },
+              {
+                "id": "d",
+                "label": "Dead",
+                "x": 1,
+                "y": 1
+              }
+            ]
+          }
+        },
+        {
           "t": "figure",
           "page": 12,
           "src": "kb/figures/econ-11/p12-1.webp",
           "width": 315,
           "height": 189,
-          "kind": "diagram"
+          "kind": "diagram",
+          "rebuilt": "svg"
         },
         {
           "t": "h3",
@@ -415,12 +743,70 @@
           "page": 14
         },
         {
+          "t": "diagram",
+          "page": 14,
+          "from": "image",
+          "spec": {
+            "type": "states",
+            "title": "Well, Sick, Dead 사이의 전이",
+            "nodes": [
+              {
+                "id": "w",
+                "label": "Well",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "s",
+                "label": "Sick",
+                "x": 2,
+                "y": 0
+              },
+              {
+                "id": "d",
+                "label": "Dead",
+                "x": 1,
+                "y": 1
+              }
+            ],
+            "edges": [
+              {
+                "from": "w",
+                "to": "s"
+              },
+              {
+                "from": "w",
+                "to": "d"
+              },
+              {
+                "from": "s",
+                "to": "d"
+              }
+            ],
+            "loops": [
+              {
+                "id": "w",
+                "side": "left"
+              },
+              {
+                "id": "s",
+                "side": "right"
+              },
+              {
+                "id": "d",
+                "side": "right"
+              }
+            ]
+          }
+        },
+        {
           "t": "figure",
           "page": 14,
           "src": "kb/figures/econ-11/p14-1.webp",
           "width": 372,
           "height": 223,
-          "kind": "diagram"
+          "kind": "diagram",
+          "rebuilt": "svg"
         },
         {
           "t": "h3",
@@ -450,13 +836,170 @@
           "page": 15
         },
         {
+          "t": "list",
+          "items": [
+            {
+              "text": "Literature"
+            },
+            {
+              "text": "Expert opinion"
+            },
+            {
+              "text": "Pure assumptions"
+            }
+          ],
+          "page": 16,
+          "from": "image"
+        },
+        {
+          "t": "diagram",
+          "page": 16,
+          "from": "image",
+          "spec": {
+            "type": "states",
+            "title": "전이확률 Pij",
+            "nodes": [
+              {
+                "id": "w",
+                "label": "WELL",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "s",
+                "label": "SICK",
+                "x": 2,
+                "y": 0
+              },
+              {
+                "id": "d",
+                "label": "DEAD",
+                "x": 1,
+                "y": 1
+              }
+            ],
+            "edges": [
+              {
+                "from": "w",
+                "to": "s",
+                "label": "P12"
+              },
+              {
+                "from": "w",
+                "to": "d",
+                "label": "P13"
+              },
+              {
+                "from": "s",
+                "to": "d",
+                "label": "P23"
+              }
+            ],
+            "loops": [
+              {
+                "id": "w",
+                "side": "left",
+                "label": "P11"
+              },
+              {
+                "id": "s",
+                "side": "right",
+                "label": "P22"
+              },
+              {
+                "id": "d",
+                "side": "bottom",
+                "label": "P33"
+              }
+            ],
+            "notes": [
+              {
+                "x": 1,
+                "y": -0.45,
+                "text": "Pij = transition probability from state i to state j"
+              },
+              {
+                "x": 2.1,
+                "y": 1.05,
+                "text": "1. WELL\n2. SICK\n3. DEAD",
+                "size": 12
+              }
+            ]
+          }
+        },
+        {
           "t": "figure",
           "page": 16,
           "src": "kb/figures/econ-11/p16-original.webp",
           "width": 660,
           "height": 201,
           "original": true,
-          "kind": "diagram"
+          "kind": "diagram",
+          "rebuilt": "svg"
+        },
+        {
+          "t": "diagram",
+          "page": 17,
+          "from": "image",
+          "spec": {
+            "type": "states",
+            "title": "상태별 효용 (WELL 1.0, SICK 1.0)",
+            "nodes": [
+              {
+                "id": "w",
+                "label": "WELL",
+                "sub": "1.0",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "s",
+                "label": "SICK",
+                "sub": "1.0",
+                "x": 2,
+                "y": 0
+              },
+              {
+                "id": "d",
+                "label": "DEAD",
+                "sub": "0.0",
+                "x": 1,
+                "y": 1
+              }
+            ],
+            "edges": [
+              {
+                "from": "w",
+                "to": "s"
+              },
+              {
+                "from": "s",
+                "to": "w"
+              },
+              {
+                "from": "w",
+                "to": "d"
+              },
+              {
+                "from": "s",
+                "to": "d"
+              }
+            ],
+            "loops": [
+              {
+                "id": "w",
+                "side": "left"
+              },
+              {
+                "id": "s",
+                "side": "right"
+              },
+              {
+                "id": "d",
+                "side": "bottom"
+              }
+            ]
+          }
         },
         {
           "t": "figure",
@@ -465,7 +1008,72 @@
           "width": 311,
           "height": 149,
           "original": true,
-          "kind": "diagram"
+          "kind": "diagram",
+          "rebuilt": "svg"
+        },
+        {
+          "t": "diagram",
+          "page": 18,
+          "from": "image",
+          "spec": {
+            "type": "states",
+            "title": "상태별 효용 (WELL 1.0, SICK 0.7)",
+            "nodes": [
+              {
+                "id": "w",
+                "label": "WELL",
+                "sub": "1.0",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "s",
+                "label": "SICK",
+                "sub": "0.7",
+                "x": 2,
+                "y": 0
+              },
+              {
+                "id": "d",
+                "label": "DEAD",
+                "sub": "0.0",
+                "x": 1,
+                "y": 1
+              }
+            ],
+            "edges": [
+              {
+                "from": "w",
+                "to": "s"
+              },
+              {
+                "from": "s",
+                "to": "w"
+              },
+              {
+                "from": "w",
+                "to": "d"
+              },
+              {
+                "from": "s",
+                "to": "d"
+              }
+            ],
+            "loops": [
+              {
+                "id": "w",
+                "side": "left"
+              },
+              {
+                "id": "s",
+                "side": "right"
+              },
+              {
+                "id": "d",
+                "side": "bottom"
+              }
+            ]
+          }
         },
         {
           "t": "figure",
@@ -474,7 +1082,8 @@
           "width": 318,
           "height": 155,
           "original": true,
-          "kind": "diagram"
+          "kind": "diagram",
+          "rebuilt": "svg"
         },
         {
           "t": "h3",
@@ -566,6 +1175,18 @@
           "from": "image"
         },
         {
+          "t": "p",
+          "page": 20,
+          "from": "image",
+          "text": "Where a_{ij} represents the transition probability of transitioning from state i to state j",
+          "math": [
+            {
+              "text": "a_{ij}",
+              "tex": "a_{ij}"
+            }
+          ]
+        },
+        {
           "t": "formula",
           "text": "",
           "tex": "\\sum a_{ij} = 1 \\quad \\text{for all } i \\text{ (rows sum to 1)}",
@@ -573,12 +1194,138 @@
           "from": "image"
         },
         {
+          "t": "diagram",
+          "page": 20,
+          "from": "image",
+          "spec": {
+            "type": "states",
+            "title": "시점 t에서 t+1로의 전이 aij",
+            "row": 140,
+            "nodes": [
+              {
+                "id": "w0",
+                "label": "Well",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "s0",
+                "label": "Sick",
+                "x": 1,
+                "y": 0
+              },
+              {
+                "id": "d0",
+                "label": "Dead",
+                "x": 2,
+                "y": 0
+              },
+              {
+                "id": "w1",
+                "label": "Well",
+                "x": 0,
+                "y": 1
+              },
+              {
+                "id": "s1",
+                "label": "Sick",
+                "x": 1,
+                "y": 1
+              },
+              {
+                "id": "d1",
+                "label": "Dead",
+                "x": 2,
+                "y": 1
+              }
+            ],
+            "edges": [
+              {
+                "from": "w0",
+                "to": "w1",
+                "label": "a11",
+                "labelAt": [
+                  -16,
+                  0
+                ]
+              },
+              {
+                "from": "w0",
+                "to": "s1",
+                "label": "a12",
+                "labelAt": [
+                  -18,
+                  -10
+                ]
+              },
+              {
+                "from": "w0",
+                "to": "d1",
+                "label": "a13",
+                "labelAt": [
+                  -40,
+                  -30
+                ]
+              },
+              {
+                "from": "s0",
+                "to": "w1",
+                "label": "a21",
+                "labelAt": [
+                  12,
+                  14
+                ]
+              },
+              {
+                "from": "s0",
+                "to": "s1",
+                "label": "a22",
+                "labelAt": [
+                  16,
+                  10
+                ]
+              },
+              {
+                "from": "s0",
+                "to": "d1",
+                "label": "a23",
+                "labelAt": [
+                  18,
+                  -12
+                ]
+              },
+              {
+                "from": "d0",
+                "to": "d1",
+                "label": "a33",
+                "labelAt": [
+                  18,
+                  0
+                ]
+              }
+            ],
+            "notes": [
+              {
+                "x": -0.55,
+                "y": 0,
+                "text": "t"
+              },
+              {
+                "x": -0.55,
+                "y": 1,
+                "text": "t+1"
+              }
+            ]
+          }
+        },
+        {
           "t": "figure",
           "page": 20,
           "src": "kb/figures/econ-11/p20-1.webp",
           "width": 288,
           "height": 144,
-          "kind": "diagram"
+          "kind": "diagram",
+          "rebuilt": "svg"
         },
         {
           "t": "figure",
@@ -586,7 +1333,8 @@
           "src": "kb/figures/econ-11/p20-2.webp",
           "width": 372,
           "height": 223,
-          "kind": "diagram"
+          "kind": "diagram",
+          "rebuilt": "text"
         },
         {
           "t": "list",
@@ -1260,12 +2008,165 @@
           "page": 29
         },
         {
+          "t": "diagram",
+          "page": 29,
+          "from": "image",
+          "spec": {
+            "type": "states",
+            "title": "이력이 없는 상태와 이력이 있는 상태",
+            "col": 160,
+            "nodes": [
+              {
+                "id": "w",
+                "label": "Well",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "dp",
+                "label": "Depressed",
+                "x": 1,
+                "y": 0
+              },
+              {
+                "id": "w2",
+                "label": "Well",
+                "x": 2.4,
+                "y": 0
+              },
+              {
+                "id": "dp2",
+                "label": "Depressed",
+                "x": 3.6,
+                "y": 0
+              },
+              {
+                "id": "wh",
+                "label": "Well",
+                "sub": "(history)",
+                "x": 2.4,
+                "y": 0.9
+              }
+            ],
+            "edges": [
+              {
+                "from": "w",
+                "to": "dp"
+              },
+              {
+                "from": "dp",
+                "to": "w"
+              },
+              {
+                "from": "w2",
+                "to": "dp2",
+                "label": "x"
+              },
+              {
+                "from": "dp2",
+                "to": "wh"
+              },
+              {
+                "from": "wh",
+                "to": "dp2",
+                "label": "y ≠ x",
+                "labelAt": [
+                  30,
+                  14
+                ]
+              }
+            ],
+            "notes": [
+              {
+                "x": 0.5,
+                "y": 1.2,
+                "text": "No history state"
+              },
+              {
+                "x": 3,
+                "y": 1.6,
+                "text": "With history state"
+              }
+            ]
+          }
+        },
+        {
           "t": "figure",
           "page": 29,
           "src": "kb/figures/econ-11/p29-1.webp",
           "width": 472,
           "height": 157,
-          "kind": "diagram"
+          "kind": "diagram",
+          "rebuilt": "svg"
+        },
+        {
+          "t": "diagram",
+          "page": 29,
+          "from": "image",
+          "spec": {
+            "type": "states",
+            "title": "우울 개월 수에 따른 상태 (터널 상태)",
+            "col": 200,
+            "row": 95,
+            "nodes": [
+              {
+                "id": "w",
+                "label": "Well",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "m1",
+                "label": "Depressed",
+                "sub": "(month 1)",
+                "x": 1,
+                "y": 0
+              },
+              {
+                "id": "m2",
+                "label": "Depressed",
+                "sub": "(month 2)",
+                "x": 1,
+                "y": 1
+              },
+              {
+                "id": "m3",
+                "label": "Depressed",
+                "sub": "(month 3)",
+                "x": 1,
+                "y": 2
+              }
+            ],
+            "edges": [
+              {
+                "from": "w",
+                "to": "m1"
+              },
+              {
+                "from": "m1",
+                "to": "w",
+                "label": "z"
+              },
+              {
+                "from": "m1",
+                "to": "m2"
+              },
+              {
+                "from": "m2",
+                "to": "m3"
+              },
+              {
+                "from": "m2",
+                "to": "w",
+                "label": "z*0.5"
+              },
+              {
+                "from": "m3",
+                "to": "w",
+                "label": "z*0.1"
+              }
+            ]
+          }
         },
         {
           "t": "figure",
@@ -1273,7 +2174,8 @@
           "src": "kb/figures/econ-11/p29-2.webp",
           "width": 265,
           "height": 220,
-          "kind": "diagram"
+          "kind": "diagram",
+          "rebuilt": "svg"
         },
         {
           "t": "h4",
@@ -1295,12 +2197,100 @@
           "page": 30
         },
         {
+          "t": "diagram",
+          "page": 30,
+          "from": "image",
+          "spec": {
+            "type": "states",
+            "title": "가족력에 따라 나뉜 상태",
+            "col": 190,
+            "row": 100,
+            "nodes": [
+              {
+                "id": "w",
+                "label": "Well",
+                "x": 1,
+                "y": 0
+              },
+              {
+                "id": "f1",
+                "label": "Depressed",
+                "sub": "(family hx 1)",
+                "x": 0,
+                "y": 1
+              },
+              {
+                "id": "n1",
+                "label": "Depressed",
+                "sub": "(no hx 1)",
+                "x": 2,
+                "y": 1
+              },
+              {
+                "id": "f2",
+                "label": "Depressed",
+                "sub": "(fam hx 2)",
+                "x": 0,
+                "y": 2
+              },
+              {
+                "id": "n2",
+                "label": "Depressed",
+                "sub": "(no hx 2)",
+                "x": 2,
+                "y": 2
+              },
+              {
+                "id": "f3",
+                "label": "…",
+                "x": 0,
+                "y": 3
+              },
+              {
+                "id": "n3",
+                "label": "…",
+                "x": 2,
+                "y": 3
+              }
+            ],
+            "edges": [
+              {
+                "from": "w",
+                "to": "f1"
+              },
+              {
+                "from": "w",
+                "to": "n1"
+              },
+              {
+                "from": "f1",
+                "to": "f2"
+              },
+              {
+                "from": "n1",
+                "to": "n2"
+              },
+              {
+                "from": "f2",
+                "to": "f3",
+                "dashed": true
+              },
+              {
+                "from": "n2",
+                "to": "n3",
+                "dashed": true
+              }
+            ]
+          }
+        },
+        {
           "t": "figure",
           "page": 30,
           "src": "kb/figures/econ-11/p30-1.webp",
           "width": 285,
           "height": 238,
-          "kind": "diagram"
+          "kind": "diagram",
+          "rebuilt": "svg"
         },
         {
           "t": "figure",
@@ -1351,12 +2341,74 @@
           "page": 33
         },
         {
+          "t": "diagram",
+          "page": 33,
+          "from": "image",
+          "spec": {
+            "type": "states",
+            "title": "무증상, 진행, 사망 상태",
+            "col": 200,
+            "nodes": [
+              {
+                "id": "a",
+                "label": "Asymptomatic\ndisease",
+                "x": 0,
+                "y": 0,
+                "tone": "yellow"
+              },
+              {
+                "id": "p",
+                "label": "Progressive\ndisease",
+                "x": 2,
+                "y": 0,
+                "tone": "yellow"
+              },
+              {
+                "id": "d",
+                "label": "Dead",
+                "x": 1,
+                "y": 1,
+                "tone": "yellow"
+              }
+            ],
+            "edges": [
+              {
+                "from": "a",
+                "to": "p"
+              },
+              {
+                "from": "a",
+                "to": "d"
+              },
+              {
+                "from": "p",
+                "to": "d"
+              }
+            ],
+            "loops": [
+              {
+                "id": "a",
+                "side": "top"
+              },
+              {
+                "id": "p",
+                "side": "top"
+              },
+              {
+                "id": "d",
+                "side": "right"
+              }
+            ]
+          }
+        },
+        {
           "t": "figure",
           "page": 33,
           "src": "kb/figures/econ-11/p33-1.webp",
           "width": 358,
           "height": 179,
-          "kind": "diagram"
+          "kind": "diagram",
+          "rebuilt": "svg"
         },
         {
           "t": "h3",

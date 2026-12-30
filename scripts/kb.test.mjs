@@ -7,6 +7,7 @@ import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { convertChapter, convertChapters, isEdited, lessonList } from './kb/chapters.mjs';
 import { buildSite } from './kb/site.mjs';
+import { diagramSvg } from './kb/diagram.mjs';
 import { checkContent } from './kb/validate.mjs';
 import { foreignText, pdfLines } from './kb/verbatim.mjs';
 import { readJson, writeJson } from './lib/files.mjs';
@@ -94,6 +95,24 @@ test('a picture rebuilt as LaTeX shows only as a folded original while in review
     }
   }
   assert.ok(rebuilt >= 50);
+});
+
+test('diagrams redrawn from pictures keep their labels as text', () => {
+  let count = 0;
+  for (const lesson of lessonList(root).filter(item => item.pdf)) {
+    const chapter = readJson(join(root, 'content/kb', lesson.course, `${lesson.slug}.json`));
+    for (const section of chapter.sections) {
+      for (const node of section.body.filter(item => item.t === 'diagram')) {
+        count++;
+        const svg = diagramSvg(node.spec);
+        assert.match(svg, /^<svg /);
+        const labels = JSON.stringify(node.spec).match(/"(?:label|edge)":"([^"\\]{3,})"/g)?.map(found => found.split('":"')[1].slice(0, -1).split('\\n')[0]) ?? [];
+        for (const label of labels.slice(0, 5)) assert.ok(svg.includes(label.replace(/&/g, '&amp;')), `${lesson.dir} ${node.page}쪽: ${label}`);
+      }
+      for (const figure of section.body.filter(item => item.rebuilt === 'svg')) assert.ok(section.body.some(item => item.t === 'diagram' && item.page === figure.page), figure.src);
+    }
+  }
+  assert.ok(count >= 25);
 });
 
 test('formulas are typeset and keep their text', async () => {

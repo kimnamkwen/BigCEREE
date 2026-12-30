@@ -55,13 +55,164 @@
           "page": 5
         },
         {
+          "t": "diagram",
+          "page": 6,
+          "from": "image",
+          "spec": {
+            "type": "tree",
+            "title": "편두통 결정나무 (논문)",
+            "root": {
+              "kind": "decision",
+              "label": "Migraine attack",
+              "children": [
+                {
+                  "edge": "Sumatriptan",
+                  "node": {
+                    "kind": "chance",
+                    "children": [
+                      {
+                        "edge": "Relief (0.558)",
+                        "node": {
+                          "kind": "chance",
+                          "children": [
+                            {
+                              "edge": "No recurrence (0.594)",
+                              "node": {
+                                "kind": "terminal",
+                                "label": "A"
+                              }
+                            },
+                            {
+                              "edge": "Recurrence (0.406)",
+                              "node": {
+                                "kind": "terminal",
+                                "label": "B"
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "edge": "No relief (0.442)",
+                        "node": {
+                          "kind": "chance",
+                          "children": [
+                            {
+                              "edge": "Endures attack (0.92)",
+                              "node": {
+                                "kind": "terminal",
+                                "label": "C"
+                              }
+                            },
+                            {
+                              "edge": "ER (0.08)",
+                              "node": {
+                                "kind": "chance",
+                                "children": [
+                                  {
+                                    "edge": "Relief (0.998)",
+                                    "node": {
+                                      "kind": "terminal",
+                                      "label": "D"
+                                    }
+                                  },
+                                  {
+                                    "edge": "Hospitalisation (0.002)",
+                                    "node": {
+                                      "kind": "terminal",
+                                      "label": "E"
+                                    }
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "edge": "Caffeine/ergotamine",
+                  "node": {
+                    "kind": "chance",
+                    "children": [
+                      {
+                        "edge": "Relief (0.379)",
+                        "node": {
+                          "kind": "chance",
+                          "children": [
+                            {
+                              "edge": "No recurrence (0.703)",
+                              "node": {
+                                "kind": "terminal",
+                                "label": "F"
+                              }
+                            },
+                            {
+                              "edge": "Recurrence (0.297)",
+                              "node": {
+                                "kind": "terminal",
+                                "label": "G"
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "edge": "No relief (0.621)",
+                        "node": {
+                          "kind": "chance",
+                          "children": [
+                            {
+                              "edge": "Endures attack (0.92)",
+                              "node": {
+                                "kind": "terminal",
+                                "label": "H"
+                              }
+                            },
+                            {
+                              "edge": "ER (0.08)",
+                              "node": {
+                                "kind": "chance",
+                                "children": [
+                                  {
+                                    "edge": "Relief (0.998)",
+                                    "node": {
+                                      "kind": "terminal",
+                                      "label": "I"
+                                    }
+                                  },
+                                  {
+                                    "edge": "Hospitalisation (0.002)",
+                                    "node": {
+                                      "kind": "terminal",
+                                      "label": "J"
+                                    }
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          "caption": "Evans 등, Economic Evaluation of Oral Sumatriptan Compared with Oral Caffeine/Ergotamine for Migraine"
+        },
+        {
           "t": "figure",
           "page": 6,
           "src": "kb/figures/econ-10/p06-original.webp",
           "width": 651,
           "height": 461,
           "original": true,
-          "kind": "diagram"
+          "kind": "diagram",
+          "rebuilt": "svg"
         },
         {
           "t": "h3",
@@ -79,12 +230,178 @@
           "page": 7
         },
         {
+          "t": "diagram",
+          "page": 7,
+          "from": "image",
+          "spec": {
+            "type": "tree",
+            "title": "편두통 결정나무",
+            "root": {
+              "kind": "decision",
+              "label": "Migrane attack",
+              "children": [
+                {
+                  "edge": "Sumatriptan",
+                  "node": {
+                    "kind": "chance",
+                    "children": [
+                      {
+                        "edge": "Relief",
+                        "p": "0.558",
+                        "node": {
+                          "kind": "chance",
+                          "children": [
+                            {
+                              "edge": "No recurrence",
+                              "p": "0.594",
+                              "node": {
+                                "kind": "terminal",
+                                "label": "16.10 \\ [1.00]"
+                              }
+                            },
+                            {
+                              "edge": "Recurrence",
+                              "p": "#",
+                              "node": {
+                                "kind": "terminal",
+                                "label": "32.20 \\ [0.90]"
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "edge": "No relief",
+                        "p": "#",
+                        "node": {
+                          "kind": "chance",
+                          "children": [
+                            {
+                              "edge": "Endures attack",
+                              "p": "0.920",
+                              "node": {
+                                "kind": "terminal",
+                                "label": "16.10 \\ [-0.30]"
+                              }
+                            },
+                            {
+                              "edge": "ER",
+                              "p": "0.08",
+                              "node": {
+                                "kind": "chance",
+                                "children": [
+                                  {
+                                    "edge": "Relief",
+                                    "p": "0.998",
+                                    "node": {
+                                      "kind": "terminal",
+                                      "label": "79.26 \\ 0.10"
+                                    }
+                                  },
+                                  {
+                                    "edge": "Hospitalisation",
+                                    "p": "#",
+                                    "node": {
+                                      "kind": "terminal",
+                                      "label": "1172.00 \\ [-0.30]"
+                                    }
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "edge": "Caffeine/ergotamine",
+                  "node": {
+                    "kind": "chance",
+                    "children": [
+                      {
+                        "edge": "Relief",
+                        "p": "0.379",
+                        "node": {
+                          "kind": "chance",
+                          "children": [
+                            {
+                              "edge": "No recurrence",
+                              "p": "0.703",
+                              "node": {
+                                "kind": "terminal",
+                                "label": "1.32 \\ [1.00]"
+                              }
+                            },
+                            {
+                              "edge": "Recurrence",
+                              "p": "#",
+                              "node": {
+                                "kind": "terminal",
+                                "label": "2.64 \\ [0.90]"
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "edge": "No relief",
+                        "p": "#",
+                        "node": {
+                          "kind": "chance",
+                          "children": [
+                            {
+                              "edge": "Endures attack",
+                              "p": "0.920",
+                              "node": {
+                                "kind": "terminal",
+                                "label": "1.32 \\ [-0.30]"
+                              }
+                            },
+                            {
+                              "edge": "ER",
+                              "p": "0.08",
+                              "node": {
+                                "kind": "chance",
+                                "children": [
+                                  {
+                                    "edge": "Relief",
+                                    "p": "0.998",
+                                    "node": {
+                                      "kind": "terminal",
+                                      "label": "79.26 \\ 0.10"
+                                    }
+                                  },
+                                  {
+                                    "edge": "Hospitalisation",
+                                    "p": "#",
+                                    "node": {
+                                      "kind": "terminal",
+                                      "label": "1172.00 \\ [-0.30]"
+                                    }
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
           "t": "figure",
           "page": 7,
           "src": "kb/figures/econ-10/p07-1.webp",
           "width": 712,
           "height": 399,
-          "kind": "diagram"
+          "kind": "diagram",
+          "rebuilt": "svg"
         },
         {
           "t": "h3",
@@ -400,12 +717,183 @@
           "page": 16
         },
         {
+          "t": "diagram",
+          "page": 16,
+          "from": "image",
+          "spec": {
+            "type": "tree",
+            "title": "살충제 결정나무",
+            "root": {
+              "kind": "decision",
+              "children": [
+                {
+                  "edge": "Spray",
+                  "node": {
+                    "kind": "chance",
+                    "children": [
+                      {
+                        "edge": "Outbreak",
+                        "node": {
+                          "kind": "chance",
+                          "children": [
+                            {
+                              "edge": "Encephalitis",
+                              "node": {
+                                "kind": "terminal"
+                              }
+                            },
+                            {
+                              "edge": "No Encephalitis",
+                              "node": {
+                                "kind": "terminal"
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "edge": "No Outbreak",
+                        "node": {
+                          "kind": "terminal"
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "edge": "Don’t Spray",
+                  "node": {
+                    "kind": "chance",
+                    "children": [
+                      {
+                        "edge": "Outbreak",
+                        "node": {
+                          "kind": "chance",
+                          "children": [
+                            {
+                              "edge": "Encephalitis",
+                              "node": {
+                                "kind": "terminal"
+                              }
+                            },
+                            {
+                              "edge": "No Encephalitis",
+                              "node": {
+                                "kind": "terminal"
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "edge": "No Outbreak",
+                        "node": {
+                          "kind": "terminal"
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
           "t": "figure",
           "page": 16,
           "src": "kb/figures/econ-10/p16-1.webp",
           "width": 484,
           "height": 415,
-          "kind": "diagram"
+          "kind": "diagram",
+          "rebuilt": "svg"
+        },
+        {
+          "t": "diagram",
+          "page": 17,
+          "from": "image",
+          "spec": {
+            "type": "tree",
+            "title": "살충제 결정나무 (검사 추가)",
+            "root": {
+              "kind": "decision",
+              "children": [
+                {
+                  "edge": "Spray",
+                  "node": {
+                    "kind": "chance",
+                    "children": [
+                      {
+                        "edge": "Outbreak",
+                        "node": {
+                          "kind": "chance",
+                          "children": [
+                            {
+                              "edge": "Encephalitis",
+                              "node": {
+                                "kind": "terminal"
+                              }
+                            },
+                            {
+                              "edge": "No Encephalitis",
+                              "node": {
+                                "kind": "terminal"
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "edge": "No Outbreak",
+                        "node": {
+                          "kind": "terminal"
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "edge": "Test Mosquitoes",
+                  "node": {
+                    "kind": "end"
+                  }
+                },
+                {
+                  "edge": "Don’t Spray",
+                  "node": {
+                    "kind": "chance",
+                    "children": [
+                      {
+                        "edge": "Outbreak",
+                        "node": {
+                          "kind": "chance",
+                          "children": [
+                            {
+                              "edge": "Encephalitis",
+                              "node": {
+                                "kind": "terminal"
+                              }
+                            },
+                            {
+                              "edge": "No Encephalitis",
+                              "node": {
+                                "kind": "terminal"
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "edge": "No Outbreak",
+                        "node": {
+                          "kind": "terminal"
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
         },
         {
           "t": "figure",
@@ -413,7 +901,126 @@
           "src": "kb/figures/econ-10/p17-1.webp",
           "width": 484,
           "height": 415,
-          "kind": "diagram"
+          "kind": "diagram",
+          "rebuilt": "svg"
+        },
+        {
+          "t": "diagram",
+          "page": 17,
+          "from": "image",
+          "spec": {
+            "type": "tree",
+            "title": "검사 결과에 따른 결정",
+            "root": {
+              "kind": "decision",
+              "children": [
+                {
+                  "edge": "Test",
+                  "node": {
+                    "kind": "chance",
+                    "children": [
+                      {
+                        "edge": "“Outbreak”",
+                        "node": {
+                          "kind": "decision",
+                          "children": [
+                            {
+                              "edge": "Don’t spray",
+                              "node": {
+                                "kind": "chance",
+                                "children": [
+                                  {
+                                    "edge": "Encephalitis",
+                                    "node": {
+                                      "kind": "terminal"
+                                    }
+                                  },
+                                  {
+                                    "edge": "No encephalitis",
+                                    "node": {
+                                      "kind": "terminal"
+                                    }
+                                  }
+                                ]
+                              }
+                            },
+                            {
+                              "edge": "Spray",
+                              "node": {
+                                "kind": "chance",
+                                "children": [
+                                  {
+                                    "edge": "Encephalitis",
+                                    "node": {
+                                      "kind": "terminal"
+                                    }
+                                  },
+                                  {
+                                    "edge": "No encephalitis",
+                                    "node": {
+                                      "kind": "terminal"
+                                    }
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "edge": "“No Outbreak”",
+                        "node": {
+                          "kind": "decision",
+                          "children": [
+                            {
+                              "edge": "Don’t spray",
+                              "node": {
+                                "kind": "chance",
+                                "children": [
+                                  {
+                                    "edge": "Encephalitis",
+                                    "node": {
+                                      "kind": "terminal"
+                                    }
+                                  },
+                                  {
+                                    "edge": "No encephalitis",
+                                    "node": {
+                                      "kind": "terminal"
+                                    }
+                                  }
+                                ]
+                              }
+                            },
+                            {
+                              "edge": "Spray",
+                              "node": {
+                                "kind": "chance",
+                                "children": [
+                                  {
+                                    "edge": "Encephalitis",
+                                    "node": {
+                                      "kind": "terminal"
+                                    }
+                                  },
+                                  {
+                                    "edge": "No encephalitis",
+                                    "node": {
+                                      "kind": "terminal"
+                                    }
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
         },
         {
           "t": "figure",
@@ -421,7 +1028,8 @@
           "src": "kb/figures/econ-10/p17-2.webp",
           "width": 272,
           "height": 233,
-          "kind": "diagram"
+          "kind": "diagram",
+          "rebuilt": "svg"
         },
         {
           "t": "h4",
@@ -429,12 +1037,168 @@
           "page": 18
         },
         {
+          "t": "diagram",
+          "page": 18,
+          "from": "image",
+          "spec": {
+            "type": "tree",
+            "title": "살충제 결정나무 (확률과 사망 확률)",
+            "valueHeader": "P(Death)",
+            "root": {
+              "kind": "decision",
+              "children": [
+                {
+                  "edge": "Spray",
+                  "node": {
+                    "kind": "chance",
+                    "children": [
+                      {
+                        "edge": "Outbreak",
+                        "p": "0.20",
+                        "node": {
+                          "kind": "chance",
+                          "children": [
+                            {
+                              "edge": "Encephalitis",
+                              "p": "0.001",
+                              "node": {
+                                "kind": "terminal",
+                                "value": "0.3"
+                              }
+                            },
+                            {
+                              "edge": "No Encephalitis",
+                              "p": "0.999",
+                              "node": {
+                                "kind": "terminal",
+                                "value": "0.001"
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "edge": "No Outbreak",
+                        "p": "0.80",
+                        "node": {
+                          "kind": "terminal",
+                          "value": "0.001"
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "edge": "Test Mosquitoes",
+                  "node": {
+                    "kind": "chance",
+                    "children": [
+                      {
+                        "edge": "“Outbreak” → Spray",
+                        "p": "0.20",
+                        "node": {
+                          "kind": "chance",
+                          "children": [
+                            {
+                              "edge": "Encephalitis",
+                              "p": "0.01",
+                              "node": {
+                                "kind": "terminal",
+                                "value": "0.3"
+                              }
+                            },
+                            {
+                              "edge": "No Encephalitis",
+                              "p": "0.99",
+                              "node": {
+                                "kind": "terminal",
+                                "value": "0.001"
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "edge": "“No Outbreak” → Don’t spray",
+                        "p": "0.80",
+                        "node": {
+                          "kind": "chance",
+                          "children": [
+                            {
+                              "edge": "Encephalitis",
+                              "p": "0",
+                              "node": {
+                                "kind": "terminal",
+                                "value": "0.3"
+                              }
+                            },
+                            {
+                              "edge": "No Encephalitis",
+                              "p": "1",
+                              "node": {
+                                "kind": "terminal",
+                                "value": "0"
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "edge": "Don’t Spray",
+                  "node": {
+                    "kind": "chance",
+                    "children": [
+                      {
+                        "edge": "Outbreak",
+                        "p": "0.20",
+                        "node": {
+                          "kind": "chance",
+                          "children": [
+                            {
+                              "edge": "Encephalitis",
+                              "p": "0.02",
+                              "node": {
+                                "kind": "terminal",
+                                "value": "0.3"
+                              }
+                            },
+                            {
+                              "edge": "No Encephalitis",
+                              "p": "0.98",
+                              "node": {
+                                "kind": "terminal",
+                                "value": "0"
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "edge": "No Outbreak",
+                        "p": "0.80",
+                        "node": {
+                          "kind": "terminal",
+                          "value": "0"
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
           "t": "figure",
           "page": 18,
           "src": "kb/figures/econ-10/p18-1.webp",
           "width": 668,
           "height": 401,
-          "kind": "diagram"
+          "kind": "diagram",
+          "rebuilt": "svg"
         },
         {
           "t": "h3",
@@ -495,6 +1259,27 @@
           "kind": "screen"
         },
         {
+          "t": "diagram",
+          "page": 22,
+          "from": "image",
+          "spec": {
+            "type": "timeline",
+            "title": "사전확률 p에 따른 최적 선택",
+            "gap": 160,
+            "points": [
+              "0",
+              "0.00067",
+              "0.00303",
+              ""
+            ],
+            "above": [
+              "Spray",
+              "Test",
+              "Don’t spray"
+            ]
+          }
+        },
+        {
           "t": "formula",
           "text": "",
           "tex": "\\begin{aligned} &\\text{If } p < 0.00067 && \\longrightarrow \\text{Spray} \\\\ &\\text{If } 0.00067 < p < 0.00303 && \\longrightarrow \\text{Test} \\\\ &\\text{If } p > 0.00303 && \\longrightarrow \\text{Don't spray} \\end{aligned}",
@@ -515,7 +1300,8 @@
           "src": "kb/figures/econ-10/p22-2.webp",
           "width": 391,
           "height": 198,
-          "kind": "diagram"
+          "kind": "diagram",
+          "rebuilt": "svg"
         },
         {
           "t": "h3",

@@ -81,14 +81,22 @@
               ]
             },
             {
-              "text": "자유도가 2인 카이제곱분포 \\chi^2_{(2)} = \\left(\\frac{y_1 - \\mu}{\\sigma}\\right)^2 + \\left(\\frac{y_2 - \\mu}{\\sigma}\\right)^2 = z_1^2 + z_2^2 : 크기가 2인 확률표본",
-              "math": [
-                {
-                  "text": "\\chi^2_{(2)} = \\left(\\frac{y_1 - \\mu}{\\sigma}\\right)^2 + \\left(\\frac{y_2 - \\mu}{\\sigma}\\right)^2 = z_1^2 + z_2^2",
-                  "tex": "\\chi^2_{(2)} = \\left(\\frac{y_1 - \\mu}{\\sigma}\\right)^2 + \\left(\\frac{y_2 - \\mu}{\\sigma}\\right)^2 = z_1^2 + z_2^2"
-                }
-              ]
-            },
+              "text": "자유도가 2인 카이제곱분포 (크기가 2인 확률표본)"
+            }
+          ]
+        },
+        {
+          "t": "formula",
+          "page": 5,
+          "from": "image",
+          "text": "",
+          "tex": "\\chi^2_{(2)} = \\left(\\frac{y_1 - \\mu}{\\sigma}\\right)^2 + \\left(\\frac{y_2 - \\mu}{\\sigma}\\right)^2 = z_1^2 + z_2^2"
+        },
+        {
+          "t": "list",
+          "page": 5,
+          "from": "image",
+          "items": [
             {
               "text": "일반화 공식 \\chi^2_{(n)} = z_1^2 + z_2^2 + \\cdots + z_n^2",
               "math": [

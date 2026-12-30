@@ -181,12 +181,27 @@
           "page": 7
         },
         {
+          "t": "diagram",
+          "page": 7,
+          "from": "image",
+          "spec": {
+            "type": "timeline",
+            "title": "연구 시작, 종료, 관해 시점",
+            "points": [
+              "Study start",
+              "Study end",
+              "Remission"
+            ]
+          }
+        },
+        {
           "t": "figure",
           "page": 7,
           "src": "kb/figures/bios-13/p07-1.webp",
           "width": 397,
           "height": 91,
-          "kind": "diagram"
+          "kind": "diagram",
+          "rebuilt": "svg"
         },
         {
           "t": "figure",
@@ -194,7 +209,7 @@
           "src": "kb/figures/bios-13/p08-1.webp",
           "width": 752,
           "height": 272,
-          "kind": "diagram"
+          "kind": "chart"
         },
         {
           "t": "h4",

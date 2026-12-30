@@ -7,6 +7,7 @@
 //   practice/<id>/index.html              one practice on its own (class screen, new window)
 //   api/v1/...                            the same data as JSON (docs/specs/api/openapi.yaml)
 // buildSite returns every file with `same` telling whether it is unchanged.
+import { diagramSvg } from './diagram.mjs';
 import { existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import katex from 'katex';
@@ -25,6 +26,9 @@ export const texHtml = (tex, displayMode = false) => katex.renderToString(!displ
 // Pieces are found in the original text (a repeated piece takes the next unused place),
 // so a later search never lands inside formula markup already inserted.
 function withMath(text, math = []) {
+  // Text that is nothing but one formula is shown as a display formula, so a
+  // wide one scrolls in its own box instead of widening the page.
+  if (math.length === 1 && text.trim() === math[0].text.trim()) return `<span class="kb-math kb-math-inline">${texHtml(math[0].tex, true)}</span>`;
   const ranges = [];
   for (const { text: piece, tex } of math) {
     let at = text.indexOf(piece);
@@ -123,6 +127,7 @@ function nodeHtml(node, chapter, rootPath, ids) {
       ? `<div class="kb-math"${src}${node.text ? ` data-text="${esc(node.text)}"` : ''}>${texHtml(node.tex, true)}</div>\n`
       : `<p class="kb-formula"${src}>${esc(node.text)}</p>\n`;
     case 'note': return `<p class="kb-note"${src}>${esc(node.text)}</p>\n`;
+    case 'diagram': return `<figure class="kb-diagram"${src}>${diagramSvg(node.spec)}${node.caption ? `<figcaption>${esc(node.caption)}</figcaption>` : ''}</figure>\n`;
     case 'figure': {
       // The nearest heading tells a screen reader what the picture is about.
       const about = ids.heading ?? chapter.title;

@@ -763,12 +763,36 @@
           "page": 15
         },
         {
+          "t": "diagram",
+          "page": 15,
+          "from": "image",
+          "spec": {
+            "type": "venn",
+            "title": "세 집합의 벤 다이어그램",
+            "sets": [
+              "Set 1",
+              "Set 2",
+              "Set 3"
+            ],
+            "values": {
+              "a": 118,
+              "b": 130,
+              "c": 117,
+              "ab": 32,
+              "ac": 45,
+              "bc": 33,
+              "abc": 5
+            }
+          }
+        },
+        {
           "t": "figure",
           "page": 15,
           "src": "kb/figures/bios-03/p15-1.webp",
           "width": 409,
           "height": 425,
-          "kind": "diagram"
+          "kind": "diagram",
+          "rebuilt": "svg"
         },
         {
           "t": "h3",

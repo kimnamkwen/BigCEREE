@@ -2,6 +2,7 @@
 import { existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import katex from 'katex';
+import { DIAGRAM_TYPES, diagramSvg } from './diagram.mjs';
 import { readJson } from '../lib/files.mjs';
 
 function texProblem(tex) {
@@ -21,7 +22,7 @@ function mathProblems(text, math, say) {
 // Figure kinds from review: what a cropped picture shows, which decides how it is rebuilt.
 const FIGURE_KINDS = new Set(['formula', 'text', 'table', 'diagram', 'chart', 'screen', 'notice']);
 const REBUILT = new Set(['tex', 'text', 'table', 'svg']);
-const NODE_TYPES = new Set(['h3', 'h4', 'h5', 'p', 'list', 'table', 'code', 'formula', 'note', 'figure']);
+const NODE_TYPES = new Set(['h3', 'h4', 'h5', 'p', 'list', 'table', 'code', 'formula', 'note', 'figure', 'diagram']);
 const CHECK_TYPES = new Set(['no-error', 'output-includes']);
 
 export function checkChapter(chapter, root, where) {
@@ -57,8 +58,12 @@ export function checkChapter(chapter, root, where) {
         if (node.kind !== undefined && !FIGURE_KINDS.has(node.kind)) say(`${section.id}: 알 수 없는 그림 종류입니다: ${node.kind} (${node.src})`);
         if (node.rebuilt !== undefined && !REBUILT.has(node.rebuilt)) say(`${section.id}: rebuilt는 ${[...REBUILT].join(', ')} 중 하나입니다: ${node.src}`);
         if (node.kind === 'formula' && node.rebuilt !== 'tex') say(`${section.id}: 수식 그림은 LaTeX로 대신합니다(rebuilt: "tex"): ${node.src}`);
+        if (node.rebuilt === 'svg' && !section.body.some(other => other.t === 'diagram' && other.page === node.page)) say(`${section.id}: 도식으로 다시 그렸다는 그림의 쪽에 도식 블록이 없습니다: ${node.src}`);
         if (['text', 'table'].includes(node.rebuilt) && !section.body.some(other => other.from === 'image' && other.t !== 'figure' && other.page === node.page)) say(`${section.id}: 글이나 표로 옮겼다는 그림의 쪽에 옮긴 블록(from: "image")이 없습니다: ${node.src}`);
         if (node.rebuilt === 'tex' && !section.body.some(other => other.t === 'formula' && other.tex && other.page === node.page)) say(`${section.id}: LaTeX로 대신한다는 그림의 쪽에 수식이 없습니다: ${node.src}`);
+      } else if (node.t === 'diagram') {
+        if (!DIAGRAM_TYPES.has(node.spec?.type)) say(`${section.id}: 도식 종류가 없거나 맞지 않습니다(${node.page}쪽)`);
+        else { try { diagramSvg(node.spec); } catch (error) { say(`${section.id}: 도식을 그릴 수 없습니다(${node.page}쪽): ${error.message}`); } }
       } else if (!['list', 'table'].includes(node.t) && typeof node.text !== 'string') say(`${section.id}: ${node.t}에 text가 없습니다`);
       if (node.tex !== undefined) {
         if (node.t !== 'formula') say(`${section.id}: tex는 formula에만 둡니다`);

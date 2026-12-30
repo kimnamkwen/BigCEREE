@@ -513,13 +513,71 @@
           "page": 18
         },
         {
+          "t": "list",
+          "items": [
+            {
+              "text": "1. 옵션 A: 당신은 '질병 X'를 가진 채로 10년을 살 것입니다. (현재 상태에서 10년을 살게 되며, 그 상태에서 변화는 없습니다.)"
+            },
+            {
+              "text": "2. 옵션 B: 당신은 즉시 치료를 받을 수 있습니다. 치료 후 100% 건강한 상태로 회복할 수 있는 확률은 70%입니다. 그러나 30% 확률로 치료에 실패하여 즉시 사망하게 될 것입니다."
+            }
+          ],
+          "page": 19,
+          "from": "image"
+        },
+        {
+          "t": "diagram",
+          "page": 19,
+          "from": "image",
+          "spec": {
+            "type": "tree",
+            "title": "Standard gamble",
+            "root": {
+              "kind": "decision",
+              "children": [
+                {
+                  "edge": "Alternative 1",
+                  "node": {
+                    "kind": "chance",
+                    "children": [
+                      {
+                        "edge": "Probability P",
+                        "node": {
+                          "kind": "terminal",
+                          "label": "HEALTHY"
+                        }
+                      },
+                      {
+                        "edge": "Probability 1−P",
+                        "node": {
+                          "kind": "terminal",
+                          "label": "DEAD"
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "edge": "Alternative 2",
+                  "node": {
+                    "kind": "terminal",
+                    "label": "STATE i"
+                  }
+                }
+              ]
+            }
+          },
+          "caption": "Standard gamble for a chronic health state preferred to death (Drummond 4판 Fig. 6.2 참고)"
+        },
+        {
           "t": "figure",
           "page": 19,
           "src": "kb/figures/econ-06/p19-original.webp",
           "width": 739,
           "height": 372,
           "original": true,
-          "kind": "diagram"
+          "kind": "diagram",
+          "rebuilt": "svg"
         },
         {
           "t": "figure",
@@ -528,7 +586,7 @@
           "width": 695,
           "height": 366,
           "original": true,
-          "kind": "diagram"
+          "kind": "chart"
         }
       ]
     },
