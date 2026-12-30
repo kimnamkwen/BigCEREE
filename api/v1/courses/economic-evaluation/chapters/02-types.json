@@ -407,6 +407,12 @@
           "text": "Witt : KIOM Lecture"
         },
         {
+          "t": "p",
+          "text": "Witt : KIOM Lecture 14",
+          "page": 14,
+          "from": "original"
+        },
+        {
           "t": "figure",
           "page": 14,
           "src": "kb/figures/econ-02/p14-original.webp",

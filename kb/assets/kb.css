@@ -155,6 +155,8 @@ a { color: var(--primary); }
 .kb-ch-dot { stroke: var(--card); stroke-width: 2; }
 .kb-ch-ci { stroke-width: 2; }
 .kb-ch-mark { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 3 3; }
+.kb-ch-err { stroke-width: 1.5; fill: none; }
+.kb-ch-head { stroke: var(--muted); stroke-width: 1.5; fill: none; }
 /* The cropped original of a rebuilt picture, shown folded while a chapter is in review. */
 .kb-source-figure { margin: 6px 0 16px; font-size: 0.86rem; }
 .kb-source-figure summary { cursor: pointer; color: var(--muted); }

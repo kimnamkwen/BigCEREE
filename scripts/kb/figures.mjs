@@ -102,8 +102,10 @@ export async function extractFigures(root, lesson, { write = false } = {}) {
         if (!rest) continue;
         if (toOriginal[n]) {
           const page = await original.getPage(toOriginal[n]);
-          // The slide title (top) and page number (bottom) are not part of the content.
-          const lines = (originalLines[toOriginal[n] - 1]?.items ?? []).filter(item => item.box[1] > 0.1 && item.box[1] < 0.9);
+          // The slide title (top) and page number (bottom right) are not part of the
+          // content; a line near the bottom edge still is.
+          const pageNumber = item => item.box[0] > 0.85 && item.box[1] > 0.88 && /^\d+$/.test(item.text.trim());
+          const lines = (originalLines[toOriginal[n] - 1]?.items ?? []).filter(item => item.box[1] > 0.1 && !pageNumber(item));
           const split = await splitReplaced(page, await pdf.getPage(Number(n)), lines);
           if (split.kept.length) texts[n] = split.kept;
           const back = split.top === null ? null : await cropOriginal(page, split.top, { width: RENDER_WIDTH, quality: 82, blank: split.kept.map(line => line.box) });

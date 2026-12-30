@@ -5,7 +5,9 @@
 // colours in fixed order, text in text colours, and a hover title on every mark.
 // Spec types:
 //   bar     { categories, values, name?, xLabel?, yLabel?, format? }
-//   line    { series: [{ name, points: [[x, y]], step?, dashed? }], x: [min, max], y: [min, max], xLabel?, yLabel?, format?, xTicks?, yTicks? }
+//   line    { series: [{ name, points: [[x, y, lo?, hi?]], step?, dashed?, markers?, hollow? }], x: [min, max], y: [min, max], xLabel?, yLabel?, format?, xTicks?, yTicks? }
+//           a point with lo and hi gets an error bar; `segments` draw guide lines
+//           ({ from: [x, y], to: [x, y], dashed?, arrow?: 'end' | 'both' }) in the axis colour.
 //   fn      like line, but each series is { name, fn, params, from?, to? } sampled at build time;
 //           fn is one of normal, f, logistic, weibullHazard; `bands` shade [from, to] under the first series,
 //           `marks` draw labelled vertical lines.
@@ -110,10 +112,19 @@ function line(spec, id) {
       else d += ` L${f.sx(x)},${f.sy(y)}`;
     });
     body += `<path class="kb-ch-line" clip-path="url(#${id}-c)" stroke="${color}"${s.dashed ? ' stroke-dasharray="5 3"' : ''} d="${d}"/>`;
-    if (s.markers) for (const [x, y] of s.points) body += `<circle class="kb-ch-dot" cx="${f.sx(x)}" cy="${f.sy(y)}" r="4" fill="${color}"><title>${esc(`${s.name ? `${s.name}, ` : ''}${fmt(x, spec.xFormat)}: ${fmt(y, spec.format)}`)}</title></circle>`;
+    for (const [x, , lo, hi] of s.points) if (hi !== undefined) body += `<path class="kb-ch-err" stroke="${color}" d="M${f.sx(x) - 4},${f.sy(lo)} H${f.sx(x) + 4} M${f.sx(x)},${f.sy(lo)} V${f.sy(hi)} M${f.sx(x) - 4},${f.sy(hi)} H${f.sx(x) + 4}"/>`;
+    if (s.markers) for (const [x, y, lo, hi] of s.points) body += `<circle class="kb-ch-dot" cx="${f.sx(x)}" cy="${f.sy(y)}" r="4" fill="${color}"${s.hollow ? ` style="fill: var(--card); stroke: ${color}"` : ''}><title>${esc(`${s.name ? `${s.name}, ` : ''}${fmt(x, spec.xFormat)}: ${fmt(y, spec.format)}${hi !== undefined ? ` (${fmt(lo, spec.format)}~${fmt(hi, spec.format)})` : ''}`)}</title></circle>`;
     else body += `<path class="kb-ch-hit" d="${d}"><title>${esc(s.name ?? '')}</title></path>`;
     if (s.label) { const [lx, ly] = s.label.at ?? s.points.at(-1); body += text(f.sx(lx) + (s.label.dx ?? 6), f.sy(ly) + (s.label.dy ?? 0), s.label.text ?? s.name, { anchor: s.label.anchor ?? 'start', size: 12 }); }
   });
+  for (const seg of spec.segments ?? []) {
+    const [x1, y1] = seg.from; const [x2, y2] = seg.to;
+    const head = (ax, ay, bx, by) => { const a = Math.atan2(by - ay, bx - ax); const p = (d) => `${bx - 7 * Math.cos(a + d)},${by - 7 * Math.sin(a + d)}`; return `<path class="kb-ch-head" d="M${p(0.45)} L${bx},${by} L${p(-0.45)}"/>`; };
+    const [X1, Y1, X2, Y2] = [f.sx(x1), f.sy(y1), f.sx(x2), f.sy(y2)];
+    body += `<line class="kb-ch-mark" x1="${X1}" y1="${Y1}" x2="${X2}" y2="${Y2}"${seg.dashed ? '' : ' style="stroke-dasharray: none"'}/>`;
+    if (seg.arrow) body += head(X1, Y1, X2, Y2);
+    if (seg.arrow === 'both') body += head(X2, Y2, X1, Y1);
+  }
   for (const mark of spec.marks ?? []) {
     body += `<line class="kb-ch-mark" x1="${f.sx(mark.x)}" x2="${f.sx(mark.x)}" y1="${f.m.top}" y2="${f.sy(spec.y[0])}"/>`;
     if (mark.label) body += text(f.sx(mark.x), f.m.top + 6, mark.label, { size: 11 });
