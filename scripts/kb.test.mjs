@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { convertChapter, convertChapters, isEdited, lessonList } from './kb/chapters.mjs';
 import { buildSite } from './kb/site.mjs';
 import { diagramSvg } from './kb/diagram.mjs';
+import { placeFigures } from './kb/figures.mjs';
 import { checkContent } from './kb/validate.mjs';
 import { foreignText, pdfLines } from './kb/verbatim.mjs';
 import { readJson, writeJson } from './lib/files.mjs';
@@ -167,6 +168,16 @@ test('practices keep the lesson code and say which practice must run first', () 
   const cells = lesson.blocks.filter(block => block.t === 'r');
   assert.equal(needs.starter.code, cells[1].code);
   assert.equal(needs.title, 'Kaplan-Meier와 log-rank 검정');
+});
+
+test('placing figures again keeps pieces cut out of a crop', () => {
+  const chapter = { sections: [{ id: 's', pages: [1], body: [
+    { t: 'figure', page: 1, src: 'kb/figures/x/p01-1.webp', kind: 'text', rebuilt: 'text' },
+    { t: 'figure', page: 1, src: 'kb/figure-parts/x/p01-1-1.webp', partOf: 'kb/figures/x/p01-1.webp', kind: 'chart' },
+  ] }] };
+  const placed = placeFigures(chapter, { 1: [{ src: 'kb/figures/x/p01-1.webp', width: 10, height: 10 }] });
+  assert.deepEqual(placed.sections[0].body.map(node => node.src), ['kb/figures/x/p01-1.webp', 'kb/figure-parts/x/p01-1-1.webp']);
+  assert.equal(placed.sections[0].body[0].rebuilt, 'text');
 });
 
 test('an edited chapter is not overwritten by the converter', async () => {

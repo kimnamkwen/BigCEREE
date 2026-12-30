@@ -142,7 +142,8 @@ export function placeFigures(chapter, byPage) {
   const withKept = figure => ({ ...figure, ...kept[figure.src] });
   const sections = chapter.sections.map((section) => {
     const body = section.body.flatMap((node) => {
-      if (node.t !== 'figure') return [node];
+      // A piece cut out of a crop (`partOf`) is not a page picture: leave it.
+      if (node.t !== 'figure' || node.partOf) return [node];
       if (placed.has(node.page) || !byPage[node.page]) return [];
       placed.add(node.page);
       return byPage[node.page].map(figure => ({ t: 'figure', page: node.page, ...withKept(figure) }));

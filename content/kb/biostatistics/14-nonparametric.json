@@ -253,24 +253,6 @@
           "rebuilt": "table"
         },
         {
-          "t": "figure",
-          "page": 7,
-          "src": "kb/figures/bios-14/p07-2.webp",
-          "width": 387,
-          "height": 339,
-          "kind": "table",
-          "rebuilt": "table"
-        },
-        {
-          "t": "figure",
-          "page": 7,
-          "src": "kb/figures/bios-14/p07-3.webp",
-          "width": 283,
-          "height": 74,
-          "kind": "formula",
-          "rebuilt": "tex"
-        },
-        {
           "t": "table",
           "page": 7,
           "from": "image",
@@ -474,6 +456,24 @@
               "103"
             ]
           ]
+        },
+        {
+          "t": "figure",
+          "page": 7,
+          "src": "kb/figures/bios-14/p07-2.webp",
+          "width": 387,
+          "height": 339,
+          "kind": "table",
+          "rebuilt": "table"
+        },
+        {
+          "t": "figure",
+          "page": 7,
+          "src": "kb/figures/bios-14/p07-3.webp",
+          "width": 283,
+          "height": 74,
+          "kind": "formula",
+          "rebuilt": "tex"
         },
         {
           "t": "h3",

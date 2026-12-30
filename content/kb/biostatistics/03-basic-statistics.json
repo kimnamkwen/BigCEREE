@@ -2051,6 +2051,16 @@
         {
           "t": "figure",
           "page": 33,
+          "src": "kb/figure-parts/bios-03/p33-1-1.webp",
+          "width": 730,
+          "height": 181,
+          "kind": "chart",
+          "partOf": "kb/figures/bios-03/p33-1.webp",
+          "rebuilt": "svg"
+        },
+        {
+          "t": "figure",
+          "page": 33,
           "src": "kb/figures/bios-03/p33-1.webp",
           "width": 730,
           "height": 421,
@@ -2538,6 +2548,16 @@
         {
           "t": "figure",
           "page": 42,
+          "src": "kb/figure-parts/bios-03/p42-1-2.webp",
+          "width": 428,
+          "height": 231,
+          "kind": "chart",
+          "partOf": "kb/figures/bios-03/p42-1.webp",
+          "rebuilt": "svg"
+        },
+        {
+          "t": "figure",
+          "page": 42,
           "src": "kb/figures/bios-03/p42-1.webp",
           "width": 726,
           "height": 413,
@@ -2623,15 +2643,6 @@
           "rebuilt": "text"
         },
         {
-          "t": "figure",
-          "page": 43,
-          "src": "kb/figures/bios-03/p43-2.webp",
-          "width": 265,
-          "height": 172,
-          "kind": "chart",
-          "rebuilt": "svg"
-        },
-        {
           "t": "chart",
           "page": 43,
           "from": "image",
@@ -2678,6 +2689,15 @@
               }
             ]
           }
+        },
+        {
+          "t": "figure",
+          "page": 43,
+          "src": "kb/figures/bios-03/p43-2.webp",
+          "width": 265,
+          "height": 172,
+          "kind": "chart",
+          "rebuilt": "svg"
         }
       ]
     },
@@ -2788,6 +2808,12 @@
           "rebuilt": "text"
         },
         {
+          "t": "code",
+          "page": 45,
+          "from": "image",
+          "text": "negativedgprob <- function (prior, sensitivity, specificity) {\n  priorodd <- prior/(1-prior)\n  negativeLR <- (1-sensitivity)/specificity\n  postodd <- priorodd * negativeLR\n  postprob <- (postodd)/(1+postodd)\n  post_percent <- sprintf(\"%.2f%%\", postprob * 100)\n  print(paste(\"검사 음성인 경우 사후확률은\", post_percent))\n}"
+        },
+        {
           "t": "figure",
           "page": 45,
           "src": "kb/figures/bios-03/p45-2.webp",
@@ -2795,12 +2821,6 @@
           "height": 151,
           "kind": "text",
           "rebuilt": "text"
-        },
-        {
-          "t": "code",
-          "page": 45,
-          "from": "image",
-          "text": "negativedgprob <- function (prior, sensitivity, specificity) {\n  priorodd <- prior/(1-prior)\n  negativeLR <- (1-sensitivity)/specificity\n  postodd <- priorodd * negativeLR\n  postprob <- (postodd)/(1+postodd)\n  post_percent <- sprintf(\"%.2f%%\", postprob * 100)\n  print(paste(\"검사 음성인 경우 사후확률은\", post_percent))\n}"
         }
       ]
     }

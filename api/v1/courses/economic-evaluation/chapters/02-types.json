@@ -858,6 +858,15 @@
         {
           "t": "figure",
           "page": 24,
+          "src": "kb/figure-parts/econ-02/p24-original-1.webp",
+          "width": 77,
+          "height": 537,
+          "kind": "diagram",
+          "partOf": "kb/figures/econ-02/p24-original.webp"
+        },
+        {
+          "t": "figure",
+          "page": 24,
           "src": "kb/figures/econ-02/p24-original.webp",
           "width": 703,
           "height": 537,
