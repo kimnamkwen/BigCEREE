@@ -479,15 +479,6 @@
           "kind": "screen"
         },
         {
-          "t": "figure",
-          "page": 10,
-          "src": "kb/figures/bios-10/p10-4.webp",
-          "width": 459,
-          "height": 99,
-          "kind": "table",
-          "rebuilt": "table"
-        },
-        {
           "t": "table",
           "page": 10,
           "from": "image",
@@ -525,6 +516,15 @@
               ""
             ]
           ]
+        },
+        {
+          "t": "figure",
+          "page": 10,
+          "src": "kb/figures/bios-10/p10-4.webp",
+          "width": 459,
+          "height": 99,
+          "kind": "table",
+          "rebuilt": "table"
         },
         {
           "t": "chart",

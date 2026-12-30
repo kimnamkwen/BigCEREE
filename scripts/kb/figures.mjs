@@ -183,13 +183,27 @@ export function placeFigures(chapter, byPage, texts = {}) {
   }
   const withKept = figure => ({ ...figure, ...kept[figure.src] });
   const sections = chapter.sections.map((section) => {
+    const placedSrc = new Set();
     const body = section.body.flatMap((node) => {
       // A piece cut out of a crop (`partOf`) is not a page picture: leave it.
       if (node.t !== 'figure' || node.partOf) return [node];
-      if (placed.has(node.page) || !byPage[node.page]) return [];
+      const crops = byPage[node.page] ?? [];
+      // A crop that is already in the chapter stays where it is (it may sit next
+      // to the text or table that rebuilt it); a crop that no longer exists goes.
+      const same = crops.find(figure => figure.src === node.src);
+      if (same) { placedSrc.add(same.src); placed.add(node.page); return [{ t: 'figure', page: node.page, ...withKept(same) }]; }
+      if (node.src && !node.src.startsWith('kb/figures/')) return [node];
+      if (placed.has(node.page) || !crops.length || crops.some(figure => section.body.some(other => other.src === figure.src))) return [];
       placed.add(node.page);
-      return byPage[node.page].map(figure => ({ t: 'figure', page: node.page, ...withKept(figure) }));
+      return crops.map((figure) => { placedSrc.add(figure.src); return { t: 'figure', page: node.page, ...withKept(figure) }; });
     });
+    // Crops new to a page that already had some: after that page's last figure.
+    for (const page of section.pages) {
+      const missing = (byPage[page] ?? []).filter(figure => !placedSrc.has(figure.src));
+      if (!missing.length || !placed.has(page)) continue;
+      const at = body.findLastIndex(node => node.t === 'figure' && node.page === page) + 1;
+      body.splice(at, 0, ...missing.map((figure) => { placedSrc.add(figure.src); return { t: 'figure', page, ...withKept(figure) }; }));
+    }
     for (const page of section.pages) {
       if (placed.has(page) || !byPage[page]) continue;
       placed.add(page);

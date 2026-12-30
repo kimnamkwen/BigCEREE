@@ -180,6 +180,18 @@ test('placing figures again keeps pieces cut out of a crop', () => {
   assert.equal(placed.sections[0].body[0].rebuilt, 'text');
 });
 
+test('placing figures again keeps each crop where it was', () => {
+  const chapter = { sections: [{ id: 's', pages: [1], body: [
+    { t: 'figure', page: 1, src: 'kb/figures/x/p01-1.webp', kind: 'screen' },
+    { t: 'table', page: 1, rows: [['a'], ['b']], from: 'image' },
+    { t: 'figure', page: 1, src: 'kb/figures/x/p01-2.webp', kind: 'table', rebuilt: 'table' },
+  ] }] };
+  const crops = { 1: [{ src: 'kb/figures/x/p01-1.webp', width: 1, height: 1 }, { src: 'kb/figures/x/p01-2.webp', width: 2, height: 2 }] };
+  const body = placeFigures(chapter, crops).sections[0].body;
+  assert.deepEqual(body.map(node => node.src ?? node.t), ['kb/figures/x/p01-1.webp', 'table', 'kb/figures/x/p01-2.webp']);
+  assert.equal(body[2].width, 2);
+});
+
 test('an edited chapter is not overwritten by the converter', async () => {
   const work = mkdtempSync(join(tmpdir(), 'kb-'));
   try {
