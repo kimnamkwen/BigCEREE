@@ -245,7 +245,8 @@ function frame({ rootPath, title, book, bodyClass, gate, toc, main, aside, scrip
   const practiceAttrs = `href="${practiceLink.href}"${practiceLink.week ? ` data-week="${practiceLink.week}"` : ''}`;
   const bookLink = book ? `<a class="kb-book-link" href="${rootPath}kb/${book.course.id}/index.html">${esc(book.course.name)}</a>` : '';
   // On phones the book, practice and class links move from the top bar into the contents sheet.
-  const sheetLinks = `<ul class="kb-toc-extra">${book ? `<li><a href="${rootPath}kb/${book.course.id}/index.html">${esc(book.course.name)} 표지</a></li>` : ''}<li><a ${practiceAttrs}>${esc(practiceLink.label)}</a></li><li><a href="${rootPath}classes/index.html">수업 목록</a></li></ul>`;
+  // The same names as the top bar: 수업, 수업 자료집, then this book and its practices.
+  const sheetLinks = `<ul class="kb-toc-extra"><li><a href="${rootPath}classes/index.html">수업</a></li><li><a href="${rootPath}kb/index.html">수업 자료집</a></li>${book ? `<li><a href="${rootPath}kb/${book.course.id}/index.html">${esc(book.course.name)} 표지</a></li>` : ''}<li><a ${practiceAttrs}>${esc(practiceLink.label)}</a></li></ul>`;
   return `<!doctype html>
 <html lang="ko">
 <head>
