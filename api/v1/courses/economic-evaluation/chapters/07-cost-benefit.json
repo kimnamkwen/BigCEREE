@@ -2667,24 +2667,6 @@
             }
           ],
           "page": 66
-        },
-        {
-          "t": "figure",
-          "page": 67,
-          "src": "kb/figures/econ-07/p67-original.webp",
-          "width": 420,
-          "height": 458,
-          "original": true,
-          "kind": "screen"
-        },
-        {
-          "t": "figure",
-          "page": 68,
-          "src": "kb/figures/econ-07/p68-original.webp",
-          "width": 457,
-          "height": 437,
-          "original": true,
-          "kind": "screen"
         }
       ]
     }

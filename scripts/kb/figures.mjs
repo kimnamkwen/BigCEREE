@@ -66,6 +66,10 @@ export function mapPages(publicWords, originalWords) {
 // `tops` where the crop of what the replaced page withheld begins (a fraction of the page).
 // With `write`, also renders the crops into kb/figures/<dir>. A replaced page's
 // crop needs a render to find, so without `write` it gets no figure.
+// Pages whose pictures stay out of the book at the author's request: the
+// questionnaire of a study marked confidential (economic evaluation 7, p67-68).
+const LEFT_OUT = { 'econ-07': [67, 68] };
+
 export async function extractFigures(root, lesson, { write = false } = {}) {
   const { getDocument, OPS, VerbosityLevel } = await import('pdfjs-dist/legacy/build/pdf.mjs');
   const task = getDocument({ data: new Uint8Array(readFileSync(join(root, 'lessons', lesson.dir, lesson.pdf))), isEvalSupported: false, useSystemFonts: true, verbosity: VerbosityLevel.ERRORS });
@@ -96,6 +100,7 @@ export async function extractFigures(root, lesson, { write = false } = {}) {
     for (const { boxes } of Object.values(found)) for (const box of boxes) places[box.join()] = (places[box.join()] ?? 0) + 1;
     if (write) { rmSync(folder, { recursive: true, force: true }); mkdirSync(folder, { recursive: true }); }
     for (const [n, { boxes: all, ratio }] of Object.entries(found)) {
+      if (LEFT_OUT[lesson.dir]?.includes(Number(n))) continue;
       // Top to bottom, then left to right: the order a reader meets them on the slide.
       const boxes = all.filter(box => places[box.join()] < REPEATED).sort((a, b) => a[1] - b[1] || a[0] - b[0]);
       if (replaced.includes(Number(n))) {

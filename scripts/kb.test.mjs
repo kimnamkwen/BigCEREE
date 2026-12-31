@@ -1,4 +1,5 @@
 // node --test scripts/kb.test.mjs
+import { chartSvg } from './kb/chart.mjs';
 import assert from 'node:assert/strict';
 import { cpSync, mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -7,6 +8,7 @@ import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { convertChapter, convertChapters, isEdited, lessonList } from './kb/chapters.mjs';
 import { buildSite } from './kb/site.mjs';
+import { chartSvg } from './kb/chart.mjs';
 import { diagramSvg } from './kb/diagram.mjs';
 import { placeFigures } from './kb/figures.mjs';
 import { checkContent } from './kb/validate.mjs';
@@ -190,6 +192,28 @@ test('placing figures again keeps each crop where it was', () => {
   const body = placeFigures(chapter, crops).sections[0].body;
   assert.deepEqual(body.map(node => node.src ?? node.t), ['kb/figures/x/p01-1.webp', 'table', 'kb/figures/x/p01-2.webp']);
   assert.equal(body[2].width, 2);
+});
+
+test('slide text above a crop goes before the page pictures, text below after the page', () => {
+  const chapter = { sections: [{ id: 's', title: '절', pages: [1], body: [
+    { t: 'p', page: 1, text: '앞쪽 글' },
+    { t: 'table', page: 1, rows: [['a'], ['b']], from: 'image' },
+    { t: 'figure', page: 1, src: 'kb/figures/x/p01-original.webp', kind: 'table', rebuilt: 'table' },
+  ] }] };
+  const line = (text, y) => ({ text, box: [0.05, y, 0.5, 0.04], size: 20 });
+  const texts = { 1: [line('■ 소제목', 0.15), line('출처 줄', 0.92)] };
+  const body = placeFigures(chapter, { 1: [{ src: 'kb/figures/x/p01-original.webp', width: 1, height: 1 }] }, texts, { 1: 0.3 }).sections[0].body;
+  assert.deepEqual(body.map(node => node.text ?? node.t), ['앞쪽 글', '소제목', 'table', 'figure', '출처 줄']);
+});
+
+test('box plots and error bars draw as SVG', () => {
+  const box = chartSvg({ type: 'box', y: [0, 10], groups: [{ name: 'a', min: 1, q1: 3, median: 5, q3: 7, max: 9 }] });
+  assert.match(box, /<rect class="kb-ch-box"/);
+  assert.match(box, /중앙값 5/);
+  const line = chartSvg({ type: 'line', x: [0, 2], y: [0, 2], series: [{ name: 's', markers: true, points: [[1, 1, 0.5, 1.5]] }], polygons: [{ points: [[0, 0], [1, 1], [1, 0]] }], segments: [{ from: [0, 0], to: [1, 1], arrow: 'both' }] });
+  assert.match(line, /kb-ch-err/);
+  assert.match(line, /kb-ch-band/);
+  assert.equal((line.match(/kb-ch-head/g) ?? []).length, 2);
 });
 
 test('an edited chapter is not overwritten by the converter', async () => {
