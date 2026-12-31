@@ -77,7 +77,10 @@ a { color: var(--primary); }
 .kb-aside ol { list-style: none; margin: 0; padding: 0; }
 .kb-aside ol ol { margin: 2px 0 6px 10px; }
 .kb-aside a { display: block; padding: 3px 6px; color: var(--muted); text-decoration: none; border-radius: 6px; }
-.kb-aside a:hover, .kb-aside a.is-active { color: var(--primary); background: var(--surface-soft); }
+.kb-aside a:hover { color: var(--primary); background: var(--surface-soft); }
+/* The section being read: darker text and weight, not only a colour. */
+.kb-aside a.is-active { color: var(--primary); background: var(--primary-soft); font-weight: 700; }
+.kb-aside > ol > li > a { color: var(--text); }
 
 /* ---------- reading ---------- */
 .kb-crumb { margin-bottom: 8px; color: var(--muted); font-size: 0.9rem; }

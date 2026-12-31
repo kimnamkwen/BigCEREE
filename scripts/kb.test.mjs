@@ -208,6 +208,21 @@ test('every chapter ends with links to the chapters before and after it', () => 
   }
 });
 
+test('every chapter has a contents list of its own sections beside the text', () => {
+  for (const course of readJson(join(root, 'content/courses.json'))) {
+    for (const file of readdirSync(join(root, 'content/kb', course.id)).filter(name => name.endsWith('.json'))) {
+      const chapter = readJson(join(root, 'content/kb', course.id, file));
+      const html = readFileSync(join(root, 'kb', course.id, file.replace(/\.json$/, ''), 'index.html'), 'utf8');
+      const aside = /<aside class="kb-aside" aria-label="이 페이지">([\s\S]*?)<\/aside>/.exec(html)?.[1];
+      assert.ok(aside, `${file}: 쪽 목차가 없습니다`);
+      for (const section of chapter.sections) {
+        assert.ok(aside.includes(`href="#${section.id}"`), `${file}: 쪽 목차에 ${section.id}가 없습니다`);
+        assert.ok(html.includes(`<h2 id="${section.id}">`), `${file}: ${section.id} 제목이 없습니다`);
+      }
+    }
+  }
+});
+
 test('slide text above a crop goes before the page pictures, text below after the page', () => {
   const chapter = { sections: [{ id: 's', title: '절', pages: [1], body: [
     { t: 'p', page: 1, text: '앞쪽 글' },

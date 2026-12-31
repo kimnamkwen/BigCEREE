@@ -17,6 +17,8 @@
   function keepPreview() {
     if (!preview) return;
     document.querySelectorAll('a[href]').forEach(function (link) {
+      // Links within the page (#section) stay as they are; the reading marker matches on them.
+      if (link.getAttribute('href').charAt(0) === '#') return;
       var url = new URL(link.getAttribute('href'), location.href);
       if (url.origin !== location.origin || link.hasAttribute('download') || /\.(pdf|R|csv|webp)$/.test(url.pathname)) return;
       url.searchParams.set('preview', '1');
@@ -121,23 +123,46 @@
     toc.addEventListener('click', function (event) { if (event.target.closest('a')) set(false); });
   }
 
-  // Marks the section being read in "이 페이지" and the book contents.
+  // Marks the section being read in "이 페이지" and the book contents: the last
+  // heading above the top of the window, worked out on scroll (a long jump
+  // passes headings without an intersection event), and keeps it in view.
   function setupScrollSpy() {
     var links = [].slice.call(document.querySelectorAll('.kb-aside a[href^="#"], .kb-toc-list ol a[href^="#"]'));
-    if (!links.length || !('IntersectionObserver' in window)) return;
+    if (!links.length) return;
     var targets = [];
     links.forEach(function (link) {
       var target = document.getElementById(decodeURIComponent(link.getAttribute('href').slice(1)));
       if (target && targets.indexOf(target) === -1) targets.push(target);
     });
-    var visible = new Set();
-    var observer = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) { if (entry.isIntersecting) visible.add(entry.target); else visible.delete(entry.target); });
-      var current = targets.filter(function (target) { return visible.has(target); })[0];
-      if (!current) return;
-      links.forEach(function (link) { link.classList.toggle('is-active', link.getAttribute('href') === '#' + current.id); });
-    }, { rootMargin: '-60px 0px -65% 0px' });
-    targets.forEach(function (target) { observer.observe(target); });
+    var aside = document.querySelector('.kb-aside') || document.createElement('aside');
+    var shown;
+    function update() {
+      var line = 90;
+      var current = targets[0];
+      targets.forEach(function (target) { if (target.getBoundingClientRect().top <= line) current = target; });
+      if (!current || current === shown) return;
+      shown = current;
+      // The book contents lists sections only: it marks the section around a subsection.
+      var section = current.closest ? current.closest('.kb-section') : null;
+      var sectionHeading = section ? section.querySelector('h2') : null;
+      links.forEach(function (link) {
+        var href = link.getAttribute('href');
+        var here = href === '#' + current.id || (!aside.contains(link) && sectionHeading && href === '#' + sectionHeading.id);
+        link.classList.toggle('is-active', here);
+        if (here) link.setAttribute('aria-current', 'location'); else link.removeAttribute('aria-current');
+        if (here && aside.contains(link)) {
+          var box = aside.getBoundingClientRect(); var at = link.getBoundingClientRect();
+          if (at.top < box.top + 40 || at.bottom > box.bottom - 40) aside.scrollTop += at.top - box.top - box.height / 3;
+        }
+      });
+    }
+    var queued = false;
+    window.addEventListener('scroll', function () {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(function () { queued = false; update(); });
+    }, { passive: true });
+    update();
   }
 
   // ---------- search: pairs of letters, so Korean matches without word breaks ----------
