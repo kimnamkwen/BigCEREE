@@ -1135,6 +1135,19 @@
           "text": "*: 열등대안은 제외한 상태에서 다시 계산한 값"
         },
         {
+          "t": "try",
+          "page": 31,
+          "id": "econ-05-icer",
+          "title": "열등대안을 빼고 ICER 다시 계산하기",
+          "code": "alt <- data.frame(name = c(\"A\", \"B\", \"C\", \"D\", \"E\"),\n                  cost = c(1000, 1500, 2000, 2500, 2800),   # 만원\n                  qaly = c(0.5, 0.7, 0.7, 0.9, 1.0))\nalt <- alt[order(alt$cost), ]\n\n# 1. 강한 열등: 더 싼 대안이 효과도 같거나 큼\nstrong <- sapply(seq_len(nrow(alt)), function(i) any(alt$cost < alt$cost[i] & alt$qaly >= alt$qaly[i]))\nalt$status <- ifelse(strong, \"strongly dominated\", \"\")\nkept <- alt[!strong, ]\n\n# 2. 약한 열등: ICER가 다음 대안보다 크면 빼고 다시 계산\nrepeat {\n  kept$icer <- round(c(kept$cost[1] / kept$qaly[1], diff(kept$cost) / diff(kept$qaly)), 1)\n  bad <- which(diff(kept$icer) < 0)\n  if (!length(bad)) break\n  alt$status[alt$name == kept$name[bad[1]]] <- \"weakly dominated\"\n  kept <- kept[-bad[1], ]\n}\nkept[, c(\"name\", \"cost\", \"qaly\", \"icer\")]\nalt[alt$status != \"\", c(\"name\", \"status\")]",
+          "checks": [
+            "4333.3",
+            "strongly dominated",
+            "weakly dominated"
+          ],
+          "answer": "  name cost qaly   icer\n1    A 1000  0.5 2000.0\n2    B 1500  0.7 2500.0\n5    E 2800  1.0 4333.3\n  name             status\n3    C strongly dominated\n4    D   weakly dominated"
+        },
+        {
           "t": "figure",
           "page": 31,
           "src": "kb/figures/econ-05/p31-original.webp",

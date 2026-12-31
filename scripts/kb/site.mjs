@@ -124,6 +124,16 @@ function nodeHtml(node, chapter, rootPath, ids) {
       return `<div class="kb-table"${src}><table>\n<thead><tr>${head.map(cell => `<th>${cellHtml(cell)}</th>`).join('')}</tr></thead>\n<tbody>${rows.map(row => `<tr>${row.map(cell => `<td>${cellHtml(cell)}</td>`).join('')}</tr>`).join('\n')}</tbody>\n</table></div>\n`;
     }
     case 'code': return `<pre class="kb-code"${src}><code>${esc(node.text)}</code></pre>\n`;
+    // A short R exercise next to an example: runs in the page (webR, loaded on the
+    // first click), and the answer stays folded until the reader opens it.
+    case 'try': return `<section class="kb-practice kb-try" id="try-${node.id}" data-practice="try-${node.id}"${src}>
+<h4 class="kb-try-title">R로 해보기${node.title ? `: ${esc(node.title)}` : ''}</h4>
+${node.intro ? `<p>${esc(node.intro)}</p>\n` : ''}<div class="kb-practice-tools"><button class="kb-btn kb-btn-run" type="button" data-action="run">실행</button><button class="kb-btn" type="button" data-action="check">정답과 비교</button><button class="kb-btn" type="button" data-action="reset">처음으로</button></div>
+<textarea class="kb-practice-code" spellcheck="false" aria-label="R로 해보기 코드">${esc(node.code)}</textarea>
+<p class="kb-practice-status" aria-live="polite"></p>
+<pre class="kb-practice-out" hidden></pre>
+<details class="kb-example"><summary>정답 결과</summary><pre>${esc(node.answer)}</pre></details>
+</section>\n`;
     case 'formula': return node.tex
       ? `<div class="kb-math"${src}${node.text ? ` data-text="${esc(node.text)}"` : ''}>${texHtml(node.tex, true)}</div>\n`
       : `<p class="kb-formula"${src}>${esc(node.text)}</p>\n`;
@@ -191,7 +201,7 @@ ${example}
 }
 
 // Data practice.js needs: the lesson setup and, per practice, checks and order.
-function practiceData(book, practices, rootPath) {
+function practiceData(book, practices, rootPath, tries = []) {
   const envs = {};
   for (const practice of practices) {
     const env = book.envs[practice.env];
@@ -210,6 +220,9 @@ function practiceData(book, practices, rootPath) {
       if (needed && !items[id]) items[id] = { env: needed.env, packages: needed.packages, code: needed.starter.code, checks: [], requires: [], hidden: true };
     }
   }
+  // R exercises in the text need no lesson setup.
+  for (const node of tries) items[`try-${node.id}`] = { env: 'none', packages: [], checks: node.checks.map(value => ({ type: 'output-includes', value })), requires: [] };
+  if (tries.length) envs.none = { setup: '', bind: {}, files: [] };
   return JSON.stringify({ envs, practices: items }).replace(/</g, '\\u003c');
 }
 
@@ -327,6 +340,7 @@ function chapterPage(book, chapter, index) {
   const front = chapter.front?.length ? `<div class="kb-front">\n${pageFigures(chapter.front)}</div>\n` : '';
   const back = chapter.back?.length ? `<div class="kb-back">\n${pageFigures(chapter.back)}</div>\n` : '';
   const practices = chapterPractices(book, chapter);
+  const tries = chapter.sections.flatMap(section => section.body.filter(node => node.t === 'try'));
   if (practices.length) toc.push({ id: 'practice', label: '실습', children: practices.map((practice, i) => ({ id: `practice-${practice.id}`, label: `실습 ${i + 1}. ${practice.title}` })) });
   const practiceHtml = practices.length
     ? `<section class="kb-section kb-practices" aria-labelledby="practice">\n<h2 id="practice">실습</h2>\n${practiceFiles(book, practices, rootPath)}${practices.map((practice, i) => practiceCard(practice, i + 1, rootPath)).join('')}</section>\n`
@@ -346,7 +360,7 @@ ${body}${practiceHtml}<footer class="kb-chapter-foot">
 ${pager}
 </footer>
 </div>
-${practices.length ? `<script type="application/json" id="kb-practice-data">${practiceData(book, practices, rootPath)}</script>` : ''}`;
+${practices.length || tries.length ? `<script type="application/json" id="kb-practice-data">${practiceData(book, practices, rootPath, tries)}</script>` : ''}`;
   return frame({
     rootPath,
     title: `${chapter.week}. ${chapter.title}`,
@@ -357,7 +371,7 @@ ${practices.length ? `<script type="application/json" id="kb-practice-data">${pr
     toc: bookToc(book, rootPath, chapter, toc),
     main,
     aside: pageToc(toc),
-    scripts: practices.length ? [`${rootPath}kb/assets/practice.js`] : [],
+    scripts: practices.length || tries.length ? [`${rootPath}kb/assets/practice.js`] : [],
     // This lecture's practices, not the list of all of them.
     practice: practices.length ? { href: '#practice', label: `이 장의 실습 ${practices.length}개` } : undefined,
   });

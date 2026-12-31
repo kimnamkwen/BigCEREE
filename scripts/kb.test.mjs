@@ -68,7 +68,7 @@ test('every chapter links only its own lecture', () => {
         const data = /content\/practices\/([^/]+)\/data\/(\d\d)-/.exec(target);
         if (data) assert.deepEqual([data[1], data[2]], [course.id, week], `${slug}: ${target}`);
       }
-      for (const [, id] of html.matchAll(/data-practice="([^"]+)"/g)) assert.ok(id.startsWith(`${course.asset}-${week}-`), `${slug}: ${id}`);
+      for (const [, id] of html.matchAll(/data-practice="([^"]+)"/g)) assert.ok(id.replace(/^try-/, '').startsWith(`${course.asset}-${week}-`), `${slug}: ${id}`);
     }
   }
 });

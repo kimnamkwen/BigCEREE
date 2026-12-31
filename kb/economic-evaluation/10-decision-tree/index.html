@@ -129,6 +129,29 @@
 <tr><td></td><td>No outbreak</td><td>0.800</td><td></td><td>0.000</td><td>0</td><td>0명</td></tr>
 <tr><td></td><td>합계</td><td></td><td></td><td></td><td>0.0012</td><td>120명</td></tr></tbody>
 </table></div>
+<section class="kb-practice kb-try" id="try-econ-10-tree" data-practice="try-econ-10-tree" data-page="19">
+<h4 class="kb-try-title">R로 해보기: 대안별 기대 사망 수</h4>
+<div class="kb-practice-tools"><button class="kb-btn kb-btn-run" type="button" data-action="run">실행</button><button class="kb-btn" type="button" data-action="check">정답과 비교</button><button class="kb-btn" type="button" data-action="reset">처음으로</button></div>
+<textarea class="kb-practice-code" spellcheck="false" aria-label="R로 해보기 코드">p_outbreak &lt;- 0.2       # 유행할 확률
+spray_death &lt;- 0.001    # 살충제로 인한 사망 확률
+
+expected &lt;- function(spray_death) c(
+  Spray = p_outbreak * (0.001 * 0.3 + 0.999 * spray_death) + (1 - p_outbreak) * spray_death,
+  Test = p_outbreak * (0.010 * 0.3 + 0.990 * spray_death),
+  `Don't spray` = p_outbreak * (0.020 * 0.3)
+)
+
+round(expected(spray_death) * 100000)    # 인구 10만 명당 기대 사망 수
+names(which.min(expected(spray_death)))  # 사망이 가장 적은 대안
+round(expected(0.00114) * 100000)        # 살충제 사망 확률이 0.00114라면</textarea>
+<p class="kb-practice-status" aria-live="polite"></p>
+<pre class="kb-practice-out" hidden></pre>
+<details class="kb-example"><summary>정답 결과</summary><pre>      Spray        Test Don't spray 
+        106          80         120 
+[1] &quot;Test&quot;
+      Spray        Test Don't spray 
+        120          83         120 </pre></details>
+</section>
 <details class="kb-source-figure"><summary>원본 그림 (19쪽)</summary><figure class="kb-figure" data-page="19"><img src="../../../kb/figures/econ-10/p19-1.webp" alt="3. Conduct the base case analysis 그림" loading="lazy" width="674" height="399"><figcaption>원본 19쪽</figcaption></figure></details>
 <h3 id="decision-tree-modelling-analysis-11" data-page="20"><span class="kb-num">4.</span> Conduct the sensitivity analysis</h3>
 <ul data-page="20"><li>추정값에 대한 결과의 민감도를 확인하는 분석을 시행<ul><li>살충제 투여로 인한 사망 확률이 50% 감소한다면?</li><li>살충제 투여 사망 확률의 신뢰구간에 대한 분석은?</li><li>살충제 시행과 살충제 비시행 대안의 사망자 숫자(성과)가 같은 살충제 투여 사망확률은?</li></ul></li></ul>
@@ -222,7 +245,7 @@ EV_perfect EV_current       EVPI
 <nav class="kb-pager" aria-label="이전 장, 다음 장"><a class="kb-prev" href="../09-modelling-intro/index.html" data-week="09"><small>이전 장</small>9. 경제성평가 모델링 개요 및 프로그램 소개</a><a class="kb-next" href="../11-markov-1/index.html" data-week="11"><small>다음 장</small>11. Markov model 1</a></nav>
 </footer>
 </div>
-<script type="application/json" id="kb-practice-data">{"envs":{"10-decision-tree":{"setup":"","bind":{},"files":[]}},"practices":{"econ-10-1":{"env":"10-decision-tree","packages":[],"checks":[{"type":"no-error"},{"type":"output-includes","value":"prob_death 1.0598e-03 7.98e-04  1.2e-03"},{"type":"output-includes","value":"deaths     1.0600e+02 8.00e+01  1.2e+02"},{"type":"output-includes","value":"0.0006734847  0.0030303030  0.0011402280"}],"requires":[]},"econ-10-2":{"env":"10-decision-tree","packages":[],"checks":[{"type":"no-error"},{"type":"output-includes","value":"12.0          13.0          12.0           9.2           2.0"},{"type":"output-includes","value":"14.4       13.0        1.4"}],"requires":[]}}}</script>
+<script type="application/json" id="kb-practice-data">{"envs":{"10-decision-tree":{"setup":"","bind":{},"files":[]},"none":{"setup":"","bind":{},"files":[]}},"practices":{"econ-10-1":{"env":"10-decision-tree","packages":[],"checks":[{"type":"no-error"},{"type":"output-includes","value":"prob_death 1.0598e-03 7.98e-04  1.2e-03"},{"type":"output-includes","value":"deaths     1.0600e+02 8.00e+01  1.2e+02"},{"type":"output-includes","value":"0.0006734847  0.0030303030  0.0011402280"}],"requires":[]},"econ-10-2":{"env":"10-decision-tree","packages":[],"checks":[{"type":"no-error"},{"type":"output-includes","value":"12.0          13.0          12.0           9.2           2.0"},{"type":"output-includes","value":"14.4       13.0        1.4"}],"requires":[]},"try-econ-10-tree":{"env":"none","packages":[],"checks":[{"type":"output-includes","value":"106"},{"type":"output-includes","value":"80"},{"type":"output-includes","value":"120"},{"type":"output-includes","value":"\"Test\""},{"type":"output-includes","value":"83"}],"requires":[]}}}</script>
 </main>
 <aside class="kb-aside" aria-label="이 페이지"><p class="kb-aside-title">이 페이지</p>
 <ol><li><a href="#decision-tree">1. Decision Tree 개요</a><ol><li><a href="#decision-tree-1">1. Decision tree의 주요 특징</a></li><li><a href="#decision-tree-2">2. Decision tree의 사례</a></li><li><a href="#decision-tree-3">3. Decision Tree Modeling analysis process</a></li></ol></li><li><a href="#decision-tree-2">2. Decision Tree 사례</a><ol><li><a href="#decision-tree-2-1">1. 질환 정의 (Sue Goldie’s and Lee Lecture)</a></li><li><a href="#decision-tree-2-2">2. Intervention</a></li><li><a href="#decision-tree-2-3">3. Decision problem</a></li></ol></li><li><a href="#decision-tree-modelling-analysis">3. Decision Tree modelling analysis</a><ol><li><a href="#decision-tree-modelling-analysis-1">1. Structure the problem</a></li><li><a href="#decision-tree-modelling-analysis-7">2. Building a Tree</a></li><li><a href="#decision-tree-modelling-analysis-10">3. Conduct the base case analysis</a></li><li><a href="#decision-tree-modelling-analysis-11">4. Conduct the sensitivity analysis</a></li><li><a href="#decision-tree-modelling-analysis-12">5. Value of information</a></li></ol></li><li><a href="#practice">실습</a><ol><li><a href="#practice-econ-10-1">실습 1. 뇌염 의사결정나무와 임계값</a></li><li><a href="#practice-econ-10-2">실습 2. 완전정보의 기대가치(EVPI)</a></li></ol></li></ol></aside>

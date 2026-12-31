@@ -148,6 +148,39 @@
 <tr><td>E</td><td>2,800</td><td>1.0</td><td>300 (1,300*)</td><td>0.1 (0.3)</td><td>3,000</td><td>4,333*</td></tr></tbody>
 </table></div>
 <p data-page="31">*: 열등대안은 제외한 상태에서 다시 계산한 값</p>
+<section class="kb-practice kb-try" id="try-econ-05-icer" data-practice="try-econ-05-icer" data-page="31">
+<h4 class="kb-try-title">R로 해보기: 열등대안을 빼고 ICER 다시 계산하기</h4>
+<div class="kb-practice-tools"><button class="kb-btn kb-btn-run" type="button" data-action="run">실행</button><button class="kb-btn" type="button" data-action="check">정답과 비교</button><button class="kb-btn" type="button" data-action="reset">처음으로</button></div>
+<textarea class="kb-practice-code" spellcheck="false" aria-label="R로 해보기 코드">alt &lt;- data.frame(name = c(&quot;A&quot;, &quot;B&quot;, &quot;C&quot;, &quot;D&quot;, &quot;E&quot;),
+                  cost = c(1000, 1500, 2000, 2500, 2800),   # 만원
+                  qaly = c(0.5, 0.7, 0.7, 0.9, 1.0))
+alt &lt;- alt[order(alt$cost), ]
+
+# 1. 강한 열등: 더 싼 대안이 효과도 같거나 큼
+strong &lt;- sapply(seq_len(nrow(alt)), function(i) any(alt$cost &lt; alt$cost[i] &amp; alt$qaly &gt;= alt$qaly[i]))
+alt$status &lt;- ifelse(strong, &quot;strongly dominated&quot;, &quot;&quot;)
+kept &lt;- alt[!strong, ]
+
+# 2. 약한 열등: ICER가 다음 대안보다 크면 빼고 다시 계산
+repeat {
+  kept$icer &lt;- round(c(kept$cost[1] / kept$qaly[1], diff(kept$cost) / diff(kept$qaly)), 1)
+  bad &lt;- which(diff(kept$icer) &lt; 0)
+  if (!length(bad)) break
+  alt$status[alt$name == kept$name[bad[1]]] &lt;- &quot;weakly dominated&quot;
+  kept &lt;- kept[-bad[1], ]
+}
+kept[, c(&quot;name&quot;, &quot;cost&quot;, &quot;qaly&quot;, &quot;icer&quot;)]
+alt[alt$status != &quot;&quot;, c(&quot;name&quot;, &quot;status&quot;)]</textarea>
+<p class="kb-practice-status" aria-live="polite"></p>
+<pre class="kb-practice-out" hidden></pre>
+<details class="kb-example"><summary>정답 결과</summary><pre>  name cost qaly   icer
+1    A 1000  0.5 2000.0
+2    B 1500  0.7 2500.0
+5    E 2800  1.0 4333.3
+  name             status
+3    C strongly dominated
+4    D   weakly dominated</pre></details>
+</section>
 <details class="kb-source-figure"><summary>원본 그림 (31쪽)</summary><figure class="kb-figure kb-original" data-page="31"><img src="../../../kb/figures/econ-05/p31-original.webp" alt="1. 분석 순서 그림" loading="lazy" width="738" height="375"><figcaption>원본 31쪽</figcaption></figure></details>
 <figure class="kb-diagram kb-chart" data-page="32"><svg class="kb-chart-svg" viewBox="0 0 520 320" width="520" height="320" role="img" aria-label="비용효과 평면의 효율경계선" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="kb-ch-c4272f8a-c"><rect x="62" y="16" width="440" height="258"/></clipPath></defs><line class="kb-ch-base" x1="62" x2="502" y1="274" y2="274"/><text class="kb-ch-axis" x="282" y="310" text-anchor="middle" dominant-baseline="middle" font-size="12">효과</text><text class="kb-ch-axis" x="14" y="145" text-anchor="middle" dominant-baseline="middle" font-size="12" transform="rotate(-90 14 145)">비용</text><circle class="kb-ch-dot" cx="156.6" cy="179.39999999999998" r="4" fill="#257de0"><title>대안, 2.15: 3.85</title></circle><circle class="kb-ch-dot" cx="224.8" cy="126.57142857142858" r="4" fill="#257de0"><title>대안, 3.7: 6</title></circle><circle class="kb-ch-dot" cx="334.8" cy="138.85714285714286" r="4" fill="#257de0"><title>대안, 6.2: 5.5</title></circle><circle class="kb-ch-dot" cx="334.8" cy="114.28571428571428" r="4" fill="#257de0"><title>대안, 6.2: 6.5</title></circle><circle class="kb-ch-dot" cx="334.8" cy="74.97142857142859" r="4" fill="#257de0"><title>대안, 6.2: 8.1</title></circle><circle class="kb-ch-dot" cx="409.6" cy="38.11428571428573" r="4" fill="#257de0"><title>대안, 7.9: 9.6</title></circle><line class="kb-ch-mark" x1="62" y1="274" x2="156.6" y2="179.39999999999998"/><line class="kb-ch-mark" x1="156.6" y1="179.39999999999998" x2="334.8" y2="138.85714285714286"/><line class="kb-ch-mark" x1="62" y1="274" x2="334.8" y2="138.85714285714286" style="stroke-dasharray: none"/><line class="kb-ch-mark" x1="334.8" y1="138.85714285714286" x2="409.6" y2="38.11428571428573" style="stroke-dasharray: none"/><line class="kb-ch-mark" x1="334.8" y1="138.85714285714286" x2="334.8" y2="74.97142857142859" style="stroke-dasharray: none"/><text class="kb-ch-text" x="156.6" y="192.9142857142857" text-anchor="middle" dominant-baseline="middle" font-size="12">A</text><text class="kb-ch-text" x="224.8" y="111.82857142857142" text-anchor="middle" dominant-baseline="middle" font-size="12">B: Dominated st.</text><text class="kb-ch-text" x="348" y="143.77142857142857" text-anchor="start" dominant-baseline="middle" font-size="12">C</text><text class="kb-ch-text" x="348" y="114.28571428571428" text-anchor="start" dominant-baseline="middle" font-size="12">D</text><text class="kb-ch-text" x="348" y="74.97142857142859" text-anchor="start" dominant-baseline="middle" font-size="12">E</text><text class="kb-ch-text" x="422.79999999999995" y="38.11428571428573" text-anchor="start" dominant-baseline="middle" font-size="12">F</text><text class="kb-ch-text" x="88.4" y="153.6" text-anchor="start" dominant-baseline="middle" font-size="12">A: Weakly dominated</text><text class="kb-ch-text" x="88.4" y="168.34285714285716" text-anchor="start" dominant-baseline="middle" font-size="12">(extended dominance)</text><text class="kb-ch-text" x="211.6" y="219.94285714285715" text-anchor="start" dominant-baseline="middle" font-size="12">효율경계선 O–C–F</text></svg><figcaption>개념도. 점의 위치는 예시</figcaption></figure>
 <details class="kb-source-figure"><summary>원본 그림 (32쪽)</summary><figure class="kb-figure kb-original" data-page="32"><img src="../../../kb/figures/econ-05/p32-original.webp" alt="1. 분석 순서 그림" loading="lazy" width="690" height="425"><figcaption>원본 32쪽</figcaption></figure></details>
@@ -218,7 +251,7 @@ alt[which.max(nmb)]       # λ에서 선택할 대안
 <nav class="kb-pager" aria-label="이전 장, 다음 장"><a class="kb-prev" href="../04-cost-analysis/index.html" data-week="04"><small>이전 장</small>4. 비용분석연구</a><a class="kb-next" href="../06-cost-utility/index.html" data-week="06"><small>다음 장</small>6. 비용효용분석</a></nav>
 </footer>
 </div>
-<script type="application/json" id="kb-practice-data">{"envs":{"05-cost-effectiveness":{"setup":"","bind":{},"files":[]}},"practices":{"econ-05-1":{"env":"05-cost-effectiveness","packages":[],"checks":[{"type":"no-error"},{"type":"output-includes","value":"4   C 2000  0.7      D   NA"},{"type":"output-includes","value":"5   D 2500  0.9     ED   NA"},{"type":"output-includes","value":"6   E 2800  1.0        4333"}],"requires":[]},"econ-05-2":{"env":"05-cost-effectiveness","packages":[],"checks":[{"type":"no-error"},{"type":"output-includes","value":"5   D 200 0.0667"},{"type":"output-includes","value":"6   E 200 0.0667"},{"type":"output-includes","value":"[1] \"B\""}],"requires":[]}}}</script>
+<script type="application/json" id="kb-practice-data">{"envs":{"05-cost-effectiveness":{"setup":"","bind":{},"files":[]},"none":{"setup":"","bind":{},"files":[]}},"practices":{"econ-05-1":{"env":"05-cost-effectiveness","packages":[],"checks":[{"type":"no-error"},{"type":"output-includes","value":"4   C 2000  0.7      D   NA"},{"type":"output-includes","value":"5   D 2500  0.9     ED   NA"},{"type":"output-includes","value":"6   E 2800  1.0        4333"}],"requires":[]},"econ-05-2":{"env":"05-cost-effectiveness","packages":[],"checks":[{"type":"no-error"},{"type":"output-includes","value":"5   D 200 0.0667"},{"type":"output-includes","value":"6   E 200 0.0667"},{"type":"output-includes","value":"[1] \"B\""}],"requires":[]},"try-econ-05-icer":{"env":"none","packages":[],"checks":[{"type":"output-includes","value":"4333.3"},{"type":"output-includes","value":"strongly dominated"},{"type":"output-includes","value":"weakly dominated"}],"requires":[]}}}</script>
 </main>
 <aside class="kb-aside" aria-label="이 페이지"><p class="kb-aside-title">이 페이지</p>
 <ol><li><a href="#section-1">1. 비용효과분석 개요</a><ol><li><a href="#section-1-1">1. CEA 결과 지표</a></li><li><a href="#section-1-2">2. CUA, CCA 와의 차이</a></li><li><a href="#section-1-5">3. 결과 지표</a></li></ol></li><li><a href="#section-2">2. 효과분석</a><ol><li><a href="#section-2-1">1. 최종 vs. 중간 결과</a></li><li><a href="#section-2-6">2. 결과 지표의 해석</a></li><li><a href="#section-2-7">3. 효과 자료원의 이슈</a></li><li><a href="#section-2-8">4. Level of evidence and Grade of Recom.</a></li><li><a href="#section-2-9">5. RCT</a></li><li><a href="#section-2-10">6. 관찰연구</a></li><li><a href="#section-2-13">7. 메타분석</a></li><li><a href="#section-2-17">8. 효과의 할인</a></li></ol></li><li><a href="#section-3">3. 비용효과분석 결과 제시</a><ol><li><a href="#section-3-1">1. ACER vs. ICER</a></li><li><a href="#section-3-2">2. ICER의 계산</a></li><li><a href="#section-3-4">순편익(Net benefits) 계산</a></li></ol></li><li><a href="#section-4">4. 논문 추출</a><ol><li><a href="#section-4-1">Google sheet</a></li></ol></li><li><a href="#practice">실습</a><ol><li><a href="#practice-econ-05-1">실습 1. ICER와 열등대안</a></li><li><a href="#practice-econ-05-2">실습 2. 순편익(NMB, NHB)</a></li></ol></li></ol></aside>

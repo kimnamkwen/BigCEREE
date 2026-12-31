@@ -296,3 +296,7 @@ html.kb-pending .kb-main::before { content: "불러오는 중…"; display: bloc
   .kb-toc, .kb-aside { scrollbar-color: transparent transparent; }
   .kb-toc:hover, .kb-aside:hover { scrollbar-color: #cbd5e1 transparent; }
 }
+/* "R로 해보기": a short R exercise right under an example in the text. */
+.kb-try { margin: 14px 0 18px; padding: 14px 16px 10px; }
+.kb-try-title { margin: 0 0 8px !important; font-size: 1rem; }
+.kb-try .kb-practice-code { min-height: 0; }

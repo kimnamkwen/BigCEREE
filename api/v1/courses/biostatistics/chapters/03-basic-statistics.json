@@ -1668,6 +1668,18 @@
           "page": 28
         },
         {
+          "t": "try",
+          "page": 28,
+          "id": "bios-03-ex1",
+          "title": "예제 1의 사후확률",
+          "code": "prior <- 0.4         # 검사 전 우울증일 확률\nsensitivity <- 0.6   # 민감도\nspecificity <- 0.8   # 특이도\n\n# 양성일 때의 사후확률 = 참양성 / (참양성 + 위양성)\npost <- (prior * sensitivity) / (prior * sensitivity + (1 - prior) * (1 - specificity))\nsprintf(\"검사 양성인 경우 사후확률은 %.2f%%\", post * 100)\n\n# 오즈로 계산해도 같음: 사후 오즈 = 사전 오즈 × 양성 우도비\nprior_odd <- prior / (1 - prior)\npost_odd <- prior_odd * sensitivity / (1 - specificity)\npost_odd / (1 + post_odd)",
+          "checks": [
+            "66.67%",
+            "0.6666667"
+          ],
+          "answer": "[1] \"검사 양성인 경우 사후확률은 66.67%\"\n[1] 0.6666667"
+        },
+        {
           "t": "h4",
           "text": "5. 예제 2",
           "page": 29
@@ -1690,6 +1702,19 @@
             }
           ],
           "page": 29
+        },
+        {
+          "t": "try",
+          "page": 29,
+          "id": "bios-03-ex2",
+          "title": "예제 2의 사후확률 (양성, 음성)",
+          "intro": "AST 검사의 민감도와 특이도는 이 장 실습 3과 같은 값(74%, 92%)을 썼습니다.",
+          "code": "prior <- 0.3         # 내원 환자 10명 중 3명이 간질환\nsensitivity <- 0.74  # AST 민감도\nspecificity <- 0.92  # AST 특이도\n\npositive <- (prior * sensitivity) / (prior * sensitivity + (1 - prior) * (1 - specificity))\nnegative <- (prior * (1 - sensitivity)) / (prior * (1 - sensitivity) + (1 - prior) * specificity)\nsprintf(\"양성이면 %.2f%%, 음성이면 %.2f%%\", positive * 100, negative * 100)",
+          "checks": [
+            "79.86%",
+            "10.80%"
+          ],
+          "answer": "[1] \"양성이면 79.86%, 음성이면 10.80%\""
         },
         {
           "t": "figure",

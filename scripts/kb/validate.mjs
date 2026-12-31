@@ -23,7 +23,7 @@ function mathProblems(text, math, say) {
 // Figure kinds from review: what a cropped picture shows, which decides how it is rebuilt.
 const FIGURE_KINDS = new Set(['formula', 'text', 'table', 'diagram', 'chart', 'screen', 'notice']);
 const REBUILT = new Set(['tex', 'text', 'table', 'svg']);
-const NODE_TYPES = new Set(['h3', 'h4', 'h5', 'p', 'list', 'table', 'code', 'formula', 'note', 'figure', 'diagram', 'chart']);
+const NODE_TYPES = new Set(['h3', 'h4', 'h5', 'p', 'list', 'table', 'code', 'formula', 'note', 'figure', 'diagram', 'chart', 'try']);
 const CHECK_TYPES = new Set(['no-error', 'output-includes']);
 
 export function checkChapter(chapter, root, where) {
@@ -51,6 +51,11 @@ export function checkChapter(chapter, root, where) {
     if (!Array.isArray(section.pages)) say(`${section.id}: pages가 없습니다`);
     for (const node of section.body ?? []) {
       if (!NODE_TYPES.has(node.t)) { say(`${section.id}: 알 수 없는 블록입니다: ${node.t}`); continue; }
+      if (node.t === 'try') {
+        if (!/^[a-z0-9-]+$/.test(node.id ?? '')) say(`${section.id}: R로 해보기에 id(소문자, 숫자, -)가 없습니다(${node.page}쪽)`);
+        if (!node.code?.trim() || !node.answer?.trim()) say(`${section.id}: R로 해보기에 코드나 정답 결과가 없습니다: ${node.id}`);
+        if (!node.checks?.length || node.checks.some(value => !node.answer?.includes(value))) say(`${section.id}: R로 해보기의 확인 값은 정답 결과에 있어야 합니다: ${node.id}`);
+      }
       if (node.t === 'list' && !node.items?.every(item => typeof item.text === 'string')) say(`${section.id}: 목록 항목에 text가 없습니다`);
       if (node.t === 'table' && !(Array.isArray(node.rows) && node.rows.length >= 2)) say(`${section.id}: 표에 행이 둘 이상 있어야 합니다`);
       if (node.t === 'figure') {
@@ -68,7 +73,7 @@ export function checkChapter(chapter, root, where) {
       } else if (node.t === 'diagram') {
         if (!DIAGRAM_TYPES.has(node.spec?.type)) say(`${section.id}: 도식 종류가 없거나 맞지 않습니다(${node.page}쪽)`);
         else { try { diagramSvg(node.spec); } catch (error) { say(`${section.id}: 도식을 그릴 수 없습니다(${node.page}쪽): ${error.message}`); } }
-      } else if (!['list', 'table'].includes(node.t) && typeof node.text !== 'string') say(`${section.id}: ${node.t}에 text가 없습니다`);
+      } else if (!['list', 'table', 'try'].includes(node.t) && typeof node.text !== 'string') say(`${section.id}: ${node.t}에 text가 없습니다`);
       if (node.tex !== undefined) {
         if (node.t !== 'formula') say(`${section.id}: tex는 formula에만 둡니다`);
         const problem = texProblem(node.tex);

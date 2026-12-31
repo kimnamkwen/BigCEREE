@@ -1362,6 +1362,21 @@
           ]
         },
         {
+          "t": "try",
+          "page": 19,
+          "id": "econ-10-tree",
+          "title": "대안별 기대 사망 수",
+          "code": "p_outbreak <- 0.2       # 유행할 확률\nspray_death <- 0.001    # 살충제로 인한 사망 확률\n\nexpected <- function(spray_death) c(\n  Spray = p_outbreak * (0.001 * 0.3 + 0.999 * spray_death) + (1 - p_outbreak) * spray_death,\n  Test = p_outbreak * (0.010 * 0.3 + 0.990 * spray_death),\n  `Don't spray` = p_outbreak * (0.020 * 0.3)\n)\n\nround(expected(spray_death) * 100000)    # 인구 10만 명당 기대 사망 수\nnames(which.min(expected(spray_death)))  # 사망이 가장 적은 대안\nround(expected(0.00114) * 100000)        # 살충제 사망 확률이 0.00114라면",
+          "checks": [
+            "106",
+            "80",
+            "120",
+            "\"Test\"",
+            "83"
+          ],
+          "answer": "      Spray        Test Don't spray \n        106          80         120 \n[1] \"Test\"\n      Spray        Test Don't spray \n        120          83         120 "
+        },
+        {
           "t": "figure",
           "page": 19,
           "src": "kb/figures/econ-10/p19-1.webp",
