@@ -144,7 +144,20 @@ M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 <details class="kb-source-figure"><summary>원본 그림 (14쪽)</summary><figure class="kb-figure" data-page="14"><img src="../../../kb/figures/bios-09/p14-2.webp" alt="5. 검정통계량의 분포 그림" loading="lazy" width="303" height="159"><figcaption>원본 14쪽</figcaption></figure></details>
 <figure class="kb-figure kb-replaced" data-page="15"><img src="../../../kb/figures/bios-09/p15-replaced.webp" alt="5. 검정통계량의 분포 그림" loading="lazy" width="582" height="374"><figcaption>원본 15쪽</figcaption></figure>
 <h3 id="section-1-19" data-page="16"><span class="kb-num">5.</span> Program</h3>
-<figure class="kb-figure" data-page="16"><img src="../../../kb/figures/bios-09/p16-1.webp" alt="5. Program 그림" loading="lazy" width="712" height="426"><figcaption>원본 16쪽</figcaption></figure>
+<pre class="kb-code" data-page="16"><code>shapiro.test(df_mmpi$age)
+t.test(df_mmpi$age, mu=25)
+
+        One Sample t-test
+
+data:  df_mmpi$age
+t = 3.9859, df = 59, p-value = 0.0001875
+alternative hypothesis: true mean is not equal to 23
+95 percent confidence interval:
+ 23.78848 25.37819
+sample estimates:
+mean of x
+ 24.58333</code></pre>
+<details class="kb-source-figure"><summary>원본 그림 (16쪽)</summary><figure class="kb-figure" data-page="16"><img src="../../../kb/figures/bios-09/p16-1.webp" alt="5. Program 그림" loading="lazy" width="712" height="426"><figcaption>원본 16쪽</figcaption></figure></details>
 </section>
 <section class="kb-section" aria-labelledby="section-2">
 <h2 id="section-2"><span class="kb-num">2.</span> 두 독립 집단 평균 차이 검정</h2>
@@ -169,8 +182,32 @@ s76,-153,76,-153s77,-151,77,-151c0.7,0.7,35.7,202,105,604c67.3,400.7,102,602.7,1
 <h3 id="section-2-4" data-page="20"><span class="kb-num">4.</span> 검정</h3>
 <ul data-page="20"><li>1. 자료(Data)</li><li>2. 가정(Assumption)</li><li>3. 가설(Hypotheses)</li><li>4. 검정통계량</li><li>5. 검정통계량의 분포</li><li>6. 결정원칙</li><li>7. 검정통계량의 산출</li><li>8. 통계적 결정(Statistical Decision)</li><li>9. 결론(Conclusion)</li></ul>
 <h3 id="section-2-5" data-page="21"><span class="kb-num">5.</span> Program</h3>
-<figure class="kb-figure" data-page="21"><img src="../../../kb/figures/bios-09/p21-1.webp" alt="5. Program 그림" loading="lazy" width="747" height="382"><figcaption>원본 21쪽</figcaption></figure>
-<figure class="kb-figure" data-page="22"><img src="../../../kb/figures/bios-09/p22-1.webp" alt="5. Program 그림" loading="lazy" width="743" height="375"><figcaption>원본 22쪽</figcaption></figure>
+<pre class="kb-code" data-page="21"><code>var.test(age ~ treat, data=df_mmpi)
+
+        F test to compare two variances
+
+data:  age by treat
+F = 0.87389, num df = 29, denom df = 29, p-value = 0.7191
+alternative hypothesis: true ratio of variances is not equal to 1
+95 percent confidence interval:
+ 0.4159423 1.8360457
+sample estimates:
+ratio of variances
+         0.8738931</code></pre>
+<details class="kb-source-figure"><summary>원본 그림 (21쪽)</summary><figure class="kb-figure" data-page="21"><img src="../../../kb/figures/bios-09/p21-1.webp" alt="5. Program 그림" loading="lazy" width="747" height="382"><figcaption>원본 21쪽</figcaption></figure></details>
+<pre class="kb-code" data-page="22"><code>&gt; t.test(age ~ treat, data=df_mmpi, var.equal = T)
+
+        Two Sample t-test
+
+data:  age by treat
+t = 0.37485, df = 58, p-value = 0.7091
+alternative hypothesis: true difference in means is not equal to 0
+95 percent confidence interval:
+ -1.301997  1.901997
+sample estimates:
+mean in group 0 mean in group 1
+       24.73333        24.43333</code></pre>
+<details class="kb-source-figure"><summary>원본 그림 (22쪽)</summary><figure class="kb-figure" data-page="22"><img src="../../../kb/figures/bios-09/p22-1.webp" alt="5. Program 그림" loading="lazy" width="743" height="375"><figcaption>원본 22쪽</figcaption></figure></details>
 </section>
 <section class="kb-section" aria-labelledby="section-3">
 <h2 id="section-3"><span class="kb-num">3.</span> 짝 비교 검정</h2>
@@ -220,7 +257,19 @@ c-4-3.333-8.333-7.667-13 -13l-13-13l77-155 77-156c66 199.333 139 419.667
 <ul data-page="27"><li><span class="kb-math kb-math-inline"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>d</mi><mo>ˉ</mo></mover><mo>±</mo><msub><mi>t</mi><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>α</mi><mi mathvariant="normal">/</mi><mn>2</mn><mo stretchy="false">)</mo></mrow></msub><msub><mi>s</mi><mover accent="true"><mi>d</mi><mo>ˉ</mo></mover></msub><mo>=</mo><mn>7.4581</mn><mo>±</mo><mn>2.000995</mn><mo stretchy="false">(</mo><mn>1.5285</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\bar{d} \pm t_{(1-\alpha/2)} s_{\bar{d}} = 7.4581 \pm 2.000995(1.5285)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.9145em;vertical-align:-0.0833em;"></span><span class="mord katex-accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8312em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">d</span></span><span style="top:-3.2634em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.0833em;"><span class="mord">ˉ</span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">±</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.9703em;vertical-align:-0.3552em;"></span><span class="mord"><span class="mord mathnormal">t</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3448em;"><span style="top:-2.5198em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mopen mtight">(</span><span class="mord mtight">1</span><span class="mbin mtight">−</span><span class="mord mathnormal mtight" style="margin-right:0.0037em;">α</span><span class="mord mtight">/2</span><span class="mclose mtight">)</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.3552em;"><span></span></span></span></span></span></span><span class="mord"><span class="mord mathnormal">s</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3448em;"><span style="top:-2.4629em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord katex-accent mtight"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8312em;"><span style="top:-2.7em;"><span class="pstrut" style="height:2.7em;"></span><span class="mord mathnormal mtight">d</span></span><span style="top:-2.9634em;"><span class="pstrut" style="height:2.7em;"></span><span class="accent-body" style="left:-0.0833em;"><span class="mord mtight">ˉ</span></span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2371em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">7.4581</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">±</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">2.000995</span><span class="mopen">(</span><span class="mord">1.5285</span><span class="mclose">)</span></span></span></span></span></span></li><li>7.4581, 13.5753</li></ul>
 <details class="kb-source-figure"><summary>원본 그림 (27쪽)</summary><figure class="kb-figure" data-page="27"><img src="../../../kb/figures/bios-09/p27-1.webp" alt="10. 참고 : 신뢰구간 그림" loading="lazy" width="732" height="461"><figcaption>원본 27쪽</figcaption></figure></details>
 <h3 id="section-3-15" data-page="28"><span class="kb-num">5.</span> Program</h3>
-<figure class="kb-figure" data-page="28"><img src="../../../kb/figures/bios-09/p28-1.webp" alt="5. Program 그림" loading="lazy" width="758" height="401"><figcaption>원본 28쪽</figcaption></figure>
+<pre class="kb-code" data-page="28"><code>t.test(df_mmpi$mmpi1, df_mmpi$mmpi2, paired = TRUE)
+
+        Paired t-test
+
+data:  df_mmpi$mmpi1 and df_mmpi$mmpi2
+t = 6.8802, df = 59, p-value = 4.314e-09
+alternative hypothesis: true difference in means is not equal to 0
+95 percent confidence interval:
+  7.458064 13.575269
+sample estimates:
+mean of the differences
+               10.51667</code></pre>
+<details class="kb-source-figure"><summary>원본 그림 (28쪽)</summary><figure class="kb-figure" data-page="28"><img src="../../../kb/figures/bios-09/p28-1.webp" alt="5. Program 그림" loading="lazy" width="758" height="401"><figcaption>원본 28쪽</figcaption></figure></details>
 </section>
 <section class="kb-section kb-practices" aria-labelledby="practice">
 <h2 id="practice">실습</h2>

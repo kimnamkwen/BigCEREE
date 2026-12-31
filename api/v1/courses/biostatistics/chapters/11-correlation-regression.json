@@ -1630,12 +1630,19 @@
           "rebuilt": "tex"
         },
         {
+          "t": "code",
+          "page": 14,
+          "from": "image",
+          "text": "Residual standard error: 0.2672"
+        },
+        {
           "t": "figure",
           "page": 14,
           "src": "kb/figures/bios-11/p14-2.webp",
           "width": 369,
           "height": 31,
-          "kind": "screen"
+          "kind": "screen",
+          "rebuilt": "text"
         },
         {
           "t": "h3",

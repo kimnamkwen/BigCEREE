@@ -542,12 +542,19 @@
           "page": 16
         },
         {
+          "t": "code",
+          "page": 16,
+          "from": "image",
+          "text": "shapiro.test(df_mmpi$age)\nt.test(df_mmpi$age, mu=25)\n\n        One Sample t-test\n\ndata:  df_mmpi$age\nt = 3.9859, df = 59, p-value = 0.0001875\nalternative hypothesis: true mean is not equal to 23\n95 percent confidence interval:\n 23.78848 25.37819\nsample estimates:\nmean of x\n 24.58333"
+        },
+        {
           "t": "figure",
           "page": 16,
           "src": "kb/figures/bios-09/p16-1.webp",
           "width": 712,
           "height": 426,
-          "kind": "screen"
+          "kind": "screen",
+          "rebuilt": "text"
         }
       ]
     },
@@ -720,12 +727,25 @@
           "page": 21
         },
         {
+          "t": "code",
+          "page": 21,
+          "from": "image",
+          "text": "var.test(age ~ treat, data=df_mmpi)\n\n        F test to compare two variances\n\ndata:  age by treat\nF = 0.87389, num df = 29, denom df = 29, p-value = 0.7191\nalternative hypothesis: true ratio of variances is not equal to 1\n95 percent confidence interval:\n 0.4159423 1.8360457\nsample estimates:\nratio of variances\n         0.8738931"
+        },
+        {
           "t": "figure",
           "page": 21,
           "src": "kb/figures/bios-09/p21-1.webp",
           "width": 747,
           "height": 382,
-          "kind": "screen"
+          "kind": "screen",
+          "rebuilt": "text"
+        },
+        {
+          "t": "code",
+          "page": 22,
+          "from": "image",
+          "text": "> t.test(age ~ treat, data=df_mmpi, var.equal = T)\n\n        Two Sample t-test\n\ndata:  age by treat\nt = 0.37485, df = 58, p-value = 0.7091\nalternative hypothesis: true difference in means is not equal to 0\n95 percent confidence interval:\n -1.301997  1.901997\nsample estimates:\nmean in group 0 mean in group 1\n       24.73333        24.43333"
         },
         {
           "t": "figure",
@@ -733,7 +753,8 @@
           "src": "kb/figures/bios-09/p22-1.webp",
           "width": 743,
           "height": 375,
-          "kind": "screen"
+          "kind": "screen",
+          "rebuilt": "text"
         }
       ]
     },
@@ -1058,12 +1079,19 @@
           "page": 28
         },
         {
+          "t": "code",
+          "page": 28,
+          "from": "image",
+          "text": "t.test(df_mmpi$mmpi1, df_mmpi$mmpi2, paired = TRUE)\n\n        Paired t-test\n\ndata:  df_mmpi$mmpi1 and df_mmpi$mmpi2\nt = 6.8802, df = 59, p-value = 4.314e-09\nalternative hypothesis: true difference in means is not equal to 0\n95 percent confidence interval:\n  7.458064 13.575269\nsample estimates:\nmean of the differences\n               10.51667"
+        },
+        {
           "t": "figure",
           "page": 28,
           "src": "kb/figures/bios-09/p28-1.webp",
           "width": 758,
           "height": 401,
-          "kind": "screen"
+          "kind": "screen",
+          "rebuilt": "text"
         }
       ]
     }

@@ -969,12 +969,46 @@
           "page": 33
         },
         {
+          "t": "p",
+          "page": 33,
+          "from": "image",
+          "text": "다음은 위 논문의 경제성 평가 내용을 First Author(Year)을 제외한 가로 테이블로 정리한 것입니다."
+        },
+        {
+          "t": "table",
+          "page": 33,
+          "from": "image",
+          "rows": [
+            [
+              "Region",
+              "Population",
+              "Alternatives",
+              "Model",
+              "Perspective",
+              "Time horizon",
+              "Markov cycle length",
+              "Results"
+            ],
+            [
+              "UK",
+              "Children and adolescents with PTSD who experienced a single traumatic event",
+              "Cognitive Therapy for PTSD (CT-PTSD) vs. Usual care (Waitlist control)",
+              "Economic modelling based on an 11-week clinical trial extrapolated to 3 years",
+              "National Health Service/Personal Social Services perspective",
+              "3 years",
+              "Not specified",
+              "ICER at 3 years was £2,205 per QALY with a 60%-69% probability of CT-PTSD being cost-effective at the £20,000 to £30,000 per QALY threshold"
+            ]
+          ]
+        },
+        {
           "t": "figure",
           "page": 33,
           "src": "kb/figures/econ-03/p33-1.webp",
           "width": 485,
           "height": 286,
-          "kind": "screen"
+          "kind": "screen",
+          "rebuilt": "table"
         }
       ]
     },
@@ -1006,12 +1040,188 @@
           "page": 35
         },
         {
+          "t": "p",
+          "page": 35,
+          "from": "image",
+          "text": "Table 3 Parameter values and distributions examined in sensitivity analyses"
+        },
+        {
+          "t": "table",
+          "page": 35,
+          "from": "image",
+          "rows": [
+            [
+              "Variable groups",
+              "Name (Citation)",
+              "'Live' value",
+              "Probabilistic",
+              "Deterministic",
+              "Standard error",
+              "Distribution",
+              "alpha",
+              "beta"
+            ],
+            [
+              "Transition probability(Tp) variables",
+              "tATC [21]",
+              "0.24",
+              "0.04",
+              "0.24",
+              "28.773",
+              "Gamma/Normal",
+              "29",
+              "91"
+            ],
+            [
+              "",
+              "tATW [21]",
+              "0.76",
+              "0.13",
+              "0.76",
+              "86.328",
+              "Gamma/Normal",
+              "91",
+              "29"
+            ],
+            [
+              "",
+              "tWTC [22]",
+              "0.16",
+              "0.04",
+              "0.16",
+              "28.410",
+              "Gamma/Normal",
+              "26",
+              "137"
+            ],
+            [
+              "",
+              "tWTW [22]",
+              "0.84",
+              "0.21",
+              "0.84",
+              "159.883",
+              "Gamma/Normal",
+              "137",
+              "26"
+            ],
+            [
+              "",
+              "tCTW [31]",
+              "0.35",
+              "0.32",
+              "0.35",
+              "0.024",
+              "Beta",
+              "135",
+              "252"
+            ],
+            [
+              "Resource cost parameters",
+              "cUC [41]",
+              "507,776 KRW",
+              "543,520 KRW",
+              "494,071 KRW",
+              "507,776 KRW",
+              "Gamma",
+              "24.69",
+              "20566.20"
+            ],
+            [
+              "",
+              "cACUC [41]",
+              "730,329 KRW",
+              "706,676 KRW",
+              "682,759 KRW",
+              "730,329 KRW",
+              "Gamma",
+              "19.54",
+              "37372.18"
+            ],
+            [
+              "Utility of Markov states per cycles",
+              "uALBP [3]",
+              "0.85",
+              "0.95",
+              "0.85",
+              "0.15",
+              "Beta",
+              "3.97",
+              "0.70"
+            ],
+            [
+              "",
+              "uCLBPUC [5]",
+              "0.62",
+              "0.68",
+              "0.62",
+              "0.10",
+              "Beta",
+              "13.99",
+              "8.57"
+            ],
+            [
+              "",
+              "uCLBPACUC [5]",
+              "0.65",
+              "0.70",
+              "0.65",
+              "0.10",
+              "Beta",
+              "14.14",
+              "7.61"
+            ],
+            [
+              "",
+              "uWell [3]",
+              "0.96",
+              "0.93",
+              "0.96",
+              "0.04",
+              "Beta",
+              "22.08",
+              "0.92"
+            ],
+            [
+              "Recovery rate of chronic LBP",
+              "tRR (Fig. 2)",
+              "1.40",
+              "1.31",
+              "1.40",
+              "",
+              "Log normal",
+              "0.34 (Ln-mean)",
+              "0.05 (Ln-SE)"
+            ]
+          ]
+        },
+        {
+          "t": "list",
+          "page": 35,
+          "from": "image",
+          "items": [
+            {
+              "text": "TP parameters: tATC: TP acute LBP to chronic LBP state, tATW: TP acute LBP to Well state, tWTC: TP Well to chronic LBP state, tWTW: TP Well to Well state, tCTW: TP chronic LBP to Well state"
+            },
+            {
+              "text": "Resource costs parameters: cUC: costs used in chronic LBP state treated by usual care, cACUC: costs used in chronic LBP state treated by collaboration"
+            },
+            {
+              "text": "Utility parameters: uALBP: QOL of acute LBP state, uCLBPUC: QOL of chronic LBP state treated by usual care, uCLBPACUC: QOL of chronic LBP state treated by collaboration, uWell: QOL of Well state"
+            },
+            {
+              "text": "Recovery rate: tRR: risk ratio of TP from chronic LBP to the Well state when treated by the collaboration compared with the usual care"
+            }
+          ]
+        },
+        {
           "t": "figure",
           "page": 35,
           "src": "kb/figures/econ-03/p35-1.webp",
           "width": 687,
           "height": 459,
-          "kind": "screen"
+          "kind": "screen",
+          "rebuilt": "table"
         }
       ]
     }

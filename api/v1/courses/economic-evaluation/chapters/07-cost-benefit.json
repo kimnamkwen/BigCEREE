@@ -2461,13 +2461,75 @@
           "from": "original"
         },
         {
+          "t": "h4",
+          "page": 63,
+          "from": "image",
+          "text": "치료 장소와 대기 시간 사이의 교환 (Drummond 외, Box 7.14)"
+        },
+        {
+          "t": "p",
+          "page": 63,
+          "from": "image",
+          "text": "교정치료 서비스에서 사람들이 중요하게 여기는 속성은 치료 장소(지역 의원 또는 병원)와 대기 시간이었다. 첫 번째와 두 번째 진료, 네 수준의 대기 시간으로 16개의 시나리오가 가능했고, 현재 서비스를 나머지 대안과 비교해 15개의 이산선택 문항을 만들었다. 그중 세 문항은 다음과 같다."
+        },
+        {
+          "t": "table",
+          "page": 63,
+          "from": "image",
+          "rows": [
+            [
+              "",
+              "(a) Current: First appointment",
+              "(a) Current: Second appointment",
+              "(a) Current: Waiting time (months)",
+              "(b) Alternative: First appointment",
+              "(b) Alternative: Second appointment",
+              "(b) Alternative: Waiting time (months)"
+            ],
+            [
+              "Choice1",
+              "Hospital",
+              "Hospital",
+              "8",
+              "Local",
+              "Local",
+              "12"
+            ],
+            [
+              "Choice2",
+              "Hospital",
+              "Hospital",
+              "8",
+              "Hospital",
+              "Hospital",
+              "16"
+            ],
+            [
+              "Choice3",
+              "Hospital",
+              "Hospital",
+              "8",
+              "Local",
+              "Local",
+              "16"
+            ]
+          ]
+        },
+        {
+          "t": "p",
+          "page": 63,
+          "from": "image",
+          "text": "응답자는 문항마다 Definitely (a) current, Probably (a) current, No preference, Probably (b) alternative, Definitely (b) alternative 중 하나에 표시한다."
+        },
+        {
           "t": "figure",
           "page": 63,
           "src": "kb/figures/econ-07/p63-original.webp",
           "width": 683,
           "height": 356,
           "original": true,
-          "kind": "screen"
+          "kind": "screen",
+          "rebuilt": "table"
         },
         {
           "t": "p",

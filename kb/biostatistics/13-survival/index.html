@@ -160,7 +160,31 @@ c-1 5-5 9-11 9h-2L532 67 19 159h-2c-5 0-9-4-11-9l-5-22c-1-6 2-12 8-13z"/></svg><
 <ul data-page="19"><li>재발 추정 확률은 시간 t에 대한 그래프로 표시됨.</li><li>event발생 시점마다 변수가 뚝뚝 떨어지는 step function의 형태</li></ul>
 <details class="kb-source-figure"><summary>원본 그림 (19쪽)</summary><figure class="kb-figure" data-page="19"><img src="../../../kb/figures/bios-13/p19-1.webp" alt="2. 공식 그림" loading="lazy" width="750" height="172"><figcaption>원본 19쪽</figcaption></figure></details>
 <h3 id="kaplan-meier-method-product-limit-method-4" data-page="20"><span class="kb-num">3.</span> 분석</h3>
-<figure class="kb-figure" data-page="20"><img src="../../../kb/figures/bios-13/p20-1.webp" alt="3. 분석 그림" loading="lazy" width="693" height="463"><figcaption>원본 20쪽</figcaption></figure>
+<pre class="kb-code" data-page="20"><code>&gt; km_fit &lt;- survfit(Surv(survt, status) ~ rx, data = leukemia)
+&gt; summary(km_fit)
+Call: survfit(formula = Surv(survt, status) ~ rx, data = leukemia)
+
+                rx=0
+ time n.risk n.event survival std.err lower 95% CI upper 95% CI
+    1     21       2   0.9048  0.0641      0.78754        1.000
+    2     19       2   0.8095  0.0857      0.65785        0.996
+    3     17       1   0.7619  0.0929      0.59988        0.968
+    4     16       2   0.6667  0.1029      0.49268        0.902
+    5     14       2   0.5714  0.1080      0.39455        0.828
+    8     12       4   0.3810  0.1060      0.22085        0.657
+   11      8       2   0.2857  0.0986      0.14529        0.562
+   12      6       2   0.1905  0.0857      0.07887        0.460
+   15      4       1   0.1429  0.0764      0.05011        0.407
+   17      3       1   0.0952  0.0641      0.02549        0.356
+   22      2       1   0.0476  0.0465      0.00703        0.322
+   23      1       1   0.0000     NaN           NA           NA
+
+                rx=1
+ time n.risk n.event survival std.err lower 95% CI upper 95% CI
+    6     21       3    0.857  0.0764        0.720        1.000
+    7     17       1    0.807  0.0869        0.653        0.996
+  ...</code></pre>
+<details class="kb-source-figure"><summary>원본 그림 (20쪽)</summary><figure class="kb-figure" data-page="20"><img src="../../../kb/figures/bios-13/p20-1.webp" alt="3. 분석 그림" loading="lazy" width="693" height="463"><figcaption>원본 20쪽</figcaption></figure></details>
 <figure class="kb-diagram kb-chart" data-page="21"><svg class="kb-chart-svg" viewBox="0 0 520 300" width="520" height="300" role="img" aria-label="Life Table Survival Curve by Treatment Group" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="kb-ch-76460670-c"><rect x="62" y="16" width="440" height="238"/></clipPath></defs><line class="kb-ch-grid" x1="62" x2="502" y1="254" y2="254"/><text class="kb-ch-axis" x="56" y="254" text-anchor="end" dominant-baseline="middle" font-size="11">0</text><line class="kb-ch-grid" x1="62" x2="502" y1="206.4" y2="206.4"/><text class="kb-ch-axis" x="56" y="206.4" text-anchor="end" dominant-baseline="middle" font-size="11">0.2</text><line class="kb-ch-grid" x1="62" x2="502" y1="158.8" y2="158.8"/><text class="kb-ch-axis" x="56" y="158.8" text-anchor="end" dominant-baseline="middle" font-size="11">0.4</text><line class="kb-ch-grid" x1="62" x2="502" y1="111.19999999999999" y2="111.19999999999999"/><text class="kb-ch-axis" x="56" y="111.19999999999999" text-anchor="end" dominant-baseline="middle" font-size="11">0.6</text><line class="kb-ch-grid" x1="62" x2="502" y1="63.599999999999994" y2="63.599999999999994"/><text class="kb-ch-axis" x="56" y="63.599999999999994" text-anchor="end" dominant-baseline="middle" font-size="11">0.8</text><line class="kb-ch-grid" x1="62" x2="502" y1="16" y2="16"/><text class="kb-ch-axis" x="56" y="16" text-anchor="end" dominant-baseline="middle" font-size="11">1</text><text class="kb-ch-axis" x="62" y="268" text-anchor="middle" dominant-baseline="middle" font-size="11">0</text><text class="kb-ch-axis" x="123.11111111111111" y="268" text-anchor="middle" dominant-baseline="middle" font-size="11">5</text><text class="kb-ch-axis" x="184.22222222222223" y="268" text-anchor="middle" dominant-baseline="middle" font-size="11">10</text><text class="kb-ch-axis" x="245.33333333333334" y="268" text-anchor="middle" dominant-baseline="middle" font-size="11">15</text><text class="kb-ch-axis" x="306.44444444444446" y="268" text-anchor="middle" dominant-baseline="middle" font-size="11">20</text><text class="kb-ch-axis" x="367.55555555555554" y="268" text-anchor="middle" dominant-baseline="middle" font-size="11">25</text><text class="kb-ch-axis" x="428.6666666666667" y="268" text-anchor="middle" dominant-baseline="middle" font-size="11">30</text><text class="kb-ch-axis" x="489.77777777777777" y="268" text-anchor="middle" dominant-baseline="middle" font-size="11">35</text><line class="kb-ch-base" x1="62" x2="502" y1="254" y2="254"/><text class="kb-ch-axis" x="282" y="290" text-anchor="middle" dominant-baseline="middle" font-size="12">Time</text><text class="kb-ch-axis" x="14" y="135" text-anchor="middle" dominant-baseline="middle" font-size="12" transform="rotate(-90 14 135)">Survival Probability</text><path class="kb-ch-line" clip-path="url(#kb-ch-76460670-c)" stroke="#257de0" d="M62,16 H110.88888888888889 V95.3254 H159.77777777777777 V163.322 H208.66666666666666 V208.661 H257.55555555555554 V219.9898 H306.44444444444446 V231.3424 H355.3333333333333 V254"/><path class="kb-ch-hit" d="M62,16 H110.88888888888889 V95.3254 H159.77777777777777 V163.322 H208.66666666666666 V208.661 H257.55555555555554 V219.9898 H306.44444444444446 V231.3424 H355.3333333333333 V254"><title>Rx0</title></path><path class="kb-ch-line" clip-path="url(#kb-ch-76460670-c)" stroke="#f47230" d="M62,16 H110.88888888888889 V62.43380000000002 H159.77777777777777 V75.64280000000002 H208.66666666666666 V105.369 H257.55555555555554 V121.8862 H306.44444444444446 V159.63299999999998 H355.3333333333333 V178.50639999999999 H404.22222222222223 V178.50639999999999 H453.1111111111111 V178.50639999999999 H502 V178.50639999999999"/><path class="kb-ch-hit" d="M62,16 H110.88888888888889 V62.43380000000002 H159.77777777777777 V75.64280000000002 H208.66666666666666 V105.369 H257.55555555555554 V121.8862 H306.44444444444446 V159.63299999999998 H355.3333333333333 V178.50639999999999 H404.22222222222223 V178.50639999999999 H453.1111111111111 V178.50639999999999 H502 V178.50639999999999"><title>Rx1</title></path><line x1="382" x2="400" y1="24" y2="24" stroke="#257de0" stroke-width="2"/><text class="kb-ch-text" x="406" y="24" text-anchor="start" dominant-baseline="middle" font-size="12">Rx0</text><line x1="382" x2="400" y1="42" y2="42" stroke="#f47230" stroke-width="2"/><text class="kb-ch-text" x="406" y="42" text-anchor="start" dominant-baseline="middle" font-size="12">Rx1</text></svg><figcaption>생명표(13쪽)의 Survival 값으로 그림</figcaption></figure>
 <details class="kb-source-figure"><summary>원본 그림 (21쪽)</summary><figure class="kb-figure" data-page="21"><img src="../../../kb/figures/bios-13/p21-1.webp" alt="3. 분석 그림" loading="lazy" width="712" height="459"><figcaption>원본 21쪽</figcaption></figure></details>
 <ul data-page="22"><li>두 군의 차이 분석</li><li>Log rank test</li></ul>
@@ -190,8 +214,38 @@ c-1 5-5 9-11 9h-2L532 67 19 159h-2c-5 0-9-4-11-9l-5-22c-1-6 2-12 8-13z"/></svg><
 <ul data-page="25"><li>모수값 추정은 로지스틱 회귀분석과 같이 maximum likelihood를 이용함.</li><li>Cox모형에서는 partial likelihood를 maximize하여 추정함.</li><li>모수 추정에 대한 가설검정은 Wald test, Likelihood Ratio Test(LRT)를 사용함.</li></ul>
 <details class="kb-source-figure"><summary>원본 그림 (25쪽)</summary><figure class="kb-figure" data-page="25"><img src="../../../kb/figures/bios-13/p25-1.webp" alt="5. 결과의 해석 그림" loading="lazy" width="730" height="385"><figcaption>원본 25쪽</figcaption></figure></details>
 <h3 id="cox-cox-proportional-hazard-m-8" data-page="26"><span class="kb-num">3.</span> 분석</h3>
-<figure class="kb-figure" data-page="26"><img src="../../../kb/figures/bios-13/p26-1.webp" alt="3. 분석 그림" loading="lazy" width="743" height="431"><figcaption>원본 26쪽</figcaption></figure>
-<figure class="kb-figure" data-page="27"><img src="../../../kb/figures/bios-13/p27-1.webp" alt="3. 분석 그림" loading="lazy" width="422" height="170"><figcaption>원본 27쪽</figcaption></figure>
+<pre class="kb-code" data-page="26"><code>&gt; cox_fit &lt;- coxph(Surv(survt, status) ~ rx + sex + logwbc, data = leukemia)
+&gt; summary(cox_fit)
+Call:
+coxph(formula = Surv(survt, status) ~ rx + sex + logwbc, data = leukemia)
+
+  n= 42, number of events= 32
+
+           coef exp(coef) se(coef)      z Pr(&gt;|z|)
+rx     -1.24215   0.28876  0.42807 -2.902  0.00371 **
+sex    -0.07012   0.93229  0.43436 -0.161  0.87176
+logwbc  1.60502   4.97796  0.32251  4.977 6.47e-07 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+       exp(coef) exp(-coef) lower .95 upper .95
+rx        0.2888     3.4630    0.1248    0.6682
+sex       0.9323     1.0726    0.3979    2.1841
+logwbc    4.9780     0.2009    2.6456    9.3664
+
+Concordance= 0.843  (se = 0.039 )
+Likelihood ratio test= 44.16  on 3 df,   p=1e-09
+Wald test            = 33.42  on 3 df,   p=3e-07
+Score (logrank) test = 44.21  on 3 df,   p=1e-09</code></pre>
+<details class="kb-source-figure"><summary>원본 그림 (26쪽)</summary><figure class="kb-figure" data-page="26"><img src="../../../kb/figures/bios-13/p26-1.webp" alt="3. 분석 그림" loading="lazy" width="743" height="431"><figcaption>원본 26쪽</figcaption></figure></details>
+<pre class="kb-code" data-page="27"><code>&gt; ph_assumption &lt;- cox.zph(cox_fit)
+&gt; print(ph_assumption)
+        chisq df       p
+rx      0.104  1 0.74681
+sex    11.838  1 0.00058
+logwbc  0.133  1 0.71505
+GLOBAL 12.651  3 0.00545</code></pre>
+<details class="kb-source-figure"><summary>원본 그림 (27쪽)</summary><figure class="kb-figure" data-page="27"><img src="../../../kb/figures/bios-13/p27-1.webp" alt="3. 분석 그림" loading="lazy" width="422" height="170"><figcaption>원본 27쪽</figcaption></figure></details>
 <figure class="kb-figure" data-page="27"><img src="../../../kb/figures/bios-13/p27-2.webp" alt="3. 분석 그림" loading="lazy" width="498" height="296"><figcaption>원본 27쪽</figcaption></figure>
 <figure class="kb-diagram kb-chart" data-page="28"><svg class="kb-chart-svg" viewBox="0 0 560 212" width="560" height="212" role="img" aria-label="Hazard ratio" xmlns="http://www.w3.org/2000/svg"><line class="kb-ch-mark" x1="280" x2="280" y1="24" y2="172"/><text class="kb-ch-text" x="12" y="62" text-anchor="start" dominant-baseline="middle" font-size="13">rx (N=42)</text><line class="kb-ch-ci" x1="160.2935619861912" x2="257.3897243511074" y1="62" y2="62" stroke="#257de0"/><rect x="205.11173972686427" y="57" width="10" height="10" fill="#257de0" class="kb-ch-dot"><title>rx (N=42): 0.29 (0.12–0.67)</title></rect><text class="kb-ch-text" x="422" y="62" text-anchor="start" dominant-baseline="middle" font-size="12">0.29 (0.12–0.67)</text><text class="kb-ch-axis" x="548" y="62" text-anchor="end" dominant-baseline="middle" font-size="12">p = 0.004</text><text class="kb-ch-text" x="12" y="106" text-anchor="start" dominant-baseline="middle" font-size="13">sex (N=42)</text><line class="kb-ch-ci" x1="228.26779887263507" x2="323.9993441685986" y1="106" y2="106" stroke="#257de0"/><rect x="270.90278331201154" y="101" width="10" height="10" fill="#257de0" class="kb-ch-dot"><title>sex (N=42): 0.93 (0.4–2.18)</title></rect><text class="kb-ch-text" x="422" y="106" text-anchor="start" dominant-baseline="middle" font-size="12">0.93 (0.4–2.18)</text><text class="kb-ch-axis" x="548" y="106" text-anchor="end" dominant-baseline="middle" font-size="12">p = 0.872</text><text class="kb-ch-text" x="12" y="150" text-anchor="start" dominant-baseline="middle" font-size="13">logwbc (N=42)</text><line class="kb-ch-ci" x1="335.02196361178494" x2="406.3261468154111" y1="150" y2="150" stroke="#257de0"/><rect x="365.6398145587632" y="145" width="10" height="10" fill="#257de0" class="kb-ch-dot"><title>logwbc (N=42): 4.98 (2.65–9.37)</title></rect><text class="kb-ch-text" x="422" y="150" text-anchor="start" dominant-baseline="middle" font-size="12">4.98 (2.65–9.37)</text><text class="kb-ch-axis" x="548" y="150" text-anchor="end" dominant-baseline="middle" font-size="12">p &lt; 0.001</text><text class="kb-ch-axis" x="150" y="186" text-anchor="middle" dominant-baseline="middle" font-size="11">0.1</text><text class="kb-ch-axis" x="240.86610056368244" y="186" text-anchor="middle" dominant-baseline="middle" font-size="11">0.5</text><text class="kb-ch-axis" x="280" y="186" text-anchor="middle" dominant-baseline="middle" font-size="11">1</text><text class="kb-ch-axis" x="319.1338994363175" y="186" text-anchor="middle" dominant-baseline="middle" font-size="11">2</text><text class="kb-ch-axis" x="370.8661005636824" y="186" text-anchor="middle" dominant-baseline="middle" font-size="11">5</text><text class="kb-ch-axis" x="410" y="186" text-anchor="middle" dominant-baseline="middle" font-size="11">10</text><line class="kb-ch-base" x1="150" x2="410" y1="172" y2="172"/><text class="kb-ch-axis" x="280" y="204" text-anchor="middle" dominant-baseline="middle" font-size="12">Hazard ratio (로그 눈금)</text></svg><figcaption># Events: 32; Global p-value (Log-Rank): 1.3983e-09; AIC: 156.4; Concordance Index: 0.84</figcaption></figure>
 <details class="kb-source-figure"><summary>원본 그림 (28쪽)</summary><figure class="kb-figure" data-page="28"><img src="../../../kb/figures/bios-13/p28-1.webp" alt="3. 분석 그림" loading="lazy" width="674" height="459"><figcaption>원본 28쪽</figcaption></figure></details>

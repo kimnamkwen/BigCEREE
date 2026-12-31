@@ -1513,12 +1513,19 @@
           "page": 20
         },
         {
+          "t": "code",
+          "page": 20,
+          "from": "image",
+          "text": "> km_fit <- survfit(Surv(survt, status) ~ rx, data = leukemia)\n> summary(km_fit)\nCall: survfit(formula = Surv(survt, status) ~ rx, data = leukemia)\n\n                rx=0\n time n.risk n.event survival std.err lower 95% CI upper 95% CI\n    1     21       2   0.9048  0.0641      0.78754        1.000\n    2     19       2   0.8095  0.0857      0.65785        0.996\n    3     17       1   0.7619  0.0929      0.59988        0.968\n    4     16       2   0.6667  0.1029      0.49268        0.902\n    5     14       2   0.5714  0.1080      0.39455        0.828\n    8     12       4   0.3810  0.1060      0.22085        0.657\n   11      8       2   0.2857  0.0986      0.14529        0.562\n   12      6       2   0.1905  0.0857      0.07887        0.460\n   15      4       1   0.1429  0.0764      0.05011        0.407\n   17      3       1   0.0952  0.0641      0.02549        0.356\n   22      2       1   0.0476  0.0465      0.00703        0.322\n   23      1       1   0.0000     NaN           NA           NA\n\n                rx=1\n time n.risk n.event survival std.err lower 95% CI upper 95% CI\n    6     21       3    0.857  0.0764        0.720        1.000\n    7     17       1    0.807  0.0869        0.653        0.996\n  ..."
+        },
+        {
           "t": "figure",
           "page": 20,
           "src": "kb/figures/bios-13/p20-1.webp",
           "width": 693,
           "height": 463,
-          "kind": "screen"
+          "kind": "screen",
+          "rebuilt": "text"
         },
         {
           "t": "chart",
@@ -1896,12 +1903,25 @@
           "page": 26
         },
         {
+          "t": "code",
+          "page": 26,
+          "from": "image",
+          "text": "> cox_fit <- coxph(Surv(survt, status) ~ rx + sex + logwbc, data = leukemia)\n> summary(cox_fit)\nCall:\ncoxph(formula = Surv(survt, status) ~ rx + sex + logwbc, data = leukemia)\n\n  n= 42, number of events= 32\n\n           coef exp(coef) se(coef)      z Pr(>|z|)\nrx     -1.24215   0.28876  0.42807 -2.902  0.00371 **\nsex    -0.07012   0.93229  0.43436 -0.161  0.87176\nlogwbc  1.60502   4.97796  0.32251  4.977 6.47e-07 ***\n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\n       exp(coef) exp(-coef) lower .95 upper .95\nrx        0.2888     3.4630    0.1248    0.6682\nsex       0.9323     1.0726    0.3979    2.1841\nlogwbc    4.9780     0.2009    2.6456    9.3664\n\nConcordance= 0.843  (se = 0.039 )\nLikelihood ratio test= 44.16  on 3 df,   p=1e-09\nWald test            = 33.42  on 3 df,   p=3e-07\nScore (logrank) test = 44.21  on 3 df,   p=1e-09"
+        },
+        {
           "t": "figure",
           "page": 26,
           "src": "kb/figures/bios-13/p26-1.webp",
           "width": 743,
           "height": 431,
-          "kind": "screen"
+          "kind": "screen",
+          "rebuilt": "text"
+        },
+        {
+          "t": "code",
+          "page": 27,
+          "from": "image",
+          "text": "> ph_assumption <- cox.zph(cox_fit)\n> print(ph_assumption)\n        chisq df       p\nrx      0.104  1 0.74681\nsex    11.838  1 0.00058\nlogwbc  0.133  1 0.71505\nGLOBAL 12.651  3 0.00545"
         },
         {
           "t": "figure",
@@ -1909,7 +1929,8 @@
           "src": "kb/figures/bios-13/p27-1.webp",
           "width": 422,
           "height": 170,
-          "kind": "screen"
+          "kind": "screen",
+          "rebuilt": "text"
         },
         {
           "t": "figure",

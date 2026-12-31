@@ -541,12 +541,66 @@
           "rebuilt": "svg"
         },
         {
+          "t": "p",
+          "page": 10,
+          "from": "image",
+          "text": "체중의 총합은 806.2, 전체 평균은 80.62이다. Excel에서 구한 제곱합은 다음과 같다."
+        },
+        {
           "t": "figure",
           "page": 10,
           "src": "kb/figures/bios-10/p10-1.webp",
           "width": 75,
           "height": 53,
-          "kind": "screen"
+          "kind": "screen",
+          "rebuilt": "text"
+        },
+        {
+          "t": "table",
+          "page": 10,
+          "from": "image",
+          "rows": [
+            [
+              "",
+              "Treatment 1",
+              "Treatment 2",
+              "Treatment 3",
+              "Treatment 4",
+              "합"
+            ],
+            [
+              "SSB",
+              "2935.315",
+              "2332.999",
+              "7.7618",
+              "19.4688",
+              "5295.5"
+            ],
+            [
+              "SSW",
+              "31.36",
+              "14.69444",
+              "68.0625",
+              "104.04",
+              "493.59"
+            ],
+            [
+              "",
+              "3.61",
+              "5.444444",
+              "68.0625",
+              "104.04",
+              ""
+            ],
+            [
+              "",
+              "56.25",
+              "38.02778",
+              "",
+              "",
+              ""
+            ]
+          ]
         },
         {
           "t": "figure",
@@ -554,7 +608,14 @@
           "src": "kb/figures/bios-10/p10-2.webp",
           "width": 463,
           "height": 94,
-          "kind": "screen"
+          "kind": "screen",
+          "rebuilt": "text"
+        },
+        {
+          "t": "p",
+          "page": 10,
+          "from": "image",
+          "text": "SST = 5789.136 (전체 평균 80.62에서 각 값까지의 편차 제곱합)"
         },
         {
           "t": "figure",
@@ -562,7 +623,8 @@
           "src": "kb/figures/bios-10/p10-3.webp",
           "width": 302,
           "height": 41,
-          "kind": "screen"
+          "kind": "screen",
+          "rebuilt": "text"
         },
         {
           "t": "table",

@@ -1223,12 +1223,152 @@
           "page": 19
         },
         {
+          "t": "p",
+          "page": 19,
+          "from": "image",
+          "text": "City population = 100,000, Spray death = 0.00100 (Confidence interval 0.0005 ~ 0.002, Even point 0.00114)"
+        },
+        {
+          "t": "table",
+          "page": 19,
+          "from": "image",
+          "rows": [
+            [
+              "대안",
+              "분기",
+              "Probability",
+              "Probability",
+              "P(Death)",
+              "Expected Value",
+              "Expected Death"
+            ],
+            [
+              "Spray",
+              "Outbreak, Encephalitis",
+              "0.200",
+              "0.001",
+              "0.300",
+              "0.00006",
+              "6명"
+            ],
+            [
+              "",
+              "Outbreak, No Encephalitis",
+              "",
+              "0.999",
+              "0.001",
+              "0.0001998",
+              "20명"
+            ],
+            [
+              "",
+              "No outbreak",
+              "0.800",
+              "",
+              "0.001",
+              "0.0008",
+              "80명"
+            ],
+            [
+              "",
+              "합계",
+              "",
+              "",
+              "",
+              "0.0010598",
+              "106명"
+            ],
+            [
+              "Test",
+              "Outbreak, Spray, Encephalitis",
+              "0.200",
+              "0.010",
+              "0.300",
+              "0.0006",
+              "60명"
+            ],
+            [
+              "",
+              "Outbreak, Spray, No Encephalitis",
+              "",
+              "0.990",
+              "0.001",
+              "0.000198",
+              "20명"
+            ],
+            [
+              "",
+              "No outbreak, Don't Spray, Encephalitis",
+              "0.800",
+              "0.000",
+              "0.300",
+              "0",
+              "0명"
+            ],
+            [
+              "",
+              "No outbreak, Don't Spray, No Encephalitis",
+              "",
+              "1.000",
+              "0.000",
+              "0",
+              "0명"
+            ],
+            [
+              "",
+              "합계",
+              "",
+              "",
+              "",
+              "0.000798",
+              "80명"
+            ],
+            [
+              "Don't Spray",
+              "Outbreak, Encephalitis",
+              "0.200",
+              "0.020",
+              "0.300",
+              "0.0012",
+              "120명"
+            ],
+            [
+              "",
+              "Outbreak, No Encephalitis",
+              "",
+              "0.980",
+              "0.000",
+              "0",
+              "0명"
+            ],
+            [
+              "",
+              "No outbreak",
+              "0.800",
+              "",
+              "0.000",
+              "0",
+              "0명"
+            ],
+            [
+              "",
+              "합계",
+              "",
+              "",
+              "",
+              "0.0012",
+              "120명"
+            ]
+          ]
+        },
+        {
           "t": "figure",
           "page": 19,
           "src": "kb/figures/econ-10/p19-1.webp",
           "width": 674,
           "height": 399,
-          "kind": "screen"
+          "kind": "screen",
+          "rebuilt": "table"
         },
         {
           "t": "h3",
@@ -1258,12 +1398,152 @@
           "page": 20
         },
         {
+          "t": "p",
+          "page": 21,
+          "from": "image",
+          "text": "Spray death를 Even point인 0.00114로 바꾼 경우 (City population = 100,000)"
+        },
+        {
+          "t": "table",
+          "page": 21,
+          "from": "image",
+          "rows": [
+            [
+              "대안",
+              "분기",
+              "Probability",
+              "Probability",
+              "P(Death)",
+              "Expected Value",
+              "Expected Death"
+            ],
+            [
+              "Spray",
+              "Outbreak, Encephalitis",
+              "0.200",
+              "0.001",
+              "0.300",
+              "0.00006",
+              "6명"
+            ],
+            [
+              "",
+              "Outbreak, No Encephalitis",
+              "",
+              "0.999",
+              "0.001",
+              "0.000227772",
+              "23명"
+            ],
+            [
+              "",
+              "No outbreak",
+              "0.800",
+              "",
+              "0.001",
+              "0.000912",
+              "91명"
+            ],
+            [
+              "",
+              "합계",
+              "",
+              "",
+              "",
+              "0.001199772",
+              "120명"
+            ],
+            [
+              "Test",
+              "Outbreak, Spray, Encephalitis",
+              "0.200",
+              "0.010",
+              "0.300",
+              "0.0006",
+              "60명"
+            ],
+            [
+              "",
+              "Outbreak, Spray, No Encephalitis",
+              "",
+              "0.990",
+              "0.001",
+              "0.00022572",
+              "23명"
+            ],
+            [
+              "",
+              "No outbreak, Don't Spray, Encephalitis",
+              "0.800",
+              "0.000",
+              "0.300",
+              "0",
+              "0명"
+            ],
+            [
+              "",
+              "No outbreak, Don't Spray, No Encephalitis",
+              "",
+              "1.000",
+              "0.000",
+              "0",
+              "0명"
+            ],
+            [
+              "",
+              "합계",
+              "",
+              "",
+              "",
+              "0.00082572",
+              "83명"
+            ],
+            [
+              "Don't Spray",
+              "Outbreak, Encephalitis",
+              "0.200",
+              "0.020",
+              "0.300",
+              "0.0012",
+              "120명"
+            ],
+            [
+              "",
+              "Outbreak, No Encephalitis",
+              "",
+              "0.980",
+              "0.000",
+              "0",
+              "0명"
+            ],
+            [
+              "",
+              "No outbreak",
+              "0.800",
+              "",
+              "0.000",
+              "0",
+              "0명"
+            ],
+            [
+              "",
+              "합계",
+              "",
+              "",
+              "",
+              "0.0012",
+              "120명"
+            ]
+          ]
+        },
+        {
           "t": "figure",
           "page": 21,
           "src": "kb/figures/econ-10/p21-1.webp",
           "width": 756,
           "height": 327,
-          "kind": "screen"
+          "kind": "screen",
+          "rebuilt": "table"
         },
         {
           "t": "diagram",
@@ -1490,12 +1770,19 @@
           "page": 23
         },
         {
+          "t": "p",
+          "page": 23,
+          "from": "image",
+          "text": "기본 분석(Spray death = 0.00100)의 결과: Spray 106명, Test 80명, Don't Spray 120명"
+        },
+        {
           "t": "figure",
           "page": 23,
           "src": "kb/figures/econ-10/p23-1.webp",
           "width": 668,
           "height": 395,
-          "kind": "screen"
+          "kind": "screen",
+          "rebuilt": "table"
         },
         {
           "t": "list",
