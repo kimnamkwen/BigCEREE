@@ -375,7 +375,29 @@
     });
   }
 
+  // The book contents keeps its scroll position from page to page (for this tab,
+  // per book), so moving to the next chapter does not jump it back to the top;
+  // the current chapter is then brought into view if it is not.
+  function rememberToc() {
+    var toc = document.getElementById('kb-toc');
+    var list = toc && toc.querySelector('.kb-toc-list');
+    if (!toc || !list) return;
+    var key = 'kb-toc-scroll:' + list.dataset.course;
+    try {
+      var saved = sessionStorage.getItem(key);
+      if (saved !== null) toc.scrollTop = Number(saved);
+      window.addEventListener('pagehide', function () { sessionStorage.setItem(key, String(toc.scrollTop)); });
+    } catch (error) { /* storage off: the contents starts at the top */ }
+    var current = toc.querySelector('[aria-current="page"]');
+    if (current) {
+      var box = toc.getBoundingClientRect();
+      var at = current.getBoundingClientRect();
+      if (at.top < box.top || at.bottom > box.bottom) toc.scrollTop += at.top - box.top - box.height / 3;
+    }
+  }
+
   function start() {
+    rememberToc();
     setupToc();
     setupCopy();
     setupScrollSpy();
