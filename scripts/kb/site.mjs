@@ -166,8 +166,9 @@ function sectionsHtml(chapter, rootPath) {
     let count = 0;
     const subs = [];
     const ids = { next: () => `${section.id}-${++count}`, heading: section.title };
-    let html = `<section class="kb-section" aria-labelledby="${section.id}">\n<div class="kb-section-head"><h2 id="${section.id}"><span class="kb-num">${index + 1}.</span> ${esc(section.title)}</h2></div>\n`;
-    if (inReview(chapter)) html += `<p class="kb-source"><a href="${rootPath}lessons/${chapter.source.dir}/${chapter.source.pdf}#page=${section.pages[0]}" target="_blank" rel="noopener">원본 ${pageSpan(section.pages)}</a></p>\n`;
+    // While in review, the source pages sit small at the right of the section heading.
+    const source = inReview(chapter) ? `<a class="kb-source" href="${rootPath}lessons/${chapter.source.dir}/${chapter.source.pdf}#page=${section.pages[0]}" target="_blank" rel="noopener">원본 ${pageSpan(section.pages)}</a>` : '';
+    let html = `<section class="kb-section" aria-labelledby="${section.id}">\n<div class="kb-section-head"><h2 id="${section.id}"><span class="kb-num">${index + 1}.</span> ${esc(section.title)}</h2>${source}</div>\n`;
     for (const node of section.body) {
       const part = nodeHtml(node, chapter, rootPath, ids);
       if (node.t === 'h3') subs.push({ id: `${section.id}-${count}`, label: node.text });

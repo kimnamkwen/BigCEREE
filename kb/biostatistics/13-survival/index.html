@@ -54,8 +54,7 @@
 <h1>13. 생존분석</h1>
 <p class="kb-status">검토 전 초안</p>
 <section class="kb-section" aria-labelledby="time-to-event-data">
-<div class="kb-section-head"><h2 id="time-to-event-data"><span class="kb-num">1.</span> Time to event data</h2></div>
-<p class="kb-source"><a href="../../../lessons/bios-13/bios-13-slides.pdf#page=5" target="_blank" rel="noopener">원본 5–14쪽</a></p>
+<div class="kb-section-head"><h2 id="time-to-event-data"><span class="kb-num">1.</span> Time to event data</h2><a class="kb-source" href="../../../lessons/bios-13/bios-13-slides.pdf#page=5" target="_blank" rel="noopener">원본 5–14쪽</a></div>
 <h3 id="time-to-event-data-1" data-page="5"><span class="kb-num">1.</span> 정의</h3>
 <h4 id="time-to-event-data-2" data-page="5"><span class="kb-num">1)</span> Time</h4>
 <ul data-page="5"><li>사건이 발생할 때까지 follow-up 하는 기간(years, months, weeks, days)</li><li>또는 사건 발생 당시 대상자의 연령</li><li>생존분석에서는 : 생존기간(survival time) 의 개념</li></ul>
@@ -97,8 +96,7 @@
 <ul data-page="14"><li>임상연구에서 탈락자가 임상시험약의 독성에 의해 나타났거나, 증상의 악화에 의해 나타난 경우</li><li>informative censoring : censoring과 outcome이 연관성 있는 경우는 복잡한 방법으로 분석해야 함. 내가 보고자 하는 변수와 상관관계가 없으며, 그냥 Kaplan-Meier의 방법으로 분석하면 됨.</li></ul>
 </section>
 <section class="kb-section" aria-labelledby="life-table-method">
-<div class="kb-section-head"><h2 id="life-table-method"><span class="kb-num">2.</span> Life table method</h2></div>
-<p class="kb-source"><a href="../../../lessons/bios-13/bios-13-slides.pdf#page=15" target="_blank" rel="noopener">원본 15–16쪽</a></p>
+<div class="kb-section-head"><h2 id="life-table-method"><span class="kb-num">2.</span> Life table method</h2><a class="kb-source" href="../../../lessons/bios-13/bios-13-slides.pdf#page=15" target="_blank" rel="noopener">원본 15–16쪽</a></div>
 <h3 id="life-table-method-1" data-page="15"><span class="kb-num">1.</span> 정의</h3>
 <ul data-page="15"><li>생존분석의 고전적인 기법은 생명표 또는 보험 통계 기법임.</li><li>특정 시점에서 생존 함수를 평가할 수 있고 위험 대상수와 사망과 같은 사건(event)수 그리고 중도 절단(censoring) 수를 표시하게 됨.</li><li>이론적으로는 나중에 살펴볼 Kaplan-Meire 생존 추정치에 뒤처지지만, 시간 간격이 짧다면 결과는 거의 비슷하게 나옴.</li><li>만일 정한 시간 간격 내에 사건 수를 위치시킬 수 있다면 이 방법이 선호됨. 예를 들면 어떤 질병에 대해 검진을 받게 되어 해당 기간 동안 질병 발생이 있는지 없는지 아는 경우에 해당됨.</li><li>K-M 방법과 비슷함. risk set마다 구하지 말고 지정한 interval 마다 보여 달라.</li></ul>
 <h3 id="life-table-method-2" data-page="16"><span class="kb-num">2.</span> 분석</h3>
@@ -129,8 +127,7 @@
 <details class="kb-source-figure"><summary>원본 그림 (16쪽)</summary><figure class="kb-figure" data-page="16"><img src="../../../kb/figures/bios-13/p16-1.webp" alt="2. 분석 그림" loading="lazy" width="624" height="377"><figcaption>원본 16쪽</figcaption></figure></details>
 </section>
 <section class="kb-section" aria-labelledby="kaplan-meier-method-product-limit-method">
-<div class="kb-section-head"><h2 id="kaplan-meier-method-product-limit-method"><span class="kb-num">3.</span> Kaplan Meier Method : Product-limit method</h2></div>
-<p class="kb-source"><a href="../../../lessons/bios-13/bios-13-slides.pdf#page=17" target="_blank" rel="noopener">원본 17–22쪽</a></p>
+<div class="kb-section-head"><h2 id="kaplan-meier-method-product-limit-method"><span class="kb-num">3.</span> Kaplan Meier Method : Product-limit method</h2><a class="kb-source" href="../../../lessons/bios-13/bios-13-slides.pdf#page=17" target="_blank" rel="noopener">원본 17–22쪽</a></div>
 <h3 id="kaplan-meier-method-product-limit-method-1" data-page="17"><span class="kb-num">1.</span> 정의</h3>
 <h4 id="kaplan-meier-method-product-limit-method-2" data-page="17"><span class="kb-num">1)</span> Risk set</h4>
 <ul data-page="17"><li>risk set을 그려서 보는 것을 설명함</li></ul>
@@ -192,8 +189,7 @@ Call: survfit(formula = Surv(survt, status) ~ rx, data = leukemia)
 <details class="kb-source-figure"><summary>원본 그림 (22쪽)</summary><figure class="kb-figure" data-page="22"><img src="../../../kb/figures/bios-13/p22-1.webp" alt="3. 분석 그림" loading="lazy" width="522" height="87"><figcaption>원본 22쪽</figcaption></figure></details>
 </section>
 <section class="kb-section" aria-labelledby="cox-cox-proportional-hazard-m">
-<div class="kb-section-head"><h2 id="cox-cox-proportional-hazard-m"><span class="kb-num">4.</span> Cox 비례위험모델(Cox proportional hazard m.)</h2></div>
-<p class="kb-source"><a href="../../../lessons/bios-13/bios-13-slides.pdf#page=23" target="_blank" rel="noopener">원본 23–28쪽</a></p>
+<div class="kb-section-head"><h2 id="cox-cox-proportional-hazard-m"><span class="kb-num">4.</span> Cox 비례위험모델(Cox proportional hazard m.)</h2><a class="kb-source" href="../../../lessons/bios-13/bios-13-slides.pdf#page=23" target="_blank" rel="noopener">원본 23–28쪽</a></div>
 <h3 id="cox-cox-proportional-hazard-m-1" data-page="23"><span class="kb-num">1.</span> 정의</h3>
 <h4 id="cox-cox-proportional-hazard-m-2" data-page="23"><span class="kb-num">1)</span> Cox 비례위험모형</h4>
 <ul data-page="23"><li>준 모수적 방법(semi-parametric)방법</li><li>생존시간의 분포에 따른 가정을 필요로 하지 않음</li><li>Cox의 가장 큰 장점 : 시간에 따라 바뀌는 공변량 (time-dependent variable)의 경우에도 분석이 가능함</li><li>생존자료 분석에 매우 자주 사용되는 모형임.</li><li>Cox회귀분석이라고도 함. 즉 위험요인에 대한 예측 모형을 만들 수 있음.</li></ul>
@@ -251,8 +247,7 @@ GLOBAL 12.651  3 0.00545</code></pre>
 <details class="kb-source-figure"><summary>원본 그림 (28쪽)</summary><figure class="kb-figure" data-page="28"><img src="../../../kb/figures/bios-13/p28-1.webp" alt="3. 분석 그림" loading="lazy" width="674" height="459"><figcaption>원본 28쪽</figcaption></figure></details>
 </section>
 <section class="kb-section" aria-labelledby="r-program">
-<div class="kb-section-head"><h2 id="r-program"><span class="kb-num">5.</span> R program</h2></div>
-<p class="kb-source"><a href="../../../lessons/bios-13/bios-13-slides.pdf#page=29" target="_blank" rel="noopener">원본 29쪽</a></p>
+<div class="kb-section-head"><h2 id="r-program"><span class="kb-num">5.</span> R program</h2><a class="kb-source" href="../../../lessons/bios-13/bios-13-slides.pdf#page=29" target="_blank" rel="noopener">원본 29쪽</a></div>
 <h3 id="r-program-1" data-page="29">생존분석</h3>
 </section>
 <section class="kb-section kb-practices" aria-labelledby="practice">
