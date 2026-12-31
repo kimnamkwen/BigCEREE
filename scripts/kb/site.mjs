@@ -160,6 +160,21 @@ ${node.intro ? `<p>${esc(node.intro)}</p>\n` : ''}<div class="kb-practice-tools"
   }
 }
 
+// Guide boxes (three kinds at most): a heading that names a definition, an
+// example or a caution opens a box holding it and what follows, up to the next
+// heading of the same or a higher level. No new text and no label: the heading
+// says what the box is. Boxes do not nest.
+const BOX_KINDS = [
+  ['definition', /^(정의|개념|기본 ?개념)$|(의 |\s)?정의$|개념$/],
+  ['example', /^(예제|보기|사례)\b|예제$|^\d?,?\s*보기$/],
+  ['caution', /(단점|한계점?|제한점|주의)$/],
+];
+export function boxKind(text) {
+  const bare = String(text).replace(/^\s*(\(?\d{1,2}[.),]|[ⅠⅡⅢⅣⅤ][.)]?)\s*/u, '').trim();
+  return BOX_KINDS.find(([, pattern]) => pattern.test(bare))?.[0];
+}
+const LEVEL = { h3: 3, h4: 4, h5: 5 };
+
 function sectionsHtml(chapter, rootPath) {
   const toc = [];
   const body = chapter.sections.map((section, index) => {
@@ -169,11 +184,18 @@ function sectionsHtml(chapter, rootPath) {
     // While in review, the source pages sit small at the right of the section heading.
     const source = inReview(chapter) ? `<a class="kb-source" href="${rootPath}lessons/${chapter.source.dir}/${chapter.source.pdf}#page=${section.pages[0]}" target="_blank" rel="noopener">원본 ${pageSpan(section.pages)}</a>` : '';
     let html = `<section class="kb-section" aria-labelledby="${section.id}">\n<div class="kb-section-head"><h2 id="${section.id}"><span class="kb-num">${index + 1}.</span> ${esc(section.title)}</h2>${source}</div>\n`;
+    let box = null;
     for (const node of section.body) {
+      if (LEVEL[node.t]) {
+        if (box && LEVEL[node.t] <= box) { html += '</div>\n'; box = null; }
+        const kind = !box && !node.math ? boxKind(node.text) : undefined;
+        if (kind) { html += `<div class="kb-box kb-box-${kind}">\n`; box = LEVEL[node.t]; }
+      }
       const part = nodeHtml(node, chapter, rootPath, ids);
       if (node.t === 'h3') subs.push({ id: `${section.id}-${count}`, label: node.text });
       html += part;
     }
+    if (box) html += '</div>\n';
     toc.push({ id: section.id, label: `${index + 1}. ${section.title}`, children: subs });
     return `${html}</section>\n`;
   }).join('');

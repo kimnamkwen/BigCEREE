@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { convertChapter, convertChapters, isEdited, lessonList } from './kb/chapters.mjs';
-import { buildSite } from './kb/site.mjs';
+import { boxKind, buildSite } from './kb/site.mjs';
 import { chartSvg } from './kb/chart.mjs';
 import { diagramSvg } from './kb/diagram.mjs';
 import { placeFigures } from './kb/figures.mjs';
@@ -218,6 +218,30 @@ test('every chapter has a contents list of its own sections beside the text', ()
       for (const section of chapter.sections) {
         assert.ok(aside.includes(`href="#${section.id}"`), `${file}: 쪽 목차에 ${section.id}가 없습니다`);
         assert.ok(html.includes(`<h2 id="${section.id}">`), `${file}: ${section.id} 제목이 없습니다`);
+      }
+    }
+  }
+});
+
+test('definition, example and caution headings open a guide box, and boxes close', () => {
+  assert.equal(boxKind('1. 정의'), 'definition');
+  assert.equal(boxKind('2. 추정의 정의'), 'definition');
+  assert.equal(boxKind('1. 기본개념'), 'definition');
+  assert.equal(boxKind('3. 예제'), 'example');
+  assert.equal(boxKind('7. 예제 (stat5_1)'), 'example');
+  assert.equal(boxKind('2, 보기'), 'example');
+  assert.equal(boxKind('Decision tree의 한계점'), 'caution');
+  assert.equal(boxKind('2. 단점'), 'caution');
+  assert.equal(boxKind('1. 개요'), undefined);
+  assert.equal(boxKind('비용의 여러 정의 (Drummond 외, Box 4.3)'), undefined);
+  for (const course of readJson(join(root, 'content/courses.json'))) {
+    for (const slug of readdirSync(join(root, 'kb', course.id)).filter(name => /^\d\d-/.test(name))) {
+      const html = readFileSync(join(root, 'kb', course.id, slug, 'index.html'), 'utf8');
+      for (const section of html.split('<section class="kb-section"').slice(1)) {
+        const body = section.split('</section>')[0];
+        const opened = (body.match(/<div class="kb-box /g) ?? []).length;
+        const lastOpen = body.lastIndexOf('<div class="kb-box ');
+        assert.ok(!opened || body.indexOf('</div>', lastOpen) > lastOpen, `${slug}: 닫히지 않은 안내 상자`);
       }
     }
   }
