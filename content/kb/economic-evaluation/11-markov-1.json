@@ -4447,6 +4447,22 @@
           ]
         },
         {
+          "t": "try",
+          "page": 37,
+          "id": "econ-11-cohort",
+          "title": "Markov 코호트 6 cycle 계산",
+          "code": "options(scipen = 10)\nP <- matrix(c(0.6, 0.3, 0.1,\n              0,   0.8, 0.2,\n              0,   0,   1), nrow = 3, byrow = TRUE)\ncost <- c(0, 100000, 0)          # Well, Disease, Dead\nutility <- c(1, 0.6, 0)\ntrace <- matrix(0, 7, 3, dimnames = list(cycle = 0:6, c(\"Well\", \"Disease\", \"Dead\")))\ntrace[1, ] <- c(1000, 0, 0)\nfor (k in 2:7) trace[k, ] <- trace[k - 1, ] %*% P\ndata.frame(round(trace), LYG = round(rowSums(trace[, 1:2])),\n           Cost = as.vector(trace %*% cost), QALYs = as.vector(trace %*% utility))",
+          "answer": "  Well Disease Dead  LYG     Cost     QALYs\n0 1000       0    0 1000        0 1000.0000\n1  600     300  100  900 30000000  780.0000\n2  360     420  220  780 42000000  612.0000\n3  216     444  340  660 44400000  482.4000\n4  130     420  450  550 42000000  381.6000\n5   78     375  547  453 37488000  302.6880\n6   47     323  630  370 32323200  240.5952",
+          "checks": [
+            "30000000",
+            "42000000",
+            "44400000",
+            "37488000",
+            "482.4",
+            "302.688"
+          ]
+        },
+        {
           "t": "figure",
           "page": 37,
           "src": "kb/figures/econ-11/p37-1.webp",

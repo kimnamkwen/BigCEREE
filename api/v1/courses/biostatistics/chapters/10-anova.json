@@ -666,6 +666,21 @@
           ]
         },
         {
+          "t": "try",
+          "page": 10,
+          "id": "bios-10-anova",
+          "title": "네 치료 그룹의 일원분산분석",
+          "code": "weight <- c(117.5, 113.8, 104.4, 48.9, 50.4, 58.9, 70.4, 86.9, 87.7, 67.3)\ntreatment <- factor(c(1, 1, 1, 2, 2, 2, 3, 3, 4, 4))\nfit <- aov(weight ~ treatment)\nanova(fit)                       # Sum Sq, F value, Pr(>F)\nround(tapply(weight, treatment, mean), 2)",
+          "answer": "Analysis of Variance Table\n\nResponse: weight\n          Df Sum Sq Mean Sq F value   Pr(>F)   \ntreatment  3 5295.5 1765.18  21.457 0.001312 **\nResiduals  6  493.6   82.27                    \n---\nSignif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1\n     1      2      3      4 \n111.90  52.73  78.65  77.50 ",
+          "checks": [
+            "5295.5",
+            "493.6",
+            "21.457",
+            "111.90",
+            "52.73"
+          ]
+        },
+        {
           "t": "figure",
           "page": 10,
           "src": "kb/figures/bios-10/p10-4.webp",

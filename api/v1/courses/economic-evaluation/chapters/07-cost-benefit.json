@@ -187,6 +187,19 @@
           "text": "The primary goal of CBA is to identify projects where NSB>0. It will also be useful, for allocation within a fixed budget, to rank projects according to their NSB. The major issue for health care CBA is the valuation of health outcomes in money bi(t)"
         },
         {
+          "t": "try",
+          "page": 8,
+          "id": "econ-07-nsb",
+          "title": "할인한 순사회편익(NSB) 계산",
+          "intro": "슬라이드에 숫자 예가 없어 예시 값으로 만든 문제입니다.",
+          "code": "r <- 0.05                        # 연간 할인율\nbenefit <- c(0, 80, 80)          # 1~3년의 편익(만원), 예시 값\ncost    <- c(100, 20, 20)        # 1~3년의 비용(만원), 예시 값\nt <- 1:3\ndiscount <- 1 / (1 + r)^(t - 1)  # 할인 계수\nround(discount, 7)\nNSB <- sum((benefit - cost) * discount)\nround(NSB, 2)                    # 0보다 크면 할 만한 사업",
+          "answer": "[1] 1.0000000 0.9523810 0.9070295\n[1] 11.56",
+          "checks": [
+            "0.9070295",
+            "11.56"
+          ]
+        },
+        {
           "t": "figure",
           "page": 8,
           "src": "kb/figures/econ-07/p08-original.webp",

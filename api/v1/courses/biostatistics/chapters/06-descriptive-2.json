@@ -325,6 +325,18 @@
           "text": "4. 계산"
         },
         {
+          "t": "try",
+          "page": 8,
+          "id": "bios-06-ex1",
+          "title": "예약 지체 시간의 90% 신뢰구간",
+          "code": "n <- 35; xbar <- 17.2; sigma <- 8\nz <- qnorm(0.95)                    # 90% 신뢰도계수\nc(z = z, lower = xbar - z * sigma / sqrt(n), upper = xbar + z * sigma / sqrt(n))",
+          "answer": "        z     lower     upper \n 1.644854 14.975752 19.424248 ",
+          "checks": [
+            "14.975752",
+            "19.424248"
+          ]
+        },
+        {
           "t": "figure",
           "page": 8,
           "src": "kb/figures/bios-06/p08-1.webp",
@@ -626,6 +638,19 @@
             }
           ],
           "page": 13
+        },
+        {
+          "t": "try",
+          "page": 13,
+          "id": "bios-06-amylase",
+          "title": "혈청 아밀라아제의 95% 신뢰구간 (t 분포)",
+          "code": "n <- 15; xbar <- 96; s <- 35\nt <- qt(0.975, df = n - 1)          # 자유도 14\nc(t = t, lower = xbar - t * s / sqrt(n), upper = xbar + t * s / sqrt(n))",
+          "answer": "         t      lower      upper \n  2.144787  76.617646 115.382354 ",
+          "checks": [
+            "2.144787",
+            "76.617646",
+            "115.382354"
+          ]
         }
       ]
     },
@@ -767,6 +792,18 @@
           "text": "신뢰구간 = (0.34089, 1.8591)"
         },
         {
+          "t": "try",
+          "page": 15,
+          "id": "bios-06-urate",
+          "title": "혈청 요산 평균 차이의 95% 신뢰구간",
+          "code": "x1 <- 4.5; n1 <- 12; x2 <- 3.4; n2 <- 15; v <- 1   # 두 모집단의 분산 1\nz <- qnorm(0.975)\nse <- sqrt(v / n1 + v / n2)\nc(lower = (x1 - x2) - z * se, upper = (x1 - x2) + z * se)",
+          "answer": "    lower     upper \n0.3409092 1.8590908 ",
+          "checks": [
+            "0.3409092",
+            "1.8590908"
+          ]
+        },
+        {
           "t": "figure",
           "page": 15,
           "src": "kb/figures/bios-06/p15-1.webp",
@@ -904,6 +941,19 @@
           ]
         },
         {
+          "t": "try",
+          "page": 17,
+          "id": "bios-06-oral",
+          "title": "구강검사 비율의 95% 신뢰구간",
+          "code": "n <- 300; p <- 123 / n\nz <- qnorm(0.975)\nse <- sqrt(p * (1 - p) / n)\nc(p = p, se = se, lower = p - z * se, upper = p + z * se)",
+          "answer": "         p         se      lower      upper \n0.41000000 0.02839601 0.35434484 0.46565516 ",
+          "checks": [
+            "0.02839601",
+            "0.35434484",
+            "0.46565516"
+          ]
+        },
+        {
           "t": "figure",
           "page": 17,
           "src": "kb/figures/bios-06/p17-1.webp",
@@ -1036,6 +1086,19 @@
             {
               "text": "CI = 0.01975, 0.2202"
             }
+          ]
+        },
+        {
+          "t": "try",
+          "page": 20,
+          "id": "bios-06-recovery",
+          "title": "두 치료법 회복 비율 차이의 95% 신뢰구간",
+          "code": "p1 <- 90 / 100; p2 <- 78 / 100; n1 <- 100; n2 <- 100\nz <- qnorm(0.975)\nse <- sqrt(p1 * (1 - p1) / n1 + p2 * (1 - p2) / n2)\nc(diff = p1 - p2, se = se, lower = p1 - p2 - z * se, upper = p1 - p2 + z * se)",
+          "answer": "      diff         se      lower      upper \n0.12000000 0.05114685 0.01975402 0.22024598 ",
+          "checks": [
+            "0.05114685",
+            "0.01975402",
+            "0.22024598"
           ]
         },
         {

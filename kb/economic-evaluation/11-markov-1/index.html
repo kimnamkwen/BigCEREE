@@ -285,6 +285,31 @@ M347 1759 V0 H263 V1759 v0 v1759 h84z"/></svg></span></span></span><span class="
 <tr><td>Cost per life year gained=</td><td></td><td></td><td></td><td></td><td>55,601</td><td></td></tr>
 <tr><td>Cost per QALYs=</td><td></td><td></td><td></td><td></td><td></td><td>71,503</td></tr></tbody>
 </table></div>
+<section class="kb-practice kb-try" id="try-econ-11-cohort" data-practice="try-econ-11-cohort" data-page="37">
+<h4 class="kb-try-title">R로 해보기: Markov 코호트 6 cycle 계산</h4>
+<div class="kb-practice-tools"><button class="kb-btn kb-btn-run" type="button" data-action="run">실행</button><button class="kb-btn" type="button" data-action="check">정답과 비교</button><button class="kb-btn" type="button" data-action="reset">처음으로</button></div>
+<textarea class="kb-practice-code" spellcheck="false" aria-label="R로 해보기 코드">options(scipen = 10)
+P &lt;- matrix(c(0.6, 0.3, 0.1,
+              0,   0.8, 0.2,
+              0,   0,   1), nrow = 3, byrow = TRUE)
+cost &lt;- c(0, 100000, 0)          # Well, Disease, Dead
+utility &lt;- c(1, 0.6, 0)
+trace &lt;- matrix(0, 7, 3, dimnames = list(cycle = 0:6, c(&quot;Well&quot;, &quot;Disease&quot;, &quot;Dead&quot;)))
+trace[1, ] &lt;- c(1000, 0, 0)
+for (k in 2:7) trace[k, ] &lt;- trace[k - 1, ] %*% P
+data.frame(round(trace), LYG = round(rowSums(trace[, 1:2])),
+           Cost = as.vector(trace %*% cost), QALYs = as.vector(trace %*% utility))</textarea>
+<p class="kb-practice-status" aria-live="polite"></p>
+<pre class="kb-practice-out" hidden></pre>
+<details class="kb-example"><summary>정답 결과</summary><pre>  Well Disease Dead  LYG     Cost     QALYs
+0 1000       0    0 1000        0 1000.0000
+1  600     300  100  900 30000000  780.0000
+2  360     420  220  780 42000000  612.0000
+3  216     444  340  660 44400000  482.4000
+4  130     420  450  550 42000000  381.6000
+5   78     375  547  453 37488000  302.6880
+6   47     323  630  370 32323200  240.5952</pre></details>
+</section>
 <details class="kb-source-figure"><summary>원본 그림 (37쪽)</summary><figure class="kb-figure" data-page="37"><img src="../../../kb/figures/econ-11/p37-1.webp" alt="6. Evaluation (Calculation) 그림" loading="lazy" width="701" height="421"><figcaption>원본 37쪽</figcaption></figure></details>
 <h3 id="markov-model-example-basic-7" data-page="38"><span class="kb-num">7.</span> Sensitivity analysis and others</h3>
 </section>
@@ -347,7 +372,7 @@ round(c(res, cost_per_LY = res[[&quot;Cost&quot;]] / res[[&quot;LY&quot;]], cost
 <nav class="kb-pager" aria-label="이전 장, 다음 장"><a class="kb-prev" href="../10-decision-tree/index.html" data-week="10"><small>이전 장</small>10. Decision tree model</a><a class="kb-next" href="../12-markov-2/index.html" data-week="12"><small>다음 장</small>12. Markov model 2</a></nav>
 </footer>
 </div>
-<script type="application/json" id="kb-practice-data">{"envs":{"11-markov-1":{"setup":"","bind":{},"files":[]}},"practices":{"econ-11-1":{"env":"11-markov-1","packages":[],"checks":[{"type":"no-error"},{"type":"output-includes","value":"cycle 8  0.032 0.032 0.936"},{"type":"output-includes","value":"cycle 9  0.022 0.022 0.955"},{"type":"output-includes","value":"cycle 10 0.016 0.016 0.969"}],"requires":[]},"econ-11-2":{"env":"11-markov-1","packages":[],"checks":[{"type":"no-error"},{"type":"output-includes","value":"5.610290e+03  3.119360e+08  4.362546e+03  5.560069e+04  7.150320e+04"}],"requires":[]}}}</script>
+<script type="application/json" id="kb-practice-data">{"envs":{"11-markov-1":{"setup":"","bind":{},"files":[]},"none":{"setup":"","bind":{},"files":[]}},"practices":{"econ-11-1":{"env":"11-markov-1","packages":[],"checks":[{"type":"no-error"},{"type":"output-includes","value":"cycle 8  0.032 0.032 0.936"},{"type":"output-includes","value":"cycle 9  0.022 0.022 0.955"},{"type":"output-includes","value":"cycle 10 0.016 0.016 0.969"}],"requires":[]},"econ-11-2":{"env":"11-markov-1","packages":[],"checks":[{"type":"no-error"},{"type":"output-includes","value":"5.610290e+03  3.119360e+08  4.362546e+03  5.560069e+04  7.150320e+04"}],"requires":[]},"try-econ-11-cohort":{"env":"none","packages":[],"checks":[{"type":"output-includes","value":"30000000"},{"type":"output-includes","value":"42000000"},{"type":"output-includes","value":"44400000"},{"type":"output-includes","value":"37488000"},{"type":"output-includes","value":"482.4"},{"type":"output-includes","value":"302.688"}],"requires":[]}}}</script>
 </main>
 <aside class="kb-aside" aria-label="이 페이지"><p class="kb-aside-title">이 페이지</p>
 <ol><li><a href="#introduction">1. Introduction</a><ol><li><a href="#introduction-1">1. 건강 문제들의 특징</a></li><li><a href="#introduction-2">2. Decision tree 사례 (Screening for Hepatitis C)</a></li><li><a href="#introduction-3">3. Decision tree의 한계점</a></li><li><a href="#introduction-4">4. Markov model 의 유용성</a></li></ol></li><li><a href="#markov-model-building">2. Markov model building</a><ol><li><a href="#markov-model-building-1">Markov model building 순서</a></li><li><a href="#markov-model-building-2">1. Determine health state</a></li><li><a href="#markov-model-building-6">2. Determine transition</a></li><li><a href="#markov-model-building-11">3. Choose cycle length</a></li><li><a href="#markov-model-building-12">4. Estimate transition probability</a></li><li><a href="#markov-model-building-15">5. Assign state utilities and costs</a></li><li><a href="#markov-model-building-19">6. Evaluation</a></li><li><a href="#markov-model-building-29">7. Sensitivity analysis</a></li></ol></li><li><a href="#markov-model">3. Markov model 해결점</a><ol><li><a href="#markov-model-1">1. 장점</a></li><li><a href="#markov-model-2">2. 해결점</a></li></ol></li><li><a href="#markov-model-example-basic">4. Markov model example : Basic</a><ol><li><a href="#markov-model-example-basic-1">1. Determine health states</a></li><li><a href="#markov-model-example-basic-2">2. Determine transition</a></li><li><a href="#markov-model-example-basic-3">3. Cycle length</a></li><li><a href="#markov-model-example-basic-4">4. Estimate transition probability</a></li><li><a href="#markov-model-example-basic-5">5. Assign state utilities and costs</a></li><li><a href="#markov-model-example-basic-6">6. Evaluation (Calculation)</a></li><li><a href="#markov-model-example-basic-7">7. Sensitivity analysis and others</a></li></ol></li><li><a href="#practice">실습</a><ol><li><a href="#practice-econ-11-1">실습 1. 전이행렬 곱하기</a></li><li><a href="#practice-econ-11-2">실습 2. 마코프 코호트 분석 (Basic model)</a></li></ol></li></ol></aside>

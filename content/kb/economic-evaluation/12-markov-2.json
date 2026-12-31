@@ -618,6 +618,18 @@
           "from": "image"
         },
         {
+          "t": "try",
+          "page": 9,
+          "id": "econ-12-rate",
+          "title": "5년 확률을 1년 rate와 확률로 바꾸기",
+          "code": "p5 <- 20 / 100; t <- 5           # 100명 중 5년 동안 20건\nr <- -log(1 - p5) / t            # 1년 rate\nc(rate = r, prob_1yr = 1 - exp(-r), prob_1yr_direct = 1 - (1 - p5)^(1 / t))",
+          "answer": "           rate        prob_1yr prob_1yr_direct \n     0.04462871      0.04364750      0.04364750 ",
+          "checks": [
+            "0.04462871",
+            "0.0436475"
+          ]
+        },
+        {
           "t": "figure",
           "page": 9,
           "src": "kb/figures/econ-12/p09-1.webp",
@@ -2210,6 +2222,17 @@
           "caption": "지수 모형은 위험이 일정하므로 cycle마다 같은 확률(1.78%)이 나온다"
         },
         {
+          "t": "try",
+          "page": 20,
+          "id": "econ-12-exp",
+          "title": "일간 위험으로 연간 전이확률 구하기",
+          "code": "daily <- 4.9119e-5               # 급성 심근경색의 일간 위험\nu <- 365                         # cycle 1년 = 365일\ntp <- 1 - exp(-daily * u)\nsprintf(\"%.2f%%\", tp * 100)",
+          "answer": "[1] \"1.78%\"",
+          "checks": [
+            "1.78%"
+          ]
+        },
+        {
           "t": "figure",
           "page": 20,
           "src": "kb/figures/econ-12/p20-2.webp",
@@ -2729,6 +2752,20 @@
               "0.010004",
               "1.00%"
             ]
+          ]
+        },
+        {
+          "t": "try",
+          "page": 23,
+          "id": "econ-12-weibull",
+          "title": "Weibull 모형의 연도별 전이확률",
+          "code": "lambda <- exp(-8.058897)         # _con\ngamma <- 0.7378419               # p\nu <- 365\nH <- function(t) lambda * t^gamma   # 누적위험\nyear <- 1:5\ntp <- 1 - exp(H((year - 1) * u) - H(year * u))\nround(lambda, 9)\ndata.frame(year, tp = round(tp, 6))",
+          "answer": "[1] 0.000316275\n  year       tp\n1    1 0.024283\n2    2 0.016280\n3    3 0.014195\n4    4 0.012990\n5    5 0.012162",
+          "checks": [
+            "0.000316275",
+            "0.024283",
+            "0.01628",
+            "0.014195"
           ]
         }
       ]
