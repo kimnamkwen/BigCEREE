@@ -198,6 +198,12 @@ html.kb-pending .kb-main::before { content: "불러오는 중…"; display: bloc
 .kb-box-caution { background: #fff7ed; }
 @media (max-width: 560px) { .kb-box { padding: 2px 12px 6px; } }
 
+/* Copy button at the top right of a code block. */
+.kb-code-wrap { position: relative; }
+.kb-code-wrap .kb-code { padding-right: 76px; }
+.kb-copy { position: absolute; top: 6px; right: 6px; height: 30px; padding: 0 10px; font-size: 0.82rem; background: var(--card); }
+@media (max-width: 900px) { .kb-copy { min-height: 44px; height: 44px; top: 4px; right: 4px; } .kb-code-wrap .kb-code { padding-top: 52px; padding-right: 14px; } }
+
 /* ---------- book and shelf ---------- */
 /* The reading rule `.kb-main ul` indents lists; these lists of cards line up with the page title. */
 .kb-main .kb-books, .kb-main .kb-chapters { list-style: none; margin: 0; padding: 0; }

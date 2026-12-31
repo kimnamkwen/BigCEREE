@@ -320,8 +320,64 @@
     });
   }
 
+  // Copy buttons: on each code block in the text, and in the tools of practices
+  // and "R로 해보기" (the code as it stands in the box, edits included).
+  function copyText(text) {
+    // The clipboard API first; a page or browser that refuses it gets the older way.
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text).catch(function () { return copyByCommand(text); });
+    return copyByCommand(text);
+  }
+  function copyByCommand(text) {
+    var area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.position = 'fixed';
+    area.style.opacity = '0';
+    document.body.appendChild(area);
+    area.select();
+    var ok = document.execCommand('copy');
+    area.remove();
+    return ok ? Promise.resolve() : Promise.reject(new Error('copy'));
+  }
+  function setupCopy() {
+    var live = document.createElement('p');
+    live.className = 'kb-visually-hidden';
+    live.setAttribute('aria-live', 'polite');
+    document.body.appendChild(live);
+    function button(label, getText, className) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = className;
+      b.textContent = label;
+      b.addEventListener('click', function () {
+        copyText(getText()).then(function () {
+          b.textContent = '복사했습니다';
+          live.textContent = '코드를 복사했습니다.';
+        }, function () {
+          b.textContent = '복사하지 못했습니다';
+          live.textContent = '코드를 복사하지 못했습니다.';
+        });
+        setTimeout(function () { b.textContent = label; live.textContent = ''; }, 1800);
+      });
+      return b;
+    }
+    document.querySelectorAll('pre.kb-code').forEach(function (pre) {
+      var wrap = document.createElement('div');
+      wrap.className = 'kb-code-wrap';
+      pre.replaceWith(wrap);
+      wrap.appendChild(pre);
+      wrap.appendChild(button('복사', function () { return pre.textContent; }, 'kb-btn kb-copy'));
+    });
+    document.querySelectorAll('.kb-practice').forEach(function (card) {
+      var tools = card.querySelector('.kb-practice-tools');
+      var area = card.querySelector('textarea');
+      if (tools && area) tools.appendChild(button('코드 복사', function () { return area.value; }, 'kb-btn'));
+    });
+  }
+
   function start() {
     setupToc();
+    setupCopy();
     setupScrollSpy();
     setupSearch();
     setupPracticeFilter();
