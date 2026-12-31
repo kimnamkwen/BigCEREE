@@ -144,7 +144,11 @@ ${node.intro ? `<p>${esc(node.intro)}</p>\n` : ''}<div class="kb-practice-tools"
       ? `<div class="kb-math"${src}${node.text ? ` data-text="${esc(node.text)}"` : ''}>${texHtml(node.tex, true)}</div>\n`
       : `<p class="kb-formula"${src}>${esc(node.text)}</p>\n`;
     case 'note': return `<p class="kb-note"${src}>${esc(node.text)}</p>\n`;
-    case 'chart': return `<figure class="kb-diagram kb-chart"${src}>${chartSvg(node.spec)}${node.caption ? `<figcaption>${esc(node.caption)}</figcaption>` : ''}</figure>\n`;
+    // A chart with a model (scripts/kb/models.mjs) gets a button that loads the
+    // controls; without script, or in print, the static chart stays.
+    case 'chart': return node.interactive
+      ? `<figure class="kb-diagram kb-chart kb-viz"${src} data-viz="${esc(JSON.stringify(node.interactive))}">${chartSvg(node.spec)}${node.caption ? `<figcaption>${esc(node.caption)}</figcaption>` : ''}<button class="kb-btn kb-viz-open" type="button" hidden>직접 조절하기</button></figure>\n`
+      : `<figure class="kb-diagram kb-chart"${src}>${chartSvg(node.spec)}${node.caption ? `<figcaption>${esc(node.caption)}</figcaption>` : ''}</figure>\n`;
     case 'diagram': return `<figure class="kb-diagram"${src}>${diagramSvg(node.spec)}${node.caption ? `<figcaption>${esc(node.caption)}</figcaption>` : ''}</figure>\n`;
     case 'figure': {
       // The nearest heading tells a screen reader what the picture is about.
@@ -531,6 +535,8 @@ export function buildSite(root, { write = false } = {}) {
     for (const practice of book.practices) add(`practice/${practice.id}/index.html`, practicePage(book, practice));
   }
   add('practice/index.html', practiceListPage(content));
+  // The page redraws a chart with the same code the build used.
+  for (const name of ['chart.mjs', 'models.mjs']) add(`kb/assets/viz/${name}`, readText(join(root, 'scripts/kb', name)));
   files.push(...apiFiles(content, root));
   return files.map((file) => {
     const path = join(root, file.path);

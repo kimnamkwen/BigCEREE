@@ -3002,7 +3002,7 @@
               }
             ]
           },
-          "caption": "개념도. 곡선은 S(t) = 100 × exp(−0.05t), 막대는 각 cycle에서 상태에 머무는 비율로 센 값"
+          "caption": "가정: S(t) = 100 × exp(−0.05t). 막대는 cycle마다 상태에 남은 비율"
         },
         {
           "t": "chart",
@@ -4233,6 +4233,187 @@
               "1"
             ]
           ]
+        },
+        {
+          "t": "chart",
+          "page": 35,
+          "spec": {
+            "type": "line",
+            "title": "주기별 상태 비율",
+            "x": [
+              0,
+              7.32
+            ],
+            "y": [
+              0,
+              1
+            ],
+            "yTicks": [
+              0,
+              0.25,
+              0.5,
+              0.75,
+              1
+            ],
+            "format": "%",
+            "xFormat": 0,
+            "xLabel": "Cycle",
+            "yLabel": "코호트 비율",
+            "legend": false,
+            "width": 520,
+            "height": 280,
+            "xTicks": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "series": [
+              {
+                "name": "Well",
+                "markers": true,
+                "points": [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    1,
+                    0.6
+                  ],
+                  [
+                    2,
+                    0.36
+                  ],
+                  [
+                    3,
+                    0.216
+                  ],
+                  [
+                    4,
+                    0.1296
+                  ],
+                  [
+                    5,
+                    0.0778
+                  ],
+                  [
+                    6,
+                    0.0467
+                  ]
+                ],
+                "label": {
+                  "text": "Well",
+                  "at": [
+                    6,
+                    0.0467
+                  ],
+                  "dx": 8,
+                  "dy": -6
+                }
+              },
+              {
+                "name": "Disease",
+                "markers": true,
+                "points": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    0.3
+                  ],
+                  [
+                    2,
+                    0.42
+                  ],
+                  [
+                    3,
+                    0.444
+                  ],
+                  [
+                    4,
+                    0.42
+                  ],
+                  [
+                    5,
+                    0.3749
+                  ],
+                  [
+                    6,
+                    0.3232
+                  ]
+                ],
+                "label": {
+                  "text": "Disease",
+                  "at": [
+                    6,
+                    0.3232
+                  ],
+                  "dx": 8,
+                  "dy": 10
+                }
+              },
+              {
+                "name": "Dead",
+                "markers": true,
+                "points": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    0.1
+                  ],
+                  [
+                    2,
+                    0.22
+                  ],
+                  [
+                    3,
+                    0.34
+                  ],
+                  [
+                    4,
+                    0.4504
+                  ],
+                  [
+                    5,
+                    0.5474
+                  ],
+                  [
+                    6,
+                    0.6301
+                  ]
+                ],
+                "label": {
+                  "text": "Dead",
+                  "at": [
+                    6,
+                    0.6301
+                  ],
+                  "dx": 8,
+                  "dy": 0
+                }
+              }
+            ]
+          },
+          "interactive": {
+            "kind": "markov",
+            "params": {
+              "wellDisease": 0.3,
+              "wellDead": 0.1,
+              "diseaseDead": 0.2,
+              "uDisease": 0.6,
+              "cycles": 6
+            }
+          },
+          "caption": "가정: 1년 주기, 1,000명이 Well에서 시작, Well → Disease 0.3, Well → Dead 0.1, Disease → Dead 0.2, Disease 효용 0.6"
         },
         {
           "t": "figure",

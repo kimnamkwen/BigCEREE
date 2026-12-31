@@ -399,8 +399,27 @@
     }
   }
 
+  // Charts with a model show 직접 조절하기 only when script runs; the controls
+  // load on the first press.
+  function setupViz() {
+    document.querySelectorAll('.kb-viz-open').forEach(function (button) {
+      button.hidden = false;
+      button.addEventListener('click', function () {
+        button.disabled = true;
+        button.textContent = '불러오는 중…';
+        import(new URL('kb/assets/interactive.js', root).href).then(function (module) {
+          module.open(button.closest('.kb-viz'));
+        }).catch(function () {
+          button.disabled = false;
+          button.textContent = '불러오지 못했습니다. 다시 누르기';
+        });
+      });
+    });
+  }
+
   function start() {
     rememberToc();
+    setupViz();
     setupToc();
     setupCopy();
     setupScrollSpy();

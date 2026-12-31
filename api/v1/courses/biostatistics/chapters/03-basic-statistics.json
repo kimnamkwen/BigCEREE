@@ -586,8 +586,7 @@
             "yMax": 16,
             "yLabel": "빈도수",
             "xLabel": "계급"
-          },
-          "caption": "도수분포표의 빈도수로 그림. 누적 %는 아래 그래프"
+          }
         },
         {
           "t": "chart",
@@ -1708,7 +1707,7 @@
           "page": 29,
           "id": "bios-03-ex2",
           "title": "예제 2의 사후확률 (양성, 음성)",
-          "intro": "AST 검사의 민감도와 특이도는 이 장 실습 3과 같은 값(74%, 92%)을 썼습니다.",
+          "intro": "가정: AST 민감도 74%, 특이도 92%",
           "code": "prior <- 0.3         # 내원 환자 10명 중 3명이 간질환\nsensitivity <- 0.74  # AST 민감도\nspecificity <- 0.92  # AST 특이도\n\npositive <- (prior * sensitivity) / (prior * sensitivity + (1 - prior) * (1 - specificity))\nnegative <- (prior * (1 - sensitivity)) / (prior * (1 - sensitivity) + (1 - prior) * specificity)\nsprintf(\"양성이면 %.2f%%, 음성이면 %.2f%%\", positive * 100, negative * 100)",
           "checks": [
             "79.86%",

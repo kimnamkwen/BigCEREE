@@ -1069,8 +1069,8 @@
           "page": 27,
           "id": "bios-09-paired",
           "title": "짝비교 t 검정 (요약값으로)",
-          "intro": "MMPI 원자료 대신 슬라이드에 나온 차이의 평균(10.5167)과 표준오차(1.5285)로 계산합니다.",
-          "code": "dbar <- 10.5167; se <- 1.5285; n <- 60   # 슬라이드의 차이 평균과 표준오차\nt <- dbar / se\ncrit <- qt(0.975, df = n - 1)\nc(t = t, crit = crit, lower = dbar - crit * se, upper = dbar + crit * se)\n2 * pt(-abs(t), df = n - 1)            # 양측 p값",
+          "intro": "가정: 차이의 평균 10.5167, 표준오차 1.5285, n = 60",
+          "code": "dbar <- 10.5167; se <- 1.5285; n <- 60   # 차이의 평균, 표준오차, 표본 수\nt <- dbar / se\ncrit <- qt(0.975, df = n - 1)\nc(t = t, crit = crit, lower = dbar - crit * se, upper = dbar + crit * se)\n2 * pt(-abs(t), df = n - 1)            # 양측 p값",
           "answer": "        t      crit     lower     upper \n 6.880406  2.000995  7.458179 13.575221 \n[1] 4.310423e-09",
           "checks": [
             "2.000995",

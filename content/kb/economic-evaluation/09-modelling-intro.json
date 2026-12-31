@@ -1079,7 +1079,7 @@
               }
             ]
           },
-          "caption": "Figure 5. 첫 질문은 원문의 \"Is the use of queues necessary, is interaction between individuals important or is the system highly variable?\"를 줄인 것"
+          "caption": "첫 질문의 원문: \"Is the use of queues necessary, is interaction between individuals important or is the system highly variable?\""
         },
         {
           "t": "figure",
@@ -1239,7 +1239,7 @@
               }
             ]
           },
-          "caption": "Adapted from Brennan et al. 설탕세 평가에서 고른 모형(Simulation Markov model)을 다른 색으로 표시"
+          "caption": "Brennan 외. 주황색은 설탕세 평가에서 고른 모형"
         },
         {
           "t": "figure",

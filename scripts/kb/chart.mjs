@@ -16,7 +16,10 @@
 //   box     { groups: [{ name, min, q1, median, q3, max }], y: [min, max], yLabel? }
 // line and fn also take `polygons` ({ points, color?, opacity? }), shaded areas
 // drawn under the lines, and `bands` may name the series they shade under.
-import { createHash } from 'node:crypto';
+// No Node-only imports: the build copies this file to kb/assets/viz/ so the
+// page can redraw a chart the same way when a reader changes its values.
+// A short FNV-1a hash of the spec keeps clip-path ids apart on one page.
+const hash = (text) => { let h = 0x811c9dc5; for (let i = 0; i < text.length; i++) { h ^= text.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return h.toString(16).padStart(8, '0'); };
 
 const COLORS = ['#257de0', '#f47230', '#00b894', '#f2a600'];
 const esc = text => String(text ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -44,7 +47,7 @@ const lgamma = (z) => {
   z -= 1; let x = c[0]; for (let i = 1; i < g + 2; i++) x += c[i] / (z + i);
   const t = z + g + 0.5; return 0.5 * Math.log(2 * Math.PI) + (z + 0.5) * Math.log(t) - t + Math.log(x);
 };
-const FN = {
+export const FN = {
   normal: ({ mu = 0, sigma = 1 }) => x => Math.exp(-((x - mu) ** 2) / (2 * sigma * sigma)) / (sigma * Math.sqrt(2 * Math.PI)),
   f: ({ d1, d2 }) => x => (x <= 0 ? 0 : Math.exp(0.5 * d1 * Math.log(d1 * x) + 0.5 * d2 * Math.log(d2) - 0.5 * (d1 + d2) * Math.log(d1 * x + d2) - Math.log(x) - (lgamma(d1 / 2) + lgamma(d2 / 2) - lgamma((d1 + d2) / 2)))),
   fCdf: ({ d1, d2 }) => { const pdf = FN.f({ d1, d2 }); return x => { let sum = 0; const n = 400; const h = x / n; for (let i = 1; i <= n; i++) sum += (pdf(h * (i - 0.5))) * h; return sum; }; },
@@ -192,7 +195,7 @@ function dots(spec) {
 }
 
 export function chartSvg(spec) {
-  const id = `kb-ch-${createHash('sha1').update(JSON.stringify(spec)).digest('hex').slice(0, 8)}`;
+  const id = `kb-ch-${hash(JSON.stringify(spec))}`;
   switch (spec.type) {
     case 'bar': return bar(spec);
     case 'line': case 'fn': return line(spec, id);

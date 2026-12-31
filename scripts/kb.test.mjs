@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { convertChapter, convertChapters, isEdited, lessonList } from './kb/chapters.mjs';
 import { boxKind, buildSite } from './kb/site.mjs';
 import { chartSvg } from './kb/chart.mjs';
+import { MODELS, drawModel } from './kb/models.mjs';
 import { diagramSvg } from './kb/diagram.mjs';
 import { placeFigures } from './kb/figures.mjs';
 import { checkContent } from './kb/validate.mjs';
@@ -245,6 +246,33 @@ test('definition, example and caution headings open a guide box, and boxes close
       }
     }
   }
+});
+
+test('charts a reader can change start from their model and match the slides', () => {
+  const decision = MODELS.decision;
+  const changes = decision.switches(decision.lines({ outbreak: 0.2, death: 0.3, encSpray: 0.001, encTest: 0.01, encNone: 0.02 }), 0.0118);
+  assert.deepEqual(changes.map(c => c.p.toFixed(5)), ['0.00067', '0.00303']);
+  const trace = MODELS.markov.trace({ wellDisease: 0.3, wellDead: 0.1, diseaseDead: 0.2, cycles: 6 });
+  assert.deepEqual(trace[1].map(v => Math.round(v * 1000)), [600, 300, 100]);
+  assert.deepEqual(trace[6].map(v => Math.round(v * 1000)), [47, 323, 630]);
+  assert.equal(drawModel('power', { alpha: 0.05, effect: 0.28, n: 100, tails: 2, title: '' }).summary[0][1], '1.960');
+  let charts = 0;
+  for (const course of readJson(join(root, 'content/courses.json'))) {
+    for (const file of readdirSync(join(root, 'content/kb', course.id)).filter(name => name.endsWith('.json'))) {
+      const chapter = readJson(join(root, 'content/kb', course.id, file));
+      for (const node of chapter.sections.flatMap(section => section.body)) {
+        if (node.t !== 'chart' || !node.interactive) continue;
+        charts++;
+        assert.deepEqual(node.spec, drawModel(node.interactive.kind, node.interactive.params).spec, `${file}: ${node.spec.title}`);
+        for (const control of MODELS[node.interactive.kind].controls) {
+          const value = node.interactive.params[control.key];
+          assert.ok(value >= control.min && value <= control.max, `${file}: ${control.key} 기본값이 범위 밖`);
+        }
+      }
+    }
+  }
+  assert.equal(charts, 4);
+  for (const name of ['chart.mjs', 'models.mjs']) assert.equal(readFileSync(join(root, 'kb/assets/viz', name), 'utf8'), readFileSync(join(root, 'scripts/kb', name), 'utf8'));
 });
 
 test('slide text above a crop goes before the page pictures, text below after the page', () => {

@@ -3,6 +3,7 @@ import { existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import katex from 'katex';
 import { CHART_TYPES, chartSvg } from './chart.mjs';
+import { MODELS, drawModel } from './models.mjs';
 import { DIAGRAM_TYPES, diagramSvg } from './diagram.mjs';
 import { readJson } from '../lib/files.mjs';
 
@@ -67,6 +68,10 @@ export function checkChapter(chapter, root, where) {
         if (node.rebuilt === 'svg' && !section.body.some(other => ['diagram', 'chart'].includes(other.t) && other.page === node.page)) say(`${section.id}: 도식으로 다시 그렸다는 그림의 쪽에 도식 블록이 없습니다: ${node.src}`);
         if (['text', 'table'].includes(node.rebuilt) && !section.body.some(other => other.from === 'image' && other.t !== 'figure' && other.page === node.page)) say(`${section.id}: 글이나 표로 옮겼다는 그림의 쪽에 옮긴 블록(from: "image")이 없습니다: ${node.src}`);
         if (node.rebuilt === 'tex' && !section.body.some(other => other.t === 'formula' && other.tex && other.page === node.page)) say(`${section.id}: LaTeX로 대신한다는 그림의 쪽에 수식이 없습니다: ${node.src}`);
+      } else if (node.t === 'chart' && node.interactive) {
+        const model = MODELS[node.interactive.kind];
+        if (!model) say(`${section.id}: 직접 조절하기 모델이 없습니다: ${node.interactive.kind}`);
+        else if (JSON.stringify(drawModel(node.interactive.kind, node.interactive.params).spec) !== JSON.stringify(node.spec)) say(`${section.id}: 정적 그래프가 모델의 기본값과 다릅니다(${node.page}쪽)`);
       } else if (node.t === 'chart') {
         if (!CHART_TYPES.has(node.spec?.type)) say(`${section.id}: 그래프 종류가 없거나 맞지 않습니다(${node.page}쪽)`);
         else { try { chartSvg(node.spec); } catch (error) { say(`${section.id}: 그래프를 그릴 수 없습니다(${node.page}쪽): ${error.message}`); } }
