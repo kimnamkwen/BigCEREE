@@ -841,6 +841,56 @@
           "page": 15
         },
         {
+          "t": "h3",
+          "text": "4. Estimate transition probability",
+          "page": 16,
+          "from": "original"
+        },
+        {
+          "t": "h4",
+          "text": "1. 개요",
+          "page": 16,
+          "from": "original"
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "환자들이 1 cycle 동안 특정 건강 state에서 다른 건강 state로 이동할 확률"
+            }
+          ],
+          "page": 16,
+          "from": "original"
+        },
+        {
+          "t": "h4",
+          "text": "2. Transition probability data source",
+          "page": 16,
+          "from": "original"
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "Mortality : life table"
+            },
+            {
+              "text": "Clinical trials, registries, retrospective databases"
+            },
+            {
+              "text": "Literature"
+            },
+            {
+              "text": "Expert opinion"
+            },
+            {
+              "text": "Pure assumptions"
+            }
+          ],
+          "page": 16,
+          "from": "original"
+        },
+        {
           "t": "diagram",
           "page": 16,
           "from": "image",
@@ -917,56 +967,6 @@
           }
         },
         {
-          "t": "h3",
-          "text": "4. Estimate transition probability",
-          "page": 16,
-          "from": "original"
-        },
-        {
-          "t": "h4",
-          "text": "1. 개요",
-          "page": 16,
-          "from": "original"
-        },
-        {
-          "t": "list",
-          "items": [
-            {
-              "text": "환자들이 1 cycle 동안 특정 건강 state에서 다른 건강 state로 이동할 확률"
-            }
-          ],
-          "page": 16,
-          "from": "original"
-        },
-        {
-          "t": "h4",
-          "text": "2. Transition probability data source",
-          "page": 16,
-          "from": "original"
-        },
-        {
-          "t": "list",
-          "items": [
-            {
-              "text": "Mortality : life table"
-            },
-            {
-              "text": "Clinical trials, registries, retrospective databases"
-            },
-            {
-              "text": "Literature"
-            },
-            {
-              "text": "Expert opinion"
-            },
-            {
-              "text": "Pure assumptions"
-            }
-          ],
-          "page": 16,
-          "from": "original"
-        },
-        {
           "t": "figure",
           "page": 16,
           "src": "kb/figures/econ-11/p16-original.webp",
@@ -975,6 +975,37 @@
           "original": true,
           "kind": "diagram",
           "rebuilt": "svg"
+        },
+        {
+          "t": "h3",
+          "text": "5. Assign state utilities and costs",
+          "page": 17,
+          "from": "original"
+        },
+        {
+          "t": "h4",
+          "text": "1. Outcomes of Markov models",
+          "page": 17,
+          "from": "original"
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "Life expectancy : live state 들에 머물렀던 평균 수"
+            },
+            {
+              "text": "Weighted life expectancy : live state 들에 머물렀던 숫자에 각 state의 utility를 가중치"
+            }
+          ],
+          "page": 17,
+          "from": "original"
+        },
+        {
+          "t": "h4",
+          "text": "2. Life expectancy",
+          "page": 17,
+          "from": "original"
         },
         {
           "t": "diagram",
@@ -1041,37 +1072,6 @@
           }
         },
         {
-          "t": "h3",
-          "text": "5. Assign state utilities and costs",
-          "page": 17,
-          "from": "original"
-        },
-        {
-          "t": "h4",
-          "text": "1. Outcomes of Markov models",
-          "page": 17,
-          "from": "original"
-        },
-        {
-          "t": "list",
-          "items": [
-            {
-              "text": "Life expectancy : live state 들에 머물렀던 평균 수"
-            },
-            {
-              "text": "Weighted life expectancy : live state 들에 머물렀던 숫자에 각 state의 utility를 가중치"
-            }
-          ],
-          "page": 17,
-          "from": "original"
-        },
-        {
-          "t": "h4",
-          "text": "2. Life expectancy",
-          "page": 17,
-          "from": "original"
-        },
-        {
           "t": "figure",
           "page": 17,
           "src": "kb/figures/econ-11/p17-original.webp",
@@ -1080,6 +1080,12 @@
           "original": true,
           "kind": "diagram",
           "rebuilt": "svg"
+        },
+        {
+          "t": "h4",
+          "text": "3. Quality adjusted life expectancy",
+          "page": 18,
+          "from": "original"
         },
         {
           "t": "diagram",
@@ -1144,12 +1150,6 @@
               }
             ]
           }
-        },
-        {
-          "t": "h4",
-          "text": "3. Quality adjusted life expectancy",
-          "page": 18,
-          "from": "original"
         },
         {
           "t": "figure",
@@ -2481,7 +2481,7 @@
               "text": "Transition이 cycle의 시작점이나 종료점에서 시행된다는 가정은 과소, 과대 추정의 문제"
             },
             {
-              "text": "실제 transition은 지속적으로 발생하고, cycle의 1/2에서 발생하는 것으 로 해야 함."
+              "text": "실제 transition은 지속적으로 발생하고, cycle의 1/2에서 발생하는 것으로 해야 함."
             }
           ],
           "page": 31,
@@ -4198,6 +4198,12 @@
           "page": 34
         },
         {
+          "t": "h3",
+          "text": "4. Estimate transition probability",
+          "page": 35,
+          "from": "original"
+        },
+        {
           "t": "table",
           "page": 35,
           "from": "image",
@@ -4227,12 +4233,6 @@
               "1"
             ]
           ]
-        },
-        {
-          "t": "h3",
-          "text": "4. Estimate transition probability",
-          "page": 35,
-          "from": "original"
         },
         {
           "t": "figure",

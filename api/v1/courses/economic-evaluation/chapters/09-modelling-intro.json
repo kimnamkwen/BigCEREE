@@ -1296,6 +1296,12 @@
           "page": 28
         },
         {
+          "t": "h3",
+          "text": "2. Decision tree의 사례",
+          "page": 29,
+          "from": "original"
+        },
+        {
           "t": "diagram",
           "page": 29,
           "from": "image",
@@ -1444,12 +1450,6 @@
             }
           },
           "caption": "Evans 등, Economic Evaluation of Oral Sumatriptan Compared with Oral Caffeine/Ergotamine for Migraine"
-        },
-        {
-          "t": "h3",
-          "text": "2. Decision tree의 사례",
-          "page": 29,
-          "from": "original"
         },
         {
           "t": "figure",

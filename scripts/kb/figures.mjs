@@ -62,7 +62,8 @@ export function mapPages(publicWords, originalWords) {
 }
 
 // Returns { byPage: { [page]: [{ src, width, height, replaced? }] }, replaced: [page], texts: { [page]: [line] } }.
-// `texts` are the lines of an original slide still visible on its replaced page.
+// `texts` are the lines of an original slide still visible on its replaced page,
+// `tops` where the crop of what the replaced page withheld begins (a fraction of the page).
 // With `write`, also renders the crops into kb/figures/<dir>. A replaced page's
 // crop needs a render to find, so without `write` it gets no figure.
 export async function extractFigures(root, lesson, { write = false } = {}) {
@@ -73,6 +74,7 @@ export async function extractFigures(root, lesson, { write = false } = {}) {
   const replaced = [];
   const byPage = {};
   const texts = {};
+  const tops = {};
   const originalPath = join(root, '.materials', lesson.course, pad(lesson.week), 'source', 'original.pdf');
   const originalTask = write && existsSync(originalPath) ? getDocument({ data: new Uint8Array(readFileSync(originalPath)), isEvalSupported: false, useSystemFonts: true, verbosity: VerbosityLevel.ERRORS }) : null;
   try {
@@ -110,6 +112,7 @@ export async function extractFigures(root, lesson, { write = false } = {}) {
           const numbers = items.filter(pageNumber).map(item => item.box);
           const split = await splitReplaced(page, await pdf.getPage(Number(n)), lines);
           if (split.kept.length) texts[n] = split.kept;
+          if (split.top !== null) tops[n] = split.top;
           const back = split.top === null ? null : await cropOriginal(page, split.top, { width: RENDER_WIDTH, quality: 82, blank: [...split.kept.map(line => line.box), ...numbers] });
           if (split.top === null) continue;
           if (back) {
@@ -137,7 +140,7 @@ export async function extractFigures(root, lesson, { write = false } = {}) {
     await task.destroy();
     await originalTask?.destroy();
   }
-  return { byPage, replaced, texts };
+  return { byPage, replaced, texts, tops };
 }
 
 // Puts a page's figures where its old page figure stood (after the text taken
@@ -175,9 +178,10 @@ export function replacedBlocks(lines, page) {
 
 // A figure's `kind` and `rebuilt` (set by review, not by the converter) stay
 // with its crop when the figures are placed again. `texts` (lines of original
-// slides still visible on replaced pages) go in before that page's figures,
-// unless the chapter already holds the same text on that page.
-export function placeFigures(chapter, byPage, texts = {}) {
+// slides still visible on replaced pages) go where they stand on the slide: the
+// lines above the crop (`tops`) before the page's pictures and what rebuilds them,
+// the lines below after the page; text the page already holds is skipped.
+export function placeFigures(chapter, byPage, texts = {}, tops = {}) {
   const placed = new Set();
   const kept = {};
   for (const section of chapter.sections) {
@@ -219,7 +223,9 @@ export function placeFigures(chapter, byPage, texts = {}) {
     for (const page of section.pages) {
       if (!texts[page]) continue;
       const present = squeeze(body.filter(node => node.page === page && node.t !== 'figure').map(node => [node.text, ...(node.items ?? []).map(item => item.text), ...(node.rows ?? []).flat()].join(' ')).join(' '));
-      const fresh = replacedBlocks(texts[page], page).filter((block) => {
+      const top = tops[page] ?? Infinity;
+      const above = texts[page].filter(line => line.box[1] < top); const below = texts[page].filter(line => line.box[1] >= top);
+      const keep = (block) => {
         const all = squeeze([block.text, ...(block.items ?? []).map(item => item.text)].join(' '));
         // Skip what is already there, and a subheading equal to the one before.
         if (all && present.includes(all)) return false;
@@ -227,10 +233,12 @@ export function placeFigures(chapter, byPage, texts = {}) {
         const bare = text => squeeze(String(text ?? '').replace(/^\s*\(?\d{1,2}[.)]\s*/, ''));
         if (/^h[345]$/.test(block.t) && [section.title, ...body.filter(node => /^h[345]$/.test(node.t) && node.page <= page).map(node => node.text)].some(text => bare(text) === bare(block.text))) return false;
         return true;
-      });
-      if (!fresh.length) continue;
-      const at = body.findIndex(node => node.page === page && node.t === 'figure');
-      body.splice(at >= 0 ? at : body.findLastIndex(node => node.page <= page) + 1, 0, ...fresh);
+      };
+      const before = replacedBlocks(above, page).filter(keep); const after = replacedBlocks(below, page).filter(keep);
+      // Pictures of the page and the blocks read off them (from: 'image', charts, diagrams).
+      const first = body.findIndex(node => node.page === page && (node.t === 'figure' || node.from === 'image'));
+      if (before.length) body.splice(first >= 0 ? first : body.findLastIndex(node => node.page <= page) + 1, 0, ...before);
+      if (after.length) body.splice(body.findLastIndex(node => node.page <= page) + 1, 0, ...after);
     }
     return { ...section, body };
   });

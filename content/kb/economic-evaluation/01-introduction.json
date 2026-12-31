@@ -820,6 +820,12 @@
           "page": 15
         },
         {
+          "t": "h3",
+          "text": "Example – Competing choice",
+          "page": 16,
+          "from": "original"
+        },
+        {
           "t": "p",
           "page": 16,
           "from": "image",
@@ -895,12 +901,6 @@
           ]
         },
         {
-          "t": "h3",
-          "text": "Example – Competing choice",
-          "page": 16,
-          "from": "original"
-        },
-        {
           "t": "figure",
           "page": 16,
           "src": "kb/figures/econ-01/p16-original.webp",
@@ -909,6 +909,12 @@
           "original": true,
           "kind": "table",
           "rebuilt": "table"
+        },
+        {
+          "t": "h3",
+          "text": "Example – Shopping Spree",
+          "page": 17,
+          "from": "original"
         },
         {
           "t": "h4",
@@ -988,12 +994,6 @@
               "4"
             ]
           ]
-        },
-        {
-          "t": "h3",
-          "text": "Example – Shopping Spree",
-          "page": 17,
-          "from": "original"
         },
         {
           "t": "h3",

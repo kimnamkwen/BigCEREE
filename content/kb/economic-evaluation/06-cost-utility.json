@@ -1314,6 +1314,12 @@
           "page": 18
         },
         {
+          "t": "h4",
+          "text": "2. Standard gambling",
+          "page": 19,
+          "from": "original"
+        },
+        {
           "t": "list",
           "items": [
             {
@@ -1369,12 +1375,6 @@
             }
           },
           "caption": "Standard gamble for a chronic health state preferred to death (Drummond 4판 Fig. 6.2 참고)"
-        },
-        {
-          "t": "h4",
-          "text": "2. Standard gambling",
-          "page": 19,
-          "from": "original"
         },
         {
           "t": "figure",

@@ -1321,13 +1321,6 @@
           "kind": "screen"
         },
         {
-          "t": "formula",
-          "text": "",
-          "tex": "u = 1.371 \\times (b_1 \\times b_2 \\times \\dots \\times b_8) - 0.371",
-          "page": 30,
-          "from": "image"
-        },
-        {
           "t": "list",
           "items": [
             {
@@ -1336,6 +1329,13 @@
           ],
           "page": 30,
           "from": "original"
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "u = 1.371 \\times (b_1 \\times b_2 \\times \\dots \\times b_8) - 0.371",
+          "page": 30,
+          "from": "image"
         },
         {
           "t": "figure",

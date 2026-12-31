@@ -70,8 +70,8 @@ export async function convertChapter(root, lesson, { writeFigures = false } = {}
   const bytes = new Uint8Array(readFileSync(join(root, 'lessons', lesson.dir, lesson.pdf)));
   const ir = classify(clean(await readPdf(bytes)));
   const marked = withAllPages({ source: { pages: ir.pages.length }, sections: toBook(outline(ir, { week: lesson.week })) });
-  const { byPage, replaced, texts } = await extractFigures(root, lesson, { write: writeFigures });
-  const { sections } = placeFigures(marked, byPage, texts);
+  const { byPage, replaced, texts, tops } = await extractFigures(root, lesson, { write: writeFigures });
+  const { sections } = placeFigures(marked, byPage, texts, tops);
   return { sections, replaced, pages: ir.pages.length };
 }
 

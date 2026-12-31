@@ -55,6 +55,12 @@
           "page": 5
         },
         {
+          "t": "h3",
+          "text": "2. Decision tree의 사례",
+          "page": 6,
+          "from": "original"
+        },
+        {
           "t": "diagram",
           "page": 6,
           "from": "image",
@@ -203,12 +209,6 @@
             }
           },
           "caption": "Evans 등, Economic Evaluation of Oral Sumatriptan Compared with Oral Caffeine/Ergotamine for Migraine"
-        },
-        {
-          "t": "h3",
-          "text": "2. Decision tree의 사례",
-          "page": 6,
-          "from": "original"
         },
         {
           "t": "figure",
@@ -1498,6 +1498,16 @@
           "kind": "screen"
         },
         {
+          "t": "list",
+          "items": [
+            {
+              "text": "정보의 가치에 의한 사회적 편익"
+            }
+          ],
+          "page": 24,
+          "from": "original"
+        },
+        {
           "t": "table",
           "page": 24,
           "from": "image",
@@ -1573,16 +1583,6 @@
               "1.4"
             ]
           ]
-        },
-        {
-          "t": "list",
-          "items": [
-            {
-              "text": "정보의 가치에 의한 사회적 편익"
-            }
-          ],
-          "page": 24,
-          "from": "original"
         },
         {
           "t": "figure",
