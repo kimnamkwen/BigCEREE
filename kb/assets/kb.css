@@ -11,6 +11,8 @@
   --surface-soft: #f1f7fb;
   --top-height: 56px;
   --radius: 10px;
+  /* Light pages only: no dark theme (no new colours in this design pass). */
+  color-scheme: light;
 }
 
 * { box-sizing: border-box; }
@@ -24,9 +26,10 @@ body.kb {
 }
 a { color: var(--primary); }
 .kb-visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.kb-skip { position: fixed; z-index: 30; top: 8px; left: 8px; padding: 6px 12px; border-radius: 6px; background: var(--primary); color: #fff; text-decoration: none; }
+.kb-skip { position: fixed; z-index: 30; top: 8px; left: 8px; display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 6px; background: var(--primary); color: #fff; text-decoration: none; }
 .kb-skip:not(:focus) { clip-path: inset(50%); }
-:focus-visible { outline: 3px solid #38bdf8; outline-offset: 2px; }
+/* The focus ring in the link colour: 5.9:1 on white (the sky blue it replaces was 2.1:1). */
+:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
 
 /* ---------- top bar ---------- */
 .kb-top { position: sticky; top: 0; z-index: 20; background: var(--card); border-bottom: 1px solid var(--line); }
@@ -245,7 +248,7 @@ html.kb-pending .kb-main::before { content: "불러오는 중…"; display: bloc
 .kb-practice-groups { list-style: none; margin: 0; padding: 0; }
 .kb-practice-group h3 { margin: 18px 0 4px; font-size: 1.02rem; }
 .kb-practice-group h3 a { color: var(--ink); text-decoration: none; }
-.kb-practice-group ol { margin: 0; padding-left: 1.2em; }
+.kb-practice-group ol { margin: 0; padding-left: 0; list-style: none; }  /* the items already read "실습 1." */
 .kb-practice-group small { color: var(--muted); }
 
 /* ---------- narrow screens ---------- */
@@ -262,14 +265,16 @@ html.kb-pending .kb-main::before { content: "불러오는 중…"; display: bloc
   .kb-btn, .kb-toc-toggle, .kb-search-open { min-height: 44px; }
   .kb-search input { height: 44px; }
   .kb-toc-list > li > a, .kb-toc-list > li > span, .kb-toc-list ol a { display: flex; align-items: center; min-height: 44px; }
-  .kb-example summary { display: flex; align-items: center; min-height: 44px; }
+  .kb-example summary, .kb-source-figure summary { display: flex; align-items: center; min-height: 44px; }
+  .kb-toc-title a { display: inline-flex; align-items: center; min-height: 44px; }
   .kb-aside a, .kb-chapter-sections a, .kb-book-chapters a, .kb-site-foot a { display: inline-flex; align-items: center; min-height: 44px; }
   .kb-section-head .kb-source { display: inline-flex; align-items: center; min-height: 44px; }
   .kb-section-head { align-items: center; }
   .kb-crumb a, .kb-home, .kb-book h2 a, .kb-chapter-item h2 a, .kb-practice-group a, .kb-chapter-foot a { display: inline-flex; align-items: center; min-height: 44px; }
   .kb-filter { height: 44px; }
-  .kb-toc { position: fixed; z-index: 25; top: var(--top-height); left: 0; width: min(320px, 86vw); height: calc(100vh - var(--top-height)); transform: translateX(-102%); transition: transform 0.18s ease; box-shadow: 0 8px 28px rgba(15, 23, 42, 0.18); }
-  body.kb-toc-open .kb-toc { transform: none; }
+  /* Off screen and out of the Tab order while closed (visibility waits for the slide-out). */
+  .kb-toc { position: fixed; z-index: 25; top: var(--top-height); left: 0; width: min(320px, 86vw); height: calc(100vh - var(--top-height)); transform: translateX(-102%); visibility: hidden; transition: transform 0.18s ease, visibility 0s linear 0.18s; box-shadow: 0 8px 28px rgba(15, 23, 42, 0.18); }
+  body.kb-toc-open .kb-toc { transform: none; visibility: visible; transition: transform 0.18s ease; }
   .kb-toc-toggle { display: inline-block; }
   .kb-main { padding: 20px 18px 60px; }
   .kb-shelf { display: none; }
