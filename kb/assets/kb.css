@@ -66,7 +66,8 @@ a { color: var(--primary); }
 .kb-toc-list ol a { display: block; padding: 3px 8px; color: var(--muted); text-decoration: none; font-size: 0.88rem; border-radius: 6px; }
 .kb-toc-list ol a:hover, .kb-toc-list ol a.is-active { color: var(--primary); background: var(--surface-soft); }
 .kb-closed, .kb-closed-text { color: var(--muted); }
-.kb-closed small { margin-left: 6px; padding: 1px 6px; border-radius: 999px; background: #eef2f6; font-size: 0.76rem; }
+.kb-closed small, .kb-toc-list .kb-badge { margin-left: 6px; padding: 1px 6px; border-radius: 999px; background: #eef2f6; color: var(--muted); font-size: 0.76rem; font-weight: 500; white-space: nowrap; }
+.kb-nowrap { white-space: nowrap; }
 .kb-num { color: var(--muted); font-weight: 500; }
 .kb-toc-extra { display: none; }
 .kb-backdrop { display: none; }

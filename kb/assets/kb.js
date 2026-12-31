@@ -26,13 +26,23 @@
     });
   }
 
+  // "13. 임상연구 병행 경제성평가 닫힘": the last word and the mark stay on one line.
   function closedLabel(text) {
+    // One inline label inside, so a flex row (the contents on phones) keeps its spaces.
     var span = document.createElement('span');
     span.className = 'kb-closed';
-    span.textContent = text;
+    var label = document.createElement('span');
+    var words = text.trim().split(' ');
+    var last = words.pop();
+    label.textContent = words.length ? words.join(' ') + ' ' : '';
+    var tail = document.createElement('span');
+    tail.className = 'kb-nowrap';
+    tail.textContent = last;
     var small = document.createElement('small');
     small.textContent = '닫힘';
-    span.appendChild(small);
+    tail.appendChild(small);
+    label.appendChild(tail);
+    span.appendChild(label);
     return span;
   }
   function plainText(text) {
@@ -87,6 +97,19 @@
           box.className = 'kb-closed-box';
           box.innerHTML = '<h1>지금은 열려 있지 않은 장입니다</h1><p>이 장은 해당 주차 수업이 열리면 읽을 수 있습니다.</p><p><a class="kb-btn" href="' + new URL('kb/' + parts[0] + '/index.html', root).href + '">목차로</a></p>';
           if (main) main.replaceWith(box);
+          // The closed chapter's sections and practices are not offered either.
+          document.querySelectorAll('.kb-toc-list li.is-current > ol').forEach(function (list) { list.remove(); });
+          document.querySelectorAll('.kb-toc-list li.is-current > a').forEach(function (link) {
+            if (link.querySelector('.kb-badge')) return;
+            var label = closedLabel(link.textContent).firstChild;
+            label.querySelector('small').className = 'kb-badge';
+            link.textContent = '';
+            link.appendChild(label);
+          });
+          document.querySelectorAll('a[href="#practice"]').forEach(function (link) {
+            link.href = new URL('practice/index.html', root).href;
+            link.textContent = '실습';
+          });
           var data = document.getElementById('kb-practice-data');
           if (data) data.remove();
           document.querySelectorAll('.kb-aside').forEach(function (aside) { aside.remove(); });
