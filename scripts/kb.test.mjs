@@ -265,13 +265,14 @@ test('charts a reader can change start from their model and match the slides', (
         charts++;
         assert.deepEqual(node.spec, drawModel(node.interactive.kind, node.interactive.params).spec, `${file}: ${node.spec.title}`);
         for (const control of MODELS[node.interactive.kind].controls) {
-          const value = node.interactive.params[control.key];
-          assert.ok(value >= control.min && value <= control.max, `${file}: ${control.key} 기본값이 범위 밖`);
+          const value = control.key.split('.').reduce((o, k) => o[k], node.interactive.params);
+          if (control.type === 'select') assert.ok(control.options.some(([v]) => v === String(value)), `${file}: ${control.key} 기본값이 선택지에 없음`);
+          else assert.ok(value >= control.min && value <= control.max, `${file}: ${control.key} 기본값이 범위 밖`);
         }
       }
     }
   }
-  assert.equal(charts, 4);
+  assert.equal(charts, 19);
   for (const name of ['chart.mjs', 'models.mjs']) assert.equal(readFileSync(join(root, 'kb/assets/viz', name), 'utf8'), readFileSync(join(root, 'scripts/kb', name), 'utf8'));
 });
 

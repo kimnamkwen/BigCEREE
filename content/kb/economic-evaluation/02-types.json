@@ -787,7 +787,7 @@
             "title": "침 치료 여부에 따른 QOL과 생존 기간",
             "x": [
               0,
-              12
+              10.5
             ],
             "y": [
               0,
@@ -813,23 +813,14 @@
                     0.8
                   ],
                   [
-                    5,
+                    6,
                     0.8
                   ],
                   [
-                    5,
+                    6,
                     0
                   ]
-                ],
-                "label": {
-                  "text": "Without Acupuncture",
-                  "at": [
-                    0.2,
-                    0.8
-                  ],
-                  "dx": 0,
-                  "dy": 14
-                }
+                ]
               },
               {
                 "name": "With Acupuncture",
@@ -841,58 +832,47 @@
                     0.9
                   ],
                   [
-                    9,
+                    8,
                     0.9
                   ],
                   [
-                    9,
+                    8,
                     0
                   ]
-                ],
-                "label": {
-                  "text": "With Acupuncture",
-                  "at": [
-                    0.2,
-                    0.9
-                  ],
-                  "dx": 0,
-                  "dy": -10
-                }
+                ]
               }
             ],
             "notes": [
               {
-                "x": 2.3,
-                "y": 0.6,
-                "text": "Increased Quality: 0.8 → 0.9"
-              },
-              {
-                "x": 7,
-                "y": 0.45,
-                "text": "Increased Quantity"
-              },
-              {
-                "x": 5,
+                "x": 6,
                 "y": -0.06,
                 "text": "Time 1 dead"
               },
               {
-                "x": 9,
+                "x": 8,
                 "y": -0.06,
                 "text": "Time 2 dead"
               },
               {
-                "x": 11.8,
+                "x": 0.6,
                 "y": 0.97,
                 "text": "Perfect Health = 1",
-                "anchor": "end"
+                "anchor": "start"
               }
-            ],
-            "legend": false
+            ]
           },
           "caption": "가정: QOL 0.8로 6년(침 치료 없음), 0.9로 8년(침 치료)",
           "page": 21,
-          "from": "image"
+          "from": "image",
+          "interactive": {
+            "kind": "qaly",
+            "params": {
+              "qolA": 0.8,
+              "yearsA": 6,
+              "qolB": 0.9,
+              "yearsB": 8
+            }
+          }
         },
         {
           "t": "formula",
@@ -1100,7 +1080,7 @@
             "title": "Time trade-off",
             "x": [
               0,
-              10
+              10.35
             ],
             "y": [
               0,
@@ -1111,6 +1091,7 @@
               0.667,
               1
             ],
+            "format": 2,
             "xTicks": [],
             "yLabel": "QOL",
             "xLabel": "time",
@@ -1183,12 +1164,19 @@
                 "y": -0.06,
                 "text": "t Years"
               }
-            ],
-            "format": 2
+            ]
           },
-          "caption": "가정: 완전한 건강 x = 6년, 상태 i로 t = 9년, U(i) = x/t ≈ 0.67",
+          "caption": "가정: 완전한 건강 x = 6년, 상태 i로 t = 9년, U(i) = x/t",
           "page": 25,
-          "from": "image"
+          "from": "image",
+          "interactive": {
+            "kind": "tto",
+            "params": {
+              "x": 6,
+              "t": 9,
+              "style": "types"
+            }
+          }
         },
         {
           "t": "h5",

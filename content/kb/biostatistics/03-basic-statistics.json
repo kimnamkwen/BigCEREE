@@ -1963,7 +1963,14 @@
             ],
             "yMax": 6,
             "yLabel": "빈도수"
-          }
+          },
+          "interactive": {
+            "kind": "sampling",
+            "params": {
+              "n": 2
+            }
+          },
+          "caption": "가정: 모집단 {6, 8, 10, 12, 14}에서 복원추출"
         },
         {
           "t": "figure",
@@ -2529,45 +2536,44 @@
               {
                 "from": -3,
                 "to": 3,
-                "opacity": 0.08
+                "opacity": 0.06
               },
               {
                 "from": -2,
                 "to": 2,
-                "opacity": 0.1
+                "opacity": 0.08
               },
               {
                 "from": -1,
                 "to": 1,
-                "opacity": 0.14,
-                "label": "68%",
+                "opacity": 0.1
+              },
+              {
+                "from": -1.96,
+                "to": 1.96,
+                "opacity": 0.28,
+                "label": "95.0%",
                 "labelY": 0.2
               }
             ],
-            "notes": [
+            "marks": [
               {
-                "x": -1.5,
-                "y": 0.05,
-                "text": "95%"
+                "x": -1.96
               },
               {
-                "x": 1.5,
-                "y": 0.05,
-                "text": "95%"
-              },
-              {
-                "x": -2.6,
-                "y": 0.03,
-                "text": "99%"
-              },
-              {
-                "x": 2.6,
-                "y": 0.03,
-                "text": "99%"
+                "x": 1.96
               }
             ],
             "xLabel": "μ로부터 떨어진 표준편차(σ)의 수"
-          }
+          },
+          "interactive": {
+            "kind": "normal",
+            "params": {
+              "k": 1.96,
+              "tails": "2"
+            }
+          },
+          "caption": "가정: 표준정규분포. 진하게 칠한 부분이 μ ± kσ 안"
         },
         {
           "t": "figure",

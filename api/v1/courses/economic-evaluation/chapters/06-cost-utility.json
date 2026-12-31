@@ -1426,7 +1426,7 @@
               0.7,
               1
             ],
-            "format": 1,
+            "format": 2,
             "yLabel": "Value",
             "xLabel": "Time",
             "legend": false,
@@ -1500,7 +1500,15 @@
               }
             ]
           },
-          "caption": "가정: x = 7년, t = 10년, hᵢ = x/t = 0.7"
+          "caption": "가정: x = 7년, t = 10년, hᵢ = x/t",
+          "interactive": {
+            "kind": "tto",
+            "params": {
+              "x": 7,
+              "t": 10,
+              "style": "utility"
+            }
+          }
         },
         {
           "t": "figure",

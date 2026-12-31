@@ -732,8 +732,23 @@
                 "name": "CDF",
                 "dashed": true
               }
+            ],
+            "marks": [
+              {
+                "x": 3.86,
+                "label": "임계값 3.86"
+              }
             ]
-          }
+          },
+          "interactive": {
+            "kind": "fdist",
+            "params": {
+              "d1": 3,
+              "d2": 9,
+              "alpha": 0.05
+            }
+          },
+          "caption": "가정: df1 = 3, df2 = 9, α = 0.05"
         },
         {
           "t": "figure",

@@ -55,10 +55,19 @@ export const FN = {
   weibullHazard: ({ lambda = 1, gamma }) => t => lambda * gamma * t ** (gamma - 1),
 };
 
-function frame({ width = 520, height = 300, x, y, xLabel, yLabel, format, xTicks, yTicks, xFormat }) {
+// Data to picture coordinates and back, for a line chart of this size and range
+// (the page uses the inverse to move a dragged point).
+export function chartScale({ width = 520, height = 300, x, y, xLabel, yLabel }) {
   const m = { top: 16, right: 18, bottom: xLabel ? 46 : 30, left: yLabel ? 62 : 46 };
   const sx = v => m.left + ((v - x[0]) / (x[1] - x[0])) * (width - m.left - m.right);
   const sy = v => height - m.bottom - ((v - y[0]) / (y[1] - y[0])) * (height - m.top - m.bottom);
+  const ix = px => x[0] + ((px - m.left) / (width - m.left - m.right)) * (x[1] - x[0]);
+  const iy = py => y[0] + ((height - m.bottom - py) / (height - m.top - m.bottom)) * (y[1] - y[0]);
+  return { m, sx, sy, ix, iy };
+}
+
+function frame({ width = 520, height = 300, x, y, xLabel, yLabel, format, xTicks, yTicks, xFormat }) {
+  const { m, sx, sy } = chartScale({ width, height, x, y, xLabel, yLabel });
   let body = '';
   for (const t of yTicks ?? ticks(y[0], y[1])) {
     body += `<line class="kb-ch-grid" x1="${m.left}" x2="${width - m.right}" y1="${sy(t)}" y2="${sy(t)}"/>` + text(m.left - 6, sy(t), fmt(t, format), { anchor: 'end', size: 11, cls: 'kb-ch-axis' });

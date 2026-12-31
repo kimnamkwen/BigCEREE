@@ -3002,7 +3002,15 @@
               }
             ]
           },
-          "caption": "가정: S(t) = 100 × exp(−0.05t). 막대는 cycle마다 상태에 남은 비율"
+          "caption": "가정: S(t) = 100 × exp(−0.05t), 16주기. 막대는 cycle마다 상태에 남은 비율",
+          "interactive": {
+            "kind": "halfcycle",
+            "params": {
+              "rate": 0.05,
+              "cycles": 16,
+              "mode": "end"
+            }
+          }
         },
         {
           "t": "chart",
@@ -3518,7 +3526,15 @@
             ]
           },
           "page": 31,
-          "from": "image"
+          "from": "image",
+          "interactive": {
+            "kind": "halfcycle",
+            "params": {
+              "rate": 0.05,
+              "cycles": 16,
+              "mode": "start"
+            }
+          }
         },
         {
           "t": "chart",
@@ -4034,7 +4050,15 @@
             ]
           },
           "page": 31,
-          "from": "image"
+          "from": "image",
+          "interactive": {
+            "kind": "halfcycle",
+            "params": {
+              "rate": 0.05,
+              "cycles": 16,
+              "mode": "half"
+            }
+          }
         },
         {
           "t": "figure",
