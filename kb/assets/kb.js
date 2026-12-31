@@ -71,6 +71,22 @@
           link.replaceWith(index === 0 ? closedLabel(link.textContent) : plainText(link.textContent));
         });
       });
+      // Book cards on the shelf: the open chapters first, on one line.
+      document.querySelectorAll('.kb-book').forEach(function (book) {
+        var open = [].slice.call(book.querySelectorAll('.kb-book-chapters a[data-week]')).filter(function (link) { return isOpen(cfg, book.dataset.course, link.dataset.week); });
+        var line = document.createElement('p');
+        line.className = 'kb-open-line';
+        line.textContent = open.length ? '열린 장: ' : '아직 열린 장이 없습니다.';
+        open.forEach(function (link, i) {
+          if (i) line.appendChild(document.createTextNode(', '));
+          var copy = document.createElement('a');
+          copy.href = link.getAttribute('href');
+          copy.textContent = link.textContent;
+          line.appendChild(copy);
+        });
+        var count = book.querySelector('p');
+        if (count) count.after(line);
+      });
       // Previous and next chapter: a closed one keeps its card, greyed, with "닫힘".
       document.querySelectorAll('.kb-pager a[data-week]').forEach(function (link) {
         if (isOpen(cfg, courseOf(link), link.dataset.week)) return;
