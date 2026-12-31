@@ -1,5 +1,4 @@
 // node --test scripts/kb.test.mjs
-import { chartSvg } from './kb/chart.mjs';
 import assert from 'node:assert/strict';
 import { cpSync, mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
