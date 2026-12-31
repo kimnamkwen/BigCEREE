@@ -350,11 +350,14 @@
       b.className = className;
       b.textContent = label;
       b.addEventListener('click', function () {
+        // A check mark is enough on screen; the live region says it in words. The
+        // button keeps its width while the mark shows.
+        b.style.minWidth = b.offsetWidth + 'px';
         copyText(getText()).then(function () {
-          b.textContent = '복사했습니다';
+          b.textContent = '✓';
           live.textContent = '코드를 복사했습니다.';
         }, function () {
-          b.textContent = '복사하지 못했습니다';
+          b.textContent = '실패';
           live.textContent = '코드를 복사하지 못했습니다.';
         });
         setTimeout(function () { b.textContent = label; live.textContent = ''; }, 1800);

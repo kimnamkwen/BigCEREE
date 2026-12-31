@@ -201,6 +201,7 @@ html.kb-pending .kb-main::before { content: "불러오는 중…"; display: bloc
 /* Copy button at the top right of a code block. */
 .kb-code-wrap { position: relative; }
 .kb-code-wrap .kb-code { padding-right: 76px; }
+.kb-practice-tools .kb-btn, .kb-copy { justify-content: center; }
 .kb-copy { position: absolute; top: 6px; right: 6px; height: 30px; padding: 0 10px; font-size: 0.82rem; background: var(--card); }
 @media (max-width: 900px) { .kb-copy { min-height: 44px; height: 44px; top: 4px; right: 4px; } .kb-code-wrap .kb-code { padding-top: 52px; padding-right: 14px; } }
 
