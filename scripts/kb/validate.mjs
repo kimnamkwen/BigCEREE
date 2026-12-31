@@ -71,7 +71,7 @@ export function checkChapter(chapter, root, where) {
       } else if (node.t === 'chart' && node.interactive) {
         const model = MODELS[node.interactive.kind];
         if (!model) say(`${section.id}: 직접 조절하기 모델이 없습니다: ${node.interactive.kind}`);
-        else if (JSON.stringify(drawModel(node.interactive.kind, node.interactive.params).spec) !== JSON.stringify(node.spec)) say(`${section.id}: 정적 그래프가 모델의 기본값과 다릅니다(${node.page}쪽)`);
+        else if (JSON.stringify((({ spec, before }) => [spec, before])(drawModel(node.interactive.kind, node.interactive.params))) !== JSON.stringify([node.spec, node.before ?? []])) say(`${section.id}: 정적 그래프가 모델의 기본값과 다릅니다(${node.page}쪽)`);
       } else if (node.t === 'chart') {
         if (!CHART_TYPES.has(node.spec?.type)) say(`${section.id}: 그래프 종류가 없거나 맞지 않습니다(${node.page}쪽)`);
         else { try { chartSvg(node.spec); } catch (error) { say(`${section.id}: 그래프를 그릴 수 없습니다(${node.page}쪽): ${error.message}`); } }

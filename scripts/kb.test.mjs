@@ -262,7 +262,8 @@ test('charts a reader can change start from their model and match the slides', (
       for (const node of chapter.sections.flatMap(section => section.body)) {
         if (node.t !== 'chart' || !node.interactive) continue;
         charts++;
-        assert.deepEqual(node.spec, drawModel(node.interactive.kind, node.interactive.params).spec, `${file}: ${node.spec.title}`);
+        const drawn = drawModel(node.interactive.kind, node.interactive.params);
+        assert.deepEqual([node.spec, node.before ?? []], [drawn.spec, drawn.before], `${file}: ${node.spec.title}`);
         for (const control of MODELS[node.interactive.kind].controls) {
           const value = control.key.split('.').reduce((o, k) => o[k], node.interactive.params);
           if (control.type === 'select') assert.ok(control.options.some(([v]) => v === String(value)), `${file}: ${control.key} 기본값이 선택지에 없음`);

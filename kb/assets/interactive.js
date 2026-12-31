@@ -4,7 +4,7 @@
 // Controls are sliders paired with number boxes, or select boxes; a model with
 // `drag` also lets the reader move its points on the chart.
 import { MODELS, drawModel } from './viz/models.mjs';
-import { chartScale } from './viz/chart.mjs';
+import { chartHtml, chartScale, narrowSpec } from './viz/chart.mjs';
 
 const decimals = step => (String(step).split('.')[1] ?? '').length;
 // "points.2.1" reads and writes params.points[2][1].
@@ -88,8 +88,14 @@ export function open(figure) {
   function redraw() {
     const out = drawModel(config.kind, params);
     spec = out.spec;
-    const old = figure.querySelector('svg.kb-chart-svg');
-    if (old) old.outerHTML = out.svg;
+    // Both copies (wide and, on phones, narrow) are redrawn in place.
+    const olds = [...figure.querySelectorAll('svg.kb-chart-svg')];
+    if (olds.length) {
+      const holder = document.createElement('div');
+      holder.innerHTML = out.before.map(chartHtml).join('') + chartHtml(spec);
+      olds[0].before(...holder.children);
+      olds.forEach(svg => svg.remove());
+    }
     summary.innerHTML = '';
     for (const [term, value] of out.summary) {
       const dt = document.createElement('dt');
@@ -120,11 +126,13 @@ export function open(figure) {
     const { key, x: [x0, x1], y: [y0, y1] } = model.drag;
     let held = null;
     const toData = (event) => {
-      const svg = figure.querySelector('svg.kb-chart-svg');
+      // The copy on screen (the narrow one on phones) and the spec it was drawn from.
+      const svg = [...figure.querySelectorAll('svg.kb-chart-svg')].find(el => el.getClientRects().length);
+      const shown = svg.classList.contains('kb-narrow') ? narrowSpec(spec) : spec;
       const point = svg.createSVGPoint();
       point.x = event.clientX; point.y = event.clientY;
       const at = point.matrixTransform(svg.getScreenCTM().inverse());
-      const scale = chartScale({ width: spec.width ?? 520, height: spec.height ?? 300, x: spec.x, y: spec.y, xLabel: spec.xLabel, yLabel: spec.yLabel });
+      const scale = chartScale({ width: shown.width ?? 520, height: shown.height ?? 300, x: shown.x, y: shown.y, xLabel: shown.xLabel, yLabel: shown.yLabel });
       return { at, scale };
     };
     figure.addEventListener('pointerdown', (event) => {

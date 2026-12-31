@@ -7,7 +7,7 @@
 //   practice/<id>/index.html              one practice on its own (class screen, new window)
 //   api/v1/...                            the same data as JSON (docs/specs/api/openapi.yaml)
 // buildSite returns every file with `same` telling whether it is unchanged.
-import { chartSvg } from './chart.mjs';
+import { chartHtml } from './chart.mjs';
 import { diagramSvg } from './diagram.mjs';
 import { existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
@@ -51,6 +51,19 @@ const hasMath = chapter => chapter.sections.some(section => section.body.some(no
 // Practice notes may hold <sup> and <sub>; everything else is escaped.
 const noteHtml = text => esc(text).replace(/&lt;(\/?)(sup|sub)&gt;/g, '<$1$2>');
 const noTags = text => String(text ?? '').replace(/<\/?(?:sup|sub)>/g, '');
+// Two statements set side by side with \qquad go on two lines, left aligned, so a
+// display formula fits a phone instead of scrolling (braces must be balanced at the split).
+export function stackQquad(tex) {
+  if (/\\begin\{/.test(tex) || !tex.includes('\\qquad')) return tex;
+  const parts = []; let depth = 0; let start = 0;
+  for (let i = 0; i < tex.length; i++) {
+    if (tex[i] === '{') depth++;
+    else if (tex[i] === '}') depth--;
+    else if (depth === 0 && tex.startsWith('\\qquad', i)) { parts.push(tex.slice(start, i)); start = i + 6; }
+  }
+  parts.push(tex.slice(start));
+  return parts.length > 1 ? `\\begin{array}{l} ${parts.map(p => p.trim()).join(' \\\\ ')} \\end{array}` : tex;
+}
 const byNumber = (a, b) => a.localeCompare(b, 'en', { numeric: true });
 const pad = n => String(n).padStart(2, '0');
 // Source links (to the PDF page a part came from) are for review: a chapter
@@ -141,14 +154,14 @@ ${node.intro ? `<p>${esc(node.intro)}</p>\n` : ''}<div class="kb-practice-tools"
 <details class="kb-example"><summary>정답 결과</summary><pre>${esc(node.answer)}</pre></details>
 </section>\n`;
     case 'formula': return node.tex
-      ? `<div class="kb-math"${src}${node.text ? ` data-text="${esc(node.text)}"` : ''}>${texHtml(node.tex, true)}</div>\n`
+      ? `<div class="kb-math"${src}${node.text ? ` data-text="${esc(node.text)}"` : ''}>${texHtml(stackQquad(node.tex), true)}</div>\n`
       : `<p class="kb-formula"${src}>${esc(node.text)}</p>\n`;
     case 'note': return `<p class="kb-note"${src}>${esc(node.text)}</p>\n`;
     // A chart with a model (scripts/kb/models.mjs) gets a button that loads the
     // controls; without script, or in print, the static chart stays.
     case 'chart': return node.interactive
-      ? `<figure class="kb-diagram kb-chart kb-viz"${src} data-viz="${esc(JSON.stringify(node.interactive))}">${chartSvg(node.spec)}${node.caption ? `<figcaption>${esc(node.caption)}</figcaption>` : ''}<button class="kb-btn kb-viz-open" type="button" hidden>직접 조절하기</button></figure>\n`
-      : `<figure class="kb-diagram kb-chart"${src}>${chartSvg(node.spec)}${node.caption ? `<figcaption>${esc(node.caption)}</figcaption>` : ''}</figure>\n`;
+      ? `<figure class="kb-diagram kb-chart kb-viz"${src} data-viz="${esc(JSON.stringify(node.interactive))}">${(node.before ?? []).map(chartHtml).join('')}${chartHtml(node.spec)}${node.caption ? `<figcaption>${esc(node.caption)}</figcaption>` : ''}<button class="kb-btn kb-viz-open" type="button" hidden>직접 조절하기</button></figure>\n`
+      : `<figure class="kb-diagram kb-chart"${src}>${chartHtml(node.spec)}${node.caption ? `<figcaption>${esc(node.caption)}</figcaption>` : ''}</figure>\n`;
     case 'diagram': return `<figure class="kb-diagram"${src}>${diagramSvg(node.spec)}${node.caption ? `<figcaption>${esc(node.caption)}</figcaption>` : ''}</figure>\n`;
     case 'figure': {
       // The nearest heading tells a screen reader what the picture is about.

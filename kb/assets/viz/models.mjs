@@ -369,13 +369,19 @@ Object.assign(MODELS, {
       const { steps, last, median } = kmCurve(list);
       const spec = { type: 'line', title: 'Kaplan-Meier Curve', x: [0, 6.6], y: [0, 1.05], xTicks: [1, 2, 3, 4, 5, 6], yTicks: [0, 0.2, 0.4, 0.6, 0.8, 1], format: 1, xFormat: 0, xLabel: '시간(개월)', yLabel: '생존율', legend: false, width: 460, height: 240,
         series: [{ name: '생존율', step: true, color: 1, points: steps }] };
-      return { spec, summary: [['마지막 생존율', last.toFixed(3)], ['중앙 생존 시간', median ? `${median}개월` : '50% 아래로 내려가지 않음']] };
+      // The patients' follow-up above the curve, drawn from the same values.
+      const timeline = { type: 'line', title: '환자별 추적', x: [-0.6, 6.6], y: [0.4, 5.6], xTicks: [1, 2, 3, 4, 5, 6], yTicks: [], xFormat: 0, xLabel: '시간(개월)', legend: false, width: 460, height: 240,
+        series: [{ name: '추적', line: false, points: [[0, 1]] }],
+        segments: list.map(([t], i) => ({ from: [0, 5 - i], to: [t, 5 - i] })).concat([1, 2, 3, 4, 5, 6].map(t => ({ from: [t, 0.4], to: [t, 5.4], dashed: true }))),
+        notes: list.map(([t, d], i) => ({ x: t, y: 5 - i, text: d ? '×' : '○' })).concat(list.map((_, i) => ({ x: -0.35, y: 5 - i, text: `환자 ${i + 1}`, anchor: 'end' }))) };
+      return { spec, before: [timeline], summary: [['마지막 생존율', last.toFixed(3)], ['중앙 생존 시간', median ? `${median}개월` : '50% 아래로 내려가지 않음']] };
     },
   },
 });
 
 // The static chart and the redrawn one both come from here.
+// `before` holds charts drawn from the same values that sit above the main one.
 export function drawModel(kind, params) {
-  const { spec, summary } = MODELS[kind].build(params);
-  return { spec, summary, svg: chartSvg(spec) };
+  const { spec, summary, before = [] } = MODELS[kind].build(params);
+  return { spec, before, summary, svg: chartSvg(spec) };
 }

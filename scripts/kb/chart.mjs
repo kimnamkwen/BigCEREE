@@ -215,3 +215,25 @@ export function chartSvg(spec) {
   }
 }
 export const CHART_TYPES = new Set(['bar', 'line', 'fn', 'forest', 'dots', 'box']);
+
+// Phones get the same chart drawn narrower (340px wide, the same text size), so
+// it fits instead of scrolling sideways. Forest plots keep their label columns,
+// and bar charts with many or long labels would crowd them: those stay wide.
+const NARROW = 340;
+export function narrowSpec(spec) {
+  if (spec.type === 'forest') return null;
+  const count = spec.categories?.length ?? spec.groups?.length ?? 0;
+  // Short bar labels fit up to 12 bars; past 8 the value over each bar is left to its hover title.
+  const shortLabels = (spec.categories ?? []).every(c => String(c).length <= 4);
+  if ((spec.type === 'bar' && (count > 12 || (count > 7 && !shortLabels))) || ((spec.type === 'box' || spec.type === 'dots') && count > 3)) return null;
+  const width = spec.width ?? (spec.type === 'bar' ? Math.max(320, count * 44 + 80) : spec.type === 'box' ? Math.max(320, count * 110 + 80) : spec.type === 'dots' ? Math.max(320, count * 90 + 80) : 520);
+  if (width <= NARROW) return null;
+  return { ...spec, width: NARROW, ...(spec.type === 'bar' && count > 8 ? { labels: false } : {}) };
+}
+// The chart as the page shows it: one picture, or a wide and a narrow one.
+export function chartHtml(spec) {
+  const narrow = narrowSpec(spec);
+  if (!narrow) return chartSvg(spec);
+  return chartSvg(spec).replace('class="kb-chart-svg"', 'class="kb-chart-svg kb-wide"') + chartSvg(narrow).replace('class="kb-chart-svg"', 'class="kb-chart-svg kb-narrow"');
+}
+
