@@ -542,7 +542,7 @@
           "from": "image",
           "items": [
             {
-              "text": "① H0 : median difference (M) = 0 , H1 : H0 : median difference (M) ≠ 0"
+              "text": "① H0 : median difference (M) = 0, H1 : H0 : median difference (M) ≠ 0"
             },
             {
               "text": "② 각 pair의 difference를 계산 di = xi - yi"
@@ -563,7 +563,7 @@
               ]
             },
             {
-              "text": "⑥ W = min(W- , W+) 선택"
+              "text": "⑥ W = min(W-, W+) 선택"
             },
             {
               "text": "⑦ critical value와 비교 (Table, z값)"

@@ -1622,7 +1622,7 @@
           "t": "p",
           "page": 41,
           "from": "image",
-          "text": "발표된 조건부가치측정(contingent valuation) 연구의 예. 대부분은 완전한 CBA가 아니라 WTP의 실행 가능성 연구나 예비 연구다."
+          "text": "발표된 조건부가치측정(contingent valuation) 연구의 예. 대부분은 완전한 CBA가 아니라 WTP의 실행 가능성 연구나 예비 연구임."
         },
         {
           "t": "table",
@@ -1851,7 +1851,7 @@
           "t": "p",
           "page": 45,
           "from": "image",
-          "text": "세 가지 모두에 건강 외의 편익, 곧 미래 의료비 절감(future health care cost savings)과 생산성 향상 및 소득 효과(production gains and income effects)를 더하거나 뺄 수 있다(+/−). 이런 편익은 보통 시장가격(예: 생산은 임금률)으로 화폐화한다. 이론상으로는 모든 재화와 서비스에 순수한 민간 시장이 있다고 가정하고, 응답자에게 프로그램의 모든 결과에 대한 전체 WTP를 묻는 CV 시나리오도 가능하다."
+          "text": "세 가지 모두에 건강 외의 편익, 곧 미래 의료비 절감(future health care cost savings)과 생산성 향상 및 소득 효과(production gains and income effects)를 더하거나 뺄 수 있음(+/−). 이런 편익은 보통 시장가격(예: 생산은 임금률)으로 화폐화함. 이론상으로는 모든 재화와 서비스에 순수한 민간 시장이 있다고 가정하고, 응답자에게 프로그램의 모든 결과에 대한 전체 WTP를 묻는 CV 시나리오도 가능함."
         },
         {
           "t": "figure",
@@ -1889,7 +1889,7 @@
           "t": "p",
           "page": 46,
           "from": "image",
-          "text": "조건부가치측정 질문을 만드는 두 가지 접근을 보여 주는 연구다. 사후(ex post), 곧 이용자 기준 접근은 이용하는 시점에 얼마를 낼지를, 사전(ex ante), 곧 보험 기준 접근은 보험 보장에 얼마를 낼지를 추정한다."
+          "text": "조건부가치측정 질문을 만드는 두 가지 접근을 보여 주는 연구임. 사후(ex post), 곧 이용자 기준 접근은 이용하는 시점에 얼마를 낼지를, 사전(ex ante), 곧 보험 기준 접근은 보험 보장에 얼마를 낼지를 추정함."
         },
         {
           "t": "figure",
@@ -2132,7 +2132,7 @@
           "t": "p",
           "page": 52,
           "from": "image",
-          "text": "두 알고리즘은 각각 1단계와 4단계에서 시작해, 응답에 따라 표의 다음 단계로 옮겨 간다. Y는 그 금액을 낼 의사가 있음, N은 없음이다. 7단계를 수락한 사람에게는 낼 수 있는 최대 금액을 개방형 질문으로 다시 물었다. 출처: O'Brien 외(1998)."
+          "text": "두 알고리즘은 각각 1단계와 4단계에서 시작해, 응답에 따라 표의 다음 단계로 옮겨 감. Y는 그 금액을 낼 의사가 있음, N은 없음. 7단계를 수락한 사람에게는 낼 수 있는 최대 금액을 개방형 질문으로 다시 물음. 출처: O'Brien 외(1998)."
         },
         {
           "t": "figure",
@@ -2483,7 +2483,7 @@
           "t": "p",
           "page": 63,
           "from": "image",
-          "text": "교정치료 서비스에서 사람들이 중요하게 여기는 속성은 치료 장소(지역 의원 또는 병원)와 대기 시간이었다. 첫 번째와 두 번째 진료, 네 수준의 대기 시간으로 16개의 시나리오가 가능했고, 현재 서비스를 나머지 대안과 비교해 15개의 이산선택 문항을 만들었다. 그중 세 문항은 다음과 같다."
+          "text": "교정치료 서비스에서 사람들이 중요하게 여기는 속성은 치료 장소(지역 의원 또는 병원)와 대기 시간이었음. 첫 번째와 두 번째 진료, 네 수준의 대기 시간으로 16개의 시나리오가 가능했고, 현재 서비스를 나머지 대안과 비교해 15개의 이산선택 문항을 만듦. 그중 세 문항은 다음과 같음."
         },
         {
           "t": "table",
@@ -2532,7 +2532,7 @@
           "t": "p",
           "page": 63,
           "from": "image",
-          "text": "응답자는 문항마다 Definitely (a) current, Probably (a) current, No preference, Probably (b) alternative, Definitely (b) alternative 중 하나에 표시한다."
+          "text": "응답자는 문항마다 Definitely (a) current, Probably (a) current, No preference, Probably (b) alternative, Definitely (b) alternative 중 하나에 표시함."
         },
         {
           "t": "figure",
@@ -2548,7 +2548,7 @@
           "t": "p",
           "page": 64,
           "from": "image",
-          "text": "Random effects ordered probit model을 다음과 같이 적합했다."
+          "text": "Random effects ordered probit model을 다음과 같이 적합함."
         },
         {
           "t": "formula",
@@ -2561,7 +2561,7 @@
           "t": "p",
           "page": 64,
           "from": "image",
-          "text": "160명 중 73명이 일관된 응답을 했다."
+          "text": "160명 중 73명이 일관된 응답을 함."
         },
         {
           "t": "table",

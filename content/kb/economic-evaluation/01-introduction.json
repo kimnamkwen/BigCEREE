@@ -1011,7 +1011,7 @@
           "t": "p",
           "page": 18,
           "from": "image",
-          "text": "가로는 대안들의 비용과 결과를 모두 살펴보는지(Are both costs and consequences of the alternatives examined?), 세로는 두 개 이상의 대안을 비교하는지(Is there comparison of two or more alternatives?)를 나타낸다."
+          "text": "가로는 대안들의 비용과 결과를 모두 살펴보는지(Are both costs and consequences of the alternatives examined?), 세로는 두 개 이상의 대안을 비교하는지(Is there comparison of two or more alternatives?)를 나타냄."
         },
         {
           "t": "table",
@@ -1679,7 +1679,7 @@
         },
         {
           "t": "p",
-          "text": "전이확률 변수는 t, 상태 비용 변수는 c, 상태 효용 변수는 u로 시작한다. 표의 –는 전이가 없는 칸이다.",
+          "text": "전이확률 변수는 t, 상태 비용 변수는 c, 상태 효용 변수는 u로 시작함. 표의 –는 전이가 없는 칸임.",
           "page": 28,
           "from": "image"
         },
