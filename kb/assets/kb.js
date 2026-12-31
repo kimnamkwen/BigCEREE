@@ -59,7 +59,19 @@
           link.replaceWith(index === 0 ? closedLabel(link.textContent) : plainText(link.textContent));
         });
       });
-      // Other links to chapters that are not open yet (contents, previous and next).
+      // Previous and next chapter: a closed one keeps its card, greyed, with "닫힘".
+      document.querySelectorAll('.kb-pager a[data-week]').forEach(function (link) {
+        if (isOpen(cfg, courseOf(link), link.dataset.week)) return;
+        var card = document.createElement('span');
+        card.className = link.className + ' kb-pager-closed';
+        card.innerHTML = link.innerHTML;
+        var badge = document.createElement('small');
+        badge.className = 'kb-badge';
+        badge.textContent = '닫힘';
+        card.appendChild(badge);
+        link.replaceWith(card);
+      });
+      // Other links to chapters that are not open yet (contents).
       document.querySelectorAll('a[data-week]').forEach(function (link) {
         var course = courseOf(link);
         if (!course || isOpen(cfg, course, link.dataset.week) || link.getAttribute('aria-current')) return;

@@ -193,6 +193,21 @@ test('placing figures again keeps each crop where it was', () => {
   assert.equal(body[2].width, 2);
 });
 
+test('every chapter ends with links to the chapters before and after it', () => {
+  for (const course of readJson(join(root, 'content/courses.json'))) {
+    const slugs = readdirSync(join(root, 'kb', course.id)).filter(name => /^\d\d-/.test(name)).sort();
+    slugs.forEach((slug, i) => {
+      const html = readFileSync(join(root, 'kb', course.id, slug, 'index.html'), 'utf8');
+      const pager = /<nav class="kb-pager"[^>]*>([\s\S]*?)<\/nav>/.exec(html)?.[1];
+      assert.ok(pager, `${slug}: 이전/다음 장 링크가 없습니다`);
+      const prev = /class="kb-prev" href="\.\.\/([^/]+)\/index\.html" data-week="(\d\d)"/.exec(pager);
+      const next = /class="kb-next" href="\.\.\/([^/]+)\/index\.html" data-week="(\d\d)"/.exec(pager);
+      assert.deepEqual(prev?.slice(1), i ? [slugs[i - 1], slugs[i - 1].slice(0, 2)] : undefined, `${slug}: 이전 장`);
+      assert.deepEqual(next?.slice(1), i < slugs.length - 1 ? [slugs[i + 1], slugs[i + 1].slice(0, 2)] : undefined, `${slug}: 다음 장`);
+    });
+  }
+});
+
 test('slide text above a crop goes before the page pictures, text below after the page', () => {
   const chapter = { sections: [{ id: 's', title: '절', pages: [1], body: [
     { t: 'p', page: 1, text: '앞쪽 글' },
