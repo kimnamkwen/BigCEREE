@@ -72,7 +72,13 @@
             },
             {
               "text": "QALYs = Quality of life + Quantity of life",
-              "level": 0
+              "level": 0,
+              "math": [
+                {
+                  "text": "QALYs = Quality of life + Quantity of life",
+                  "tex": "\\text{QALYs} = \\text{Quality of life} + \\text{Quantity of life}"
+                }
+              ]
             }
           ],
           "page": 6
@@ -224,12 +230,12 @@
               "level": 0
             },
             {
-              "text": "Cardinal utilities (vs. Ordinal utilities )",
-              "level": 0
+              "text": "Cardinal utilities (vs. Ordinal utilities)",
+              "level": 1
             },
             {
               "text": "다른 효용 개념과 구별하기 위하여 NM utilities",
-              "level": 0
+              "level": 1
             }
           ],
           "page": 10
@@ -286,15 +292,53 @@
           "items": [
             {
               "text": "y는 outcome x1을 p1의 확률로, outcome x2를 (1-p1)의 확률로 얻는다.",
-              "level": 0
+              "level": 0,
+              "math": [
+                {
+                  "text": "x1",
+                  "tex": "x_1"
+                },
+                {
+                  "text": "p1",
+                  "tex": "p_1"
+                },
+                {
+                  "text": "x2",
+                  "tex": "x_2"
+                },
+                {
+                  "text": "(1-p1)",
+                  "tex": "(1-p_1)"
+                }
+              ]
             },
             {
               "text": "y={p1, x1, x2}y’={p2, x1, x2}",
-              "level": 0
+              "level": 0,
+              "math": [
+                {
+                  "text": "y={p1, x1, x2}",
+                  "tex": "y=\\{p_1, x_1, x_2\\}"
+                },
+                {
+                  "text": "y’={p2, x1, x2}",
+                  "tex": "y'=\\{p_2, x_1, x_2\\}"
+                }
+              ]
             },
             {
               "text": "Two-stage risky prospect (p, y, y’) = 확률적으로 동등한 one-stage counterpart {pp1+(1-p)p2, x1, x2}",
-              "level": 0
+              "level": 0,
+              "math": [
+                {
+                  "text": "(p, y, y’)",
+                  "tex": "(p, y, y')"
+                },
+                {
+                  "text": "{pp1+(1-p)p2, x1, x2}",
+                  "tex": "\\{pp_1+(1-p)p_2, x_1, x_2\\}"
+                }
+              ]
             }
           ],
           "page": 12
@@ -309,7 +353,41 @@
           "items": [
             {
               "text": "x1이 x2보다 선호되고, x2가 x3보다 선호된다면, 개인이 확실하게 x2를 얻는 것과 p의 확률로 x1을 얻고, 1-p의 확률로 x3를 얻는 risky prospect를 동일하게 평가하는(indifferent한) p가 존재",
-              "level": 0
+              "level": 0,
+              "math": [
+                {
+                  "text": "x1",
+                  "tex": "x_1"
+                },
+                {
+                  "text": "x2",
+                  "tex": "x_2"
+                },
+                {
+                  "text": "x2",
+                  "tex": "x_2"
+                },
+                {
+                  "text": "x3",
+                  "tex": "x_3"
+                },
+                {
+                  "text": "x2",
+                  "tex": "x_2"
+                },
+                {
+                  "text": "x1",
+                  "tex": "x_1"
+                },
+                {
+                  "text": "1-p",
+                  "tex": "1-p"
+                },
+                {
+                  "text": "x3",
+                  "tex": "x_3"
+                }
+              ]
             }
           ],
           "page": 13
@@ -333,30 +411,841 @@
             },
             {
               "text": "Preference : 전체를 포괄하는 총괄적 의미",
-              "level": 0
+              "level": 1
             },
             {
               "text": "Utility와 Value는 Preference의 각각 다른 형태 : 어떻게 측정하는가에 따름",
-              "level": 0
+              "level": 1
             },
             {
               "text": "문항 구성적 측면에서 확실성 vs. 불확실성",
-              "level": 1
+              "level": 2
             },
             {
               "text": "스케일링을 하는가 vs. 고르는가",
-              "level": 1
+              "level": 2
             }
           ],
           "page": 14
         },
         {
-          "t": "figure",
-          "page": 15
+          "t": "h4",
+          "text": "2. 선호의 측정 방법",
+          "page": 15,
+          "from": "original"
+        },
+        {
+          "t": "p",
+          "page": 15,
+          "from": "image",
+          "text": "Table 6.1 Methods of measuring preferences"
+        },
+        {
+          "t": "table",
+          "page": 15,
+          "from": "image",
+          "rows": [
+            [
+              "Response method",
+              "Question framing: Certainty (values)",
+              "Question framing: Uncertainty (utilities)"
+            ],
+            [
+              "Scaling",
+              "(1) Rating scale, Category scaling, Visual analogue scale, Ratio scale",
+              "(2)"
+            ],
+            [
+              "Choice",
+              "(3) Time trade-off, Paired comparison, Equivalence, Person trade-off",
+              "(4) Standard gamble"
+            ]
+          ]
         },
         {
           "t": "figure",
-          "page": 16
+          "page": 15,
+          "src": "kb/figures/econ-06/p15-original.webp",
+          "width": 646,
+          "height": 376,
+          "original": true,
+          "kind": "table",
+          "rebuilt": "table"
+        },
+        {
+          "t": "h4",
+          "text": "3. Risk Attitude(Toprrance, 1995)",
+          "page": 16,
+          "from": "original"
+        },
+        {
+          "t": "chart",
+          "page": 16,
+          "from": "image",
+          "spec": {
+            "type": "line",
+            "title": "Risk attitude",
+            "x": [
+              0,
+              1.05
+            ],
+            "y": [
+              0,
+              1.08
+            ],
+            "xTicks": [
+              0,
+              1
+            ],
+            "yTicks": [
+              0,
+              1
+            ],
+            "format": 1,
+            "xFormat": 1,
+            "xLabel": "Value",
+            "yLabel": "Utility",
+            "legend": false,
+            "height": 300,
+            "width": 420,
+            "series": [
+              {
+                "name": "Risk averse",
+                "points": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0.0125,
+                    0.1118
+                  ],
+                  [
+                    0.025,
+                    0.1581
+                  ],
+                  [
+                    0.0375,
+                    0.1936
+                  ],
+                  [
+                    0.05,
+                    0.2236
+                  ],
+                  [
+                    0.0625,
+                    0.25
+                  ],
+                  [
+                    0.075,
+                    0.2739
+                  ],
+                  [
+                    0.0875,
+                    0.2958
+                  ],
+                  [
+                    0.1,
+                    0.3162
+                  ],
+                  [
+                    0.1125,
+                    0.3354
+                  ],
+                  [
+                    0.125,
+                    0.3536
+                  ],
+                  [
+                    0.1375,
+                    0.3708
+                  ],
+                  [
+                    0.15,
+                    0.3873
+                  ],
+                  [
+                    0.1625,
+                    0.4031
+                  ],
+                  [
+                    0.175,
+                    0.4183
+                  ],
+                  [
+                    0.1875,
+                    0.433
+                  ],
+                  [
+                    0.2,
+                    0.4472
+                  ],
+                  [
+                    0.2125,
+                    0.461
+                  ],
+                  [
+                    0.225,
+                    0.4743
+                  ],
+                  [
+                    0.2375,
+                    0.4873
+                  ],
+                  [
+                    0.25,
+                    0.5
+                  ],
+                  [
+                    0.2625,
+                    0.5123
+                  ],
+                  [
+                    0.275,
+                    0.5244
+                  ],
+                  [
+                    0.2875,
+                    0.5362
+                  ],
+                  [
+                    0.3,
+                    0.5477
+                  ],
+                  [
+                    0.3125,
+                    0.559
+                  ],
+                  [
+                    0.325,
+                    0.5701
+                  ],
+                  [
+                    0.3375,
+                    0.5809
+                  ],
+                  [
+                    0.35,
+                    0.5916
+                  ],
+                  [
+                    0.3625,
+                    0.6021
+                  ],
+                  [
+                    0.375,
+                    0.6124
+                  ],
+                  [
+                    0.3875,
+                    0.6225
+                  ],
+                  [
+                    0.4,
+                    0.6325
+                  ],
+                  [
+                    0.4125,
+                    0.6423
+                  ],
+                  [
+                    0.425,
+                    0.6519
+                  ],
+                  [
+                    0.4375,
+                    0.6614
+                  ],
+                  [
+                    0.45,
+                    0.6708
+                  ],
+                  [
+                    0.4625,
+                    0.6801
+                  ],
+                  [
+                    0.475,
+                    0.6892
+                  ],
+                  [
+                    0.4875,
+                    0.6982
+                  ],
+                  [
+                    0.5,
+                    0.7071
+                  ],
+                  [
+                    0.5125,
+                    0.7159
+                  ],
+                  [
+                    0.525,
+                    0.7246
+                  ],
+                  [
+                    0.5375,
+                    0.7331
+                  ],
+                  [
+                    0.55,
+                    0.7416
+                  ],
+                  [
+                    0.5625,
+                    0.75
+                  ],
+                  [
+                    0.575,
+                    0.7583
+                  ],
+                  [
+                    0.5875,
+                    0.7665
+                  ],
+                  [
+                    0.6,
+                    0.7746
+                  ],
+                  [
+                    0.6125,
+                    0.7826
+                  ],
+                  [
+                    0.625,
+                    0.7906
+                  ],
+                  [
+                    0.6375,
+                    0.7984
+                  ],
+                  [
+                    0.65,
+                    0.8062
+                  ],
+                  [
+                    0.6625,
+                    0.8139
+                  ],
+                  [
+                    0.675,
+                    0.8216
+                  ],
+                  [
+                    0.6875,
+                    0.8292
+                  ],
+                  [
+                    0.7,
+                    0.8367
+                  ],
+                  [
+                    0.7125,
+                    0.8441
+                  ],
+                  [
+                    0.725,
+                    0.8515
+                  ],
+                  [
+                    0.7375,
+                    0.8588
+                  ],
+                  [
+                    0.75,
+                    0.866
+                  ],
+                  [
+                    0.7625,
+                    0.8732
+                  ],
+                  [
+                    0.775,
+                    0.8803
+                  ],
+                  [
+                    0.7875,
+                    0.8874
+                  ],
+                  [
+                    0.8,
+                    0.8944
+                  ],
+                  [
+                    0.8125,
+                    0.9014
+                  ],
+                  [
+                    0.825,
+                    0.9083
+                  ],
+                  [
+                    0.8375,
+                    0.9152
+                  ],
+                  [
+                    0.85,
+                    0.922
+                  ],
+                  [
+                    0.8625,
+                    0.9287
+                  ],
+                  [
+                    0.875,
+                    0.9354
+                  ],
+                  [
+                    0.8875,
+                    0.9421
+                  ],
+                  [
+                    0.9,
+                    0.9487
+                  ],
+                  [
+                    0.9125,
+                    0.9552
+                  ],
+                  [
+                    0.925,
+                    0.9618
+                  ],
+                  [
+                    0.9375,
+                    0.9682
+                  ],
+                  [
+                    0.95,
+                    0.9747
+                  ],
+                  [
+                    0.9625,
+                    0.9811
+                  ],
+                  [
+                    0.975,
+                    0.9874
+                  ],
+                  [
+                    0.9875,
+                    0.9937
+                  ],
+                  [
+                    1,
+                    1
+                  ]
+                ],
+                "label": {
+                  "text": "Risk averse",
+                  "at": [
+                    0.3,
+                    0.5477225575051661
+                  ],
+                  "dx": -8,
+                  "dy": -12,
+                  "anchor": "end"
+                }
+              },
+              {
+                "name": "Risk neutral",
+                "points": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    1
+                  ]
+                ],
+                "label": {
+                  "text": "Risk neutral",
+                  "at": [
+                    0.5,
+                    0.5
+                  ],
+                  "dx": -6,
+                  "dy": -8,
+                  "anchor": "end"
+                }
+              },
+              {
+                "name": "Risk-seeking",
+                "points": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0.0125,
+                    0.0002
+                  ],
+                  [
+                    0.025,
+                    0.0006
+                  ],
+                  [
+                    0.0375,
+                    0.0014
+                  ],
+                  [
+                    0.05,
+                    0.0025
+                  ],
+                  [
+                    0.0625,
+                    0.0039
+                  ],
+                  [
+                    0.075,
+                    0.0056
+                  ],
+                  [
+                    0.0875,
+                    0.0077
+                  ],
+                  [
+                    0.1,
+                    0.01
+                  ],
+                  [
+                    0.1125,
+                    0.0127
+                  ],
+                  [
+                    0.125,
+                    0.0156
+                  ],
+                  [
+                    0.1375,
+                    0.0189
+                  ],
+                  [
+                    0.15,
+                    0.0225
+                  ],
+                  [
+                    0.1625,
+                    0.0264
+                  ],
+                  [
+                    0.175,
+                    0.0306
+                  ],
+                  [
+                    0.1875,
+                    0.0352
+                  ],
+                  [
+                    0.2,
+                    0.04
+                  ],
+                  [
+                    0.2125,
+                    0.0452
+                  ],
+                  [
+                    0.225,
+                    0.0506
+                  ],
+                  [
+                    0.2375,
+                    0.0564
+                  ],
+                  [
+                    0.25,
+                    0.0625
+                  ],
+                  [
+                    0.2625,
+                    0.0689
+                  ],
+                  [
+                    0.275,
+                    0.0756
+                  ],
+                  [
+                    0.2875,
+                    0.0827
+                  ],
+                  [
+                    0.3,
+                    0.09
+                  ],
+                  [
+                    0.3125,
+                    0.0977
+                  ],
+                  [
+                    0.325,
+                    0.1056
+                  ],
+                  [
+                    0.3375,
+                    0.1139
+                  ],
+                  [
+                    0.35,
+                    0.1225
+                  ],
+                  [
+                    0.3625,
+                    0.1314
+                  ],
+                  [
+                    0.375,
+                    0.1406
+                  ],
+                  [
+                    0.3875,
+                    0.1502
+                  ],
+                  [
+                    0.4,
+                    0.16
+                  ],
+                  [
+                    0.4125,
+                    0.1702
+                  ],
+                  [
+                    0.425,
+                    0.1806
+                  ],
+                  [
+                    0.4375,
+                    0.1914
+                  ],
+                  [
+                    0.45,
+                    0.2025
+                  ],
+                  [
+                    0.4625,
+                    0.2139
+                  ],
+                  [
+                    0.475,
+                    0.2256
+                  ],
+                  [
+                    0.4875,
+                    0.2377
+                  ],
+                  [
+                    0.5,
+                    0.25
+                  ],
+                  [
+                    0.5125,
+                    0.2627
+                  ],
+                  [
+                    0.525,
+                    0.2756
+                  ],
+                  [
+                    0.5375,
+                    0.2889
+                  ],
+                  [
+                    0.55,
+                    0.3025
+                  ],
+                  [
+                    0.5625,
+                    0.3164
+                  ],
+                  [
+                    0.575,
+                    0.3306
+                  ],
+                  [
+                    0.5875,
+                    0.3452
+                  ],
+                  [
+                    0.6,
+                    0.36
+                  ],
+                  [
+                    0.6125,
+                    0.3752
+                  ],
+                  [
+                    0.625,
+                    0.3906
+                  ],
+                  [
+                    0.6375,
+                    0.4064
+                  ],
+                  [
+                    0.65,
+                    0.4225
+                  ],
+                  [
+                    0.6625,
+                    0.4389
+                  ],
+                  [
+                    0.675,
+                    0.4556
+                  ],
+                  [
+                    0.6875,
+                    0.4727
+                  ],
+                  [
+                    0.7,
+                    0.49
+                  ],
+                  [
+                    0.7125,
+                    0.5077
+                  ],
+                  [
+                    0.725,
+                    0.5256
+                  ],
+                  [
+                    0.7375,
+                    0.5439
+                  ],
+                  [
+                    0.75,
+                    0.5625
+                  ],
+                  [
+                    0.7625,
+                    0.5814
+                  ],
+                  [
+                    0.775,
+                    0.6006
+                  ],
+                  [
+                    0.7875,
+                    0.6202
+                  ],
+                  [
+                    0.8,
+                    0.64
+                  ],
+                  [
+                    0.8125,
+                    0.6602
+                  ],
+                  [
+                    0.825,
+                    0.6806
+                  ],
+                  [
+                    0.8375,
+                    0.7014
+                  ],
+                  [
+                    0.85,
+                    0.7225
+                  ],
+                  [
+                    0.8625,
+                    0.7439
+                  ],
+                  [
+                    0.875,
+                    0.7656
+                  ],
+                  [
+                    0.8875,
+                    0.7877
+                  ],
+                  [
+                    0.9,
+                    0.81
+                  ],
+                  [
+                    0.9125,
+                    0.8327
+                  ],
+                  [
+                    0.925,
+                    0.8556
+                  ],
+                  [
+                    0.9375,
+                    0.8789
+                  ],
+                  [
+                    0.95,
+                    0.9025
+                  ],
+                  [
+                    0.9625,
+                    0.9264
+                  ],
+                  [
+                    0.975,
+                    0.9506
+                  ],
+                  [
+                    0.9875,
+                    0.9752
+                  ],
+                  [
+                    1,
+                    1
+                  ]
+                ],
+                "label": {
+                  "text": "Risk-seeking",
+                  "at": [
+                    0.75,
+                    0.5625
+                  ],
+                  "dx": 8,
+                  "dy": 10
+                }
+              }
+            ],
+            "segments": [
+              {
+                "from": [
+                  0,
+                  1
+                ],
+                "to": [
+                  1,
+                  1
+                ],
+                "dashed": true
+              },
+              {
+                "from": [
+                  1,
+                  0
+                ],
+                "to": [
+                  1,
+                  1
+                ],
+                "dashed": true
+              }
+            ]
+          },
+          "caption": "가정: 효용 = √가치(위험 회피), 가치(위험 중립), 가치²(위험 추구)"
+        },
+        {
+          "t": "figure",
+          "page": 16,
+          "src": "kb/figures/econ-06/p16-original.webp",
+          "width": 590,
+          "height": 390,
+          "original": true,
+          "kind": "chart",
+          "rebuilt": "svg"
         },
         {
           "t": "h3",
@@ -405,7 +1294,13 @@
           "items": [
             {
               "text": "죽음(d)이 최악의 상황이 아닌 경우, 다른 건강상태(x)에 대한 선호점수는 (x-d)/(1-d)",
-              "level": 0
+              "level": 0,
+              "math": [
+                {
+                  "text": "(x-d)/(1-d)",
+                  "tex": "\\frac{x-d}{1-d}"
+                }
+              ]
             },
             {
               "text": "측정이 쉬우나 bias의 가능성도 높음 : end-of-scale bias, spacing out bias",
@@ -419,12 +1314,211 @@
           "page": 18
         },
         {
-          "t": "figure",
-          "page": 19
+          "t": "h4",
+          "text": "2. Standard gambling",
+          "page": 19,
+          "from": "original"
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "1. 옵션 A: 당신은 '질병 X'를 가진 채로 10년을 살 것입니다. (현재 상태에서 10년을 살게 되며, 그 상태에서 변화는 없습니다.)"
+            },
+            {
+              "text": "2. 옵션 B: 당신은 즉시 치료를 받을 수 있습니다. 치료 후 100% 건강한 상태로 회복할 수 있는 확률은 70%입니다. 그러나 30% 확률로 치료에 실패하여 즉시 사망하게 될 것입니다."
+            }
+          ],
+          "page": 19,
+          "from": "image"
+        },
+        {
+          "t": "diagram",
+          "page": 19,
+          "from": "image",
+          "spec": {
+            "type": "tree",
+            "title": "Standard gamble",
+            "root": {
+              "kind": "decision",
+              "children": [
+                {
+                  "edge": "Alternative 1",
+                  "node": {
+                    "kind": "chance",
+                    "children": [
+                      {
+                        "edge": "Probability P",
+                        "node": {
+                          "kind": "terminal",
+                          "label": "HEALTHY"
+                        }
+                      },
+                      {
+                        "edge": "Probability 1−P",
+                        "node": {
+                          "kind": "terminal",
+                          "label": "DEAD"
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "edge": "Alternative 2",
+                  "node": {
+                    "kind": "terminal",
+                    "label": "STATE i"
+                  }
+                }
+              ]
+            }
+          },
+          "caption": "Standard gamble for a chronic health state preferred to death (Drummond 4판 Fig. 6.2 참고)"
         },
         {
           "t": "figure",
-          "page": 20
+          "page": 19,
+          "src": "kb/figures/econ-06/p19-original.webp",
+          "width": 739,
+          "height": 374,
+          "original": true,
+          "kind": "diagram",
+          "rebuilt": "svg"
+        },
+        {
+          "t": "h4",
+          "text": "3. Time trade-off",
+          "page": 20,
+          "from": "original"
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "옵션 A: 당신은 '질병 Y'를 가진 채로 10년을 살게 됩니다."
+            },
+            {
+              "text": "옵션 B: 당신은 '질병 Y'를 완전히 치료할 수 있으며, 그 대가로 7년만을 살게 됩니다. (즉, 10년 대신 7년을 살게 됩니다.)"
+            }
+          ],
+          "page": 20,
+          "from": "image"
+        },
+        {
+          "t": "chart",
+          "page": 20,
+          "from": "image",
+          "spec": {
+            "type": "line",
+            "title": "Time trade-off for a chronic health state preferred to death",
+            "x": [
+              0,
+              11.5
+            ],
+            "y": [
+              0,
+              1.15
+            ],
+            "xTicks": [],
+            "yTicks": [
+              0,
+              0.7,
+              1
+            ],
+            "format": 2,
+            "yLabel": "Value",
+            "xLabel": "Time",
+            "legend": false,
+            "series": [
+              {
+                "name": "Alternative 2",
+                "step": true,
+                "points": [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    7,
+                    1
+                  ],
+                  [
+                    7,
+                    0
+                  ]
+                ],
+                "label": {
+                  "text": "Alternative 2 (HEALTHY)",
+                  "at": [
+                    0.3,
+                    1
+                  ],
+                  "dx": 0,
+                  "dy": -10
+                }
+              },
+              {
+                "name": "Alternative 1",
+                "step": true,
+                "dashed": true,
+                "points": [
+                  [
+                    0,
+                    0.7
+                  ],
+                  [
+                    10,
+                    0.7
+                  ],
+                  [
+                    10,
+                    0
+                  ]
+                ],
+                "label": {
+                  "text": "Alternative 1 (STATE i, hᵢ)",
+                  "at": [
+                    0.3,
+                    0.7
+                  ],
+                  "dx": 0,
+                  "dy": -10
+                }
+              }
+            ],
+            "notes": [
+              {
+                "x": 7,
+                "y": -0.06,
+                "text": "x = 7"
+              },
+              {
+                "x": 10,
+                "y": -0.06,
+                "text": "t = 10"
+              }
+            ]
+          },
+          "caption": "가정: x = 7년, t = 10년, hᵢ = x/t",
+          "interactive": {
+            "kind": "tto",
+            "params": {
+              "x": 7,
+              "t": 10,
+              "style": "utility"
+            }
+          }
+        },
+        {
+          "t": "figure",
+          "page": 20,
+          "src": "kb/figures/econ-06/p20-original.webp",
+          "width": 695,
+          "height": 368,
+          "original": true,
+          "kind": "chart",
+          "rebuilt": "svg"
         }
       ]
     },
@@ -518,8 +1612,14 @@
               "level": 0
             },
             {
-              "text": "계산: Life Years Saved(삶의 양) quality weight(삶의 질)",
-              "level": 0
+              "text": "계산: Life Years Saved(삶의 양) × quality weight(삶의 질)",
+              "level": 0,
+              "math": [
+                {
+                  "text": "Life Years Saved(삶의 양) × quality weight(삶의 질)",
+                  "tex": "\\text{Life Years Saved(삶의 양)} \\times \\text{quality weight(삶의 질)}"
+                }
+              ]
             }
           ],
           "page": 23
@@ -571,8 +1671,215 @@
           "page": 24
         },
         {
+          "t": "h3",
+          "text": "2. 계산",
+          "page": 25,
+          "from": "original"
+        },
+        {
+          "t": "chart",
+          "page": 25,
+          "from": "image",
+          "spec": {
+            "type": "line",
+            "title": "프로그램 유무에 따른 QALY",
+            "x": [
+              0,
+              11.5
+            ],
+            "y": [
+              0,
+              1.12
+            ],
+            "xTicks": [],
+            "yTicks": [
+              0,
+              1
+            ],
+            "format": 0,
+            "xLabel": "Years",
+            "yLabel": "Q.W",
+            "legend": false,
+            "polygons": [
+              {
+                "points": [
+                  [
+                    2.5,
+                    0.86
+                  ],
+                  [
+                    4.8,
+                    0.86
+                  ],
+                  [
+                    4.8,
+                    0.6
+                  ],
+                  [
+                    8.8,
+                    0.6
+                  ],
+                  [
+                    8.8,
+                    0.3
+                  ],
+                  [
+                    10.2,
+                    0.3
+                  ],
+                  [
+                    10.2,
+                    0
+                  ],
+                  [
+                    6.8,
+                    0
+                  ],
+                  [
+                    6.8,
+                    0.5
+                  ],
+                  [
+                    4.8,
+                    0.5
+                  ],
+                  [
+                    4.8,
+                    0.72
+                  ],
+                  [
+                    2.5,
+                    0.72
+                  ]
+                ],
+                "color": 1,
+                "opacity": 0.18
+              }
+            ],
+            "series": [
+              {
+                "name": "Without programme",
+                "step": true,
+                "points": [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    2.5,
+                    1
+                  ],
+                  [
+                    2.5,
+                    0.72
+                  ],
+                  [
+                    4.8,
+                    0.72
+                  ],
+                  [
+                    4.8,
+                    0.5
+                  ],
+                  [
+                    6.8,
+                    0.5
+                  ],
+                  [
+                    6.8,
+                    0
+                  ]
+                ],
+                "label": {
+                  "text": "Without programme",
+                  "at": [
+                    3.65,
+                    0.72
+                  ],
+                  "dx": 0,
+                  "dy": 14,
+                  "anchor": "middle"
+                }
+              },
+              {
+                "name": "With programme",
+                "step": true,
+                "dashed": true,
+                "points": [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    2.5,
+                    1
+                  ],
+                  [
+                    2.5,
+                    0.86
+                  ],
+                  [
+                    4.8,
+                    0.86
+                  ],
+                  [
+                    4.8,
+                    0.6
+                  ],
+                  [
+                    8.8,
+                    0.6
+                  ],
+                  [
+                    8.8,
+                    0.3
+                  ],
+                  [
+                    10.2,
+                    0.3
+                  ],
+                  [
+                    10.2,
+                    0
+                  ]
+                ],
+                "label": {
+                  "text": "With programme",
+                  "at": [
+                    8.8,
+                    0.6
+                  ],
+                  "dx": 6,
+                  "dy": -10
+                }
+              }
+            ],
+            "notes": [
+              {
+                "x": 0.2,
+                "y": 1.06,
+                "text": "Perfect health",
+                "anchor": "start"
+              },
+              {
+                "x": 8.2,
+                "y": 0.15,
+                "text": "얻은 QALY",
+                "anchor": "middle"
+              }
+            ]
+          },
+          "caption": "값은 예시. 칠한 부분은 프로그램으로 얻는 QALY"
+        },
+        {
           "t": "figure",
-          "page": 25
+          "page": 25,
+          "src": "kb/figures/econ-06/p25-original.webp",
+          "width": 659,
+          "height": 353,
+          "original": true,
+          "kind": "chart",
+          "rebuilt": "svg"
         }
       ]
     }
@@ -587,6 +1894,10 @@
     "by": "Claude Code (편집 시안)",
     "date": "2026-12-29",
     "rules": "verbatim"
+  },
+  "math": {
+    "by": "Claude Code (편집 시안)",
+    "date": "2026-12-29"
   },
   "practices": [
     "econ-06-1",

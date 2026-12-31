@@ -47,8 +47,9 @@
           "page": 5
         },
         {
-          "t": "figure",
-          "page": 5
+          "t": "h3",
+          "text": "2. Decision analysis",
+          "page": 6
         },
         {
           "t": "list",
@@ -66,10 +67,6 @@
               "level": 0
             }
           ],
-          "page": 6
-        },
-        {
-          "t": "figure",
           "page": 6
         },
         {
@@ -91,15 +88,41 @@
             },
             {
               "text": "Joint probability : A와 B의 결합 확률 = P(A and B)",
-              "level": 0
+              "level": 0,
+              "math": [
+                {
+                  "text": "P(A and B)",
+                  "tex": "P(A \\text{ and } B)"
+                }
+              ]
             },
             {
               "text": "조건부 확률 : P(A/B), P(A and B) = P(A/B) * P(B)",
-              "level": 0
+              "level": 0,
+              "math": [
+                {
+                  "text": "P(A/B)",
+                  "tex": "P(A \\mid B)"
+                },
+                {
+                  "text": "P(A and B) = P(A/B) * P(B)",
+                  "tex": "P(A \\text{ and } B) = P(A \\mid B) \\times P(B)"
+                }
+              ]
             },
             {
               "text": "독립 조건 : P(A and B) = P(A) * P(B) 이고, P(A/B) = P(A)",
-              "level": 0
+              "level": 0,
+              "math": [
+                {
+                  "text": "P(A and B) = P(A) * P(B)",
+                  "tex": "P(A \\text{ and } B) = P(A) \\times P(B)"
+                },
+                {
+                  "text": "P(A/B) = P(A)",
+                  "tex": "P(A \\mid B) = P(A)"
+                }
+              ]
             }
           ],
           "page": 7
@@ -143,10 +166,6 @@
           "page": 7
         },
         {
-          "t": "figure",
-          "page": 7
-        },
-        {
           "t": "h3",
           "text": "4. Expected value에 의한 의사결정",
           "page": 8
@@ -167,10 +186,6 @@
               "level": 0
             }
           ],
-          "page": 8
-        },
-        {
-          "t": "figure",
           "page": 8
         },
         {
@@ -214,10 +229,6 @@
               "level": 0
             }
           ],
-          "page": 9
-        },
-        {
-          "t": "figure",
           "page": 9
         }
       ]
@@ -268,10 +279,6 @@
               "level": 0
             }
           ],
-          "page": 10
-        },
-        {
-          "t": "figure",
           "page": 10
         },
         {
@@ -336,12 +343,51 @@
           "page": 11
         },
         {
-          "t": "figure",
-          "page": 11
+          "t": "table",
+          "page": 12,
+          "from": "image",
+          "rows": [
+            [
+              "구분",
+              "",
+              "",
+              "특징"
+            ],
+            [
+              "Non-mathematical",
+              "",
+              "",
+              "No use of mathematical language. Rarely applied to health economic evaluations"
+            ],
+            [
+              "Mathematical",
+              "Empirical",
+              "",
+              "Used in trial-based economic evaluations, e.g. performed alongside a randomized clinical trial or an observational study"
+            ],
+            [
+              "Mathematical",
+              "Theoretical",
+              "'Decision analytic'",
+              "Most frequently used form of models in health economic evaluations. Often use simulation techniques. Can be categorized depending on the presence of various dimensions (attributes), e.g. type 1 through type 6 (figure 2)"
+            ],
+            [
+              "Mathematical",
+              "Theoretical",
+              "'Other'",
+              "Examples include: simple calculation of incidence, estimation of outcomes using a mathematical function (e.g. a dose-response curve), statistical model (e.g. a regression model)"
+            ]
+          ]
         },
         {
           "t": "figure",
-          "page": 12
+          "page": 12,
+          "src": "kb/figures/econ-09/p12-original.webp",
+          "width": 753,
+          "height": 409,
+          "original": true,
+          "kind": "table",
+          "rebuilt": "table"
         },
         {
           "t": "h3",
@@ -398,10 +444,6 @@
           "page": 13
         },
         {
-          "t": "figure",
-          "page": 13
-        },
-        {
           "t": "h4",
           "text": "4. Continuous vs. Discrete",
           "page": 14
@@ -437,17 +479,55 @@
           "page": 14
         },
         {
-          "t": "figure",
-          "page": 14
-        },
-        {
           "t": "h3",
           "text": "4. Simulation Model의 분류",
           "page": 15
         },
         {
+          "t": "table",
+          "page": 15,
+          "from": "image",
+          "rows": [
+            [
+              "종류 기준",
+              "",
+              "정적",
+              "동적"
+            ],
+            [
+              "집단수준",
+              "결정적",
+              "정적-집단수준-결정적 모델: Decision Tree, Markov Cohort",
+              "동적-집단수준-결정적 모델: 감염병 전파역학, Dynamic Transmission Model"
+            ],
+            [
+              "",
+              "확률적",
+              "-",
+              "-"
+            ],
+            [
+              "개인수준",
+              "결정적",
+              "-",
+              "-"
+            ],
+            [
+              "",
+              "확률적",
+              "정적-개인수준-확률적 모델: Markov Simulation Model, 1st Order Monte-Carlo simulation",
+              "동적-집단수준-확률적 모델: Agent based modelling, Discrete event simulation"
+            ]
+          ]
+        },
+        {
           "t": "figure",
-          "page": 15
+          "page": 15,
+          "src": "kb/figures/econ-09/p15-1.webp",
+          "width": 743,
+          "height": 328,
+          "kind": "table",
+          "rebuilt": "table"
         }
       ]
     },
@@ -489,10 +569,6 @@
           "page": 16
         },
         {
-          "t": "figure",
-          "page": 16
-        },
-        {
           "t": "h3",
           "text": "2. 주요 Sub-types",
           "page": 17
@@ -513,10 +589,6 @@
               "level": 0
             }
           ],
-          "page": 17
-        },
-        {
-          "t": "figure",
           "page": 17
         },
         {
@@ -552,10 +624,6 @@
           "page": 18
         },
         {
-          "t": "figure",
-          "page": 18
-        },
-        {
           "t": "h4",
           "text": "2. 특성",
           "page": 19
@@ -576,10 +644,6 @@
               "level": 0
             }
           ],
-          "page": 19
-        },
-        {
-          "t": "figure",
           "page": 19
         },
         {
@@ -606,10 +670,6 @@
           "page": 20
         },
         {
-          "t": "figure",
-          "page": 20
-        },
-        {
           "t": "h3",
           "text": "4. Discrete Event Simulation(DES) Models",
           "page": 21
@@ -630,10 +690,6 @@
               "level": 0
             }
           ],
-          "page": 21
-        },
-        {
-          "t": "figure",
           "page": 21
         },
         {
@@ -666,10 +722,6 @@
             }
           ],
           "page": 22
-        },
-        {
-          "t": "figure",
-          "page": 22
         }
       ]
     },
@@ -691,8 +743,50 @@
           "page": 24
         },
         {
+          "t": "table",
+          "page": 24,
+          "from": "image",
+          "rows": [
+            [
+              "Type1",
+              "Type2",
+              "Type3",
+              "Type4"
+            ],
+            [
+              "Deterministic",
+              "Deterministic",
+              "Stochastic",
+              "Stochastic"
+            ],
+            [
+              "Aggregate-level",
+              "Aggregate-level",
+              "Individual level",
+              "Individual level"
+            ],
+            [
+              "Static model",
+              "Dynamic model",
+              "Static model",
+              "Dynamic model"
+            ],
+            [
+              "Relative simple, Less costly, More Transparent",
+              "",
+              "",
+              "More complex, More costly, Better reflects the real world"
+            ]
+          ]
+        },
+        {
           "t": "figure",
-          "page": 24
+          "page": 24,
+          "src": "kb/figures/econ-09/p24-1.webp",
+          "width": 752,
+          "height": 284,
+          "kind": "table",
+          "rebuilt": "table"
         },
         {
           "t": "h3",
@@ -730,21 +824,431 @@
           "page": 25
         },
         {
-          "t": "figure",
-          "page": 25
-        },
-        {
-          "t": "figure",
-          "page": 26
-        },
-        {
           "t": "h3",
           "text": "3. 모델의 선택",
-          "page": 27
+          "page": 26,
+          "from": "original"
+        },
+        {
+          "t": "diagram",
+          "page": 26,
+          "from": "image",
+          "spec": {
+            "type": "flow",
+            "title": "Schematic of choice of model type for evaluating health care interventions",
+            "col": 168,
+            "row": 96,
+            "w": 140,
+            "nodes": [
+              {
+                "id": "q1",
+                "label": "Queues, interaction\nbetween individuals,\nor a highly variable\nsystem?",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "q2",
+                "label": "Time to build and\nsimulation acceptable\nto model users?",
+                "x": 1,
+                "y": 0
+              },
+              {
+                "id": "des1",
+                "label": "Discrete event\nsimulation",
+                "x": 2,
+                "y": 0,
+                "tone": "green"
+              },
+              {
+                "id": "q3",
+                "label": "Can the model\nbe simplified?",
+                "x": 1,
+                "y": 1
+              },
+              {
+                "id": "ab",
+                "label": "Abandon",
+                "x": 2,
+                "y": 1,
+                "shape": "pill"
+              },
+              {
+                "id": "dt",
+                "label": "Decision tree",
+                "x": 3,
+                "y": 1,
+                "tone": "green"
+              },
+              {
+                "id": "q4",
+                "label": "Can patient path\nways be represented\nby a decision tree?",
+                "x": 0,
+                "y": 2
+              },
+              {
+                "id": "q5",
+                "label": "Is it a population\nmodel?",
+                "x": 1,
+                "y": 2
+              },
+              {
+                "id": "q6",
+                "label": "Is it a long term\nintervention?",
+                "x": 2,
+                "y": 2
+              },
+              {
+                "id": "q7",
+                "label": "Does intervention\nhappen more\nthan once?",
+                "x": 3,
+                "y": 2
+              },
+              {
+                "id": "q8",
+                "label": "Is error\nacceptable?",
+                "x": 3,
+                "y": 3
+              },
+              {
+                "id": "q9",
+                "label": "Is a Markov model\nquicker to build and\nan acceptable size?",
+                "x": 0,
+                "y": 4
+              },
+              {
+                "id": "mk",
+                "label": "Markov model",
+                "x": 1,
+                "y": 4,
+                "tone": "green"
+              },
+              {
+                "id": "q10",
+                "label": "Is the speed of the\nsimulation acceptable\nto model users?",
+                "x": 0,
+                "y": 5
+              },
+              {
+                "id": "des2",
+                "label": "Discrete event\nsimulation",
+                "x": 2,
+                "y": 5,
+                "tone": "green"
+              }
+            ],
+            "edges": [
+              {
+                "from": "q1",
+                "to": "q2",
+                "label": "Yes"
+              },
+              {
+                "from": "q2",
+                "to": "des1",
+                "label": "Yes"
+              },
+              {
+                "from": "q2",
+                "to": "q3",
+                "label": "No"
+              },
+              {
+                "from": "q3",
+                "to": "ab",
+                "label": "No"
+              },
+              {
+                "from": "q3",
+                "to": "q4",
+                "label": "Yes",
+                "at": [
+                  170,
+                  122
+                ]
+              },
+              {
+                "from": "q1",
+                "to": "q4",
+                "label": "No",
+                "at": [
+                  102,
+                  92
+                ]
+              },
+              {
+                "from": "q4",
+                "to": "q5",
+                "label": "Yes"
+              },
+              {
+                "from": "q5",
+                "to": "q6",
+                "label": "No"
+              },
+              {
+                "from": "q6",
+                "to": "q7",
+                "label": "No"
+              },
+              {
+                "from": "q7",
+                "to": "dt",
+                "label": "No"
+              },
+              {
+                "from": "q7",
+                "to": "q8",
+                "label": "Yes"
+              },
+              {
+                "from": "q8",
+                "to": "dt",
+                "label": "Yes",
+                "route": "M660,324 H676 V132 H660",
+                "at": [
+                  690,
+                  228
+                ]
+              },
+              {
+                "from": "q8",
+                "to": "q9",
+                "label": "No",
+                "at": [
+                  430,
+                  315
+                ]
+              },
+              {
+                "from": "q4",
+                "to": "q9",
+                "label": "No",
+                "at": [
+                  102,
+                  292
+                ]
+              },
+              {
+                "from": "q5",
+                "to": "q9",
+                "label": "Yes",
+                "down": true,
+                "at": [
+                  270,
+                  268
+                ]
+              },
+              {
+                "from": "q6",
+                "to": "q9",
+                "label": "Yes",
+                "down": true,
+                "at": [
+                  438,
+                  268
+                ]
+              },
+              {
+                "from": "q9",
+                "to": "mk",
+                "label": "Yes"
+              },
+              {
+                "from": "q9",
+                "to": "q10",
+                "label": "No"
+              },
+              {
+                "from": "q10",
+                "to": "des2",
+                "label": "Yes",
+                "at": [
+                  300,
+                  507
+                ]
+              },
+              {
+                "from": "q10",
+                "to": "mk",
+                "label": "No",
+                "route": "M156,500 H214 V437",
+                "at": [
+                  228,
+                  470
+                ]
+              }
+            ]
+          },
+          "caption": "첫 질문의 원문: \"Is the use of queues necessary, is interaction between individuals important or is the system highly variable?\""
         },
         {
           "t": "figure",
-          "page": 27
+          "page": 26,
+          "src": "kb/figures/econ-09/p26-original.webp",
+          "width": 705,
+          "height": 404,
+          "original": true,
+          "kind": "diagram",
+          "rebuilt": "svg"
+        },
+        {
+          "t": "diagram",
+          "page": 27,
+          "from": "image",
+          "spec": {
+            "type": "flow",
+            "title": "Model type selection flowchart (sugar tax)",
+            "col": 180,
+            "row": 92,
+            "w": 150,
+            "nodes": [
+              {
+                "id": "mp",
+                "label": "Modelling problem",
+                "x": 0,
+                "y": 0,
+                "shape": "pill"
+              },
+              {
+                "id": "q1",
+                "label": "Is interaction\nbetween individuals\nimportant?",
+                "x": 0,
+                "y": 1
+              },
+              {
+                "id": "q2",
+                "label": "Is individual level\nmodelling needed?",
+                "x": 1,
+                "y": 1
+              },
+              {
+                "id": "sd",
+                "label": "System dynamics\nmodel or Markov\nchain model",
+                "x": 1,
+                "y": 0,
+                "tone": "green"
+              },
+              {
+                "id": "des",
+                "label": "Discrete event\nsimulation",
+                "x": 2,
+                "y": 1,
+                "tone": "green"
+              },
+              {
+                "id": "q3",
+                "label": "Is timing important\nfor costs or health\noutcomes?",
+                "x": 0,
+                "y": 2
+              },
+              {
+                "id": "q4",
+                "label": "Is the knowledge of\nvariability important?",
+                "x": 1,
+                "y": 2
+              },
+              {
+                "id": "q5",
+                "label": "Is patient\nheterogeneity\nimportant?",
+                "x": 2,
+                "y": 2
+              },
+              {
+                "id": "spl",
+                "label": "Simulation\npatient-level\nMarkov model",
+                "x": 3,
+                "y": 2,
+                "tone": "green"
+              },
+              {
+                "id": "dt",
+                "label": "Decision tree or\nComparative risk\nassessment",
+                "x": 0,
+                "y": 3,
+                "tone": "green"
+              },
+              {
+                "id": "mm",
+                "label": "Markov model\n(deterministic)",
+                "x": 1,
+                "y": 3,
+                "tone": "green"
+              },
+              {
+                "id": "smm",
+                "label": "Simulation\nMarkov model",
+                "x": 2,
+                "y": 3,
+                "tone": "orange"
+              }
+            ],
+            "edges": [
+              {
+                "from": "mp",
+                "to": "q1"
+              },
+              {
+                "from": "q1",
+                "to": "q2",
+                "label": "Yes"
+              },
+              {
+                "from": "q2",
+                "to": "sd",
+                "label": "No"
+              },
+              {
+                "from": "q2",
+                "to": "des",
+                "label": "Yes"
+              },
+              {
+                "from": "q1",
+                "to": "q3",
+                "label": "No"
+              },
+              {
+                "from": "q3",
+                "to": "q4",
+                "label": "Yes"
+              },
+              {
+                "from": "q3",
+                "to": "dt",
+                "label": "No"
+              },
+              {
+                "from": "q4",
+                "to": "q5",
+                "label": "Yes"
+              },
+              {
+                "from": "q4",
+                "to": "mm",
+                "label": "No"
+              },
+              {
+                "from": "q5",
+                "to": "spl",
+                "label": "Yes"
+              },
+              {
+                "from": "q5",
+                "to": "smm",
+                "label": "No"
+              }
+            ]
+          },
+          "caption": "Brennan 외. 주황색은 설탕세 평가에서 고른 모형"
+        },
+        {
+          "t": "figure",
+          "page": 27,
+          "src": "kb/figures/econ-09/p27-1.webp",
+          "width": 743,
+          "height": 452,
+          "kind": "diagram",
+          "rebuilt": "svg"
         }
       ]
     },
@@ -792,17 +1296,170 @@
           "page": 28
         },
         {
-          "t": "figure",
-          "page": 28
-        },
-        {
-          "t": "figure",
-          "page": 29
-        },
-        {
           "t": "h3",
           "text": "2. Decision tree의 사례",
-          "page": 30
+          "page": 29,
+          "from": "original"
+        },
+        {
+          "t": "diagram",
+          "page": 29,
+          "from": "image",
+          "spec": {
+            "type": "tree",
+            "title": "편두통 결정나무 (논문)",
+            "root": {
+              "kind": "decision",
+              "label": "Migraine attack",
+              "children": [
+                {
+                  "edge": "Sumatriptan",
+                  "node": {
+                    "kind": "chance",
+                    "children": [
+                      {
+                        "edge": "Relief (0.558)",
+                        "node": {
+                          "kind": "chance",
+                          "children": [
+                            {
+                              "edge": "No recurrence (0.594)",
+                              "node": {
+                                "kind": "terminal",
+                                "label": "A"
+                              }
+                            },
+                            {
+                              "edge": "Recurrence (0.406)",
+                              "node": {
+                                "kind": "terminal",
+                                "label": "B"
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "edge": "No relief (0.442)",
+                        "node": {
+                          "kind": "chance",
+                          "children": [
+                            {
+                              "edge": "Endures attack (0.92)",
+                              "node": {
+                                "kind": "terminal",
+                                "label": "C"
+                              }
+                            },
+                            {
+                              "edge": "ER (0.08)",
+                              "node": {
+                                "kind": "chance",
+                                "children": [
+                                  {
+                                    "edge": "Relief (0.998)",
+                                    "node": {
+                                      "kind": "terminal",
+                                      "label": "D"
+                                    }
+                                  },
+                                  {
+                                    "edge": "Hospitalisation (0.002)",
+                                    "node": {
+                                      "kind": "terminal",
+                                      "label": "E"
+                                    }
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "edge": "Caffeine/ergotamine",
+                  "node": {
+                    "kind": "chance",
+                    "children": [
+                      {
+                        "edge": "Relief (0.379)",
+                        "node": {
+                          "kind": "chance",
+                          "children": [
+                            {
+                              "edge": "No recurrence (0.703)",
+                              "node": {
+                                "kind": "terminal",
+                                "label": "F"
+                              }
+                            },
+                            {
+                              "edge": "Recurrence (0.297)",
+                              "node": {
+                                "kind": "terminal",
+                                "label": "G"
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "edge": "No relief (0.621)",
+                        "node": {
+                          "kind": "chance",
+                          "children": [
+                            {
+                              "edge": "Endures attack (0.92)",
+                              "node": {
+                                "kind": "terminal",
+                                "label": "H"
+                              }
+                            },
+                            {
+                              "edge": "ER (0.08)",
+                              "node": {
+                                "kind": "chance",
+                                "children": [
+                                  {
+                                    "edge": "Relief (0.998)",
+                                    "node": {
+                                      "kind": "terminal",
+                                      "label": "I"
+                                    }
+                                  },
+                                  {
+                                    "edge": "Hospitalisation (0.002)",
+                                    "node": {
+                                      "kind": "terminal",
+                                      "label": "J"
+                                    }
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          "caption": "Evans 등, Economic Evaluation of Oral Sumatriptan Compared with Oral Caffeine/Ergotamine for Migraine"
+        },
+        {
+          "t": "figure",
+          "page": 29,
+          "src": "kb/figures/econ-09/p29-original.webp",
+          "width": 651,
+          "height": 461,
+          "original": true,
+          "kind": "diagram",
+          "rebuilt": "svg"
         },
         {
           "t": "list",
@@ -815,8 +1472,178 @@
           "page": 30
         },
         {
+          "t": "diagram",
+          "page": 30,
+          "from": "image",
+          "spec": {
+            "type": "tree",
+            "title": "편두통 결정나무",
+            "root": {
+              "kind": "decision",
+              "label": "Migrane attack",
+              "children": [
+                {
+                  "edge": "Sumatriptan",
+                  "node": {
+                    "kind": "chance",
+                    "children": [
+                      {
+                        "edge": "Relief",
+                        "p": "0.558",
+                        "node": {
+                          "kind": "chance",
+                          "children": [
+                            {
+                              "edge": "No recurrence",
+                              "p": "0.594",
+                              "node": {
+                                "kind": "terminal",
+                                "label": "16.10 \\ [1.00]"
+                              }
+                            },
+                            {
+                              "edge": "Recurrence",
+                              "p": "#",
+                              "node": {
+                                "kind": "terminal",
+                                "label": "32.20 \\ [0.90]"
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "edge": "No relief",
+                        "p": "#",
+                        "node": {
+                          "kind": "chance",
+                          "children": [
+                            {
+                              "edge": "Endures attack",
+                              "p": "0.920",
+                              "node": {
+                                "kind": "terminal",
+                                "label": "16.10 \\ [-0.30]"
+                              }
+                            },
+                            {
+                              "edge": "ER",
+                              "p": "0.08",
+                              "node": {
+                                "kind": "chance",
+                                "children": [
+                                  {
+                                    "edge": "Relief",
+                                    "p": "0.998",
+                                    "node": {
+                                      "kind": "terminal",
+                                      "label": "79.26 \\ 0.10"
+                                    }
+                                  },
+                                  {
+                                    "edge": "Hospitalisation",
+                                    "p": "#",
+                                    "node": {
+                                      "kind": "terminal",
+                                      "label": "1172.00 \\ [-0.30]"
+                                    }
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "edge": "Caffeine/ergotamine",
+                  "node": {
+                    "kind": "chance",
+                    "children": [
+                      {
+                        "edge": "Relief",
+                        "p": "0.379",
+                        "node": {
+                          "kind": "chance",
+                          "children": [
+                            {
+                              "edge": "No recurrence",
+                              "p": "0.703",
+                              "node": {
+                                "kind": "terminal",
+                                "label": "1.32 \\ [1.00]"
+                              }
+                            },
+                            {
+                              "edge": "Recurrence",
+                              "p": "#",
+                              "node": {
+                                "kind": "terminal",
+                                "label": "2.64 \\ [0.90]"
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "edge": "No relief",
+                        "p": "#",
+                        "node": {
+                          "kind": "chance",
+                          "children": [
+                            {
+                              "edge": "Endures attack",
+                              "p": "0.920",
+                              "node": {
+                                "kind": "terminal",
+                                "label": "1.32 \\ [-0.30]"
+                              }
+                            },
+                            {
+                              "edge": "ER",
+                              "p": "0.08",
+                              "node": {
+                                "kind": "chance",
+                                "children": [
+                                  {
+                                    "edge": "Relief",
+                                    "p": "0.998",
+                                    "node": {
+                                      "kind": "terminal",
+                                      "label": "79.26 \\ 0.10"
+                                    }
+                                  },
+                                  {
+                                    "edge": "Hospitalisation",
+                                    "p": "#",
+                                    "node": {
+                                      "kind": "terminal",
+                                      "label": "1172.00 \\ [-0.30]"
+                                    }
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
           "t": "figure",
-          "page": 30
+          "page": 30,
+          "src": "kb/figures/econ-09/p30-1.webp",
+          "width": 712,
+          "height": 399,
+          "kind": "diagram",
+          "rebuilt": "svg"
         },
         {
           "t": "h3",
@@ -878,10 +1705,6 @@
           "page": 31
         },
         {
-          "t": "figure",
-          "page": 31
-        },
-        {
           "t": "h4",
           "text": "3. Conduct the base case analysis",
           "page": 32
@@ -922,10 +1745,6 @@
             }
           ],
           "page": 32
-        },
-        {
-          "t": "figure",
-          "page": 32
         }
       ]
     }
@@ -940,6 +1759,10 @@
     "by": "Claude Code (편집 시안)",
     "date": "2026-12-29",
     "rules": "verbatim"
+  },
+  "math": {
+    "by": "Claude Code (편집 시안)",
+    "date": "2026-12-29"
   },
   "practices": [
     "econ-09-1",

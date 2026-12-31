@@ -43,8 +43,44 @@
           "page": 5
         },
         {
+          "t": "table",
+          "page": 5,
+          "from": "image",
+          "rows": [
+            [
+              "Transition from",
+              "Transition To: Well",
+              "Transition To: Disease",
+              "Transition To: Dead"
+            ],
+            [
+              "Well",
+              "0.6",
+              "0.3",
+              "0.1"
+            ],
+            [
+              "Disease",
+              "0",
+              "0.8",
+              "0.2"
+            ],
+            [
+              "Dead",
+              "0",
+              "0",
+              "1"
+            ]
+          ]
+        },
+        {
           "t": "figure",
-          "page": 5
+          "page": 5,
+          "src": "kb/figures/econ-12/p05-1.webp",
+          "width": 548,
+          "height": 186,
+          "kind": "table",
+          "rebuilt": "table"
         }
       ]
     },
@@ -112,7 +148,7 @@
             },
             {
               "text": "예 : 100명의 환자를 추적했을 때 5년 동안의 사건 발생 건이 10건 발생했다면 발생 확률(probability)은 0.1임. 이에 대한 1년 동안 발생한 전이확률을 계산한다면? 0.02가 아님.",
-              "level": 0
+              "level": 1
             }
           ],
           "page": 7
@@ -128,8 +164,411 @@
           "page": 8
         },
         {
+          "t": "formula",
+          "text": "",
+          "tex": "p = \\text{prob. of dying by year 1} \\qquad \\text{(doesn't matter when)}",
+          "page": 8,
+          "from": "image"
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "r = \\frac{\\#\\text{deaths}}{\\#\\text{person-time}} = \\frac{15}{<100}",
+          "page": 8,
+          "from": "image"
+        },
+        {
+          "t": "chart",
+          "page": 8,
+          "from": "image",
+          "spec": {
+            "type": "line",
+            "title": "S(t)",
+            "x": [
+              0,
+              2.6
+            ],
+            "y": [
+              0,
+              1.1
+            ],
+            "xTicks": [
+              1
+            ],
+            "yTicks": [
+              1
+            ],
+            "format": 0,
+            "xFormat": 0,
+            "xLabel": "t",
+            "yLabel": "S(t)",
+            "legend": false,
+            "width": 420,
+            "height": 240,
+            "series": [
+              {
+                "name": "S(t)",
+                "points": [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    0.0313,
+                    0.9814
+                  ],
+                  [
+                    0.0625,
+                    0.9632
+                  ],
+                  [
+                    0.0938,
+                    0.9453
+                  ],
+                  [
+                    0.125,
+                    0.9277
+                  ],
+                  [
+                    0.1563,
+                    0.9105
+                  ],
+                  [
+                    0.1875,
+                    0.8936
+                  ],
+                  [
+                    0.2188,
+                    0.877
+                  ],
+                  [
+                    0.25,
+                    0.8607
+                  ],
+                  [
+                    0.2813,
+                    0.8447
+                  ],
+                  [
+                    0.3125,
+                    0.829
+                  ],
+                  [
+                    0.3438,
+                    0.8136
+                  ],
+                  [
+                    0.375,
+                    0.7985
+                  ],
+                  [
+                    0.4063,
+                    0.7837
+                  ],
+                  [
+                    0.4375,
+                    0.7691
+                  ],
+                  [
+                    0.4688,
+                    0.7548
+                  ],
+                  [
+                    0.5,
+                    0.7408
+                  ],
+                  [
+                    0.5313,
+                    0.7271
+                  ],
+                  [
+                    0.5625,
+                    0.7136
+                  ],
+                  [
+                    0.5938,
+                    0.7003
+                  ],
+                  [
+                    0.625,
+                    0.6873
+                  ],
+                  [
+                    0.6563,
+                    0.6745
+                  ],
+                  [
+                    0.6875,
+                    0.662
+                  ],
+                  [
+                    0.7188,
+                    0.6497
+                  ],
+                  [
+                    0.75,
+                    0.6376
+                  ],
+                  [
+                    0.7813,
+                    0.6258
+                  ],
+                  [
+                    0.8125,
+                    0.6142
+                  ],
+                  [
+                    0.8438,
+                    0.6028
+                  ],
+                  [
+                    0.875,
+                    0.5916
+                  ],
+                  [
+                    0.9063,
+                    0.5806
+                  ],
+                  [
+                    0.9375,
+                    0.5698
+                  ],
+                  [
+                    0.9688,
+                    0.5592
+                  ],
+                  [
+                    1,
+                    0.5488
+                  ],
+                  [
+                    1.0313,
+                    0.5386
+                  ],
+                  [
+                    1.0625,
+                    0.5286
+                  ],
+                  [
+                    1.0938,
+                    0.5188
+                  ],
+                  [
+                    1.125,
+                    0.5092
+                  ],
+                  [
+                    1.1563,
+                    0.4997
+                  ],
+                  [
+                    1.1875,
+                    0.4904
+                  ],
+                  [
+                    1.2188,
+                    0.4813
+                  ],
+                  [
+                    1.25,
+                    0.4724
+                  ],
+                  [
+                    1.2813,
+                    0.4636
+                  ],
+                  [
+                    1.3125,
+                    0.455
+                  ],
+                  [
+                    1.3438,
+                    0.4465
+                  ],
+                  [
+                    1.375,
+                    0.4382
+                  ],
+                  [
+                    1.4063,
+                    0.4301
+                  ],
+                  [
+                    1.4375,
+                    0.4221
+                  ],
+                  [
+                    1.4688,
+                    0.4143
+                  ],
+                  [
+                    1.5,
+                    0.4066
+                  ],
+                  [
+                    1.5313,
+                    0.399
+                  ],
+                  [
+                    1.5625,
+                    0.3916
+                  ],
+                  [
+                    1.5938,
+                    0.3843
+                  ],
+                  [
+                    1.625,
+                    0.3772
+                  ],
+                  [
+                    1.6563,
+                    0.3702
+                  ],
+                  [
+                    1.6875,
+                    0.3633
+                  ],
+                  [
+                    1.7188,
+                    0.3566
+                  ],
+                  [
+                    1.75,
+                    0.3499
+                  ],
+                  [
+                    1.7813,
+                    0.3434
+                  ],
+                  [
+                    1.8125,
+                    0.3371
+                  ],
+                  [
+                    1.8438,
+                    0.3308
+                  ],
+                  [
+                    1.875,
+                    0.3247
+                  ],
+                  [
+                    1.9063,
+                    0.3186
+                  ],
+                  [
+                    1.9375,
+                    0.3127
+                  ],
+                  [
+                    1.9688,
+                    0.3069
+                  ],
+                  [
+                    2,
+                    0.3012
+                  ],
+                  [
+                    2.0313,
+                    0.2956
+                  ],
+                  [
+                    2.0625,
+                    0.2901
+                  ],
+                  [
+                    2.0938,
+                    0.2847
+                  ],
+                  [
+                    2.125,
+                    0.2794
+                  ],
+                  [
+                    2.1563,
+                    0.2742
+                  ],
+                  [
+                    2.1875,
+                    0.2691
+                  ],
+                  [
+                    2.2188,
+                    0.2641
+                  ],
+                  [
+                    2.25,
+                    0.2592
+                  ],
+                  [
+                    2.2813,
+                    0.2544
+                  ],
+                  [
+                    2.3125,
+                    0.2497
+                  ],
+                  [
+                    2.3438,
+                    0.2451
+                  ],
+                  [
+                    2.375,
+                    0.2405
+                  ],
+                  [
+                    2.4063,
+                    0.236
+                  ],
+                  [
+                    2.4375,
+                    0.2317
+                  ],
+                  [
+                    2.4688,
+                    0.2274
+                  ],
+                  [
+                    2.5,
+                    0.2231
+                  ]
+                ]
+              }
+            ],
+            "segments": [
+              {
+                "from": [
+                  0,
+                  1
+                ],
+                "to": [
+                  1,
+                  1
+                ]
+              },
+              {
+                "from": [
+                  1,
+                  0
+                ],
+                "to": [
+                  1,
+                  1
+                ]
+              }
+            ]
+          },
+          "caption": "가정: S(t) = exp(−0.6t)"
+        },
+        {
           "t": "figure",
-          "page": 8
+          "page": 8,
+          "src": "kb/figures/econ-12/p08-1.webp",
+          "width": 649,
+          "height": 368,
+          "kind": "chart",
+          "rebuilt": "svg"
         },
         {
           "t": "h4",
@@ -138,12 +577,19 @@
         },
         {
           "t": "formula",
-          "text": "p = 1 – exp(-rt) p = probability, r = rate, t = time",
-          "page": 9
+          "text": "p = 1 – exp(-rt)",
+          "page": 9,
+          "tex": "p = 1 - \\exp(-rt)"
         },
         {
           "t": "formula",
-          "text": "r = -[ln (1-p)]/t p = probability, r = rate, t = time",
+          "text": "r = -[ln (1-p)]/t",
+          "page": 9,
+          "tex": "r = -\\frac{\\ln(1-p)}{t}"
+        },
+        {
+          "t": "p",
+          "text": "p = probability, r = rate, t = time",
           "page": 9
         },
         {
@@ -155,18 +601,42 @@
             },
             {
               "text": "1년 간의 rate로 바꿈",
-              "level": 0
+              "level": 1
             },
             {
               "text": "1년 간의 probability로 전환",
-              "level": 0
+              "level": 1
             }
           ],
           "page": 9
         },
         {
+          "t": "formula",
+          "text": "",
+          "tex": "tp1 = 1 - (1 - pt_t)^{\\frac{1}{t}}",
+          "page": 9,
+          "from": "image"
+        },
+        {
+          "t": "try",
+          "page": 9,
+          "id": "econ-12-rate",
+          "title": "5년 확률을 1년 rate와 확률로 바꾸기",
+          "code": "p5 <- 20 / 100; t <- 5           # 100명 중 5년 동안 20건\nr <- -log(1 - p5) / t            # 1년 rate\nc(rate = r, prob_1yr = 1 - exp(-r), prob_1yr_direct = 1 - (1 - p5)^(1 / t))",
+          "answer": "           rate        prob_1yr prob_1yr_direct \n     0.04462871      0.04364750      0.04364750 ",
+          "checks": [
+            "0.04462871",
+            "0.0436475"
+          ]
+        },
+        {
           "t": "figure",
-          "page": 9
+          "page": 9,
+          "src": "kb/figures/econ-12/p09-1.webp",
+          "width": 285,
+          "height": 71,
+          "kind": "formula",
+          "rebuilt": "tex"
         }
       ]
     },
@@ -198,15 +668,27 @@
               "level": 0
             },
             {
-              "text": "rate 값이므로 transition probability에 투입하기 위해서는 분석 결과에서 추정된 값을 직접 공식에 넣어서 각 시점의 값들을 테이블로 도출해서 사용,",
+              "text": "rate 값이므로 transition probability에 투입하기 위해서는 분석 결과에서 추정된 값을 직접 공식에 넣어서 각 시점의 값들을 테이블로 도출해서 사용",
               "level": 0
             }
           ],
           "page": 10
         },
         {
+          "t": "formula",
+          "text": "",
+          "tex": "\\frac{\\text{rate of event with treatment}}{\\text{rate of event without treatment}} = \\frac{r_{tx}}{r_{notx}}",
+          "page": 10,
+          "from": "image"
+        },
+        {
           "t": "figure",
-          "page": 10
+          "page": 10,
+          "src": "kb/figures/econ-12/p10-1.webp",
+          "width": 647,
+          "height": 112,
+          "kind": "formula",
+          "rebuilt": "tex"
         },
         {
           "t": "h3",
@@ -232,8 +714,20 @@
           "page": 11
         },
         {
+          "t": "formula",
+          "text": "",
+          "tex": "\\frac{\\text{probability of event with treatment}}{\\text{probability of event without treatment}} = \\frac{p_{tx}}{p_{notx}}",
+          "page": 11,
+          "from": "image"
+        },
+        {
           "t": "figure",
-          "page": 11
+          "page": 11,
+          "src": "kb/figures/econ-12/p11-1.webp",
+          "width": 563,
+          "height": 85,
+          "kind": "formula",
+          "rebuilt": "tex"
         },
         {
           "t": "h3",
@@ -244,12 +738,18 @@
           "t": "list",
           "items": [
             {
-              "text": "단면조사, 레지스트리연구, 코호트 연구의 결과로 추정값을 도출,",
+              "text": "단면조사, 레지스트리연구, 코호트 연구의 결과로 추정값을 도출",
               "level": 0
             },
             {
               "text": "생존분석 회귀계수에 Exp(b) 해서 추정",
-              "level": 0
+              "level": 0,
+              "math": [
+                {
+                  "text": "Exp(b)",
+                  "tex": "\\operatorname{Exp}(b)"
+                }
+              ]
             },
             {
               "text": "transition matrix의 개별 probability의 값에 곱해서 활용",
@@ -259,8 +759,20 @@
           "page": 12
         },
         {
+          "t": "formula",
+          "text": "",
+          "tex": "\\frac{\\text{probability of event with treatment}}{\\text{probability of event without treatment}} = \\frac{p_{tx}}{p_{notx}}",
+          "page": 12,
+          "from": "image"
+        },
+        {
           "t": "figure",
-          "page": 12
+          "page": 12,
+          "src": "kb/figures/econ-12/p12-1.webp",
+          "width": 579,
+          "height": 93,
+          "kind": "formula",
+          "rebuilt": "tex"
         },
         {
           "t": "h3",
@@ -268,8 +780,34 @@
           "page": 13
         },
         {
+          "t": "formula",
+          "text": "",
+          "tex": "\\mathrm{OR} = \\frac{\\dfrac{p_{tx}}{1-p_{tx}}}{\\dfrac{p_{notx}}{1-p_{notx}}}",
+          "page": 13,
+          "from": "image"
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "\\mathrm{RR} = \\frac{p_{tx}}{p_{notx}}",
+          "page": 13,
+          "from": "image"
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "\\mathrm{RR} = \\frac{\\mathrm{OR}}{(1-p_{notx}) + (p_{notx} \\times \\mathrm{OR})}",
+          "page": 13,
+          "from": "image"
+        },
+        {
           "t": "figure",
-          "page": 13
+          "page": 13,
+          "src": "kb/figures/econ-12/p13-1.webp",
+          "width": 711,
+          "height": 128,
+          "kind": "formula",
+          "rebuilt": "tex"
         }
       ]
     },
@@ -288,7 +826,13 @@
         {
           "t": "h3",
           "text": "1. Survival function(생존함수) : S(t)",
-          "page": 14
+          "page": 14,
+          "math": [
+            {
+              "text": "S(t)",
+              "tex": "S(t)"
+            }
+          ]
         },
         {
           "t": "list",
@@ -301,13 +845,392 @@
           "page": 14
         },
         {
+          "t": "formula",
+          "text": "",
+          "tex": "\\begin{aligned} S(t) &= \\Pr(\\text{event occurs \\underline{after} time } t) \\\\ &= \\Pr(T > t) \\end{aligned}",
+          "page": 14,
+          "from": "image"
+        },
+        {
+          "t": "chart",
+          "page": 14,
+          "from": "image",
+          "spec": {
+            "type": "line",
+            "title": "생존함수 S(t)",
+            "x": [
+              0,
+              6.5
+            ],
+            "y": [
+              0,
+              1.05
+            ],
+            "xTicks": [],
+            "yTicks": [
+              0,
+              1
+            ],
+            "format": 0,
+            "xLabel": "t → ∞",
+            "yLabel": "S(t)",
+            "legend": false,
+            "width": 420,
+            "height": 240,
+            "series": [
+              {
+                "name": "S(t)",
+                "color": 1,
+                "points": [
+                  [
+                    0.2,
+                    0.9736
+                  ],
+                  [
+                    0.2725,
+                    0.9725
+                  ],
+                  [
+                    0.345,
+                    0.9712
+                  ],
+                  [
+                    0.4175,
+                    0.9696
+                  ],
+                  [
+                    0.49,
+                    0.9678
+                  ],
+                  [
+                    0.5625,
+                    0.9657
+                  ],
+                  [
+                    0.635,
+                    0.9633
+                  ],
+                  [
+                    0.7075,
+                    0.9605
+                  ],
+                  [
+                    0.78,
+                    0.9571
+                  ],
+                  [
+                    0.8525,
+                    0.9533
+                  ],
+                  [
+                    0.925,
+                    0.9487
+                  ],
+                  [
+                    0.9975,
+                    0.9435
+                  ],
+                  [
+                    1.07,
+                    0.9375
+                  ],
+                  [
+                    1.1425,
+                    0.9304
+                  ],
+                  [
+                    1.215,
+                    0.9224
+                  ],
+                  [
+                    1.2875,
+                    0.9131
+                  ],
+                  [
+                    1.36,
+                    0.9024
+                  ],
+                  [
+                    1.4325,
+                    0.8903
+                  ],
+                  [
+                    1.505,
+                    0.8765
+                  ],
+                  [
+                    1.5775,
+                    0.8609
+                  ],
+                  [
+                    1.65,
+                    0.8434
+                  ],
+                  [
+                    1.7225,
+                    0.8238
+                  ],
+                  [
+                    1.795,
+                    0.8022
+                  ],
+                  [
+                    1.8675,
+                    0.7784
+                  ],
+                  [
+                    1.94,
+                    0.7524
+                  ],
+                  [
+                    2.0125,
+                    0.7245
+                  ],
+                  [
+                    2.085,
+                    0.6946
+                  ],
+                  [
+                    2.1575,
+                    0.6631
+                  ],
+                  [
+                    2.23,
+                    0.6303
+                  ],
+                  [
+                    2.3025,
+                    0.5964
+                  ],
+                  [
+                    2.375,
+                    0.5619
+                  ],
+                  [
+                    2.4475,
+                    0.5273
+                  ],
+                  [
+                    2.52,
+                    0.493
+                  ],
+                  [
+                    2.5925,
+                    0.4594
+                  ],
+                  [
+                    2.665,
+                    0.4269
+                  ],
+                  [
+                    2.7375,
+                    0.3959
+                  ],
+                  [
+                    2.81,
+                    0.3666
+                  ],
+                  [
+                    2.8825,
+                    0.3393
+                  ],
+                  [
+                    2.955,
+                    0.314
+                  ],
+                  [
+                    3.0275,
+                    0.2909
+                  ],
+                  [
+                    3.1,
+                    0.2699
+                  ],
+                  [
+                    3.1725,
+                    0.251
+                  ],
+                  [
+                    3.245,
+                    0.2341
+                  ],
+                  [
+                    3.3175,
+                    0.2191
+                  ],
+                  [
+                    3.39,
+                    0.2058
+                  ],
+                  [
+                    3.4625,
+                    0.1941
+                  ],
+                  [
+                    3.535,
+                    0.1839
+                  ],
+                  [
+                    3.6075,
+                    0.175
+                  ],
+                  [
+                    3.68,
+                    0.1673
+                  ],
+                  [
+                    3.7525,
+                    0.1606
+                  ],
+                  [
+                    3.825,
+                    0.1548
+                  ],
+                  [
+                    3.8975,
+                    0.1498
+                  ],
+                  [
+                    3.97,
+                    0.1455
+                  ],
+                  [
+                    4.0425,
+                    0.1418
+                  ],
+                  [
+                    4.115,
+                    0.1386
+                  ],
+                  [
+                    4.1875,
+                    0.1359
+                  ],
+                  [
+                    4.26,
+                    0.1336
+                  ],
+                  [
+                    4.3325,
+                    0.1316
+                  ],
+                  [
+                    4.405,
+                    0.1299
+                  ],
+                  [
+                    4.4775,
+                    0.1284
+                  ],
+                  [
+                    4.55,
+                    0.1272
+                  ],
+                  [
+                    4.6225,
+                    0.1261
+                  ],
+                  [
+                    4.695,
+                    0.1252
+                  ],
+                  [
+                    4.7675,
+                    0.1244
+                  ],
+                  [
+                    4.84,
+                    0.1238
+                  ],
+                  [
+                    4.9125,
+                    0.1232
+                  ],
+                  [
+                    4.985,
+                    0.1227
+                  ],
+                  [
+                    5.0575,
+                    0.1223
+                  ],
+                  [
+                    5.13,
+                    0.122
+                  ],
+                  [
+                    5.2025,
+                    0.1217
+                  ],
+                  [
+                    5.275,
+                    0.1214
+                  ],
+                  [
+                    5.3475,
+                    0.1212
+                  ],
+                  [
+                    5.42,
+                    0.121
+                  ],
+                  [
+                    5.4925,
+                    0.1209
+                  ],
+                  [
+                    5.565,
+                    0.1208
+                  ],
+                  [
+                    5.6375,
+                    0.1206
+                  ],
+                  [
+                    5.71,
+                    0.1205
+                  ],
+                  [
+                    5.7825,
+                    0.1205
+                  ],
+                  [
+                    5.855,
+                    0.1204
+                  ],
+                  [
+                    5.9275,
+                    0.1203
+                  ],
+                  [
+                    6,
+                    0.1203
+                  ]
+                ]
+              }
+            ]
+          },
+          "caption": "가정: S(t) = 0.12 + 0.86 / (1 + exp((t − 2.4) / 0.45))"
+        },
+        {
           "t": "figure",
-          "page": 14
+          "page": 14,
+          "src": "kb/figures/econ-12/p14-1.webp",
+          "width": 460,
+          "height": 357,
+          "kind": "chart",
+          "rebuilt": "svg"
         },
         {
           "t": "h3",
           "text": "2. Hazard function(위험함수) : h(t)",
-          "page": 15
+          "page": 15,
+          "math": [
+            {
+              "text": "h(t)",
+              "tex": "h(t)"
+            }
+          ]
         },
         {
           "t": "list",
@@ -324,13 +1247,117 @@
           "page": 15
         },
         {
+          "t": "formula",
+          "text": "",
+          "tex": "\\begin{aligned} h(t) &= \\text{hazard rate at time } t \\\\ &= r \\end{aligned}",
+          "page": 15,
+          "from": "image"
+        },
+        {
+          "t": "chart",
+          "page": 15,
+          "from": "image",
+          "spec": {
+            "type": "fn",
+            "title": "위험함수 h(t)의 세 모양",
+            "x": [
+              0,
+              2
+            ],
+            "y": [
+              0,
+              4
+            ],
+            "xTicks": [],
+            "yTicks": [],
+            "xLabel": "t → ∞",
+            "yLabel": "h(t)",
+            "legend": false,
+            "width": 460,
+            "height": 260,
+            "series": [
+              {
+                "name": "Decreasing hazard",
+                "fn": "weibullHazard",
+                "params": {
+                  "lambda": 1,
+                  "gamma": 0.5
+                },
+                "from": 0.04,
+                "to": 2,
+                "label": {
+                  "text": "Decreasing hazard",
+                  "at": [
+                    0.15,
+                    1.29
+                  ],
+                  "dx": 8,
+                  "dy": -8
+                }
+              },
+              {
+                "name": "Increasing hazard",
+                "fn": "weibullHazard",
+                "params": {
+                  "lambda": 0.5,
+                  "gamma": 3
+                },
+                "from": 0,
+                "to": 2,
+                "label": {
+                  "text": "Increasing hazard",
+                  "at": [
+                    1.6,
+                    1.92
+                  ],
+                  "dx": -8,
+                  "dy": -4,
+                  "anchor": "end"
+                }
+              },
+              {
+                "name": "Constant hazard",
+                "fn": "weibullHazard",
+                "params": {
+                  "lambda": 0.4,
+                  "gamma": 1
+                },
+                "from": 0,
+                "to": 2,
+                "label": {
+                  "text": "Constant hazard",
+                  "at": [
+                    2,
+                    0.4
+                  ],
+                  "dx": -4,
+                  "dy": 12,
+                  "anchor": "end"
+                }
+              }
+            ]
+          },
+          "caption": "가정: Weibull 위험함수. 감소 λ = 1, γ = 0.5, 일정 λ = 0.4, γ = 1, 증가 λ = 0.5, γ = 3"
+        },
+        {
           "t": "figure",
-          "page": 15
+          "page": 15,
+          "src": "kb/figures/econ-12/p15-1.webp",
+          "width": 395,
+          "height": 324,
+          "kind": "chart",
+          "rebuilt": "svg"
         },
         {
           "t": "h3",
           "text": "3. Cumulative hazard function(누적위험함수) : H(t)",
-          "page": 16
+          "page": 16,
+          "math": [
+            {
+              "text": "H(t)",
+              "tex": "H(t)"
+            }
+          ]
         },
         {
           "t": "list",
@@ -347,8 +1374,20 @@
           "page": 16
         },
         {
+          "t": "formula",
+          "text": "",
+          "tex": "H(t) = \\int_0^t h(u)\\,du",
+          "page": 16,
+          "from": "image"
+        },
+        {
           "t": "figure",
-          "page": 16
+          "page": 16,
+          "src": "kb/figures/econ-12/p16-1.webp",
+          "width": 283,
+          "height": 128,
+          "kind": "formula",
+          "rebuilt": "tex"
         },
         {
           "t": "h3",
@@ -357,7 +1396,7 @@
         },
         {
           "t": "h4",
-          "text": "1. 함수 정리",
+          "text": "함수 정리",
           "page": 17
         },
         {
@@ -365,34 +1404,88 @@
           "items": [
             {
               "text": "확률밀도함수 f(t) : 특정 시점 t에서 event가 발생할 확률",
-              "level": 0
+              "level": 0,
+              "math": [
+                {
+                  "text": "f(t)",
+                  "tex": "f(t)"
+                }
+              ]
             },
             {
               "text": "누적확률함수 F(t) : 특정 시점 t까지 event가 발생할 누적 확률",
-              "level": 0
+              "level": 0,
+              "math": [
+                {
+                  "text": "F(t)",
+                  "tex": "F(t)"
+                }
+              ]
             },
             {
               "text": "생존함수 S(t) : 특정 시점 t에 살아있을 확률 S(t) = 1-F(t)",
-              "level": 0
+              "level": 0,
+              "math": [
+                {
+                  "text": "S(t)",
+                  "tex": "S(t)"
+                },
+                {
+                  "text": "S(t) = 1-F(t)",
+                  "tex": "S(t) = 1-F(t)"
+                }
+              ]
             },
             {
               "text": "위험함수 h(t) : t까지 살았을 때, 직후에 바로 event가 일어날 조건부 확률 h(t) = f(t)/S(t)",
-              "level": 0
+              "level": 0,
+              "math": [
+                {
+                  "text": "h(t)",
+                  "tex": "h(t)"
+                },
+                {
+                  "text": "h(t) = f(t)/S(t)",
+                  "tex": "h(t) = \\frac{f(t)}{S(t)}"
+                }
+              ]
             },
             {
               "text": "누적위험함수 H(t) : h(t)의 누적 확률(적분), 살아있는 사람들중에서 event가 발생한 사람들의 숫자를 적분",
-              "level": 0
+              "level": 0,
+              "math": [
+                {
+                  "text": "H(t)",
+                  "tex": "H(t)"
+                },
+                {
+                  "text": "h(t)",
+                  "tex": "h(t)"
+                }
+              ]
             }
           ],
           "page": 17
         },
         {
+          "t": "formula",
+          "text": "",
+          "tex": "H(t) = \\int_0^t \\frac{f(u)}{S(u)}\\,du",
+          "page": 17,
+          "from": "image"
+        },
+        {
           "t": "figure",
-          "page": 17
+          "page": 17,
+          "src": "kb/figures/econ-12/p17-1.webp",
+          "width": 227,
+          "height": 67,
+          "kind": "formula",
+          "rebuilt": "tex"
         },
         {
           "t": "h4",
-          "text": "1. 함수들 간 연관성",
+          "text": "함수들 간 연관성",
           "page": 18
         },
         {
@@ -407,15 +1500,539 @@
               "level": 0
             },
             {
-              "text": "f(t) = h(t) S(t)",
-              "level": 0
+              "text": "f(t) = h(t) × S(t)",
+              "level": 0,
+              "math": [
+                {
+                  "text": "f(t) = h(t) × S(t)",
+                  "tex": "f(t) = h(t) \\times S(t)"
+                }
+              ]
             }
           ],
           "page": 18
         },
         {
+          "t": "formula",
+          "text": "",
+          "tex": "S(t) = \\exp\\{-H(t)\\}",
+          "page": 18,
+          "from": "image"
+        },
+        {
+          "t": "chart",
+          "page": 18,
+          "from": "image",
+          "spec": {
+            "type": "line",
+            "title": "h(t)",
+            "x": [
+              0,
+              3.2
+            ],
+            "y": [
+              0,
+              1.4
+            ],
+            "xTicks": [
+              1,
+              2
+            ],
+            "yTicks": [],
+            "xFormat": 0,
+            "xLabel": "t",
+            "yLabel": "h(t)",
+            "legend": false,
+            "width": 260,
+            "height": 180,
+            "polygons": [
+              {
+                "points": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0.8
+                  ],
+                  [
+                    2,
+                    0.8
+                  ],
+                  [
+                    2,
+                    0
+                  ]
+                ]
+              }
+            ],
+            "series": [
+              {
+                "name": "h(t)",
+                "points": [
+                  [
+                    0,
+                    0.8
+                  ],
+                  [
+                    3,
+                    0.8
+                  ]
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "t": "chart",
+          "spec": {
+            "type": "line",
+            "title": "H(t)",
+            "x": [
+              0,
+              3.2
+            ],
+            "y": [
+              0,
+              2.6
+            ],
+            "xTicks": [
+              1,
+              2
+            ],
+            "yTicks": [],
+            "xFormat": 0,
+            "xLabel": "t",
+            "yLabel": "H(t)",
+            "legend": false,
+            "width": 260,
+            "height": 180,
+            "series": [
+              {
+                "name": "H(t)",
+                "points": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    3,
+                    2.4
+                  ]
+                ]
+              },
+              {
+                "name": "H(t)",
+                "line": false,
+                "markers": true,
+                "points": [
+                  [
+                    1,
+                    0.8
+                  ],
+                  [
+                    2,
+                    1.6
+                  ]
+                ]
+              }
+            ]
+          },
+          "page": 18,
+          "from": "image"
+        },
+        {
+          "t": "chart",
+          "spec": {
+            "type": "line",
+            "title": "S(t)",
+            "x": [
+              0,
+              3.2
+            ],
+            "y": [
+              0,
+              1.1
+            ],
+            "xTicks": [
+              1,
+              2
+            ],
+            "yTicks": [
+              1
+            ],
+            "format": 0,
+            "xFormat": 0,
+            "xLabel": "t",
+            "yLabel": "S(t)",
+            "legend": false,
+            "width": 260,
+            "height": 180,
+            "series": [
+              {
+                "name": "S(t)",
+                "points": [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    0.0375,
+                    0.9704
+                  ],
+                  [
+                    0.075,
+                    0.9418
+                  ],
+                  [
+                    0.1125,
+                    0.9139
+                  ],
+                  [
+                    0.15,
+                    0.8869
+                  ],
+                  [
+                    0.1875,
+                    0.8607
+                  ],
+                  [
+                    0.225,
+                    0.8353
+                  ],
+                  [
+                    0.2625,
+                    0.8106
+                  ],
+                  [
+                    0.3,
+                    0.7866
+                  ],
+                  [
+                    0.3375,
+                    0.7634
+                  ],
+                  [
+                    0.375,
+                    0.7408
+                  ],
+                  [
+                    0.4125,
+                    0.7189
+                  ],
+                  [
+                    0.45,
+                    0.6977
+                  ],
+                  [
+                    0.4875,
+                    0.6771
+                  ],
+                  [
+                    0.525,
+                    0.657
+                  ],
+                  [
+                    0.5625,
+                    0.6376
+                  ],
+                  [
+                    0.6,
+                    0.6188
+                  ],
+                  [
+                    0.6375,
+                    0.6005
+                  ],
+                  [
+                    0.675,
+                    0.5827
+                  ],
+                  [
+                    0.7125,
+                    0.5655
+                  ],
+                  [
+                    0.75,
+                    0.5488
+                  ],
+                  [
+                    0.7875,
+                    0.5326
+                  ],
+                  [
+                    0.825,
+                    0.5169
+                  ],
+                  [
+                    0.8625,
+                    0.5016
+                  ],
+                  [
+                    0.9,
+                    0.4868
+                  ],
+                  [
+                    0.9375,
+                    0.4724
+                  ],
+                  [
+                    0.975,
+                    0.4584
+                  ],
+                  [
+                    1.0125,
+                    0.4449
+                  ],
+                  [
+                    1.05,
+                    0.4317
+                  ],
+                  [
+                    1.0875,
+                    0.419
+                  ],
+                  [
+                    1.125,
+                    0.4066
+                  ],
+                  [
+                    1.1625,
+                    0.3946
+                  ],
+                  [
+                    1.2,
+                    0.3829
+                  ],
+                  [
+                    1.2375,
+                    0.3716
+                  ],
+                  [
+                    1.275,
+                    0.3606
+                  ],
+                  [
+                    1.3125,
+                    0.3499
+                  ],
+                  [
+                    1.35,
+                    0.3396
+                  ],
+                  [
+                    1.3875,
+                    0.3296
+                  ],
+                  [
+                    1.425,
+                    0.3198
+                  ],
+                  [
+                    1.4625,
+                    0.3104
+                  ],
+                  [
+                    1.5,
+                    0.3012
+                  ],
+                  [
+                    1.5375,
+                    0.2923
+                  ],
+                  [
+                    1.575,
+                    0.2837
+                  ],
+                  [
+                    1.6125,
+                    0.2753
+                  ],
+                  [
+                    1.65,
+                    0.2671
+                  ],
+                  [
+                    1.6875,
+                    0.2592
+                  ],
+                  [
+                    1.725,
+                    0.2516
+                  ],
+                  [
+                    1.7625,
+                    0.2441
+                  ],
+                  [
+                    1.8,
+                    0.2369
+                  ],
+                  [
+                    1.8375,
+                    0.2299
+                  ],
+                  [
+                    1.875,
+                    0.2231
+                  ],
+                  [
+                    1.9125,
+                    0.2165
+                  ],
+                  [
+                    1.95,
+                    0.2101
+                  ],
+                  [
+                    1.9875,
+                    0.2039
+                  ],
+                  [
+                    2.025,
+                    0.1979
+                  ],
+                  [
+                    2.0625,
+                    0.192
+                  ],
+                  [
+                    2.1,
+                    0.1864
+                  ],
+                  [
+                    2.1375,
+                    0.1809
+                  ],
+                  [
+                    2.175,
+                    0.1755
+                  ],
+                  [
+                    2.2125,
+                    0.1703
+                  ],
+                  [
+                    2.25,
+                    0.1653
+                  ],
+                  [
+                    2.2875,
+                    0.1604
+                  ],
+                  [
+                    2.325,
+                    0.1557
+                  ],
+                  [
+                    2.3625,
+                    0.1511
+                  ],
+                  [
+                    2.4,
+                    0.1466
+                  ],
+                  [
+                    2.4375,
+                    0.1423
+                  ],
+                  [
+                    2.475,
+                    0.1381
+                  ],
+                  [
+                    2.5125,
+                    0.134
+                  ],
+                  [
+                    2.55,
+                    0.13
+                  ],
+                  [
+                    2.5875,
+                    0.1262
+                  ],
+                  [
+                    2.625,
+                    0.1225
+                  ],
+                  [
+                    2.6625,
+                    0.1188
+                  ],
+                  [
+                    2.7,
+                    0.1153
+                  ],
+                  [
+                    2.7375,
+                    0.1119
+                  ],
+                  [
+                    2.775,
+                    0.1086
+                  ],
+                  [
+                    2.8125,
+                    0.1054
+                  ],
+                  [
+                    2.85,
+                    0.1023
+                  ],
+                  [
+                    2.8875,
+                    0.0993
+                  ],
+                  [
+                    2.925,
+                    0.0963
+                  ],
+                  [
+                    2.9625,
+                    0.0935
+                  ],
+                  [
+                    3,
+                    0.0907
+                  ]
+                ]
+              },
+              {
+                "name": "S(t)",
+                "line": false,
+                "markers": true,
+                "points": [
+                  [
+                    1,
+                    0.4493
+                  ],
+                  [
+                    2,
+                    0.2019
+                  ]
+                ]
+              }
+            ]
+          },
+          "page": 18,
+          "from": "image"
+        },
+        {
+          "t": "p",
+          "text": "일정한 위험 h(t) = λ를 0부터 t까지 쌓은 것이 누적위험 H(t) = λt이고, 생존함수는 S(t) = exp{−H(t)}임. 세 그림은 λ = 0.8인 예시임.",
+          "page": 18,
+          "from": "image"
+        },
+        {
           "t": "figure",
-          "page": 18
+          "page": 18,
+          "src": "kb/figures/econ-12/p18-1.webp",
+          "width": 449,
+          "height": 325,
+          "kind": "chart",
+          "rebuilt": "svg"
         }
       ]
     },
@@ -448,13 +2065,32 @@
           "page": 19
         },
         {
+          "t": "formula",
+          "text": "",
+          "tex": "\\begin{array}{l} f(t) = \\lambda \\exp\\{-\\lambda t\\} \\\\ \\textit{with} \\\\ h(t) = \\lambda \\\\ S(t) = \\exp\\{-\\lambda t\\} \\\\ H(t) = \\lambda t \\end{array}",
+          "page": 19,
+          "from": "image"
+        },
+        {
           "t": "figure",
-          "page": 19
+          "page": 19,
+          "src": "kb/figures/econ-12/p19-1.webp",
+          "width": 280,
+          "height": 221,
+          "kind": "formula",
+          "rebuilt": "tex"
         },
         {
           "t": "h3",
           "text": "2. Transition probability 계산",
           "page": 20
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "tp(t) = 1 - \\exp\\{-\\lambda u\\} \\qquad u\\text{: a cycle length}",
+          "page": 20,
+          "from": "image"
         },
         {
           "t": "list",
@@ -464,8 +2100,14 @@
               "level": 0
             },
             {
-              "text": "급성 심근경색의 일간 위험 : γ = 4.9119 10^-5",
-              "level": 0
+              "text": "급성 심근경색의 일간 위험 : γ = 4.9119×10^-5",
+              "level": 0,
+              "math": [
+                {
+                  "text": "γ = 4.9119×10^-5",
+                  "tex": "\\gamma = 4.9119 \\times 10^{-5}"
+                }
+              ]
             },
             {
               "text": "계산 결과 : 1.78%",
@@ -476,7 +2118,128 @@
         },
         {
           "t": "figure",
-          "page": 20
+          "page": 20,
+          "src": "kb/figures/econ-12/p20-1.webp",
+          "width": 596,
+          "height": 41,
+          "kind": "formula",
+          "rebuilt": "tex"
+        },
+        {
+          "t": "chart",
+          "page": 20,
+          "from": "image",
+          "spec": {
+            "type": "line",
+            "title": "Exponential Model Transition Probability",
+            "x": [
+              0,
+              12
+            ],
+            "y": [
+              0,
+              0.02
+            ],
+            "xTicks": [
+              0,
+              2,
+              4,
+              6,
+              8,
+              10,
+              12
+            ],
+            "yTicks": [
+              0,
+              0.005,
+              0.01,
+              0.015,
+              0.02
+            ],
+            "format": "%",
+            "xFormat": 0,
+            "xLabel": "Cycle",
+            "legend": false,
+            "width": 480,
+            "height": 240,
+            "series": [
+              {
+                "name": "Transition probability",
+                "markers": true,
+                "points": [
+                  [
+                    1,
+                    0.0178
+                  ],
+                  [
+                    2,
+                    0.0178
+                  ],
+                  [
+                    3,
+                    0.0178
+                  ],
+                  [
+                    4,
+                    0.0178
+                  ],
+                  [
+                    5,
+                    0.0178
+                  ],
+                  [
+                    6,
+                    0.0178
+                  ],
+                  [
+                    7,
+                    0.0178
+                  ],
+                  [
+                    8,
+                    0.0178
+                  ],
+                  [
+                    9,
+                    0.0178
+                  ],
+                  [
+                    10,
+                    0.0178
+                  ]
+                ],
+                "label": {
+                  "text": "1.78%",
+                  "at": [
+                    10,
+                    0.0178
+                  ],
+                  "dx": 10
+                }
+              }
+            ]
+          },
+          "caption": "가정: 일간 위험 4.9119×10⁻⁵로 일정, 1년 = 365일"
+        },
+        {
+          "t": "try",
+          "page": 20,
+          "id": "econ-12-exp",
+          "title": "일간 위험으로 연간 전이확률 구하기",
+          "code": "daily <- 4.9119e-5               # 급성 심근경색의 일간 위험\nu <- 365                         # cycle 1년 = 365일\ntp <- 1 - exp(-daily * u)\nsprintf(\"%.2f%%\", tp * 100)",
+          "answer": "[1] \"1.78%\"",
+          "checks": [
+            "1.78%"
+          ]
+        },
+        {
+          "t": "figure",
+          "page": 20,
+          "src": "kb/figures/econ-12/p20-2.webp",
+          "width": 367,
+          "height": 226,
+          "kind": "chart",
+          "rebuilt": "svg"
         }
       ]
     },
@@ -486,9 +2249,7 @@
       "pages": [
         21,
         22,
-        23,
-        24,
-        25
+        23
       ],
       "basis": "number",
       "body": [
@@ -507,26 +2268,178 @@
             {
               "text": "함수 모형 :",
               "level": 0
-            },
-            {
-              "text": "r (감마) : shape parameter",
-              "level": 1
-            },
-            {
-              "text": "r (람다) : scale parameter",
-              "level": 1
             }
           ],
           "page": 21
         },
         {
-          "t": "figure",
+          "t": "formula",
+          "text": "",
+          "tex": "\\begin{array}{l} h(t) = \\lambda \\gamma t^{\\gamma - 1} \\\\ S(t) = \\exp\\{-\\lambda t^{\\gamma}\\} \\\\ H(t) = \\lambda t^{\\gamma} \\end{array}",
+          "page": 21,
+          "from": "image"
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "r (감마) : shape parameter",
+              "level": 0,
+              "math": [
+                {
+                  "text": "r",
+                  "tex": "\\gamma"
+                }
+              ]
+            },
+            {
+              "text": "r (람다) : scale parameter",
+              "level": 0,
+              "math": [
+                {
+                  "text": "r",
+                  "tex": "\\lambda"
+                }
+              ]
+            }
+          ],
           "page": 21
+        },
+        {
+          "t": "chart",
+          "page": 21,
+          "from": "image",
+          "spec": {
+            "type": "fn",
+            "title": "Weibull 분포의 위험함수 h(t) = λγt^(γ−1) (λ = 1)",
+            "x": [
+              0,
+              1.6
+            ],
+            "y": [
+              0,
+              4
+            ],
+            "xTicks": [
+              0,
+              0.5,
+              1,
+              1.5
+            ],
+            "xFormat": 1,
+            "xLabel": "Time",
+            "yLabel": "Hazard rate",
+            "legend": false,
+            "series": [
+              {
+                "fn": "weibullHazard",
+                "params": {
+                  "lambda": 1,
+                  "gamma": 3
+                },
+                "from": 0.01,
+                "to": 1.15,
+                "name": "γ > 2",
+                "label": {
+                  "text": "γ > 2 (γ = 3)",
+                  "at": [
+                    1.15,
+                    3.97
+                  ],
+                  "dx": -6,
+                  "anchor": "end"
+                }
+              },
+              {
+                "fn": "weibullHazard",
+                "params": {
+                  "lambda": 1,
+                  "gamma": 2
+                },
+                "from": 0.01,
+                "name": "γ = 2",
+                "label": {
+                  "text": "γ = 2",
+                  "at": [
+                    1.6,
+                    3.2
+                  ],
+                  "dx": -4,
+                  "anchor": "end",
+                  "dy": -10
+                }
+              },
+              {
+                "fn": "weibullHazard",
+                "params": {
+                  "lambda": 1,
+                  "gamma": 1
+                },
+                "from": 0.01,
+                "name": "γ = 1",
+                "label": {
+                  "text": "γ = 1",
+                  "at": [
+                    1.6,
+                    1
+                  ],
+                  "dx": -4,
+                  "anchor": "end",
+                  "dy": -10
+                }
+              },
+              {
+                "fn": "weibullHazard",
+                "params": {
+                  "lambda": 1,
+                  "gamma": 0.5
+                },
+                "from": 0.02,
+                "name": "0 < γ < 1",
+                "label": {
+                  "text": "0 < γ < 1 (γ = 0.5)",
+                  "at": [
+                    1.6,
+                    0.4
+                  ],
+                  "dx": -4,
+                  "anchor": "end",
+                  "dy": -10
+                }
+              }
+            ]
+          },
+          "caption": "가정: λ = 1. γ가 클수록 위험 증가, γ < 1이면 위험 감소"
+        },
+        {
+          "t": "figure",
+          "page": 21,
+          "src": "kb/figures/econ-12/p21-1.webp",
+          "width": 378,
+          "height": 224,
+          "kind": "chart",
+          "rebuilt": "svg"
+        },
+        {
+          "t": "figure",
+          "page": 21,
+          "src": "kb/figures/econ-12/p21-2.webp",
+          "width": 235,
+          "height": 148,
+          "kind": "formula",
+          "rebuilt": "tex"
         },
         {
           "t": "h3",
           "text": "2. Transition probability 계산",
           "page": 22
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "tp(t) = 1 - \\exp\\{-\\lambda u\\} \\qquad u\\text{: a cycle length}",
+          "page": 22,
+          "from": "image"
         },
         {
           "t": "h4",
@@ -564,19 +2477,304 @@
         },
         {
           "t": "figure",
-          "page": 22
+          "page": 22,
+          "src": "kb/figures/econ-12/p22-1.webp",
+          "width": 448,
+          "height": 34,
+          "kind": "formula",
+          "rebuilt": "tex"
+        },
+        {
+          "t": "p",
+          "page": 23,
+          "from": "image",
+          "text": "Log likelihood -262.00507"
+        },
+        {
+          "t": "table",
+          "page": 23,
+          "from": "image",
+          "rows": [
+            [
+              "",
+              "Coef",
+              "SE",
+              "z",
+              "P >z",
+              "95% CI",
+              ""
+            ],
+            [
+              "_con",
+              "-8.058897",
+              "0.6855026",
+              "-11.71",
+              "0",
+              "-9.372457",
+              "-6.68534"
+            ],
+            [
+              "/ln_p",
+              "-0.3040257",
+              "0.126",
+              "-2.4",
+              "0.0016",
+              "-0.5525507",
+              "-0.0555"
+            ],
+            [
+              "p",
+              "0.7378419",
+              "0.0935589",
+              "",
+              "",
+              "0.5754801",
+              "0.946011"
+            ],
+            [
+              "1/p",
+              "1.355304",
+              "0.171536",
+              "",
+              "",
+              "1.05707",
+              "1.73768"
+            ]
+          ]
+        },
+        {
+          "t": "list",
+          "page": 23,
+          "from": "image",
+          "items": [
+            {
+              "text": "계산"
+            },
+            {
+              "text": "람다 = 0.000316275"
+            },
+            {
+              "text": "감마= 0.7378419"
+            }
+          ]
         },
         {
           "t": "figure",
-          "page": 23
+          "page": 23,
+          "src": "kb/figures/econ-12/p23-1.webp",
+          "width": 552,
+          "height": 182,
+          "kind": "table",
+          "rebuilt": "table"
         },
         {
           "t": "figure",
-          "page": 24
+          "page": 23,
+          "src": "kb/figures/econ-12/p23-2.webp",
+          "width": 334,
+          "height": 235,
+          "kind": "chart",
+          "rebuilt": "svg"
         },
         {
           "t": "figure",
-          "page": 25
+          "page": 23,
+          "src": "kb/figures/econ-12/p23-3.webp",
+          "width": 372,
+          "height": 231,
+          "kind": "table",
+          "rebuilt": "table"
+        },
+        {
+          "t": "chart",
+          "page": 23,
+          "from": "image",
+          "spec": {
+            "type": "line",
+            "title": "Weibull Model Transition Probability",
+            "x": [
+              0,
+              12
+            ],
+            "y": [
+              0,
+              0.03
+            ],
+            "format": "%",
+            "xTicks": [
+              0,
+              2,
+              4,
+              6,
+              8,
+              10,
+              12
+            ],
+            "yTicks": [
+              0,
+              0.005,
+              0.01,
+              0.015,
+              0.02,
+              0.025,
+              0.03
+            ],
+            "series": [
+              {
+                "name": "Transition probability",
+                "markers": true,
+                "points": [
+                  [
+                    1,
+                    0.024283
+                  ],
+                  [
+                    2,
+                    0.016279
+                  ],
+                  [
+                    3,
+                    0.014195
+                  ],
+                  [
+                    4,
+                    0.01299
+                  ],
+                  [
+                    5,
+                    0.012162
+                  ],
+                  [
+                    6,
+                    0.011539
+                  ],
+                  [
+                    7,
+                    0.011046
+                  ],
+                  [
+                    8,
+                    0.010641
+                  ],
+                  [
+                    9,
+                    0.010299
+                  ],
+                  [
+                    10,
+                    0.010004
+                  ]
+                ]
+              }
+            ]
+          },
+          "caption": "가정: λ = 0.000316275, γ = 0.7378419, 1년 = 365일",
+          "interactive": {
+            "kind": "weibull",
+            "params": {
+              "lambda": 0.000316275,
+              "gamma": 0.7378419,
+              "years": 10
+            }
+          }
+        },
+        {
+          "t": "table",
+          "page": 23,
+          "from": "image",
+          "rows": [
+            [
+              "Year",
+              "day",
+              "unit= day",
+              "Transition probability(Year)",
+              ""
+            ],
+            [
+              "1",
+              "365",
+              "365",
+              "0.024283",
+              "2.43%"
+            ],
+            [
+              "2",
+              "730",
+              "",
+              "0.01628",
+              "1.63%"
+            ],
+            [
+              "3",
+              "1095",
+              "",
+              "0.014195",
+              "1.42%"
+            ],
+            [
+              "4",
+              "1460",
+              "",
+              "0.01299",
+              "1.30%"
+            ],
+            [
+              "5",
+              "1825",
+              "",
+              "0.012162",
+              "1.22%"
+            ],
+            [
+              "6",
+              "2190",
+              "",
+              "0.011539",
+              "1.15%"
+            ],
+            [
+              "7",
+              "2555",
+              "",
+              "0.011046",
+              "1.10%"
+            ],
+            [
+              "8",
+              "2920",
+              "",
+              "0.010641",
+              "1.06%"
+            ],
+            [
+              "9",
+              "3285",
+              "",
+              "0.010299",
+              "1.03%"
+            ],
+            [
+              "10",
+              "3650",
+              "",
+              "0.010004",
+              "1.00%"
+            ]
+          ]
+        },
+        {
+          "t": "try",
+          "page": 23,
+          "id": "econ-12-weibull",
+          "title": "Weibull 모형의 연도별 전이확률",
+          "code": "lambda <- exp(-8.058897)         # _con\ngamma <- 0.7378419               # p\nu <- 365\nH <- function(t) lambda * t^gamma   # 누적위험\nyear <- 1:5\ntp <- 1 - exp(H((year - 1) * u) - H(year * u))\nround(lambda, 9)\ndata.frame(year, tp = round(tp, 6))",
+          "answer": "[1] 0.000316275\n  year       tp\n1    1 0.024283\n2    2 0.016280\n3    3 0.014195\n4    4 0.012990\n5    5 0.012162",
+          "checks": [
+            "0.000316275",
+            "0.024283",
+            "0.01628",
+            "0.014195"
+          ]
         }
       ]
     },
@@ -584,10 +2782,293 @@
       "id": "markov-assumption",
       "title": "Markov assumption 제약의 완화",
       "pages": [
+        24,
+        25,
         26
       ],
       "basis": "number",
       "body": [
+        {
+          "t": "h3",
+          "text": "1. Markov Assumption",
+          "page": 24,
+          "from": "original"
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "No memory : 과거에 환자에게서 무슨 일이 발생했는지에 대한 기억이 없음"
+            },
+            {
+              "text": "많은 연구들에서 문제가 되지 않을 수 있음"
+            },
+            {
+              "text": "Cancer model에서처럼 과거에 환자가 Local, Regional 어느 state에서 얼마 나 머물렀는가 등은 현재 state에서 remission state(관해 상태)로 전이되는데 영향을 줄 수 있음."
+            }
+          ],
+          "page": 24,
+          "from": "original"
+        },
+        {
+          "t": "diagram",
+          "page": 24,
+          "from": "image",
+          "spec": {
+            "type": "states",
+            "title": "전이확률이 이전 이력과 무관한 모형",
+            "col": 190,
+            "row": 90,
+            "nodes": [
+              {
+                "id": "l",
+                "label": "Local\nrecurrence",
+                "x": 0,
+                "y": 0,
+                "tone": "red"
+              },
+              {
+                "id": "g",
+                "label": "Regional\nrecurrence",
+                "x": 0,
+                "y": 1,
+                "tone": "yellow"
+              },
+              {
+                "id": "r",
+                "label": "Remission",
+                "x": 1,
+                "y": 0.5,
+                "tone": "green"
+              },
+              {
+                "id": "d",
+                "label": "Death",
+                "x": 2,
+                "y": 0.5,
+                "tone": "violet"
+              }
+            ],
+            "edges": [
+              {
+                "from": "l",
+                "to": "r",
+                "label": "T= 3 yrs"
+              },
+              {
+                "from": "g",
+                "to": "r",
+                "label": "T= 8 yrs",
+                "labelAt": [
+                  0,
+                  26
+                ]
+              },
+              {
+                "from": "r",
+                "to": "d",
+                "dashed": true
+              }
+            ],
+            "notes": [
+              {
+                "x": 1.75,
+                "y": 1.35,
+                "text": "Transition probabilities equal\nregardless of timings or\ndirections of earlier transitions",
+                "box": true
+              }
+            ]
+          }
+        },
+        {
+          "t": "figure",
+          "page": 24,
+          "src": "kb/figures/econ-12/p24-original.webp",
+          "width": 497,
+          "height": 183,
+          "original": true,
+          "kind": "diagram",
+          "rebuilt": "svg"
+        },
+        {
+          "t": "h3",
+          "text": "2. semi-Markov processes",
+          "page": 25,
+          "from": "original"
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "Build memory : State를 추가해서 memory를 구축함"
+            },
+            {
+              "text": "Tunnel state : Markov model에 memory를 추가해서 time-dependency를 도입"
+            }
+          ],
+          "page": 25,
+          "from": "original"
+        },
+        {
+          "t": "diagram",
+          "page": 25,
+          "from": "image",
+          "spec": {
+            "type": "states",
+            "title": "재발 유형과 경과 연수를 나눈 모형",
+            "col": 175,
+            "row": 110,
+            "nodes": [
+              {
+                "id": "l",
+                "label": "Local recurrence",
+                "x": 0,
+                "y": 0,
+                "tone": "red"
+              },
+              {
+                "id": "l1",
+                "label": "Remission",
+                "sub": "(Y1 LR)",
+                "x": 1,
+                "y": 0,
+                "tone": "green"
+              },
+              {
+                "id": "l2",
+                "label": "Remission",
+                "sub": "(Y2 LR)",
+                "x": 2,
+                "y": 0,
+                "tone": "green"
+              },
+              {
+                "id": "l3",
+                "label": "Remission",
+                "sub": "(Y>2 LR)",
+                "x": 3,
+                "y": 0,
+                "tone": "green"
+              },
+              {
+                "id": "d",
+                "label": "Death",
+                "x": 1.5,
+                "y": 1,
+                "tone": "violet"
+              },
+              {
+                "id": "g",
+                "label": "Regional\nrecurrence",
+                "x": 0,
+                "y": 2,
+                "tone": "yellow"
+              },
+              {
+                "id": "g1",
+                "label": "Remission",
+                "sub": "(Y1 RR)",
+                "x": 1,
+                "y": 2,
+                "tone": "orange"
+              },
+              {
+                "id": "g2",
+                "label": "Remission",
+                "sub": "(Y2 RR)",
+                "x": 2,
+                "y": 2,
+                "tone": "orange"
+              },
+              {
+                "id": "g3",
+                "label": "Remission",
+                "sub": "(Y>2 RR)",
+                "x": 3,
+                "y": 2,
+                "tone": "orange"
+              }
+            ],
+            "edges": [
+              {
+                "from": "l",
+                "to": "l1"
+              },
+              {
+                "from": "l1",
+                "to": "l2"
+              },
+              {
+                "from": "l2",
+                "to": "l3"
+              },
+              {
+                "from": "g",
+                "to": "g1"
+              },
+              {
+                "from": "g1",
+                "to": "g2"
+              },
+              {
+                "from": "g2",
+                "to": "g3"
+              },
+              {
+                "from": "l",
+                "to": "d"
+              },
+              {
+                "from": "l1",
+                "to": "d"
+              },
+              {
+                "from": "l2",
+                "to": "d"
+              },
+              {
+                "from": "l3",
+                "to": "d"
+              },
+              {
+                "from": "g",
+                "to": "d"
+              },
+              {
+                "from": "g1",
+                "to": "d"
+              },
+              {
+                "from": "g2",
+                "to": "d"
+              },
+              {
+                "from": "g3",
+                "to": "d"
+              }
+            ],
+            "loops": [
+              {
+                "id": "l3",
+                "side": "top"
+              },
+              {
+                "id": "g3",
+                "side": "top"
+              }
+            ]
+          }
+        },
+        {
+          "t": "figure",
+          "page": 25,
+          "src": "kb/figures/econ-12/p25-original.webp",
+          "width": 580,
+          "height": 273,
+          "original": true,
+          "kind": "diagram",
+          "rebuilt": "svg"
+        },
         {
           "t": "h3",
           "text": "3. Micro-simulation",
@@ -632,5 +3113,9 @@
     "by": "Claude Code (편집 시안)",
     "date": "2026-12-29",
     "rules": "verbatim"
+  },
+  "math": {
+    "by": "Claude Code (편집 시안)",
+    "date": "2026-12-29"
   }
 }

@@ -43,7 +43,7 @@
           "page": 5
         },
         {
-          "t": "h3",
+          "t": "h4",
           "text": "1. 임상연구 (NIH)",
           "page": 5
         },
@@ -52,75 +52,50 @@
           "items": [
             {
               "text": "임상연구는, 특정 개인이나 인구집단, 인체 유래의 조직이나 검체, 행동현상들에 대하여, 연구자가 직접 살아있는 사람과 접촉하여 시행하는 연구임.",
-              "level": 1
+              "level": 0
             },
             {
               "text": "임상연구는 다음의 세 경우를 모두 포함한다",
-              "level": 1
+              "level": 0
             },
             {
               "text": "Patient oriented research (질환기전, 치료, 임상시험 등)",
-              "level": 2
+              "level": 1
             },
             {
               "text": "Epidemiologic and behavioral studies (역학, 행동과학)",
-              "level": 2
+              "level": 1
             },
             {
               "text": "Outcome and health service research (비교효과연구)",
-              "level": 2
+              "level": 1
             }
           ],
           "page": 5
         },
         {
           "t": "p",
-          "text": "http://www.nichd.nih.gov/health/clinicalresearch/clinical-researchers/Pages/index.aspx5",
+          "text": "http://www.nichd.nih.gov/health/clinicalresearch/clinical-researchers/Pages/index.aspx",
           "page": 5
         },
         {
-          "t": "h3",
-          "text": "임상연구 정의",
-          "page": 6
-        },
-        {
-          "t": "p",
+          "t": "h4",
           "text": "2. 인간대상연구 (생명윤리법)",
           "page": 6
         },
         {
           "t": "p",
-          "text": "\"인간대상연구\"란 사람을 대상으로 물리적으로 개입하거나 의사소통, 대",
+          "text": "\"인간대상연구\"란 사람을 대상으로 물리적으로 개입하거나 의사소통, 대인 접촉 등의 상호작용을 통하여 수행하는 연구 또는 개인을 식별할 수 있는 정보를 이용하는 연구로서 보건복지부령으로 정하는 연구를 말한다.",
           "page": 6
         },
         {
           "t": "p",
-          "text": "인 접촉 등의 상호작용을 통하여 수행하는 연구 또는 개인을 식별할 수",
+          "text": "국가법령정보센터, 생명윤리 및 안전에 관한 법률",
           "page": 6
         },
         {
-          "t": "p",
-          "text": "있는 정보를 이용하는 연구로서 보건복지부령으로 정하는 연구를 말한",
-          "page": 6
-        },
-        {
-          "t": "p",
-          "text": "다.",
-          "page": 6
-        },
-        {
-          "t": "p",
-          "text": "국가법령정보센터, 생명윤리 및 안전에 관한 법률 6",
-          "page": 6
-        },
-        {
-          "t": "list",
-          "items": [
-            {
-              "text": "임상연구의 목적",
-              "level": 0
-            }
-          ],
+          "t": "h3",
+          "text": "임상연구의 목적",
           "page": 7
         },
         {
@@ -133,7 +108,7 @@
           "items": [
             {
               "text": "계통적 질서의 발견을 통한 '건강-질병'에 대한 이해를 높임",
-              "level": 1
+              "level": 0
             }
           ],
           "page": 7
@@ -147,49 +122,39 @@
           "t": "list",
           "items": [
             {
-              "text": "'건강-질병'을 설명할 수 있는 일반 원칙을 확립하고 이를 통",
-              "level": 1
-            }
-          ],
-          "page": 7
-        },
-        {
-          "t": "p",
-          "text": "한 예측을 시행함 3. 건강의 향상",
-          "page": 7
-        },
-        {
-          "t": "list",
-          "items": [
-            {
-              "text": "새로 발견된 지식을 통해 '건강-질병'을 다룰 수 있는 의술을",
-              "level": 1
-            }
-          ],
-          "page": 7
-        },
-        {
-          "t": "p",
-          "text": "개발함.",
-          "page": 7
-        },
-        {
-          "t": "p",
-          "text": "신영수 등 : 의학연구방법론, 서울대학교출판문화원 7",
-          "page": 7
-        },
-        {
-          "t": "list",
-          "items": [
-            {
-              "text": "임상연구의 윤리성",
+              "text": "'건강-질병'을 설명할 수 있는 일반 원칙을 확립하고 이를 통한 예측을 시행함",
               "level": 0
             }
           ],
+          "page": 7
+        },
+        {
+          "t": "h4",
+          "text": "3. 건강의 향상",
+          "page": 7
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "새로 발견된 지식을 통해 '건강-질병'을 다룰 수 있는 의술을 개발함.",
+              "level": 0
+            }
+          ],
+          "page": 7
+        },
+        {
+          "t": "p",
+          "text": "신영수 등 : 의학연구방법론, 서울대학교출판문화원",
+          "page": 7
+        },
+        {
+          "t": "h3",
+          "text": "임상연구의 윤리성",
           "page": 8
         },
         {
-          "t": "h5",
+          "t": "h4",
           "text": "1. 대표적인 비 윤리적 연구들",
           "page": 8
         },
@@ -198,21 +163,21 @@
           "items": [
             {
               "text": "2차 대전 Nazi 의사들 연구",
-              "level": 1
+              "level": 0
             },
             {
               "text": "일본 731부대 실험",
-              "level": 1
+              "level": 0
             },
             {
               "text": "The Tuskegee Study",
-              "level": 1
+              "level": 0
             }
           ],
           "page": 8
         },
         {
-          "t": "h5",
+          "t": "h4",
           "text": "2. 임상연구의 윤리적 장치들",
           "page": 8
         },
@@ -221,185 +186,213 @@
           "items": [
             {
               "text": "헬싱키선언",
-              "level": 1
+              "level": 0
             },
             {
               "text": "IRB",
-              "level": 1
+              "level": 0
             },
             {
               "text": "ICH - GCP",
-              "level": 1
+              "level": 0
             },
             {
               "text": "기타 임상연구 관련 법령들 : 생명윤리법, 개인정보보호법",
-              "level": 1
+              "level": 0
             }
           ],
           "page": 8
         },
         {
           "t": "figure",
-          "page": 9
-        },
-        {
-          "t": "list",
-          "items": [
-            {
-              "text": "임상연구의 윤리성",
-              "level": 0
-            }
-          ],
-          "page": 10
+          "page": 9,
+          "src": "kb/figures/bios-04/p09-replaced.webp",
+          "width": 677,
+          "height": 152,
+          "replaced": true,
+          "kind": "notice"
         },
         {
           "t": "figure",
-          "page": 10
+          "page": 10,
+          "src": "kb/figures/bios-04/p10-1.webp",
+          "width": 787,
+          "height": 446,
+          "kind": "screen"
         },
         {
-          "t": "list",
-          "items": [
-            {
-              "text": "임상연구의 과학성",
-              "level": 0
-            }
-          ],
+          "t": "figure",
+          "page": 10,
+          "src": "kb/figures/bios-04/p10-2.webp",
+          "width": 494,
+          "height": 37,
+          "kind": "screen"
+        },
+        {
+          "t": "h3",
+          "text": "임상연구의 과학성",
           "page": 11
         },
         {
-          "t": "p",
+          "t": "h4",
           "text": "1. 인과관계 추론의 유의 사항들",
           "page": 11
         },
         {
-          "t": "p",
-          "text": "의자에 오 래 앉아 있 비만",
-          "page": 11
-        },
-        {
-          "t": "p",
-          "text": "는 습관 11",
-          "page": 11
+          "t": "list",
+          "page": 11,
+          "from": "image",
+          "items": [
+            {
+              "text": "Error"
+            },
+            {
+              "text": "Bias"
+            },
+            {
+              "text": "Confounding factors, Effect modifier"
+            },
+            {
+              "text": "Effect – cause (Counterfactual)"
+            },
+            {
+              "text": "→ 위 네 가지: False",
+              "level": 1
+            },
+            {
+              "text": "Cause-effect : Truth"
+            }
+          ]
         },
         {
           "t": "figure",
-          "page": 11
+          "page": 11,
+          "src": "kb/figures/bios-04/p11-1.webp",
+          "width": 696,
+          "height": 293,
+          "kind": "diagram",
+          "rebuilt": "text"
         },
         {
           "t": "list",
           "items": [
             {
-              "text": "임상연구의 과학성",
+              "text": "에러(Error) : 개인들에서 발생하는 참 값과의 차이 (키, 몸무게 등)",
               "level": 0
             },
             {
-              "text": "에러(Error) : 개인들에서 발생하는 참 값과의 차이 (키, 몸",
-              "level": 1
-            }
-          ],
-          "page": 12
-        },
-        {
-          "t": "p",
-          "text": "무게 등)",
-          "page": 12
-        },
-        {
-          "t": "list",
-          "items": [
+              "text": "바이어스(Bias) : 연구 설계와 수행 과정의 오류에 의해 발생하는 경우 (비만 측정 -> 체중계)",
+              "level": 0
+            },
             {
-              "text": "바이어스(Bias) : 연구 설계와 수행 과정의 오류에 의해 발",
-              "level": 1
-            }
-          ],
-          "page": 12
-        },
-        {
-          "t": "p",
-          "text": "생하는 경우 (비만 측정 -> 체중계)",
-          "page": 12
-        },
-        {
-          "t": "list",
-          "items": [
+              "text": "혼란변수(Confounding factor) : 인과관계에서 원인 변수와 연관성이 있으면서 그 영향으로 결과변수에 영향을 미침. (커피 -> 심근경색)",
+              "level": 0
+            },
             {
-              "text": "혼란변수(Confounding factor) : 인과관계에서 원인 변수와",
-              "level": 1
-            }
-          ],
-          "page": 12
-        },
-        {
-          "t": "p",
-          "text": "연관성이 있으면서 그 영향으로 결과변수에 영향을 미침. (커 피 -> 심근경색)",
-          "page": 12
-        },
-        {
-          "t": "list",
-          "items": [
-            {
-              "text": "역 인과관계(Reverse Causality) : 원인과 결과가 바뀌어 해",
-              "level": 1
-            }
-          ],
-          "page": 12
-        },
-        {
-          "t": "p",
-          "text": "석됨 (의자에 앉아 있는 시간 -> 비만 ?)",
-          "page": 12
-        },
-        {
-          "t": "p",
-          "text": "의자에 오 래 앉아 있 비만",
-          "page": 12
-        },
-        {
-          "t": "p",
-          "text": "는 습관 12",
-          "page": 12
-        },
-        {
-          "t": "list",
-          "items": [
-            {
-              "text": "임상연구의 과학성",
+              "text": "역 인과관계(Reverse Causality) : 원인과 결과가 바뀌어 해석됨 (의자에 앉아 있는 시간 -> 비만 ?)",
               "level": 0
             }
           ],
-          "page": 13
+          "page": 12
+        },
+        {
+          "t": "diagram",
+          "spec": {
+            "type": "states",
+            "title": "역 인과관계: 앉아 있는 습관과 비만",
+            "col": 260,
+            "nodes": [
+              {
+                "id": "a",
+                "label": "의자에 오래 앉아 있는\n습관",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "b",
+                "label": "비만",
+                "x": 1,
+                "y": 0
+              }
+            ],
+            "edges": [
+              {
+                "from": "a",
+                "to": "b"
+              }
+            ]
+          },
+          "page": 12,
+          "from": "image"
         },
         {
           "t": "p",
-          "text": "커피 심근경색",
+          "text": "Hulley et al. Designing Clinical research, Wolters Kluwer, 2015",
           "page": 13
         },
         {
-          "t": "p",
-          "text": "Hulley et al. Designing Clinical research, Wolters Kluwer, 2015 1313",
-          "page": 13
+          "t": "diagram",
+          "spec": {
+            "type": "states",
+            "title": "커피와 심근경색의 관계",
+            "col": 260,
+            "nodes": [
+              {
+                "id": "c",
+                "label": "커피",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "m",
+                "label": "심근경색",
+                "x": 1,
+                "y": 0
+              }
+            ],
+            "edges": [
+              {
+                "from": "c",
+                "to": "m",
+                "both": true,
+                "offset": -8
+              },
+              {
+                "from": "c",
+                "to": "m",
+                "offset": 8
+              }
+            ]
+          },
+          "page": 13,
+          "from": "image"
         },
         {
           "t": "figure",
-          "page": 14
+          "page": 14,
+          "src": "kb/figures/bios-04/p14-replaced.webp",
+          "width": 677,
+          "height": 167,
+          "replaced": true,
+          "kind": "notice"
         },
         {
           "t": "figure",
-          "page": 15
+          "page": 15,
+          "src": "kb/figures/bios-04/p15-replaced.webp",
+          "width": 677,
+          "height": 167,
+          "replaced": true,
+          "kind": "notice"
         },
         {
           "t": "figure",
-          "page": 16
-        },
-        {
-          "t": "list",
-          "items": [
-            {
-              "text": "임상연구의 과학성",
-              "level": 0
-            }
-          ],
-          "page": 17
+          "page": 16,
+          "src": "kb/figures/bios-04/p16-replaced.webp",
+          "width": 677,
+          "height": 167,
+          "replaced": true,
+          "kind": "notice"
         },
         {
           "t": "h4",
@@ -410,44 +403,23 @@
           "t": "list",
           "items": [
             {
-              "text": "인과관계 규명과 관련성이 적인 연구 : 기술연구",
-              "level": 1
-            }
-          ],
-          "page": 17
-        },
-        {
-          "t": "p",
-          "text": "(descriptive study- 환자증례보고, 환자군 연구)",
-          "page": 17
-        },
-        {
-          "t": "list",
-          "items": [
-            {
-              "text": "연구설계 : RCT, 관찰연구 (제한, 매칭), 질적연구",
-              "level": 1
+              "text": "인과관계 규명과 관련성이 적인 연구 : 기술연구 (descriptive study- 환자증례보고, 환자군 연구)",
+              "level": 0
             },
             {
-              "text": "결과해석 : 층화분석, 다변수보정, 매칭(Propensity score",
-              "level": 1
-            }
-          ],
-          "page": 17
-        },
-        {
-          "t": "p",
-          "text": "matching 등)",
-          "page": 17
-        },
-        {
-          "t": "list",
-          "items": [
+              "text": "연구설계 : RCT, 관찰연구 (제한, 매칭), 질적연구",
+              "level": 0
+            },
             {
-              "text": "임상연구의 사회성, 역사성",
+              "text": "결과해석 : 층화분석, 다변수보정, 매칭(Propensity score matching 등)",
               "level": 0
             }
           ],
+          "page": 17
+        },
+        {
+          "t": "h3",
+          "text": "임상연구의 사회성, 역사성",
           "page": 18
         },
         {
@@ -460,44 +432,66 @@
           "items": [
             {
               "text": "Samuel A. Cartwright(1793) : Drapetomania",
-              "level": 1
+              "level": 0
             },
             {
               "text": "Oh et al.(2017) : 한약재의 간 손상 영향 역학 연구",
-              "level": 1
+              "level": 0
             }
           ],
           "page": 18
         },
         {
           "t": "figure",
-          "page": 19
+          "page": 19,
+          "src": "kb/figures/bios-04/p19-replaced.webp",
+          "width": 677,
+          "height": 129,
+          "replaced": true,
+          "kind": "notice"
         },
         {
           "t": "figure",
-          "page": 20
+          "page": 20,
+          "src": "kb/figures/bios-04/p20-replaced.webp",
+          "width": 677,
+          "height": 129,
+          "replaced": true,
+          "kind": "notice"
         },
         {
           "t": "figure",
-          "page": 21
+          "page": 21,
+          "src": "kb/figures/bios-04/p21-replaced.webp",
+          "width": 677,
+          "height": 129,
+          "replaced": true,
+          "kind": "notice"
         },
         {
           "t": "figure",
-          "page": 22
-        },
-        {
-          "t": "list",
-          "items": [
-            {
-              "text": "임상연구의 사회성, 역사성",
-              "level": 0
-            }
-          ],
-          "page": 23
+          "page": 22,
+          "src": "kb/figures/bios-04/p22-replaced.webp",
+          "width": 677,
+          "height": 129,
+          "replaced": true,
+          "kind": "notice"
         },
         {
           "t": "figure",
-          "page": 23
+          "page": 23,
+          "src": "kb/figures/bios-04/p23-1.webp",
+          "width": 747,
+          "height": 288,
+          "kind": "screen"
+        },
+        {
+          "t": "figure",
+          "page": 23,
+          "src": "kb/figures/bios-04/p23-2.webp",
+          "width": 733,
+          "height": 94,
+          "kind": "screen"
         }
       ]
     },
@@ -547,17 +541,12 @@
       "basis": "number",
       "body": [
         {
-          "t": "list",
-          "items": [
-            {
-              "text": "연구 방식과 데이터 처리에 따른 분류",
-              "level": 0
-            }
-          ],
+          "t": "h3",
+          "text": "연구 방식과 데이터 처리에 따른 분류",
           "page": 24
         },
         {
-          "t": "h3",
+          "t": "h4",
           "text": "1. 질적 연구",
           "page": 24
         },
@@ -565,15 +554,10 @@
           "t": "list",
           "items": [
             {
-              "text": "참여관찰, 포커스 그룹 인터뷰, 심층 인터뷰, 사례연구, 민속",
-              "level": 1
+              "text": "참여관찰, 포커스 그룹 인터뷰, 심층 인터뷰, 사례연구, 민속지학연구",
+              "level": 0
             }
           ],
-          "page": 24
-        },
-        {
-          "t": "p",
-          "text": "지학연구",
           "page": 24
         },
         {
@@ -586,37 +570,32 @@
           "items": [
             {
               "text": "기술 연구(Descriptive study) : 환자 사례 보고, 환자군 연구",
-              "level": 1
+              "level": 0
             },
             {
-              "text": "분석 연구(Analytic study) : 단면조사연구, 환자 대조군 연구",
-              "level": 1
-            }
-          ],
-          "page": 24
-        },
-        {
-          "t": "p",
-          "text": ", 코호트 연구, 임상시험 등",
-          "page": 24
-        },
-        {
-          "t": "figure",
-          "page": 25
-        },
-        {
-          "t": "figure",
-          "page": 26
-        },
-        {
-          "t": "list",
-          "items": [
-            {
-              "text": "연구 방식과 데이터 처리에 따른 분류",
+              "text": "분석 연구(Analytic study) : 단면조사연구, 환자 대조군 연구, 코호트 연구, 임상시험 등",
               "level": 0
             }
           ],
-          "page": 27
+          "page": 24
+        },
+        {
+          "t": "figure",
+          "page": 25,
+          "src": "kb/figures/bios-04/p25-replaced.webp",
+          "width": 693,
+          "height": 211,
+          "replaced": true,
+          "kind": "notice"
+        },
+        {
+          "t": "figure",
+          "page": 26,
+          "src": "kb/figures/bios-04/p26-replaced.webp",
+          "width": 677,
+          "height": 190,
+          "replaced": true,
+          "kind": "notice"
         },
         {
           "t": "h4",
@@ -628,96 +607,113 @@
           "items": [
             {
               "text": "환자 사례 보고(Case report)",
-              "level": 1
+              "level": 0
             },
             {
               "text": "환자(사례)군 연구(Case series study)",
-              "level": 1
+              "level": 0
             },
             {
               "text": "단면조사연구(Cross sectional study)",
-              "level": 1
+              "level": 0
             },
             {
               "text": "환자 대조군 연구(Case control study)",
-              "level": 1
+              "level": 0
             },
             {
               "text": "코호트 연구(Cohrot study)",
-              "level": 1
+              "level": 0
             },
             {
               "text": "임상시험 (Clinical trials)",
-              "level": 1
+              "level": 0
             },
             {
               "text": "2차 자료 원 연구 – 공공 데이터(빅데이터) 분석 연구",
-              "level": 1
+              "level": 0
             },
             {
               "text": "진단 검사법 연구",
-              "level": 1
+              "level": 0
             },
             {
               "text": "중개연구 (임상연구)",
-              "level": 1
+              "level": 0
             },
             {
               "text": "비교효과연구",
-              "level": 1
+              "level": 0
             },
             {
               "text": "경제성평가 연구 (임상시험 병행 경제성평가)",
-              "level": 1
+              "level": 0
             }
           ],
           "page": 27
         },
         {
           "t": "figure",
-          "page": 28
+          "page": 28,
+          "src": "kb/figures/bios-04/p28-replaced.webp",
+          "width": 677,
+          "height": 152,
+          "replaced": true,
+          "kind": "notice"
+        },
+        {
+          "t": "h3",
+          "text": "임상연구와 근거 수준",
+          "page": 29
         },
         {
           "t": "list",
           "items": [
             {
-              "text": "임상연구와 근거 수준",
+              "text": "환자 사례 보고(Case report)",
               "level": 0
             },
             {
-              "text": "환자 사례 보고(Case report)",
-              "level": 1
-            },
-            {
-              "text": "환자군 연구(Case series study) 근거수준 낮음",
-              "level": 1
+              "text": "환자군 연구(Case series study)",
+              "level": 0
             },
             {
               "text": "단면조사연구(Cross sectional study)",
-              "level": 1
+              "level": 0
             },
             {
               "text": "환자 대조군 연구(Case control study)",
-              "level": 1
+              "level": 0
             },
             {
               "text": "코호트 연구(Cohrot study)",
-              "level": 1
+              "level": 0
             },
             {
               "text": "무작위배정 임상시험 (RCT)",
-              "level": 1
+              "level": 0
             },
             {
-              "text": "체계적 문헌고찰, Meta 분석 근거수준 높음",
-              "level": 1
+              "text": "체계적 문헌고찰, Meta 분석",
+              "level": 0
             }
           ],
           "page": 29
         },
         {
+          "t": "p",
+          "page": 29,
+          "text": "근거수준 낮음 → 근거수준 높음",
+          "from": "image"
+        },
+        {
           "t": "figure",
-          "page": 30
+          "page": 30,
+          "src": "kb/figures/bios-04/p30-replaced.webp",
+          "width": 677,
+          "height": 175,
+          "replaced": true,
+          "kind": "notice"
         },
         {
           "t": "h3",
@@ -729,49 +725,43 @@
           "items": [
             {
               "text": "정의",
+              "level": 0
+            },
+            {
+              "text": "한 환자 또는 소수의 환자의 드문 의학적 현상을 기술하는 연구로서, 특이한 질병의 보고, 특정 요인의 연관 가능성, 치료법의 발전 가능성 등을 보고함",
               "level": 1
             },
             {
-              "text": "한 환자 또는 소수의 환자의 드문 의학적 현상을 기술하는 연구로서,",
-              "level": 2
-            }
-          ],
-          "page": 31
-        },
-        {
-          "t": "p",
-          "text": "특이한 질병의 보고, 특정 요인의 연관 가능성, 치료법의 발전 가능성 등을 보고함",
-          "page": 31
-        },
-        {
-          "t": "list",
-          "items": [
-            {
               "text": "장단점",
-              "level": 1
+              "level": 0
             },
             {
               "text": "장점 : 단순한 분석 및 결과 보고",
-              "level": 2
-            },
-            {
-              "text": "단점 : 기술통계, 분석통계 (추정, 검정)연구를 모두 할 수 없음",
-              "level": 2
-            },
-            {
-              "text": "연구사례",
               "level": 1
             },
             {
+              "text": "단점 : 기술통계, 분석통계 (추정, 검정)연구를 모두 할 수 없음",
+              "level": 1
+            },
+            {
+              "text": "연구사례",
+              "level": 0
+            },
+            {
               "text": "마비성 사시에 대한 외안근 전침요법 치료 사례",
-              "level": 2
+              "level": 1
             }
           ],
           "page": 31
         },
         {
           "t": "figure",
-          "page": 32
+          "page": 32,
+          "src": "kb/figures/bios-04/p32-replaced.webp",
+          "width": 677,
+          "height": 152,
+          "replaced": true,
+          "kind": "notice"
         },
         {
           "t": "h3",
@@ -783,51 +773,51 @@
           "items": [
             {
               "text": "정의",
-              "level": 1
+              "level": 0
             },
             {
-              "text": "동일 환자군 에서의 관심 변수들의 빈도 등을 분석함",
-              "level": 2
+              "text": "동일 환자군에서의 관심 변수들의 빈도 등을 분석함",
+              "level": 1
             },
             {
               "text": "대조군 없이 시행하는 환자들 대상의 연구임.",
-              "level": 2
+              "level": 1
             },
             {
               "text": "질환 인지 초기의 기술(descriptive) 연구에 적합",
-              "level": 2
+              "level": 1
             },
             {
               "text": "장단점",
-              "level": 1
+              "level": 0
             },
             {
               "text": "장점 : 대조군 없이 일정한 샘플링을 거친 후 바로 시행 가능함.",
-              "level": 2
-            },
-            {
-              "text": "기술 통계만 나타냄. 연관성, 인과관계, 유병률, 발병률 연구 불가능.",
-              "level": 2
-            },
-            {
-              "text": "연구 사례",
               "level": 1
             },
             {
-              "text": "1000명의 AIDS 환자군 에서 727명은 동성애 혹은 양성애자 였으며,",
-              "level": 2
+              "text": "기술 통계만 나타냄. 연관성, 인과관계, 유병률, 발병률 연구 불가능.",
+              "level": 1
+            },
+            {
+              "text": "연구 사례",
+              "level": 0
+            },
+            {
+              "text": "1000명의 AIDS 환자군에서 727명은 동성애 혹은 양성애자였으며, 236명은 마약 주사자로 나타남.",
+              "level": 1
             }
           ],
           "page": 33
         },
         {
-          "t": "p",
-          "text": "236명은 마약 주사자 로 나타남.",
-          "page": 33
-        },
-        {
           "t": "figure",
-          "page": 34
+          "page": 34,
+          "src": "kb/figures/bios-04/p34-replaced.webp",
+          "width": 677,
+          "height": 190,
+          "replaced": true,
+          "kind": "notice"
         },
         {
           "t": "h3",
@@ -839,96 +829,72 @@
           "items": [
             {
               "text": "정의",
+              "level": 0
+            },
+            {
+              "text": "표본을 대상으로 단기간에 개개인의 위험요인 노출 여부와 질병 유무를 동시에 조사하는 연구",
               "level": 1
             },
             {
-              "text": "표본을 대상으로 단기간에 개개인의 위험요인 노출 여부와 질병",
-              "level": 2
-            }
-          ],
-          "page": 35
-        },
-        {
-          "t": "p",
-          "text": "유무를 동시에 조사하는 연구",
-          "page": 35
-        },
-        {
-          "t": "list",
-          "items": [
-            {
-              "text": "Prevalence 를 확인하는 연구, 인과관계 보다는 연관성을 확인",
-              "level": 2
+              "text": "Prevalence를 확인하는 연구, 인과관계 보다는 연관성을 확인",
+              "level": 1
             },
             {
               "text": "장단점",
-              "level": 1
+              "level": 0
             },
             {
               "text": "장점 : 비용이 적게 들고, 단기간에 시행할 수 있음.",
-              "level": 2
-            },
-            {
-              "text": "단점 : 질병 발생과 요인과의 시간적 선후 관계를 알 수 없음,",
-              "level": 2
-            }
-          ],
-          "page": 35
-        },
-        {
-          "t": "p",
-          "text": "confounding factor에 의한 해석의 오류 가능성",
-          "page": 35
-        },
-        {
-          "t": "list",
-          "items": [
-            {
-              "text": "연구 사례",
               "level": 1
             },
             {
+              "text": "단점 : 질병 발생과 요인과의 시간적 선후 관계를 알 수 없음, confounding factor에 의한 해석의 오류 가능성",
+              "level": 1
+            },
+            {
+              "text": "연구 사례",
+              "level": 0
+            },
+            {
               "text": "국민건강영양조사 (https://knhanes.cdc.go.kr/knhanes/index.do)",
-              "level": 2
+              "level": 1
             }
           ],
           "page": 35
         },
         {
           "t": "figure",
-          "page": 36
+          "page": 36,
+          "src": "kb/figures/bios-04/p36-replaced.webp",
+          "width": 677,
+          "height": 167,
+          "replaced": true,
+          "kind": "notice"
         },
         {
           "t": "figure",
-          "page": 37
-        },
-        {
-          "t": "list",
-          "items": [
-            {
-              "text": "단면조사연구",
-              "level": 0
-            }
-          ],
-          "page": 38
+          "page": 37,
+          "src": "kb/figures/bios-04/p37-replaced.webp",
+          "width": 677,
+          "height": 190,
+          "replaced": true,
+          "kind": "notice"
         },
         {
           "t": "figure",
-          "page": 38
-        },
-        {
-          "t": "list",
-          "items": [
-            {
-              "text": "단면조사연구",
-              "level": 0
-            }
-          ],
-          "page": 39
+          "page": 38,
+          "src": "kb/figures/bios-04/p38-1.webp",
+          "width": 681,
+          "height": 437,
+          "kind": "screen"
         },
         {
           "t": "figure",
-          "page": 39
+          "page": 39,
+          "src": "kb/figures/bios-04/p39-1.webp",
+          "width": 703,
+          "height": 427,
+          "kind": "screen"
         },
         {
           "t": "h3",
@@ -940,67 +906,87 @@
           "items": [
             {
               "text": "정의",
-              "level": 1
+              "level": 0
             },
             {
               "text": "로마시대의 군대, 함께 행진하는 그룹이라는 뜻",
-              "level": 2
+              "level": 1
             },
             {
               "text": "Outcome이 나타나기 전에 샘플링을 해서 Predictor 변수를 측정함",
-              "level": 2
+              "level": 1
             },
             {
               "text": "일정 기간 동안 follow up 한 후에 Outcome을 확인하여 분석함",
-              "level": 2
+              "level": 1
             },
             {
               "text": "장단점",
-              "level": 1
+              "level": 0
             },
             {
               "text": "장점 : 인과관계 확인이 가능함. 발생률.(incidence rate) 산출.",
-              "level": 2
-            },
-            {
-              "text": "단점 : 비용이 많이 듦. rare한 질환에 대해서는 연구가 어려움.",
-              "level": 2
-            },
-            {
-              "text": "연구 사례",
               "level": 1
             },
             {
-              "text": "미 국 Framingham Heart study (1948 년 , 5209 명 )",
-              "level": 2
+              "text": "단점 : 비용이 많이 듦. rare한 질환에 대해서는 연구가 어려움.",
+              "level": 1
+            },
+            {
+              "text": "연구 사례",
+              "level": 0
+            },
+            {
+              "text": "미국 Framingham Heart study (1948년, 5209명) http://www.framinghamheartstudy.org/",
+              "level": 1
             }
           ],
           "page": 40
         },
         {
-          "t": "p",
-          "text": "http://www.framinghamheartstudy.org/",
-          "page": 40
+          "t": "figure",
+          "page": 41,
+          "src": "kb/figures/bios-04/p41-replaced.webp",
+          "width": 677,
+          "height": 167,
+          "replaced": true,
+          "kind": "notice"
         },
         {
           "t": "figure",
-          "page": 41
+          "page": 42,
+          "src": "kb/figures/bios-04/p42-replaced.webp",
+          "width": 677,
+          "height": 152,
+          "replaced": true,
+          "kind": "notice"
         },
         {
           "t": "figure",
-          "page": 42
+          "page": 43,
+          "src": "kb/figures/bios-04/p43-replaced.webp",
+          "width": 677,
+          "height": 229,
+          "replaced": true,
+          "kind": "notice"
         },
         {
           "t": "figure",
-          "page": 43
+          "page": 44,
+          "src": "kb/figures/bios-04/p44-replaced.webp",
+          "width": 677,
+          "height": 129,
+          "replaced": true,
+          "kind": "notice"
         },
         {
           "t": "figure",
-          "page": 44
-        },
-        {
-          "t": "figure",
-          "page": 45
+          "page": 45,
+          "src": "kb/figures/bios-04/p45-replaced.webp",
+          "width": 677,
+          "height": 190,
+          "replaced": true,
+          "kind": "notice"
         },
         {
           "t": "h3",
@@ -1012,64 +998,52 @@
           "items": [
             {
               "text": "정의",
+              "level": 0
+            },
+            {
+              "text": "질병(outcome)이 있는 집단(case)과 없는 집단(control)을 선정하여 질병에 영향을 주었을 것으로 추정되는 예측변수들과 outcome의 연관성을 연구함.",
               "level": 1
             },
             {
-              "text": "질병(outcome)이 있는 집단(case)과 없는 집단(control)을 선정하여",
-              "level": 2
-            }
-          ],
-          "page": 46
-        },
-        {
-          "t": "p",
-          "text": "질병에 영향을 주었을 것으로 추정되는 예측변수들과 outcome의 연관성을 연구함.",
-          "page": 46
-        },
-        {
-          "t": "list",
-          "items": [
-            {
               "text": "장단점",
-              "level": 1
+              "level": 0
             },
             {
               "text": "장점 : 비용이 적게 듦. 발생률이 낮은 질환에 적용 가능함.",
-              "level": 2
-            },
-            {
-              "text": "단 점 : 한가 지 outcome만 연 구 가 능 함. 정보 의 한 계 가 있 음.",
-              "level": 2
-            }
-          ],
-          "page": 46
-        },
-        {
-          "t": "p",
-          "text": "incidence, prevalence를 구할 수 없음. bias에 취약함",
-          "page": 46
-        },
-        {
-          "t": "list",
-          "items": [
-            {
-              "text": "연구 사례",
               "level": 1
             },
             {
+              "text": "단점 : 한가지 outcome만 연구 가능함. 정보의 한계가 있음. incidence, prevalence를 구할 수 없음. bias에 취약함",
+              "level": 1
+            },
+            {
+              "text": "연구 사례",
+              "level": 0
+            },
+            {
               "text": "임신 중 DES 복용과 생식기 기형암 발생 연구",
-              "level": 2
+              "level": 1
             }
           ],
           "page": 46
         },
         {
           "t": "figure",
-          "page": 47
+          "page": 47,
+          "src": "kb/figures/bios-04/p47-replaced.webp",
+          "width": 705,
+          "height": 221,
+          "replaced": true,
+          "kind": "notice"
         },
         {
           "t": "figure",
-          "page": 48
+          "page": 48,
+          "src": "kb/figures/bios-04/p48-replaced.webp",
+          "width": 677,
+          "height": 229,
+          "replaced": true,
+          "kind": "notice"
         },
         {
           "t": "h3",
@@ -1081,108 +1055,102 @@
           "items": [
             {
               "text": "정의",
+              "level": 0
+            },
+            {
+              "text": "A prospective study comparing the effect and value of interventions and/or interactions against a control in human beings.",
               "level": 1
             },
             {
-              "text": "A prospective study comparing the effect and value of",
-              "level": 2
-            }
-          ],
-          "page": 49
-        },
-        {
-          "t": "p",
-          "text": "interventions and/or interactions against a control in human beings.",
-          "page": 49
-        },
-        {
-          "t": "list",
-          "items": [
-            {
               "text": "연구 주체 별 분류",
-              "level": 1
+              "level": 0
             },
             {
               "text": "SIT : 회사 주도 임상시험, IIT : 연구자 주도 임상시험",
-              "level": 2
+              "level": 1
             },
             {
               "text": "IND, NDA 단계별 분류",
-              "level": 1
+              "level": 0
             },
             {
               "text": "Phase 1 : Clinical pharmacology",
-              "level": 2
+              "level": 1
             },
             {
               "text": "Phase 2 : Clinical investigation",
-              "level": 2
+              "level": 1
             },
             {
               "text": "Phase 3 : Clinical trials",
-              "level": 2
+              "level": 1
             },
             {
               "text": "Phase 4 : Post-marketing surveillance",
-              "level": 2
-            },
-            {
-              "text": "임상 시험 수행 과정",
               "level": 1
-            },
-            {
-              "text": "연구참여자의 모집 : 피험자 동의, 선정 제외 기준 평가",
-              "level": 2
-            },
-            {
-              "text": "기저 조사",
-              "level": 2
-            },
-            {
-              "text": "확률 할당",
-              "level": 2
-            },
-            {
-              "text": "처치 및 추적 관찰",
-              "level": 2
-            },
-            {
-              "text": "결과 분석 및 보고",
-              "level": 2
-            },
-            {
-              "text": "Randomization과 Blinding",
-              "level": 1
-            },
-            {
-              "text": "Randomization : 관찰연구에서 confounding 을 일으키는 성별, 연령",
-              "level": 2
             }
           ],
           "page": 49
         },
         {
-          "t": "p",
-          "text": "등의 인자들을 기저에서 각 군에 고루 할당함",
-          "page": 50
-        },
-        {
           "t": "list",
           "items": [
             {
+              "text": "임상 시험 수행 과정",
+              "level": 0
+            },
+            {
+              "text": "연구참여자의 모집 : 피험자 동의, 선정 제외 기준 평가",
+              "level": 1
+            },
+            {
+              "text": "기저 조사",
+              "level": 1
+            },
+            {
+              "text": "확률 할당",
+              "level": 1
+            },
+            {
+              "text": "처치 및 추적 관찰",
+              "level": 1
+            },
+            {
+              "text": "결과 분석 및 보고",
+              "level": 1
+            },
+            {
+              "text": "Randomization과 Blinding",
+              "level": 0
+            },
+            {
+              "text": "Randomization : 관찰연구에서 confounding을 일으키는 성별, 연령 등의 인자들을 기저에서 각 군에 고루 할당함",
+              "level": 1
+            },
+            {
               "text": "Blinding : 각 군에서 나타나는 outcome의 bias를 없앰.",
-              "level": 2
+              "level": 1
             }
           ],
           "page": 50
         },
         {
           "t": "figure",
-          "page": 51
+          "page": 51,
+          "src": "kb/figures/bios-04/p51-replaced.webp",
+          "width": 677,
+          "height": 167,
+          "replaced": true,
+          "kind": "notice"
         },
         {
           "t": "figure",
-          "page": 52
+          "page": 52,
+          "src": "kb/figures/bios-04/p52-replaced.webp",
+          "width": 756,
+          "height": 304,
+          "replaced": true,
+          "kind": "notice"
         },
         {
           "t": "h3",
@@ -1194,49 +1162,27 @@
           "items": [
             {
               "text": "정의",
+              "level": 0
+            },
+            {
+              "text": "정부에서 제공하는 단면 조사, 코호트, 비용 자료, 사망 자료 등의 원시 데이터를 이용한 연구",
               "level": 1
             },
             {
-              "text": "정부에서 제공하는 단면 조사 , 코호트, 비용 자료, 사망 자료 등의",
-              "level": 2
-            }
-          ],
-          "page": 53
-        },
-        {
-          "t": "p",
-          "text": "원시 데이터를 이용한 연구",
-          "page": 53
-        },
-        {
-          "t": "list",
-          "items": [
-            {
               "text": "장단점",
-              "level": 1
+              "level": 0
             },
             {
               "text": "장점 : 저비용, 짧은 시간에 연구 가능, 대표성",
-              "level": 2
+              "level": 1
             },
             {
-              "text": "단점 : 자료 원의 특성에 따라 단면연구, 코호트 연구의 단점들을",
-              "level": 2
-            }
-          ],
-          "page": 53
-        },
-        {
-          "t": "p",
-          "text": "가짐. 본인 연구와 데이터와의 적합성 떨어짐.",
-          "page": 53
-        },
-        {
-          "t": "list",
-          "items": [
+              "text": "단점 : 자료 원의 특성에 따라 단면연구, 코호트 연구의 단점들을 가짐. 본인 연구와 데이터와의 적합성 떨어짐.",
+              "level": 1
+            },
             {
               "text": "연구 사례",
-              "level": 1
+              "level": 0
             },
             {
               "text": "이명증의 중증도와 삶의 질 상관연구",
@@ -1244,18 +1190,28 @@
             },
             {
               "text": "뇌졸중환자의 기대여명과 삶의 질, QALY에 대한 연구",
-              "level": 2
+              "level": 1
             }
           ],
           "page": 53
         },
         {
           "t": "figure",
-          "page": 54
+          "page": 54,
+          "src": "kb/figures/bios-04/p54-replaced.webp",
+          "width": 677,
+          "height": 152,
+          "replaced": true,
+          "kind": "notice"
         },
         {
           "t": "figure",
-          "page": 55
+          "page": 55,
+          "src": "kb/figures/bios-04/p55-replaced.webp",
+          "width": 677,
+          "height": 152,
+          "replaced": true,
+          "kind": "notice"
         },
         {
           "t": "h3",
@@ -1267,67 +1223,87 @@
           "items": [
             {
               "text": "정의",
-              "level": 1
+              "level": 0
             },
             {
               "text": "각 대안(치료법)들을 비용과 효과의 관점에서 비교 분석하는 연구)",
-              "level": 2
+              "level": 1
             },
             {
               "text": "의료기술평가(HTA), 임상진료지침(CPG), 건강보험, 복지예산",
-              "level": 2
+              "level": 1
             },
             {
               "text": "NICE(영국) NIH(미국)은 국가가 주관하는 임상시험의 의무사항",
-              "level": 2
+              "level": 1
             },
             {
               "text": "장단점",
-              "level": 1
+              "level": 0
             },
             {
               "text": "장점 : 새로운 치료법 개발로 인한 의료비 상승에 대한 효과 검증",
-              "level": 2
-            },
-            {
-              "text": "단점 : 신 연구분야 이므로 연구진 부족",
-              "level": 2
-            },
-            {
-              "text": "연구사례",
               "level": 1
             },
             {
-              "text": "Kim NK : An economic analysis of usual care and acupuncture",
-              "level": 2
+              "text": "단점 : 신 연구분야 이므로 연구진 부족",
+              "level": 1
+            },
+            {
+              "text": "연구사례",
+              "level": 0
+            },
+            {
+              "text": "Kim NK : An economic analysis of usual care and acupuncture collaborative treatment on chronic LBP : A markov model decision analysis, 2010",
+              "level": 1
             }
           ],
           "page": 56
         },
         {
-          "t": "p",
-          "text": "collaborative treatment on chronic LBP : A markov model decision analysis, 2010",
-          "page": 56
+          "t": "figure",
+          "page": 57,
+          "src": "kb/figures/bios-04/p57-replaced.webp",
+          "width": 677,
+          "height": 229,
+          "replaced": true,
+          "kind": "notice"
         },
         {
           "t": "figure",
-          "page": 57
+          "page": 58,
+          "src": "kb/figures/bios-04/p58-replaced.webp",
+          "width": 677,
+          "height": 229,
+          "replaced": true,
+          "kind": "notice"
         },
         {
           "t": "figure",
-          "page": 58
+          "page": 59,
+          "src": "kb/figures/bios-04/p59-replaced.webp",
+          "width": 798,
+          "height": 269,
+          "replaced": true,
+          "kind": "notice"
         },
         {
           "t": "figure",
-          "page": 59
+          "page": 60,
+          "src": "kb/figures/bios-04/p60-replaced.webp",
+          "width": 677,
+          "height": 167,
+          "replaced": true,
+          "kind": "notice"
         },
         {
           "t": "figure",
-          "page": 60
-        },
-        {
-          "t": "figure",
-          "page": 61
+          "page": 61,
+          "src": "kb/figures/bios-04/p61-replaced.webp",
+          "width": 677,
+          "height": 267,
+          "replaced": true,
+          "kind": "notice"
         }
       ]
     },
@@ -1353,13 +1329,12 @@
           "page": 62
         },
         {
-          "t": "p",
-          "text": "Design Component Purpose",
-          "page": 62
-        },
-        {
           "t": "table",
           "rows": [
+            [
+              "Design Component",
+              "Purpose"
+            ],
             [
               "연구 질문",
               "어떤 연구 질문을 다룰 것인가?"
@@ -1526,7 +1501,7 @@
           "t": "list",
           "items": [
             {
-              "text": "Top down 방식으로 결정 : 연구 목적과 전체 연구( 혹은 개발)과정에서의 맥락이 중요",
+              "text": "Top down 방식으로 결정 : 연구 목적과 전체 연구(혹은 개발) 과정에서의 맥락이 중요",
               "level": 0
             },
             {
@@ -1557,7 +1532,7 @@
           "t": "list",
           "items": [
             {
-              "text": "질적 연구 -> 관찰연구(증례, 환자군 연구 등의 기술연구) -> 관찰연구(가 설 검정 연구)",
+              "text": "질적 연구 -> 관찰연구(증례, 환자군 연구 등의 기술연구) -> 관찰연구(가설 검정 연구)",
               "level": 0
             },
             {
@@ -1581,7 +1556,7 @@
           "t": "list",
           "items": [
             {
-              "text": "임상연구 논문에서 Participant, Inclusion criteria, Exclusion criteria 등에 기 술",
+              "text": "임상연구 논문에서 Participant, Inclusion criteria, Exclusion criteria 등에 기술",
               "level": 0
             }
           ],
@@ -1729,8 +1704,60 @@
           "page": 70
         },
         {
+          "t": "table",
+          "page": 70,
+          "from": "image",
+          "rows": [
+            [
+              "항목",
+              "내용"
+            ],
+            [
+              "연구 개요",
+              ""
+            ],
+            [
+              "연구 질문",
+              ""
+            ],
+            [
+              "연구 의의",
+              ""
+            ],
+            [
+              "연구 디자인",
+              ""
+            ],
+            [
+              "연구 대상",
+              ""
+            ],
+            [
+              "변수: 예측 변수",
+              ""
+            ],
+            [
+              "변수: 평가 변수",
+              ""
+            ],
+            [
+              "변수: 혼란 변수",
+              ""
+            ],
+            [
+              "귀무가설, 대립가설",
+              ""
+            ]
+          ]
+        },
+        {
           "t": "figure",
-          "page": 70
+          "page": 70,
+          "src": "kb/figures/bios-04/p70-1.webp",
+          "width": 727,
+          "height": 287,
+          "kind": "table",
+          "rebuilt": "table"
         }
       ]
     },
@@ -1753,55 +1780,74 @@
           "page": 71
         },
         {
-          "t": "h4",
-          "text": "1. Research gap / question",
-          "page": 71
-        },
-        {
-          "t": "p",
-          "text": "2. Hypothesis(가설) : Null hypothesis, Alternative hypothesis",
-          "page": 71
-        },
-        {
-          "t": "p",
-          "text": "3. Research design : Research type, Site, Measurement, Sample size etc. (FINER)",
-          "page": 71
-        },
-        {
-          "t": "h4",
-          "text": "4. Research approval – IRB, FDA etc.",
-          "page": 71
-        },
-        {
-          "t": "h4",
-          "text": "5. Conducting research : Sampling & Data collection",
-          "page": 71
-        },
-        {
-          "t": "h4",
-          "text": "6. Data analysis",
-          "page": 71
-        },
-        {
-          "t": "h4",
-          "text": "7. Interpretation",
+          "t": "list",
+          "items": [
+            {
+              "text": "1. Research gap / question",
+              "level": 0
+            },
+            {
+              "text": "2. Hypothesis(가설) : Null hypothesis, Alternative hypothesis",
+              "level": 0
+            },
+            {
+              "text": "3. Research design : Research type, Site, Measurement, Sample size etc. (FINER)",
+              "level": 0
+            },
+            {
+              "text": "4. Research approval – IRB, FDA etc.",
+              "level": 0
+            },
+            {
+              "text": "5. Conducting research : Sampling & Data collection",
+              "level": 0
+            },
+            {
+              "text": "6. Data analysis",
+              "level": 0
+            },
+            {
+              "text": "7. Interpretation",
+              "level": 0
+            }
+          ],
           "page": 71
         },
         {
           "t": "figure",
-          "page": 72
+          "page": 72,
+          "src": "kb/figures/bios-04/p72-replaced.webp",
+          "width": 677,
+          "height": 244,
+          "replaced": true,
+          "kind": "notice"
         },
         {
           "t": "figure",
-          "page": 73
+          "page": 73,
+          "src": "kb/figures/bios-04/p73-replaced.webp",
+          "width": 677,
+          "height": 206,
+          "replaced": true,
+          "kind": "notice"
         },
         {
           "t": "figure",
-          "page": 74
+          "page": 74,
+          "src": "kb/figures/bios-04/p74-replaced.webp",
+          "width": 677,
+          "height": 129,
+          "replaced": true,
+          "kind": "notice"
         },
         {
           "t": "figure",
-          "page": 75
+          "page": 75,
+          "src": "kb/figures/bios-04/p75-replaced.webp",
+          "width": 677,
+          "height": 129,
+          "replaced": true,
+          "kind": "notice"
         },
         {
           "t": "h3",
@@ -1833,28 +1879,29 @@
           "page": 76
         },
         {
-          "t": "p",
-          "text": "1. Descriptive statistics",
-          "page": 76
-        },
-        {
-          "t": "p",
-          "text": "2. Hypothesis testing : Baseline characteristics, correlation",
-          "page": 76
-        },
-        {
-          "t": "p",
-          "text": "3. Missing mechanism diagnosis and handling missing data : Outcome",
-          "page": 76
-        },
-        {
-          "t": "h4",
-          "text": "4. Outcome analysis",
-          "page": 76
-        },
-        {
-          "t": "h4",
-          "text": "5. Presentation 76",
+          "t": "list",
+          "items": [
+            {
+              "text": "1. Descriptive statistics",
+              "level": 0
+            },
+            {
+              "text": "2. Hypothesis testing : Baseline characteristics, correlation",
+              "level": 0
+            },
+            {
+              "text": "3. Missing mechanism diagnosis and handling missing data : Outcome",
+              "level": 0
+            },
+            {
+              "text": "4. Outcome analysis",
+              "level": 0
+            },
+            {
+              "text": "5. Presentation",
+              "level": 0
+            }
+          ],
           "page": 76
         }
       ]
@@ -1899,12 +1946,233 @@
           "page": 77
         },
         {
-          "t": "figure",
-          "page": 78
+          "t": "h4",
+          "page": 78,
+          "from": "image",
+          "text": "1. Baseline table"
+        },
+        {
+          "t": "table",
+          "page": 78,
+          "from": "image",
+          "rows": [
+            [
+              "",
+              "Treatment: Placebo(0)",
+              "Treatment: treatment (1)",
+              "Total",
+              "p-value"
+            ],
+            [
+              "Sex",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "Female (0)",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "Male (1)",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "Age",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "Mean (SD)",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "20-25",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "26-30",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "SES",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "상위층(1)",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "중위층(2)",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "하위층(3)",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "QOL",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "Mean (SD)",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "MMPI 1st visit",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "Mean (SD)",
+              "",
+              "",
+              "",
+              ""
+            ]
+          ]
         },
         {
           "t": "figure",
-          "page": 79
+          "page": 78,
+          "src": "kb/figures/bios-04/p78-1.webp",
+          "width": 697,
+          "height": 462,
+          "kind": "table",
+          "rebuilt": "table"
+        },
+        {
+          "t": "h4",
+          "page": 79,
+          "from": "image",
+          "text": "2. Correlation between quality of life, Treatment cost, MMPI"
+        },
+        {
+          "t": "table",
+          "page": 79,
+          "from": "image",
+          "rows": [
+            [
+              "",
+              "quality of life",
+              "cost",
+              "mmpi1"
+            ],
+            [
+              "quality of life",
+              "",
+              "",
+              ""
+            ],
+            [
+              "cost",
+              "",
+              "",
+              ""
+            ],
+            [
+              "mmpi1",
+              "",
+              "",
+              ""
+            ]
+          ]
+        },
+        {
+          "t": "h4",
+          "page": 79,
+          "from": "image",
+          "text": "3. MMPI score improvement for both groups"
+        },
+        {
+          "t": "table",
+          "page": 79,
+          "from": "image",
+          "rows": [
+            [
+              "",
+              "Placebo (0) Pre (m±SD)",
+              "Placebo (0) Post (m±SD)",
+              "p-value",
+              "treatment (1) Pre (m±SD)",
+              "treatment (1) Post (m±SD)",
+              "p-value",
+              "p-value (difference)"
+            ],
+            [
+              "MMPI",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "difference",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ]
+          ]
+        },
+        {
+          "t": "p",
+          "page": 79,
+          "from": "image",
+          "text": "Pre and post scores were analyzed using paired t test, and difference between pre and post scores of two groups were analyzed using student t test."
+        },
+        {
+          "t": "figure",
+          "page": 79,
+          "src": "kb/figures/bios-04/p79-1.webp",
+          "width": 611,
+          "height": 461,
+          "kind": "table",
+          "rebuilt": "table"
         },
         {
           "t": "h3",
@@ -1912,8 +2180,155 @@
           "page": 80
         },
         {
+          "t": "diagram",
+          "page": 80,
+          "from": "image",
+          "spec": {
+            "type": "flow",
+            "title": "임상시험 참여자 흐름 (CONSORT)",
+            "col": 230,
+            "row": 72,
+            "w": 200,
+            "nodes": [
+              {
+                "id": "en",
+                "label": "Enrollment",
+                "x": 0,
+                "y": 0,
+                "w": 120,
+                "shape": "pill",
+                "tone": "blue"
+              },
+              {
+                "id": "as",
+                "label": "Assessment for\neligibility (n=63)",
+                "x": 0.9,
+                "y": 0
+              },
+              {
+                "id": "ex",
+                "label": "Excluded (n=3)",
+                "x": 1.9,
+                "y": 0.9
+              },
+              {
+                "id": "ra",
+                "label": "Randomized (n=60)",
+                "x": 0.9,
+                "y": 1.8
+              },
+              {
+                "id": "p1",
+                "label": "Allocated to\nPlacebo group (n=30)",
+                "x": 0,
+                "y": 3
+              },
+              {
+                "id": "al",
+                "label": "Allocation",
+                "x": 1.13,
+                "y": 3,
+                "w": 110,
+                "shape": "pill",
+                "tone": "blue"
+              },
+              {
+                "id": "t1",
+                "label": "Allocated to\nTreatment group (n=30)",
+                "x": 1.8,
+                "y": 3
+              },
+              {
+                "id": "p2",
+                "label": "Lost to follow-up (n=0)",
+                "x": 0,
+                "y": 4
+              },
+              {
+                "id": "fu",
+                "label": "Follow up",
+                "x": 1.13,
+                "y": 4,
+                "w": 110,
+                "shape": "pill",
+                "tone": "blue"
+              },
+              {
+                "id": "t2",
+                "label": "Lost to follow-up (n=0)",
+                "x": 1.8,
+                "y": 4
+              },
+              {
+                "id": "p3",
+                "label": "Analysed (n=30)",
+                "x": 0,
+                "y": 5
+              },
+              {
+                "id": "an",
+                "label": "Analysis",
+                "x": 1.13,
+                "y": 5,
+                "w": 110,
+                "shape": "pill",
+                "tone": "blue"
+              },
+              {
+                "id": "t3",
+                "label": "Analysed (n=30)",
+                "x": 1.8,
+                "y": 5
+              }
+            ],
+            "edges": [
+              {
+                "from": "as",
+                "to": "ra",
+                "route": "M323,64 V146"
+              },
+              {
+                "from": "as",
+                "to": "ex",
+                "route": "M323,105 H430"
+              },
+              {
+                "from": "ra",
+                "to": "p1",
+                "down": true
+              },
+              {
+                "from": "ra",
+                "to": "t1",
+                "down": true
+              },
+              {
+                "from": "p1",
+                "to": "p2"
+              },
+              {
+                "from": "p2",
+                "to": "p3"
+              },
+              {
+                "from": "t1",
+                "to": "t2"
+              },
+              {
+                "from": "t2",
+                "to": "t3"
+              }
+            ]
+          }
+        },
+        {
           "t": "figure",
-          "page": 80
+          "page": 80,
+          "src": "kb/figures/bios-04/p80-1.webp",
+          "width": 548,
+          "height": 427,
+          "kind": "diagram",
+          "rebuilt": "svg"
         }
       ]
     }
@@ -1923,5 +2338,14 @@
     "date": "2026-12-29",
     "digest": "8866e72f7d37ffd6"
   },
-  "updated": "2026-12-29"
+  "updated": "2026-12-29",
+  "math": {
+    "by": "Claude Code (편집 시안)",
+    "date": "2026-12-29"
+  },
+  "edited": {
+    "by": "Claude Code (편집 시안)",
+    "date": "2026-12-29",
+    "rules": "verbatim"
+  }
 }

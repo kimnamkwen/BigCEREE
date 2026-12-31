@@ -11,6 +11,8 @@
   --surface-soft: #f1f7fb;
   --top-height: 56px;
   --radius: 10px;
+  /* Light pages only: no dark theme (no new colours in this design pass). */
+  color-scheme: light;
 }
 
 * { box-sizing: border-box; }
@@ -24,9 +26,10 @@ body.kb {
 }
 a { color: var(--primary); }
 .kb-visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.kb-skip { position: fixed; z-index: 30; top: 8px; left: 8px; padding: 6px 12px; border-radius: 6px; background: var(--primary); color: #fff; text-decoration: none; }
+.kb-skip { position: fixed; z-index: 30; top: 8px; left: 8px; display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 6px; background: var(--primary); color: #fff; text-decoration: none; }
 .kb-skip:not(:focus) { clip-path: inset(50%); }
-:focus-visible { outline: 3px solid #38bdf8; outline-offset: 2px; }
+/* The focus ring in the link colour: 5.9:1 on white (the sky blue it replaces was 2.1:1). */
+:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
 
 /* ---------- top bar ---------- */
 .kb-top { position: sticky; top: 0; z-index: 20; background: var(--card); border-bottom: 1px solid var(--line); }
@@ -66,7 +69,8 @@ a { color: var(--primary); }
 .kb-toc-list ol a { display: block; padding: 3px 8px; color: var(--muted); text-decoration: none; font-size: 0.88rem; border-radius: 6px; }
 .kb-toc-list ol a:hover, .kb-toc-list ol a.is-active { color: var(--primary); background: var(--surface-soft); }
 .kb-closed, .kb-closed-text { color: var(--muted); }
-.kb-closed small { margin-left: 6px; padding: 1px 6px; border-radius: 999px; background: #eef2f6; font-size: 0.76rem; }
+.kb-closed small, .kb-toc-list .kb-badge { margin-left: 6px; padding: 1px 6px; border-radius: 999px; background: #eef2f6; color: var(--muted); font-size: 0.76rem; font-weight: 500; white-space: nowrap; }
+.kb-nowrap { white-space: nowrap; }
 .kb-num { color: var(--muted); font-weight: 500; }
 .kb-toc-extra { display: none; }
 .kb-backdrop { display: none; }
@@ -77,22 +81,29 @@ a { color: var(--primary); }
 .kb-aside ol { list-style: none; margin: 0; padding: 0; }
 .kb-aside ol ol { margin: 2px 0 6px 10px; }
 .kb-aside a { display: block; padding: 3px 6px; color: var(--muted); text-decoration: none; border-radius: 6px; }
-.kb-aside a:hover, .kb-aside a.is-active { color: var(--primary); background: var(--surface-soft); }
+.kb-aside a:hover { color: var(--primary); background: var(--surface-soft); }
+/* The section being read: darker text and weight, not only a colour. */
+.kb-aside a.is-active { color: var(--primary); background: var(--primary-soft); font-weight: 700; }
+.kb-aside > ol > li > a { color: var(--text); }
 
 /* ---------- reading ---------- */
 .kb-crumb { margin-bottom: 8px; color: var(--muted); font-size: 0.9rem; }
 .kb-crumb a { color: var(--muted); text-decoration: none; }
 .kb-crumb a:hover { color: var(--primary); }
-.kb-main h1 { margin: 0 0 10px; font-size: clamp(1.55rem, 3vw, 2rem); line-height: 1.3; letter-spacing: -0.4px; }
+/* Four heading levels: chapter (h1), section (h2), subsection (h3), item (h4),
+   and h5 under an item. Size and weight step down together; space above
+   shrinks with the level so a heading sits closer to its own text. */
+.kb-main h1 { margin: 0 0 12px; font-size: clamp(1.6rem, 3vw, 2rem); font-weight: 800; line-height: 1.3; letter-spacing: -0.4px; }
+.kb-section { margin-top: 48px; }
+.kb-section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--line); margin-bottom: 6px; }
+.kb-section h2 { margin: 0; font-size: 1.5rem; font-weight: 700; line-height: 1.35; letter-spacing: -0.2px; }
+.kb-main h3 { margin: 32px 0 8px; font-size: 1.22rem; font-weight: 700; line-height: 1.4; }
+.kb-main h4 { margin: 22px 0 6px; font-size: 1.06rem; font-weight: 650; line-height: 1.45; }
+.kb-main h5 { margin: 16px 0 4px; font-size: 1rem; font-weight: 600; line-height: 1.5; color: var(--text); }
 .kb-lead { color: var(--text); margin: 0 0 22px; }
-.kb-status { margin: 0 0 26px; padding: 10px 14px; border-radius: 8px; background: #fff7ed; color: #9a3412; font-size: 0.92rem; }
-.kb-section { margin-top: 38px; }
-.kb-section h2 { margin: 0 0 4px; padding-bottom: 8px; border-bottom: 1px solid var(--line); font-size: 1.45rem; line-height: 1.35; }
-.kb-source { margin: 6px 0 14px; font-size: 0.85rem; }
-.kb-source a { color: var(--muted); }
-.kb-main h3 { margin: 28px 0 8px; font-size: 1.18rem; line-height: 1.4; }
-.kb-main h4 { margin: 20px 0 6px; font-size: 1.04rem; }
-.kb-main h5 { margin: 16px 0 4px; font-size: 0.98rem; color: var(--text); }
+.kb-status { display: inline-block; margin: 0 0 18px; padding: 2px 10px; border-radius: 999px; background: #fff7ed; color: #9a3412; font-size: 0.82rem; font-weight: 600; }
+.kb-section-head .kb-source { flex: none; color: var(--muted); font-size: 0.8rem; white-space: nowrap; }
+.kb-section-head .kb-source:hover { color: var(--primary); }
 .kb-main p, .kb-main li { color: var(--text); overflow-wrap: anywhere; }
 .kb-main ul { margin: 6px 0 12px; padding-left: 1.3em; }
 .kb-main li { margin: 3px 0; }
@@ -103,9 +114,72 @@ a { color: var(--primary); }
 .kb-table th { background: var(--surface-soft); }
 .kb-code, .kb-main pre { overflow-x: auto; margin: 10px 0 16px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 8px; background: #f8fafc; font-size: 0.9rem; line-height: 1.55; }
 .kb-formula { overflow-x: auto; padding: 8px 12px; border-radius: 8px; background: var(--surface-soft); font-family: 'Cambria Math', 'Times New Roman', serif; }
+.kb-math { overflow-x: auto; overflow-y: hidden; margin: 12px 0 16px; padding: 0.5em 0 0.7em; }
+.kb-math .katex-display { margin: 0; text-align: left; }
+.kb-math .katex-display > .katex { text-align: left; }
+/* A list item or cell that is only a formula. */
+.kb-math-inline { display: block; margin: 2px 0; padding: 0.2em 0 0.4em; }
+.kb-math-inline .katex-display { margin: 0; }
+.kb-main .katex { font-size: 1.08em; }
+.kb-main li:has(.mfrac), .kb-main p:has(.mfrac) { line-height: 2.1; margin: 6px 0; }
 .kb-note { font-size: 0.88rem; color: var(--muted) !important; }
 .kb-figure { margin: 14px 0 20px; }
-.kb-figure img { display: block; width: 100%; max-width: 720px; height: auto; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+.kb-figure img { display: block; max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+/* What is left of a page replaced for the public PDF: the notice has its own box. */
+.kb-replaced img { border: 0; border-radius: 0; }
+/* Diagrams redrawn from slide pictures (scripts/kb/diagram.mjs). */
+.kb-diagram { margin: 14px 0 20px; overflow-x: auto; }
+.kb-diagram-svg { display: block; max-width: 100%; height: auto; }
+/* On a phone a wide diagram keeps a readable size and scrolls sideways. */
+@media (max-width: 640px) { .kb-diagram-svg { max-width: none; } }
+.kb-diagram figcaption { margin-top: 4px; color: var(--muted); font-size: 0.84rem; }
+.kb-dg-text, .kb-dg-label { fill: var(--text); font-family: inherit; }
+.kb-dg-sub { fill: var(--muted); font-family: inherit; }
+.kb-dg-line { stroke: var(--text); stroke-width: 1.3; fill: none; }
+.kb-dg-dashed { stroke-dasharray: 4 3; }
+.kb-dg-head { fill: var(--text); }
+.kb-dg-decision { fill: var(--primary); }
+.kb-dg-chance { fill: var(--card); stroke: var(--primary); stroke-width: 2; }
+.kb-dg-terminal { fill: #2f9e44; }
+.kb-dg-state { fill: var(--card); stroke: var(--primary); stroke-width: 1.6; }
+.kb-dg-box { fill: var(--card); stroke: #94a3b8; stroke-width: 1.2; }
+.kb-dg-accent { fill: var(--primary-soft); stroke: var(--primary); }
+.kb-dg-red { fill: #ffe3e3; stroke: #e03131; }
+.kb-dg-green { fill: #d3f9d8; stroke: #2f9e44; }
+.kb-dg-yellow { fill: #fff3bf; stroke: #f08c00; }
+.kb-dg-orange { fill: #ffe8cc; stroke: #e8590c; }
+.kb-dg-violet { fill: #e5dbff; stroke: #7048e8; }
+.kb-dg-blue { fill: #d0ebff; stroke: #1c7ed6; }
+.kb-dg-venn { fill-opacity: 0.18; stroke-width: 1.2; }
+.kb-dg-venn-1 { fill: #2f9e44; stroke: #2f9e44; }
+.kb-dg-venn-2 { fill: #e8590c; stroke: #e8590c; }
+.kb-dg-venn-3 { fill: #1c7ed6; stroke: #1c7ed6; }
+/* Charts redrawn from known values (scripts/kb/chart.mjs). */
+.kb-chart-svg { display: block; max-width: 100%; height: auto; }
+@media (max-width: 640px) { .kb-chart-svg { max-width: none; } }
+/* Charts in a row show their narrow copies side by side. */
+.kb-chart-row { display: flex; flex-wrap: wrap; gap: 0 16px; align-items: flex-start; }
+.kb-chart-row > .kb-chart { flex: 1 1 200px; max-width: 340px; min-width: 0; }
+.kb-chart-row .kb-chart-svg.kb-wide { display: none; }
+.kb-chart-row .kb-chart-svg.kb-narrow { display: block; max-width: 100%; }
+/* A chart with a narrow copy shows the copy that fits the screen. */
+.kb-chart-svg.kb-narrow { display: none; }
+@media (max-width: 640px) { .kb-chart-svg.kb-wide { display: none; } .kb-chart-svg.kb-narrow { display: block; max-width: 100%; } }
+.kb-ch-text { fill: var(--text); font-family: inherit; }
+.kb-ch-axis { fill: var(--muted); font-family: inherit; }
+.kb-ch-grid { stroke: var(--line); stroke-width: 1; }
+.kb-ch-base { stroke: #94a3b8; stroke-width: 1; }
+.kb-ch-line { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.kb-ch-hit { fill: none; stroke: transparent; stroke-width: 12; }
+.kb-ch-dot { stroke: var(--card); stroke-width: 2; }
+.kb-ch-ci { stroke-width: 2; }
+.kb-ch-mark { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 3 3; }
+.kb-ch-err { stroke-width: 1.5; fill: none; }
+.kb-ch-head { stroke: var(--muted); stroke-width: 1.5; fill: none; }
+/* The cropped original of a rebuilt picture, shown folded while a chapter is in review. */
+.kb-source-figure { margin: 6px 0 16px; font-size: 0.86rem; }
+.kb-source-figure summary { cursor: pointer; color: var(--muted); }
+.kb-source-figure .kb-figure { margin-top: 8px; }
 .kb-figure figcaption { margin-top: 4px; color: var(--muted); font-size: 0.84rem; }
 
 .kb-chapter-foot { margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.9rem; }
@@ -115,19 +189,82 @@ a { color: var(--primary); }
 .kb-pager a:hover { border-color: var(--primary); }
 .kb-pager small { display: block; color: var(--muted); }
 .kb-next { text-align: right; }
+.kb-pager-closed { display: block; padding: 12px 14px; border: 1px dashed var(--line); border-radius: var(--radius); color: var(--muted); }
+.kb-pager-closed .kb-badge { display: inline-block; margin-left: 6px; padding: 1px 6px; border-radius: 999px; background: #eef2f6; font-size: 0.76rem; white-space: nowrap; }
 
 .kb-closed-box { max-width: 560px; margin: 60px auto; padding: 28px; text-align: center; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); }
 .kb-closed-box h1 { font-size: 1.35rem !important; }
 html.kb-pending .kb-gated { visibility: hidden; }
 html.kb-pending .kb-main::before { content: "불러오는 중…"; display: block; color: var(--muted); font-size: 0.9rem; }
 
+/* Guide boxes: example and caution. A faint background and no border, so the
+   box reads as part of the page; the heading inside names the kind, so no label
+   or side stripe. Existing colours only. */
+.kb-box { margin: 18px 0 22px; padding: 2px 18px 8px; border-radius: var(--radius); }
+.kb-box > :is(h3, h4, h5):first-child { margin-top: 14px; }
+.kb-box-example { background: var(--card); }
+.kb-box-caution { background: #fff7ed; }
+@media (max-width: 560px) { .kb-box { padding: 2px 12px 6px; } }
+
+/* Copy button at the top right of a code block. */
+.kb-code-wrap { position: relative; }
+.kb-code-wrap .kb-code { padding-right: 76px; }
+.kb-practice-tools .kb-btn, .kb-copy { justify-content: center; }
+.kb-copy { position: absolute; top: 6px; right: 6px; height: 30px; padding: 0 10px; font-size: 0.82rem; background: var(--card); }
+@media (max-width: 900px) { .kb-copy { min-height: 44px; height: 44px; top: 4px; right: 4px; } .kb-code-wrap .kb-code { padding-top: 52px; padding-right: 14px; } }
+
+/* "직접 조절하기": controls under a chart that has a model. */
+.kb-viz-open { margin-top: 8px; }
+.kb-viz-panel { margin-top: 10px; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); }
+.kb-viz-panel fieldset { margin: 0; padding: 0; border: 0; }
+.kb-viz-panel legend { padding: 0; margin-bottom: 6px; font-weight: 700; color: var(--ink); }
+.kb-viz-row { display: grid; grid-template-columns: minmax(150px, 1fr) minmax(140px, 2fr) 92px; align-items: center; gap: 4px 12px; padding: 4px 0; font-size: 0.92rem; color: var(--text); }
+.kb-viz-row input[type="range"] { width: 100%; accent-color: var(--primary); }
+.kb-viz-row input[type="number"] { width: 100%; height: 34px; padding: 0 8px; border: 1px solid var(--line); border-radius: 8px; font: inherit; }
+.kb-viz-row select { width: 100%; height: 34px; padding: 0 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); font: inherit; }
+.kb-viz-row-select { grid-template-columns: minmax(150px, 1fr) minmax(232px, 2fr); }
+/* A chart whose points can be moved: the pointer drags them instead of scrolling. */
+.kb-viz-drag svg { touch-action: none; cursor: grab; }
+.kb-viz-drag.is-dragging svg { cursor: grabbing; }
+.kb-viz-summary { display: grid; grid-template-columns: auto 1fr; gap: 2px 14px; margin: 10px 0; font-size: 0.92rem; }
+.kb-viz-summary dt { color: var(--muted); }
+.kb-viz-summary dd { margin: 0; color: var(--ink); font-weight: 600; }
+@media (max-width: 640px) {
+  .kb-viz-row { grid-template-columns: 1fr 92px; }
+  .kb-viz-row label { grid-column: 1 / -1; }
+  .kb-viz-row input[type="range"], .kb-viz-row input[type="number"], .kb-viz-row select { min-height: 44px; height: 44px; }
+  .kb-viz-row-select { grid-template-columns: 1fr; }
+  .kb-viz-summary { grid-template-columns: 1fr; }
+  .kb-viz-summary dd { margin-bottom: 4px; }
+}
+@media print { .kb-viz-open, .kb-viz-panel { display: none !important; } }
+
+/* What still scrolls sideways on a phone (diagrams, wide tables, code, long
+   formulas) shows a soft shadow at the edge that has more, so it does not look cut. */
+@media (max-width: 640px) {
+  .kb-diagram, .kb-table, .kb-main pre, .kb-math {
+    background:
+      linear-gradient(to right, var(--bg) 30%, rgba(247, 250, 252, 0)) left / 24px 100% no-repeat local,
+      linear-gradient(to left, var(--bg) 30%, rgba(247, 250, 252, 0)) right / 24px 100% no-repeat local,
+      radial-gradient(farthest-side at 0 50%, rgba(15, 23, 42, 0.16), transparent) left / 10px 100% no-repeat scroll,
+      radial-gradient(farthest-side at 100% 50%, rgba(15, 23, 42, 0.16), transparent) right / 10px 100% no-repeat scroll;
+  }
+  .kb-main pre { background-color: #f8fafc; }
+  /* Wide tables keep their first column in view while the rest scrolls. */
+  .kb-table th:first-child, .kb-table td:first-child { position: sticky; left: 0; z-index: 1; background: var(--card); }
+  .kb-table th:first-child { background: var(--surface-soft); }
+}
+
 /* ---------- book and shelf ---------- */
-.kb-books, .kb-chapters { list-style: none; margin: 0; padding: 0; }
-.kb-book { padding: 18px 20px; margin-bottom: 12px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); }
+/* The reading rule `.kb-main ul` indents lists; these lists of cards line up with the page title. */
+.kb-main .kb-books, .kb-main .kb-chapters { list-style: none; margin: 0; padding: 0; }
+.kb-book { padding: 14px 18px; margin-bottom: 12px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); }
+.kb-open-line { margin: 6px 0 0 !important; color: var(--text) !important; font-size: 0.92rem; }
+.kb-open-line a { font-weight: 600; }
 .kb-book h2 { margin: 0; font-size: 1.3rem; }
 .kb-book h2 a { color: var(--ink); text-decoration: none; }
 .kb-book p { margin: 4px 0 0; color: var(--muted); }
-.kb-book-chapters { columns: 2 240px; column-gap: 24px; margin: 12px 0 0; padding: 0; list-style: none; font-size: 0.92rem; }
+.kb-book-chapters { columns: 2 240px; column-gap: 24px; margin: 8px 0 0; padding: 0; list-style: none; font-size: 0.92rem; }
 .kb-book-chapters li { break-inside: avoid; padding: 2px 0; }
 .kb-book-chapters a { color: var(--text); text-decoration: none; }
 .kb-book-chapters a:hover { color: var(--primary); }
@@ -164,7 +301,12 @@ html.kb-pending .kb-main::before { content: "불러오는 중…"; display: bloc
 .kb-practice-out { margin-top: 8px !important; max-height: 420px; white-space: pre; }
 .kb-practice img.kb-plot { display: block; max-width: 100%; margin-top: 8px; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
 .kb-example { margin-top: 8px; font-size: 0.9rem; }
-.kb-example summary { cursor: pointer; color: var(--muted); }
+.kb-example summary { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; color: var(--muted); list-style: none; }
+.kb-example summary::-webkit-details-marker { display: none; }
+/* + to open, − to close, instead of the browser's triangle. */
+.kb-example summary::before { content: "+"; display: inline-block; width: 1em; text-align: center; color: var(--text); font-size: 1.1rem; font-weight: 700; line-height: 1; }
+.kb-example[open] summary::before { content: "\2212"; }
+.kb-example summary:hover::before { color: var(--primary); }
 .kb-practice-page .kb-practice { padding: 22px; }
 .kb-practice-page .kb-practice-code { min-height: 320px; font-size: 1rem; }
 .kb-filter { width: min(460px, 100%); height: 38px; padding: 0 12px; border: 1px solid var(--line); border-radius: 8px; font: inherit; }
@@ -172,7 +314,7 @@ html.kb-pending .kb-main::before { content: "불러오는 중…"; display: bloc
 .kb-practice-groups { list-style: none; margin: 0; padding: 0; }
 .kb-practice-group h3 { margin: 18px 0 4px; font-size: 1.02rem; }
 .kb-practice-group h3 a { color: var(--ink); text-decoration: none; }
-.kb-practice-group ol { margin: 0; padding-left: 1.2em; }
+.kb-practice-group ol { margin: 0; padding-left: 0; list-style: none; }  /* the items already read "실습 1." */
 .kb-practice-group small { color: var(--muted); }
 
 /* ---------- narrow screens ---------- */
@@ -189,13 +331,16 @@ html.kb-pending .kb-main::before { content: "불러오는 중…"; display: bloc
   .kb-btn, .kb-toc-toggle, .kb-search-open { min-height: 44px; }
   .kb-search input { height: 44px; }
   .kb-toc-list > li > a, .kb-toc-list > li > span, .kb-toc-list ol a { display: flex; align-items: center; min-height: 44px; }
-  .kb-example summary { display: flex; align-items: center; min-height: 44px; }
+  .kb-example summary, .kb-source-figure summary { display: flex; align-items: center; min-height: 44px; }
+  .kb-toc-title a { display: inline-flex; align-items: center; min-height: 44px; }
   .kb-aside a, .kb-chapter-sections a, .kb-book-chapters a, .kb-site-foot a { display: inline-flex; align-items: center; min-height: 44px; }
-  .kb-source a { display: inline-flex; align-items: center; min-height: 44px; }
+  .kb-section-head .kb-source { display: inline-flex; align-items: center; min-height: 44px; }
+  .kb-section-head { align-items: center; }
   .kb-crumb a, .kb-home, .kb-book h2 a, .kb-chapter-item h2 a, .kb-practice-group a, .kb-chapter-foot a { display: inline-flex; align-items: center; min-height: 44px; }
   .kb-filter { height: 44px; }
-  .kb-toc { position: fixed; z-index: 25; top: var(--top-height); left: 0; width: min(320px, 86vw); height: calc(100vh - var(--top-height)); transform: translateX(-102%); transition: transform 0.18s ease; box-shadow: 0 8px 28px rgba(15, 23, 42, 0.18); }
-  body.kb-toc-open .kb-toc { transform: none; }
+  /* Off screen and out of the Tab order while closed (visibility waits for the slide-out). */
+  .kb-toc { position: fixed; z-index: 25; top: var(--top-height); left: 0; width: min(320px, 86vw); height: calc(100vh - var(--top-height)); transform: translateX(-102%); visibility: hidden; transition: transform 0.18s ease, visibility 0s linear 0.18s; box-shadow: 0 8px 28px rgba(15, 23, 42, 0.18); }
+  body.kb-toc-open .kb-toc { transform: none; visibility: visible; transition: transform 0.18s ease; }
   .kb-toc-toggle { display: inline-block; }
   .kb-main { padding: 20px 18px 60px; }
   .kb-shelf { display: none; }
@@ -236,3 +381,7 @@ html.kb-pending .kb-main::before { content: "불러오는 중…"; display: bloc
   .kb-toc, .kb-aside { scrollbar-color: transparent transparent; }
   .kb-toc:hover, .kb-aside:hover { scrollbar-color: #cbd5e1 transparent; }
 }
+/* "R로 해보기": a short R exercise right under an example in the text. */
+.kb-try { margin: 14px 0 18px; padding: 14px 16px 10px; }
+.kb-try-title { margin: 0 0 8px !important; font-size: 1rem; }
+.kb-try .kb-practice-code { min-height: 0; }

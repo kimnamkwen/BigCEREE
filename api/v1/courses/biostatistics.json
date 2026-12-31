@@ -16,17 +16,11 @@
           ]
         },
         {
-          "id": "section-2",
-          "title": "강의개요",
-          "pages": [
-            5,
-            6
-          ]
-        },
-        {
           "id": "program",
           "title": "Program",
           "pages": [
+            5,
+            6,
             7,
             8,
             9,
@@ -290,16 +284,10 @@
       "status": "draft",
       "sections": [
         {
-          "id": "section-1",
-          "title": "5-6. 기술통계",
-          "pages": [
-            4
-          ]
-        },
-        {
           "id": "section-2",
           "title": "확률표본과 표본분포",
           "pages": [
+            4,
             5,
             6,
             7
@@ -383,11 +371,17 @@
           ]
         },
         {
+          "id": "section-2-z",
+          "title": "모집단평균의 신뢰구간 : z 분포",
+          "pages": [
+            7,
+            8
+          ]
+        },
+        {
           "id": "section-2",
           "title": "모집단평균의 신뢰구간 : t 분포",
           "pages": [
-            7,
-            8,
             9,
             10,
             11,
@@ -597,7 +591,7 @@
       "sections": [
         {
           "id": "section-1",
-          "title": "통계학과 의학연구 11. 상관분석 회귀분석",
+          "title": "상관분석",
           "pages": [
             5,
             6,
@@ -607,7 +601,7 @@
         },
         {
           "id": "section-2",
-          "title": "기술통계1 12. 범주형자료분석 로짓회귀분석",
+          "title": "회귀분석",
           "pages": [
             9,
             10,
@@ -615,7 +609,13 @@
             12,
             13,
             14,
-            15,
+            15
+          ]
+        },
+        {
+          "id": "r-program",
+          "title": "R program",
+          "pages": [
             16,
             17
           ]

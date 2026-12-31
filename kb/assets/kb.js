@@ -17,6 +17,8 @@
   function keepPreview() {
     if (!preview) return;
     document.querySelectorAll('a[href]').forEach(function (link) {
+      // Links within the page (#section) stay as they are; the reading marker matches on them.
+      if (link.getAttribute('href').charAt(0) === '#') return;
       var url = new URL(link.getAttribute('href'), location.href);
       if (url.origin !== location.origin || link.hasAttribute('download') || /\.(pdf|R|csv|webp)$/.test(url.pathname)) return;
       url.searchParams.set('preview', '1');
@@ -24,13 +26,23 @@
     });
   }
 
+  // "13. 임상연구 병행 경제성평가 닫힘": the last word and the mark stay on one line.
   function closedLabel(text) {
+    // One inline label inside, so a flex row (the contents on phones) keeps its spaces.
     var span = document.createElement('span');
     span.className = 'kb-closed';
-    span.textContent = text;
+    var label = document.createElement('span');
+    var words = text.trim().split(' ');
+    var last = words.pop();
+    label.textContent = words.length ? words.join(' ') + ' ' : '';
+    var tail = document.createElement('span');
+    tail.className = 'kb-nowrap';
+    tail.textContent = last;
     var small = document.createElement('small');
     small.textContent = '닫힘';
-    span.appendChild(small);
+    tail.appendChild(small);
+    label.appendChild(tail);
+    span.appendChild(label);
     return span;
   }
   function plainText(text) {
@@ -59,7 +71,35 @@
           link.replaceWith(index === 0 ? closedLabel(link.textContent) : plainText(link.textContent));
         });
       });
-      // Other links to chapters that are not open yet (contents, previous and next).
+      // Book cards on the shelf: the open chapters first, on one line.
+      document.querySelectorAll('.kb-book').forEach(function (book) {
+        var open = [].slice.call(book.querySelectorAll('.kb-book-chapters a[data-week]')).filter(function (link) { return isOpen(cfg, book.dataset.course, link.dataset.week); });
+        var line = document.createElement('p');
+        line.className = 'kb-open-line';
+        line.textContent = open.length ? '열린 장: ' : '아직 열린 장이 없습니다.';
+        open.forEach(function (link, i) {
+          if (i) line.appendChild(document.createTextNode(', '));
+          var copy = document.createElement('a');
+          copy.href = link.getAttribute('href');
+          copy.textContent = link.textContent;
+          line.appendChild(copy);
+        });
+        var count = book.querySelector('p');
+        if (count) count.after(line);
+      });
+      // Previous and next chapter: a closed one keeps its card, greyed, with "닫힘".
+      document.querySelectorAll('.kb-pager a[data-week]').forEach(function (link) {
+        if (isOpen(cfg, courseOf(link), link.dataset.week)) return;
+        var card = document.createElement('span');
+        card.className = link.className + ' kb-pager-closed';
+        card.innerHTML = link.innerHTML;
+        var badge = document.createElement('small');
+        badge.className = 'kb-badge';
+        badge.textContent = '닫힘';
+        card.appendChild(badge);
+        link.replaceWith(card);
+      });
+      // Other links to chapters that are not open yet (contents).
       document.querySelectorAll('a[data-week]').forEach(function (link) {
         var course = courseOf(link);
         if (!course || isOpen(cfg, course, link.dataset.week) || link.getAttribute('aria-current')) return;
@@ -73,6 +113,19 @@
           box.className = 'kb-closed-box';
           box.innerHTML = '<h1>지금은 열려 있지 않은 장입니다</h1><p>이 장은 해당 주차 수업이 열리면 읽을 수 있습니다.</p><p><a class="kb-btn" href="' + new URL('kb/' + parts[0] + '/index.html', root).href + '">목차로</a></p>';
           if (main) main.replaceWith(box);
+          // The closed chapter's sections and practices are not offered either.
+          document.querySelectorAll('.kb-toc-list li.is-current > ol').forEach(function (list) { list.remove(); });
+          document.querySelectorAll('.kb-toc-list li.is-current > a').forEach(function (link) {
+            if (link.querySelector('.kb-badge')) return;
+            var label = closedLabel(link.textContent).firstChild;
+            label.querySelector('small').className = 'kb-badge';
+            link.textContent = '';
+            link.appendChild(label);
+          });
+          document.querySelectorAll('a[href="#practice"]').forEach(function (link) {
+            link.href = new URL('practice/index.html', root).href;
+            link.textContent = '실습';
+          });
           var data = document.getElementById('kb-practice-data');
           if (data) data.remove();
           document.querySelectorAll('.kb-aside').forEach(function (aside) { aside.remove(); });
@@ -109,23 +162,46 @@
     toc.addEventListener('click', function (event) { if (event.target.closest('a')) set(false); });
   }
 
-  // Marks the section being read in "이 페이지" and the book contents.
+  // Marks the section being read in "이 페이지" and the book contents: the last
+  // heading above the top of the window, worked out on scroll (a long jump
+  // passes headings without an intersection event), and keeps it in view.
   function setupScrollSpy() {
     var links = [].slice.call(document.querySelectorAll('.kb-aside a[href^="#"], .kb-toc-list ol a[href^="#"]'));
-    if (!links.length || !('IntersectionObserver' in window)) return;
+    if (!links.length) return;
     var targets = [];
     links.forEach(function (link) {
       var target = document.getElementById(decodeURIComponent(link.getAttribute('href').slice(1)));
       if (target && targets.indexOf(target) === -1) targets.push(target);
     });
-    var visible = new Set();
-    var observer = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) { if (entry.isIntersecting) visible.add(entry.target); else visible.delete(entry.target); });
-      var current = targets.filter(function (target) { return visible.has(target); })[0];
-      if (!current) return;
-      links.forEach(function (link) { link.classList.toggle('is-active', link.getAttribute('href') === '#' + current.id); });
-    }, { rootMargin: '-60px 0px -65% 0px' });
-    targets.forEach(function (target) { observer.observe(target); });
+    var aside = document.querySelector('.kb-aside') || document.createElement('aside');
+    var shown;
+    function update() {
+      var line = 90;
+      var current = targets[0];
+      targets.forEach(function (target) { if (target.getBoundingClientRect().top <= line) current = target; });
+      if (!current || current === shown) return;
+      shown = current;
+      // The book contents lists sections only: it marks the section around a subsection.
+      var section = current.closest ? current.closest('.kb-section') : null;
+      var sectionHeading = section ? section.querySelector('h2') : null;
+      links.forEach(function (link) {
+        var href = link.getAttribute('href');
+        var here = href === '#' + current.id || (!aside.contains(link) && sectionHeading && href === '#' + sectionHeading.id);
+        link.classList.toggle('is-active', here);
+        if (here) link.setAttribute('aria-current', 'location'); else link.removeAttribute('aria-current');
+        if (here && aside.contains(link)) {
+          var box = aside.getBoundingClientRect(); var at = link.getBoundingClientRect();
+          if (at.top < box.top + 40 || at.bottom > box.bottom - 40) aside.scrollTop += at.top - box.top - box.height / 3;
+        }
+      });
+    }
+    var queued = false;
+    window.addEventListener('scroll', function () {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(function () { queued = false; update(); });
+    }, { passive: true });
+    update();
   }
 
   // ---------- search: pairs of letters, so Korean matches without word breaks ----------
@@ -244,8 +320,108 @@
     });
   }
 
+  // Copy buttons: on each code block in the text, and in the tools of practices
+  // and "R로 해보기" (the code as it stands in the box, edits included).
+  function copyText(text) {
+    // The clipboard API first; a page or browser that refuses it gets the older way.
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text).catch(function () { return copyByCommand(text); });
+    return copyByCommand(text);
+  }
+  function copyByCommand(text) {
+    var area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.position = 'fixed';
+    area.style.opacity = '0';
+    document.body.appendChild(area);
+    area.select();
+    var ok = document.execCommand('copy');
+    area.remove();
+    return ok ? Promise.resolve() : Promise.reject(new Error('copy'));
+  }
+  function setupCopy() {
+    var live = document.createElement('p');
+    live.className = 'kb-visually-hidden';
+    live.setAttribute('aria-live', 'polite');
+    document.body.appendChild(live);
+    function button(label, getText, className) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = className;
+      b.textContent = label;
+      b.addEventListener('click', function () {
+        // A check mark is enough on screen; the live region says it in words. The
+        // button keeps its width while the mark shows.
+        b.style.minWidth = b.offsetWidth + 'px';
+        copyText(getText()).then(function () {
+          b.textContent = '✓';
+          live.textContent = '코드를 복사했습니다.';
+        }, function () {
+          b.textContent = '실패';
+          live.textContent = '코드를 복사하지 못했습니다.';
+        });
+        setTimeout(function () { b.textContent = label; live.textContent = ''; }, 1800);
+      });
+      return b;
+    }
+    document.querySelectorAll('pre.kb-code').forEach(function (pre) {
+      var wrap = document.createElement('div');
+      wrap.className = 'kb-code-wrap';
+      pre.replaceWith(wrap);
+      wrap.appendChild(pre);
+      wrap.appendChild(button('복사', function () { return pre.textContent; }, 'kb-btn kb-copy'));
+    });
+    document.querySelectorAll('.kb-practice').forEach(function (card) {
+      var tools = card.querySelector('.kb-practice-tools');
+      var area = card.querySelector('textarea');
+      if (tools && area) tools.appendChild(button('코드 복사', function () { return area.value; }, 'kb-btn'));
+    });
+  }
+
+  // The book contents keeps its scroll position from page to page (for this tab,
+  // per book), so moving to the next chapter does not jump it back to the top;
+  // the current chapter is then brought into view if it is not.
+  function rememberToc() {
+    var toc = document.getElementById('kb-toc');
+    var list = toc && toc.querySelector('.kb-toc-list');
+    if (!toc || !list) return;
+    var key = 'kb-toc-scroll:' + list.dataset.course;
+    try {
+      var saved = sessionStorage.getItem(key);
+      if (saved !== null) toc.scrollTop = Number(saved);
+      window.addEventListener('pagehide', function () { sessionStorage.setItem(key, String(toc.scrollTop)); });
+    } catch (error) { /* storage off: the contents starts at the top */ }
+    var current = toc.querySelector('[aria-current="page"]');
+    if (current) {
+      var box = toc.getBoundingClientRect();
+      var at = current.getBoundingClientRect();
+      if (at.top < box.top || at.bottom > box.bottom) toc.scrollTop += at.top - box.top - box.height / 3;
+    }
+  }
+
+  // Charts with a model show 직접 조절하기 only when script runs; the controls
+  // load on the first press.
+  function setupViz() {
+    document.querySelectorAll('.kb-viz-open').forEach(function (button) {
+      button.hidden = false;
+      button.addEventListener('click', function () {
+        button.disabled = true;
+        button.textContent = '불러오는 중…';
+        import(new URL('kb/assets/interactive.js', root).href).then(function (module) {
+          module.open(button.closest('.kb-viz'));
+        }).catch(function () {
+          button.disabled = false;
+          button.textContent = '불러오지 못했습니다. 다시 누르기';
+        });
+      });
+    });
+  }
+
   function start() {
+    rememberToc();
+    setupViz();
     setupToc();
+    setupCopy();
     setupScrollSpy();
     setupSearch();
     setupPracticeFilter();

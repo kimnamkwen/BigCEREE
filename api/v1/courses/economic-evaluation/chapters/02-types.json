@@ -226,12 +226,14 @@
         {
           "t": "formula",
           "text": "(C1-S1)/E",
-          "page": 9
+          "page": 9,
+          "tex": "\\frac{C_1-S_1}{E}"
         },
         {
           "t": "formula",
           "text": "[(C1+C2+C3+C4)-(S1+S2+S3+S4)]/E",
-          "page": 9
+          "page": 9,
+          "tex": "\\frac{(C_1+C_2+C_3+C_4)-(S_1+S_2+S_3+S_4)}{E}"
         },
         {
           "t": "h4",
@@ -241,12 +243,14 @@
         {
           "t": "formula",
           "text": "(C1-S1)/U",
-          "page": 9
+          "page": 9,
+          "tex": "\\frac{C_1-S_1}{U}"
         },
         {
           "t": "formula",
           "text": "[(C1+C2+C3+C4)-(S1+S2+S3+S4)]/U",
-          "page": 9
+          "page": 9,
+          "tex": "\\frac{(C_1+C_2+C_3+C_4)-(S_1+S_2+S_3+S_4)}{U}"
         },
         {
           "t": "h4",
@@ -256,16 +260,80 @@
         {
           "t": "formula",
           "text": "(W’)-(C1+C2+C3+C4)",
-          "page": 9
+          "page": 9,
+          "tex": "(W')-(C_1+C_2+C_3+C_4)"
         },
         {
           "t": "formula",
           "text": "[(W+V+S1+S2+S3+S4)]- (C1+C2+C3+C4)]",
-          "page": 9
+          "page": 9,
+          "tex": "[(W+V+S_1+S_2+S_3+S_4)]-(C_1+C_2+C_3+C_4)]"
+        },
+        {
+          "t": "h3",
+          "text": "Key distinction between CBA and CEA/CUA",
+          "page": 10,
+          "from": "original"
+        },
+        {
+          "t": "h4",
+          "page": 10,
+          "from": "image",
+          "text": "Box 2.7 The key distinctions between CBA and CEA/CUA"
+        },
+        {
+          "t": "p",
+          "page": 10,
+          "from": "image",
+          "text": "CBA"
+        },
+        {
+          "t": "list",
+          "page": 10,
+          "from": "image",
+          "items": [
+            {
+              "text": "후생경제학적 이론에 기초함"
+            },
+            {
+              "text": "외부의 기준 없이 프로그램의 가치를 판단할 수 있음."
+            },
+            {
+              "text": "새로운 프로그램까지 예산을 증액할 수 있을 지 판단할 수 있음."
+            }
+          ]
+        },
+        {
+          "t": "p",
+          "page": 10,
+          "from": "image",
+          "text": "CEA/CUA"
+        },
+        {
+          "t": "list",
+          "page": 10,
+          "from": "image",
+          "items": [
+            {
+              "text": "주어진 예산 하에서 의사결정자들이 결과를 극대화하기 위해 사용됨."
+            },
+            {
+              "text": "외부 기준에 의해서 프로그램의 가치 여부가 판단됨. (Ex: budget constraint or threshold cost-effectiveness ratio)"
+            },
+            {
+              "text": "예산의 확장의 결정은 보건의료 이외 분야의 기회비용을 고려해야 함."
+            }
+          ]
         },
         {
           "t": "figure",
-          "page": 10
+          "page": 10,
+          "src": "kb/figures/econ-02/p10-original.webp",
+          "width": 742,
+          "height": 324,
+          "original": true,
+          "kind": "text",
+          "rebuilt": "text"
         },
         {
           "t": "h3",
@@ -350,72 +418,528 @@
           "page": 13
         },
         {
-          "t": "figure",
-          "page": 14
+          "t": "h4",
+          "page": 14,
+          "from": "image",
+          "text": "Data – survival"
+        },
+        {
+          "t": "list",
+          "page": 14,
+          "from": "image",
+          "items": [
+            {
+              "text": "45 patients randomised to chemotherapy (n = 33) or best supportive care (n = 12)"
+            },
+            {
+              "text": "Primary outcome: mean survival after diagnosis"
+            }
+          ]
+        },
+        {
+          "t": "table",
+          "page": 14,
+          "from": "image",
+          "rows": [
+            [
+              "Best-supportive care",
+              "Chemotherapy"
+            ],
+            [
+              "136 days/0.37 years",
+              "205 days/0.56 years"
+            ]
+          ]
+        },
+        {
+          "t": "p",
+          "page": 14,
+          "from": "image",
+          "text": "Witt : KIOM Lecture"
         },
         {
           "t": "figure",
-          "page": 15
+          "page": 14,
+          "src": "kb/figures/econ-02/p14-original.webp",
+          "width": 734,
+          "height": 448,
+          "original": true,
+          "kind": "text",
+          "rebuilt": "text"
+        },
+        {
+          "t": "h4",
+          "page": 15,
+          "from": "image",
+          "text": "Data – costs"
+        },
+        {
+          "t": "p",
+          "page": 15,
+          "from": "image",
+          "text": "Only direct costs (mean per patient in Canadian $)"
+        },
+        {
+          "t": "table",
+          "page": 15,
+          "from": "image",
+          "rows": [
+            [
+              "",
+              "Best-supp. Care n",
+              "Best-supp. Care",
+              "Chemotherapy n",
+              "Chemotherapy"
+            ],
+            [
+              "Hopitalisation",
+              "12",
+              "4.919",
+              "33",
+              "3.745"
+            ],
+            [
+              "Physician visits",
+              "12",
+              "407",
+              "33",
+              "381"
+            ],
+            [
+              "Diagnostics",
+              "12",
+              "773",
+              "33",
+              "1.290"
+            ],
+            [
+              "Chemotherapy",
+              "1",
+              "558",
+              "32",
+              "1.518"
+            ],
+            [
+              "Radiotheapy",
+              "4",
+              "325",
+              "12",
+              "556"
+            ],
+            [
+              "Drug therapy",
+              "12",
+              "150",
+              "33",
+              "713"
+            ],
+            [
+              "Total",
+              "12",
+              "7.133",
+              "33",
+              "8.204"
+            ]
+          ]
         },
         {
           "t": "figure",
-          "page": 16
+          "page": 15,
+          "src": "kb/figures/econ-02/p15-original.webp",
+          "width": 561,
+          "height": 453,
+          "original": true,
+          "kind": "table",
+          "rebuilt": "table"
+        },
+        {
+          "t": "h4",
+          "page": 16,
+          "from": "image",
+          "text": "Cost-effectiveness without quality of life"
+        },
+        {
+          "t": "table",
+          "page": 16,
+          "from": "image",
+          "rows": [
+            [
+              "Costs per life-year",
+              "",
+              ""
+            ],
+            [
+              "",
+              "Best supportive care",
+              "Chemotherapy"
+            ],
+            [
+              "공식",
+              "Costs per life-year = Total costs / life-year",
+              "Costs per life-year = Total costs / life-year"
+            ],
+            [
+              "계산",
+              "7133 $ / 0.37 year = 19.278 $ per life-year saved",
+              "8204 $ / 0.56 years = 14.650 $ per life-year saved"
+            ]
+          ]
+        },
+        {
+          "t": "p",
+          "page": 16,
+          "from": "image",
+          "text": "Chemotherapy has better cost-effectiveness if quality of life is not taken into account"
         },
         {
           "t": "figure",
-          "page": 17
+          "page": 16,
+          "src": "kb/figures/econ-02/p16-original.webp",
+          "width": 624,
+          "height": 446,
+          "original": true,
+          "kind": "table",
+          "rebuilt": "table"
+        },
+        {
+          "t": "h4",
+          "page": 17,
+          "from": "image",
+          "text": "Data - benefits"
+        },
+        {
+          "t": "p",
+          "page": 17,
+          "from": "image",
+          "text": "The utility values were established with the time-trade-off method. Sensitivity analyses were performed for validation"
+        },
+        {
+          "t": "table",
+          "page": 17,
+          "from": "image",
+          "rows": [
+            [
+              "Average utility values",
+              ""
+            ],
+            [
+              "Best-supportive care",
+              "Chemotherapy"
+            ],
+            [
+              "0.61 ± 0.22",
+              "0.34 ± 0.30"
+            ]
+          ]
         },
         {
           "t": "figure",
-          "page": 18
+          "page": 17,
+          "src": "kb/figures/econ-02/p17-original.webp",
+          "width": 654,
+          "height": 348,
+          "original": true,
+          "kind": "text",
+          "rebuilt": "text"
+        },
+        {
+          "t": "h4",
+          "page": 18,
+          "from": "image",
+          "text": "Cost-effectiveness adjusted for quality of life"
+        },
+        {
+          "t": "table",
+          "page": 18,
+          "from": "image",
+          "rows": [
+            [
+              "Quality-adjusted life years",
+              "",
+              ""
+            ],
+            [
+              "",
+              "Best supportive care",
+              "Chemotherapy"
+            ],
+            [
+              "Utility value",
+              "0.61 ± 0.22",
+              "0.34 ± 0.30"
+            ],
+            [
+              "공식",
+              "Quality-adjusted life-years = Benefit x survival years",
+              "Quality-adjusted life-years = Benefit x survival years"
+            ],
+            [
+              "계산",
+              "0.61 x 0.37 years = 0.226 QALYs",
+              "0.34 x 0.56 years = 0.190 QALYs"
+            ]
+          ]
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "\\text{QALY} = \\text{효용} \\times \\text{생존연수}",
+          "page": 18,
+          "from": "image"
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "\\text{최선지지요법: } 0.61 \\times 0.37 = 0.226 \\qquad \\text{화학요법: } 0.34 \\times 0.56 = 0.190",
+          "page": 18,
+          "from": "image"
         },
         {
           "t": "figure",
-          "page": 19
+          "page": 18,
+          "src": "kb/figures/econ-02/p18-original.webp",
+          "width": 653,
+          "height": 373,
+          "original": true,
+          "kind": "table",
+          "rebuilt": "table"
+        },
+        {
+          "t": "table",
+          "page": 19,
+          "from": "image",
+          "rows": [
+            [
+              "Costs per QALY",
+              "",
+              ""
+            ],
+            [
+              "",
+              "Best supportive care",
+              "Chemotherapy"
+            ],
+            [
+              "QALYs",
+              "0.226 QALYs",
+              "0.190 QALYs"
+            ],
+            [
+              "공식",
+              "Costs per QALY = Total costs / QALYs",
+              "Costs per QALY = Total costs / QALYs"
+            ],
+            [
+              "계산",
+              "7133 $ / 0.226 QALYs = 31.562 $ per QALY",
+              "8204 $ / 0.1904 QALYs = 43.088 $ per QALY"
+            ]
+          ]
+        },
+        {
+          "t": "p",
+          "page": 19,
+          "from": "image",
+          "text": "If quality of life is taken into account best supportive care has better cost-effectiveness than chemotherapy"
+        },
+        {
+          "t": "figure",
+          "page": 19,
+          "src": "kb/figures/econ-02/p19-original.webp",
+          "width": 623,
+          "height": 452,
+          "original": true,
+          "kind": "table",
+          "rebuilt": "table"
+        },
+        {
+          "t": "h4",
+          "text": "QALY (Quality Adjusted Life Year)",
+          "page": 20
         },
         {
           "t": "list",
           "items": [
             {
-              "text": "QALY (Quality Adjusted Life Year)",
+              "text": "First introduced",
               "level": 0
             },
             {
-              "text": "First introduced",
-              "level": 1
-            },
-            {
               "text": "Herbert Klarman et al.(1966) Chronic renal failure study",
-              "level": 2
+              "level": 1
             },
             {
               "text": "Kidney transplant vs. dialysis – QALY of transplant is 25% better than dialysis",
-              "level": 2
-            },
-            {
-              "text": "Benefit",
               "level": 1
             },
             {
+              "text": "Benefit",
+              "level": 0
+            },
+            {
               "text": "Can capture both Increased quality of life (quality) and Decreased mortality (quantity)",
-              "level": 2
+              "level": 1
             },
             {
               "text": "Can compare beyond the same disease : Hypertension control vs. DM control.",
-              "level": 2
+              "level": 1
             }
           ],
           "page": 20
         },
         {
+          "t": "list",
+          "page": 21,
+          "from": "image",
+          "items": [
+            {
+              "text": "Increased Quality"
+            },
+            {
+              "text": "Increased Quantity"
+            }
+          ]
+        },
+        {
           "t": "figure",
-          "page": 21
+          "page": 21,
+          "src": "kb/figures/econ-02/p21-1.webp",
+          "width": 172,
+          "height": 77,
+          "kind": "diagram",
+          "rebuilt": "text"
+        },
+        {
+          "t": "figure",
+          "page": 21,
+          "src": "kb/figures/econ-02/p21-2.webp",
+          "width": 96,
+          "height": 68,
+          "kind": "diagram",
+          "rebuilt": "text"
+        },
+        {
+          "t": "figure",
+          "page": 21,
+          "src": "kb/figures/econ-02/p21-3.webp",
+          "width": 184,
+          "height": 77,
+          "kind": "diagram",
+          "rebuilt": "text"
+        },
+        {
+          "t": "figure",
+          "page": 21,
+          "src": "kb/figures/econ-02/p21-4.webp",
+          "width": 113,
+          "height": 75,
+          "kind": "diagram",
+          "rebuilt": "text"
+        },
+        {
+          "t": "chart",
+          "spec": {
+            "type": "line",
+            "title": "침 치료 여부에 따른 QOL과 생존 기간",
+            "x": [
+              0,
+              10.5
+            ],
+            "y": [
+              0,
+              1
+            ],
+            "yTicks": [
+              0,
+              0.8,
+              0.9,
+              1
+            ],
+            "format": 2,
+            "xTicks": [],
+            "yLabel": "QOL",
+            "xLabel": "Life years (Quantity of Life)",
+            "series": [
+              {
+                "name": "Without Acupuncture",
+                "step": true,
+                "points": [
+                  [
+                    0,
+                    0.8
+                  ],
+                  [
+                    6,
+                    0.8
+                  ],
+                  [
+                    6,
+                    0
+                  ]
+                ]
+              },
+              {
+                "name": "With Acupuncture",
+                "step": true,
+                "dashed": true,
+                "points": [
+                  [
+                    0,
+                    0.9
+                  ],
+                  [
+                    8,
+                    0.9
+                  ],
+                  [
+                    8,
+                    0
+                  ]
+                ]
+              }
+            ],
+            "notes": [
+              {
+                "x": 6,
+                "y": -0.06,
+                "text": "Time 1 dead"
+              },
+              {
+                "x": 8,
+                "y": -0.06,
+                "text": "Time 2 dead"
+              },
+              {
+                "x": 0.6,
+                "y": 0.97,
+                "text": "Perfect Health = 1",
+                "anchor": "start"
+              }
+            ]
+          },
+          "caption": "가정: QOL 0.8로 6년(침 치료 없음), 0.9로 8년(침 치료)",
+          "page": 21,
+          "from": "image",
+          "interactive": {
+            "kind": "qaly",
+            "params": {
+              "qolA": 0.8,
+              "yearsA": 6,
+              "qolB": 0.9,
+              "yearsB": 8
+            }
+          }
+        },
+        {
+          "t": "h4",
+          "text": "QOL (Quality of Life)",
+          "page": 22
         },
         {
           "t": "list",
           "items": [
             {
-              "text": "QOL (Quality of Life) Measuring Preference (utility, value, preference)",
+              "text": "Measuring Preference (utility, value, preference)",
               "level": 0
             },
             {
@@ -434,15 +958,82 @@
           "page": 22
         },
         {
-          "t": "figure",
-          "page": 23
+          "t": "p",
+          "text": "Methods of measuring preference",
+          "page": 23,
+          "from": "original"
+        },
+        {
+          "t": "table",
+          "page": 23,
+          "from": "image",
+          "rows": [
+            [
+              "Response method",
+              "Question framing: Certainty (values)",
+              "Question framing: Uncertainty (utility)"
+            ],
+            [
+              "Scaling",
+              "(1) Rating scale, Category scale, Visual analogue scale, Ratio scale",
+              "(2)"
+            ],
+            [
+              "Choice",
+              "(3) Time trade-off, Paired comparison, Equivalence, Person trade-off",
+              "(4) Standard gambling"
+            ]
+          ]
         },
         {
           "t": "figure",
-          "page": 24
+          "page": 23,
+          "src": "kb/figures/econ-02/p23-original.webp",
+          "width": 605,
+          "height": 404,
+          "original": true,
+          "kind": "table",
+          "rebuilt": "table"
         },
         {
-          "t": "h4",
+          "t": "list",
+          "page": 24,
+          "from": "image",
+          "items": [
+            {
+              "text": "Visual analogue scale"
+            },
+            {
+              "text": "U(i)=\\frac{x-d}{10-d}",
+              "level": 1,
+              "math": [
+                {
+                  "text": "U(i)=\\frac{x-d}{10-d}",
+                  "tex": "U(i)=\\frac{x-d}{10-d}"
+                }
+              ]
+            },
+            {
+              "text": "X = 해당상태 VAS score",
+              "level": 1
+            },
+            {
+              "text": "d = 사망상태의 VAS score",
+              "level": 1
+            }
+          ]
+        },
+        {
+          "t": "figure",
+          "page": 24,
+          "src": "kb/figure-parts/econ-02/p24-original-1.webp",
+          "width": 77,
+          "height": 537,
+          "kind": "diagram",
+          "partOf": "kb/figures/econ-02/p24-original.webp"
+        },
+        {
+          "t": "h5",
           "text": "2. Time trade-off",
           "page": 25
         },
@@ -455,21 +1046,134 @@
             },
             {
               "text": "U(i) Ⅹ t년 = x 년 Ⅹ 1",
-              "level": 0
+              "level": 0,
+              "math": [
+                {
+                  "text": "U(i) Ⅹ t년 = x 년 Ⅹ 1",
+                  "tex": "U(i) \\times t\\text{년} = x\\text{년} \\times 1"
+                }
+              ]
             },
             {
               "text": "U(i) = x/t",
-              "level": 0
+              "level": 0,
+              "math": [
+                {
+                  "text": "U(i) = x/t",
+                  "tex": "U(i) = \\frac{x}{t}"
+                }
+              ]
             }
           ],
           "page": 25
         },
         {
-          "t": "figure",
-          "page": 25
+          "t": "chart",
+          "spec": {
+            "type": "line",
+            "title": "Time trade-off",
+            "x": [
+              0,
+              10.35
+            ],
+            "y": [
+              0,
+              1.1
+            ],
+            "yTicks": [
+              0,
+              0.667,
+              1
+            ],
+            "format": 2,
+            "xTicks": [],
+            "yLabel": "QOL",
+            "xLabel": "time",
+            "legend": false,
+            "series": [
+              {
+                "name": "완전한 건강",
+                "step": true,
+                "points": [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    6,
+                    1
+                  ],
+                  [
+                    6,
+                    0
+                  ]
+                ],
+                "label": {
+                  "text": "완전한 건강 (1)",
+                  "at": [
+                    0.3,
+                    1
+                  ],
+                  "dx": 0,
+                  "dy": -10
+                }
+              },
+              {
+                "name": "상태 i",
+                "step": true,
+                "dashed": true,
+                "points": [
+                  [
+                    0,
+                    0.667
+                  ],
+                  [
+                    9,
+                    0.667
+                  ],
+                  [
+                    9,
+                    0
+                  ]
+                ],
+                "label": {
+                  "text": "State i",
+                  "at": [
+                    6.4,
+                    0.667
+                  ],
+                  "dx": 0,
+                  "dy": -10
+                }
+              }
+            ],
+            "notes": [
+              {
+                "x": 6,
+                "y": -0.06,
+                "text": "x Years"
+              },
+              {
+                "x": 9,
+                "y": -0.06,
+                "text": "t Years"
+              }
+            ]
+          },
+          "caption": "가정: 완전한 건강 x = 6년, 상태 i로 t = 9년, U(i) = x/t",
+          "page": 25,
+          "from": "image",
+          "interactive": {
+            "kind": "tto",
+            "params": {
+              "x": 6,
+              "t": 9,
+              "style": "types"
+            }
+          }
         },
         {
-          "t": "h4",
+          "t": "h5",
           "text": "3. Standard gambling",
           "page": 26
         },
@@ -482,30 +1186,121 @@
             },
             {
               "text": "U(A) = p",
-              "level": 0
+              "level": 0,
+              "math": [
+                {
+                  "text": "U(A) = p",
+                  "tex": "U(A) = p"
+                }
+              ]
             }
           ],
           "page": 26
         },
         {
-          "t": "figure",
-          "page": 26
+          "t": "diagram",
+          "spec": {
+            "type": "tree",
+            "title": "Standard gambling",
+            "root": {
+              "kind": "decision",
+              "label": "SG",
+              "children": [
+                {
+                  "edge": "선택1",
+                  "node": {
+                    "kind": "chance",
+                    "children": [
+                      {
+                        "edge": "확률 p",
+                        "node": {
+                          "kind": "terminal",
+                          "label": "완전한 건강상태 t년"
+                        }
+                      },
+                      {
+                        "edge": "확률 1-p",
+                        "node": {
+                          "kind": "terminal",
+                          "label": "즉시 사망"
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "edge": "선택2",
+                  "node": {
+                    "kind": "terminal",
+                    "label": "A 상태 t년"
+                  }
+                }
+              ]
+            }
+          },
+          "page": 26,
+          "from": "image"
+        },
+        {
+          "t": "h3",
+          "text": "Cost utility analysis Multi-attribute utility instrument (MAUI)",
+          "page": 27,
+          "from": "original"
+        },
+        {
+          "t": "h4",
+          "page": 27,
+          "from": "original",
+          "text": "EQ-5D"
         },
         {
           "t": "figure",
-          "page": 27
+          "page": 27,
+          "src": "kb/figures/econ-02/p27-original.webp",
+          "width": 386,
+          "height": 422,
+          "original": true,
+          "kind": "screen"
+        },
+        {
+          "t": "h4",
+          "page": 28,
+          "from": "original",
+          "text": "HUI-Ⅲ"
         },
         {
           "t": "figure",
-          "page": 28
+          "page": 28,
+          "src": "kb/figures/econ-02/p28-original.webp",
+          "width": 363,
+          "height": 380,
+          "original": true,
+          "kind": "screen"
         },
         {
           "t": "figure",
-          "page": 29
+          "page": 29,
+          "src": "kb/figures/econ-02/p29-original.webp",
+          "width": 331,
+          "height": 418,
+          "original": true,
+          "kind": "screen"
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "u = 1.371 \\times (b_1 \\times b_2 \\times \\dots \\times b_8) - 0.371",
+          "page": 30,
+          "from": "image"
         },
         {
           "t": "figure",
-          "page": 30
+          "page": 30,
+          "src": "kb/figures/econ-02/p30-original.webp",
+          "width": 800,
+          "height": 218,
+          "original": true,
+          "kind": "screen"
         },
         {
           "t": "h3",
@@ -525,11 +1320,23 @@
             },
             {
               "text": "Net benefit = Benefit – Cost >0",
-              "level": 1
+              "level": 1,
+              "math": [
+                {
+                  "text": "Net benefit = Benefit – Cost >0",
+                  "tex": "\\text{Net benefit} = \\text{Benefit} - \\text{Cost} > 0"
+                }
+              ]
             },
             {
               "text": "Benefit cost ratio = Benefit/Cost >1",
-              "level": 1
+              "level": 1,
+              "math": [
+                {
+                  "text": "Benefit cost ratio = Benefit/Cost >1",
+                  "tex": "\\text{Benefit cost ratio} = \\frac{\\text{Benefit}}{\\text{Cost}} > 1"
+                }
+              ]
             }
           ],
           "page": 31
@@ -540,41 +1347,42 @@
           "page": 31
         },
         {
+          "t": "h4",
+          "text": "Health benefit calculation methods",
+          "page": 32
+        },
+        {
           "t": "list",
           "items": [
             {
-              "text": "Health benefit calculation methods",
+              "text": "Human capital approach",
               "level": 0
             },
             {
-              "text": "Human capital approach",
-              "level": 1
-            },
-            {
               "text": "Using labor statistic results",
-              "level": 2
+              "level": 1
             },
             {
               "text": "Revealed preference approach",
-              "level": 1
+              "level": 0
             },
             {
               "text": "Health insurance data and the decision",
-              "level": 2
-            },
-            {
-              "text": "Contingent valuation approach",
               "level": 1
             },
             {
+              "text": "Contingent valuation approach",
+              "level": 0
+            },
+            {
               "text": "Willingness to pay method",
-              "level": 2
+              "level": 1
             }
           ],
           "page": 32
         },
         {
-          "t": "h4",
+          "t": "h5",
           "text": "1. The human capital approach",
           "page": 33
         },
@@ -609,11 +1417,51 @@
           "page": 33
         },
         {
-          "t": "figure",
-          "page": 34
+          "t": "h4",
+          "page": 34,
+          "from": "image",
+          "text": "Box 7.4. Cost-benefit analysis using human capital method : rubella vaccination"
         },
         {
-          "t": "h4",
+          "t": "p",
+          "page": 34,
+          "from": "image",
+          "text": "This study examined costs and consequences of providing rubella vaccination. The consequences were conceptualized as those costs that would be avoided with the vaccination programme."
+        },
+        {
+          "t": "list",
+          "page": 34,
+          "from": "image",
+          "items": [
+            {
+              "text": "program consequence : 급성 및 선천성 루벨라 증후군과 관련된 의료비용예방 + 장애와 조산 사망에 따른 경제적 생산성 감소 예방"
+            },
+            {
+              "text": "생산성 감소 : 루벨라 백신이 효과가 없었다면 손실되었을 ① 평균 수명 연장, ② 수입 추정량으로 계산"
+            },
+            {
+              "text": "cost of the program - $ 28 937 400, 생산성 감소의 가치 - $ 9 521 200"
+            }
+          ]
+        },
+        {
+          "t": "p",
+          "page": 34,
+          "from": "image",
+          "text": "(Schoenbaum et al. 1976)"
+        },
+        {
+          "t": "figure",
+          "page": 34,
+          "src": "kb/figures/econ-02/p34-original.webp",
+          "width": 721,
+          "height": 320,
+          "original": true,
+          "kind": "text",
+          "rebuilt": "text"
+        },
+        {
+          "t": "h5",
           "text": "2. Revealed preference studies",
           "page": 35
         },
@@ -648,15 +1496,96 @@
           "page": 35
         },
         {
-          "t": "figure",
-          "page": 36
+          "t": "h4",
+          "page": 36,
+          "from": "image",
+          "text": "Box 7.6. Value of statistical life"
+        },
+        {
+          "t": "p",
+          "page": 36,
+          "from": "image",
+          "text": "Wage-risk example"
+        },
+        {
+          "t": "p",
+          "page": 36,
+          "from": "image",
+          "text": "A와 B의 직업은 동일함. 단, A에 종사하는 사람들의 연간 치명손상위험이 더 높음. A에 종사하는 사람의 연간 직업 관련 사망이 인구 10 000명당 1명이 더 높음, 그리고 A에 종사하는 사람들이 B에 종사하는 사람들에 비해 연간 $ 500이상 더 받음. 년간 위험율을 1/10 000로 줄이기 위해 각각 $500달러를 포기한 B 직업에 종사하는 사람들의 Statistical life의 가치는 $5 000 000임."
         },
         {
           "t": "figure",
-          "page": 37
+          "page": 36,
+          "src": "kb/figures/econ-02/p36-original.webp",
+          "width": 754,
+          "height": 245,
+          "original": true,
+          "kind": "text",
+          "rebuilt": "text"
         },
         {
           "t": "h4",
+          "page": 37,
+          "from": "image",
+          "text": "Box 7.7. Value of a statistical life : road safety contingent valuation example"
+        },
+        {
+          "t": "list",
+          "page": 37,
+          "from": "image",
+          "items": [
+            {
+              "text": "당신이 차를 구매한다고 가정하자. 당신이 원하면, 추가 비용으로 차에 적합한 새로운 안전장치를 장착할 수 있다. 다음 질문은 이런 다른 형태들의 안전장치들을 구입하는데 얼마나 많은 추가 비용을 부담할 준비가 되어 있는가에 대한 질문이다. 당신은 개인적으로 얼마나 비싸게 구매할 수 있는가를 염두에 두라."
+            },
+            {
+              "text": "자동차 사고에 의한 사망률은 100 000명당 10명임. 만일 안전장치를 달면 사망률이 100 000명당 5명으로 떨어짐. 이런 장치를 개인적으로 얼마에 구입할 지를 고려하고, 당신이 이 장치를 장착하는 데 최대한 지불 용의가 있는 비용은?"
+            }
+          ]
+        },
+        {
+          "t": "p",
+          "page": 37,
+          "from": "image",
+          "text": "Hypothetical Example"
+        },
+        {
+          "t": "list",
+          "page": 37,
+          "from": "image",
+          "items": [
+            {
+              "text": "안전장치가 없는 현재 사망 위험 = 10 in 100 000"
+            },
+            {
+              "text": "안전장치를 단 새로운 사망 위험 = 5 in 100 000"
+            },
+            {
+              "text": "사망 감소(dR) = 5 in 100 000"
+            },
+            {
+              "text": "최대 지불용이(dV) = £50"
+            }
+          ]
+        },
+        {
+          "t": "formula",
+          "page": 37,
+          "from": "image",
+          "text": "",
+          "tex": "\\text{묵시적인 생명의 가치} = \\frac{dV}{dR} = \\frac{\\pounds 50}{5 \\times 10^{-5}} = \\pounds 1{,}000{,}000"
+        },
+        {
+          "t": "figure",
+          "page": 37,
+          "src": "kb/figures/econ-02/p37-original.webp",
+          "width": 731,
+          "height": 398,
+          "original": true,
+          "kind": "text",
+          "rebuilt": "text"
+        },
+        {
+          "t": "h5",
           "text": "3 Contingent valuation studies",
           "page": 38
         },
@@ -745,34 +1674,71 @@
           "page": 40
         },
         {
-          "t": "list",
-          "items": [
-            {
-              "text": "Analysis using patient level data and survey : RCT piggyback, pragmatic RCT",
-              "level": 0
-            },
-            {
-              "text": "Analysis using decision analytic modelling : Decision tree, Markov modelling",
-              "level": 0
-            }
-          ],
-          "page": 40
+          "t": "figure",
+          "page": 40,
+          "src": "kb/figures/econ-02/p40-1.webp",
+          "width": 391,
+          "height": 179,
+          "kind": "screen"
         },
         {
           "t": "figure",
-          "page": 40
+          "page": 40,
+          "src": "kb/figures/econ-02/p40-2.webp",
+          "width": 403,
+          "height": 150,
+          "kind": "screen"
+        },
+        {
+          "t": "h3",
+          "text": "EE alongside Clinical Trial",
+          "page": 41,
+          "from": "original"
+        },
+        {
+          "t": "p",
+          "text": "Thomas et. al : Randomised controlled trial of a short course of traditional acupuncture compared with usual care for persistent non-specific low back pain, BMJ, 2006.",
+          "page": 41,
+          "from": "original"
         },
         {
           "t": "figure",
-          "page": 41
+          "page": 41,
+          "src": "kb/figures/econ-02/p41-original.webp",
+          "width": 498,
+          "height": 370,
+          "original": true,
+          "kind": "screen"
+        },
+        {
+          "t": "p",
+          "text": "Ratcliffe et. al : A randomised controlled trial of acupuncture care for persistent low back pain: cost effectiveness analysis, BMJ, 2006.",
+          "page": 42,
+          "from": "original"
         },
         {
           "t": "figure",
-          "page": 42
+          "page": 42,
+          "src": "kb/figures/econ-02/p42-original.webp",
+          "width": 544,
+          "height": 359,
+          "original": true,
+          "kind": "screen"
+        },
+        {
+          "t": "p",
+          "text": "Thomas et. al. Ratcllffe et.Al.",
+          "page": 43,
+          "from": "original"
         },
         {
           "t": "figure",
-          "page": 43
+          "page": 43,
+          "src": "kb/figures/econ-02/p43-original.webp",
+          "width": 768,
+          "height": 472,
+          "original": true,
+          "kind": "screen"
         },
         {
           "t": "h3",
@@ -781,7 +1747,11 @@
         },
         {
           "t": "figure",
-          "page": 44
+          "page": 44,
+          "src": "kb/figures/econ-02/p44-1.webp",
+          "width": 649,
+          "height": 461,
+          "kind": "screen"
         }
       ]
     },
@@ -793,11 +1763,6 @@
       ],
       "basis": "number",
       "body": [
-        {
-          "t": "h3",
-          "text": "논문 검색 및 리뷰 주제",
-          "page": 45
-        },
         {
           "t": "list",
           "items": [
@@ -849,6 +1814,10 @@
     "by": "Claude Code (편집 시안)",
     "date": "2026-12-29",
     "rules": "verbatim"
+  },
+  "math": {
+    "by": "Claude Code (편집 시안)",
+    "date": "2026-12-29"
   },
   "practices": [
     "econ-02-1",

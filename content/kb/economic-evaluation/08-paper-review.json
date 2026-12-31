@@ -79,8 +79,7 @@
       "id": "sketching-the-model",
       "title": "Sketching the model",
       "pages": [
-        8,
-        9
+        8
       ],
       "basis": "agenda",
       "body": [
@@ -88,13 +87,17 @@
           "t": "h3",
           "text": "Designing the model",
           "page": 8
-        },
-        {
-          "t": "h3",
-          "text": "발표 논문 토론",
-          "page": 9
         }
       ]
+    },
+    {
+      "id": "paper-discussion",
+      "title": "발표 논문 토론",
+      "pages": [
+        9
+      ],
+      "basis": "agenda",
+      "body": []
     }
   ],
   "generated": {
@@ -107,5 +110,9 @@
     "by": "Claude Code (편집 시안)",
     "date": "2026-12-29",
     "rules": "verbatim"
+  },
+  "math": {
+    "by": "Claude Code (편집 시안)",
+    "date": "2026-12-29"
   }
 }

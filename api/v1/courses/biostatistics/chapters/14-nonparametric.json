@@ -45,64 +45,26 @@
               "level": 0
             },
             {
-              "text": "모수적 통계학은 표본이 속한 모집단에 대한 가정을 전제로 분석하는 통계",
+              "text": "모수적 통계학은 표본이 속한 모집단에 대한 가정을 전제로 분석하는 통계학",
               "level": 0
-            }
-          ],
-          "page": 4
-        },
-        {
-          "t": "p",
-          "text": "학",
-          "page": 4
-        },
-        {
-          "t": "list",
-          "items": [
+            },
             {
               "text": "비모수 통계학은 모집단들의 분포를 가정할 수 없는 경우에 사용됨",
               "level": 0
             },
             {
-              "text": "t-test의 경우 sample size가 30 이상이거나, 표본의 분포가 정규분포 한다는",
+              "text": "t-test의 경우 sample size가 30 이상이거나, 표본의 분포가 정규분포 한다는 가정에 위배되는 경우",
               "level": 0
-            }
-          ],
-          "page": 4
-        },
-        {
-          "t": "p",
-          "text": "가정에 위배되는 경우",
-          "page": 4
-        },
-        {
-          "t": "list",
-          "items": [
+            },
             {
-              "text": "모수적 추론이 가능한 경우에는 비모수적 방법을 사용하는 것은 바람직 하",
+              "text": "모수적 추론이 가능한 경우에는 비모수적 방법을 사용하는 것은 바람직 하지 않음.",
               "level": 0
-            }
-          ],
-          "page": 4
-        },
-        {
-          "t": "p",
-          "text": "지 않음.",
-          "page": 4
-        },
-        {
-          "t": "list",
-          "items": [
+            },
             {
-              "text": "단순히 서열을 취급하거나 분류하는 것이 목적이면 비모수적 계산법을 사",
+              "text": "단순히 서열을 취급하거나 분류하는 것이 목적이면 비모수적 계산법을 사용하는 것이 좋음.",
               "level": 0
             }
           ],
-          "page": 4
-        },
-        {
-          "t": "p",
-          "text": "용하는 것이 좋음.",
           "page": 4
         },
         {
@@ -138,15 +100,10 @@
           "t": "list",
           "items": [
             {
-              "text": "정규성, 공분산, 분포 등의 가정 없이 두 독립 표본이 평균이 같은 모집단에",
+              "text": "정규성, 공분산, 분포 등의 가정 없이 두 독립 표본이 평균이 같은 모집단에서 추출되었는지를 검정하는 방법",
               "level": 0
             }
           ],
-          "page": 5
-        },
-        {
-          "t": "p",
-          "text": "서 추출되었는지를 검정하는 방법",
           "page": 5
         },
         {
@@ -158,15 +115,10 @@
           "t": "list",
           "items": [
             {
-              "text": "반복된 샘플링을 통해서 얻어진 값들을 일렬로 배열해서 오차 범위를 파악",
+              "text": "반복된 샘플링을 통해서 얻어진 값들을 일렬로 배열해서 오차 범위를 파악하기 위한 기법",
               "level": 0
             }
           ],
-          "page": 5
-        },
-        {
-          "t": "p",
-          "text": "하기 위한 기법",
           "page": 5
         },
         {
@@ -188,7 +140,17 @@
             },
             {
               "text": "H0 : 중위수는 특정 값이다. HA : 중위수는 특정 값이 아니다",
-              "level": 0
+              "level": 0,
+              "math": [
+                {
+                  "text": "H0",
+                  "tex": "H_0"
+                },
+                {
+                  "text": "HA",
+                  "tex": "H_A"
+                }
+              ]
             },
             {
               "text": "데이터 수가 20 미만이면 이항분포를 이용 p-value 확인",
@@ -207,8 +169,74 @@
           "page": 6
         },
         {
+          "t": "formula",
+          "text": "",
+          "tex": "Z = \\frac{(k + 0.5) - 0.5 \\times n}{\\sqrt{0.5^2 \\times n}} \\sim N(0,1)",
+          "page": 6,
+          "from": "image"
+        },
+        {
           "t": "figure",
-          "page": 6
+          "page": 6,
+          "src": "kb/figures/bios-14/p06-1.webp",
+          "width": 414,
+          "height": 107,
+          "kind": "formula",
+          "rebuilt": "tex"
+        },
+        {
+          "t": "list",
+          "page": 7,
+          "from": "image",
+          "items": [
+            {
+              "text": "Median 값을 결정하고 다음 가설을 검정함"
+            },
+            {
+              "text": "H_0 : x = M_0, \\quad H_A : x \\ne M_0",
+              "math": [
+                {
+                  "text": "H_0 : x = M_0, \\quad H_A : x \\ne M_0",
+                  "tex": "H_0 : x = M_0, \\quad H_A : x \\ne M_0"
+                }
+              ]
+            },
+            {
+              "text": "연구 : 모집단의 중앙값이 3분 이상이라 할 수 있는지 검정하라 (a=0.05) H_0 : x \\le 3, \\quad H_A : x > 3 \\quad (\\alpha = 0.05)",
+              "math": [
+                {
+                  "text": "H_0 : x \\le 3, \\quad H_A : x > 3 \\quad (\\alpha = 0.05)",
+                  "tex": "H_0 : x \\le 3, \\quad H_A : x > 3 \\quad (\\alpha = 0.05)"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "t": "table",
+          "page": 7,
+          "from": "image",
+          "rows": [
+            [
+              "구분",
+              "개수"
+            ],
+            [
+              "\"- 개수\"",
+              "8"
+            ],
+            [
+              "\"+ 개수\"",
+              "12"
+            ]
+          ]
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "Z = \\frac{(k + 0.5) - 0.5 \\times n}{\\sqrt{0.5^2 \\times n}} \\sim N(0,1)",
+          "page": 7,
+          "from": "image"
         },
         {
           "t": "p",
@@ -217,7 +245,235 @@
         },
         {
           "t": "figure",
-          "page": 7
+          "page": 7,
+          "src": "kb/figures/bios-14/p07-1.webp",
+          "width": 568,
+          "height": 129,
+          "kind": "table",
+          "rebuilt": "table"
+        },
+        {
+          "t": "table",
+          "page": 7,
+          "from": "image",
+          "rows": [
+            [
+              "id",
+              "Sleeping time",
+              "X-3.0=D",
+              "절대값 D",
+              "Rank of D",
+              "sign<0",
+              "sign>0"
+            ],
+            [
+              "1",
+              "1.9",
+              "-1.1",
+              "1.1",
+              "11",
+              "11",
+              "0"
+            ],
+            [
+              "2",
+              "3.08",
+              "0.08",
+              "0.08",
+              "3",
+              "0",
+              "3"
+            ],
+            [
+              "3",
+              "9.1",
+              "6.1",
+              "6.1",
+              "19",
+              "0",
+              "19"
+            ],
+            [
+              "4",
+              "3.53",
+              "0.53",
+              "0.53",
+              "5",
+              "0",
+              "5"
+            ],
+            [
+              "5",
+              "1.99",
+              "-1.01",
+              "1.01",
+              "10",
+              "7",
+              "0"
+            ],
+            [
+              "6",
+              "3.1",
+              "0.1",
+              "0.1",
+              "4",
+              "0",
+              "4"
+            ],
+            [
+              "7",
+              "10.16",
+              "7.16",
+              "7.16",
+              "20",
+              "0",
+              "20"
+            ],
+            [
+              "8",
+              "0.69",
+              "-2.31",
+              "2.31",
+              "15",
+              "15",
+              "0"
+            ],
+            [
+              "9",
+              "1.74",
+              "-1.26",
+              "1.26",
+              "12",
+              "12",
+              "0"
+            ],
+            [
+              "10",
+              "2.41",
+              "-0.59",
+              "0.59",
+              "6",
+              "6",
+              "0"
+            ],
+            [
+              "11",
+              "4.01",
+              "1.01",
+              "1.01",
+              "8",
+              "0",
+              "8"
+            ],
+            [
+              "12",
+              "3.71",
+              "0.71",
+              "0.71",
+              "7",
+              "0",
+              "7"
+            ],
+            [
+              "13",
+              "8.11",
+              "5.11",
+              "5.11",
+              "17",
+              "0",
+              "17"
+            ],
+            [
+              "14",
+              "8.23",
+              "5.23",
+              "5.23",
+              "18",
+              "0",
+              "18"
+            ],
+            [
+              "15",
+              "0.07",
+              "-2.93",
+              "2.93",
+              "16",
+              "16",
+              "0"
+            ],
+            [
+              "16",
+              "3.07",
+              "0.07",
+              "0.07",
+              "2",
+              "0",
+              "2"
+            ],
+            [
+              "17",
+              "5.06",
+              "2.06",
+              "2.06",
+              "14",
+              "0",
+              "14"
+            ],
+            [
+              "18",
+              "4.01",
+              "1.01",
+              "1.01",
+              "8",
+              "0",
+              "8"
+            ],
+            [
+              "19",
+              "2.98",
+              "-0.02",
+              "0.02",
+              "1",
+              "1",
+              "0"
+            ],
+            [
+              "20",
+              "1.05",
+              "-1.95",
+              "1.95",
+              "13",
+              "13",
+              "0"
+            ],
+            [
+              "",
+              "",
+              "",
+              "",
+              "",
+              "67",
+              "103"
+            ]
+          ]
+        },
+        {
+          "t": "figure",
+          "page": 7,
+          "src": "kb/figures/bios-14/p07-2.webp",
+          "width": 387,
+          "height": 339,
+          "kind": "table",
+          "rebuilt": "table"
+        },
+        {
+          "t": "figure",
+          "page": 7,
+          "src": "kb/figures/bios-14/p07-3.webp",
+          "width": 283,
+          "height": 74,
+          "kind": "formula",
+          "rebuilt": "tex"
         },
         {
           "t": "h3",
@@ -271,36 +527,365 @@
             {
               "text": "변수는 최소 구간척도(interval scale)로 되어 있어야 함.",
               "level": 0
-            },
-            {
-              "text": "Signed rank test",
-              "level": 0
             }
           ],
           "page": 8
         },
         {
-          "t": "figure",
+          "t": "h4",
+          "text": "2. 공식",
           "page": 9
         },
         {
-          "t": "p",
-          "text": "W= 7 ExpW= 39 Xbar-U= 32 sigw = 12.73447 z= 2.512865 z= -2.51287",
-          "page": 10
+          "t": "list",
+          "page": 9,
+          "from": "image",
+          "items": [
+            {
+              "text": "① H0 : median difference (M) = 0, H1 : H0 : median difference (M) ≠ 0"
+            },
+            {
+              "text": "② 각 pair의 difference를 계산 di = xi - yi"
+            },
+            {
+              "text": "③ di의 절대 값에 대한 순위를 매김"
+            },
+            {
+              "text": "④ 순위를 매긴 값에 부호를 연결시킴"
+            },
+            {
+              "text": "⑤ W+, W- 를 계산함. W+ 와 W-를 합한 값은 \\frac{n(n+1)}{2} \\sim n\\text{은 sample pair의 숫자}",
+              "math": [
+                {
+                  "text": "\\frac{n(n+1)}{2} \\sim n\\text{은 sample pair의 숫자}",
+                  "tex": "\\frac{n(n+1)}{2} \\sim n\\text{은 sample pair의 숫자}"
+                }
+              ]
+            },
+            {
+              "text": "⑥ W = min(W-, W+) 선택"
+            },
+            {
+              "text": "⑦ critical value와 비교 (Table, z값)"
+            },
+            {
+              "text": "\\frac{n(n+1)}{2} > 20, \\quad \\mu_w = \\frac{n(n+1)}{4} 인 경우에는 정규성 가정,",
+              "level": 1,
+              "math": [
+                {
+                  "text": "\\frac{n(n+1)}{2} > 20, \\quad \\mu_w = \\frac{n(n+1)}{4}",
+                  "tex": "\\frac{n(n+1)}{2} > 20, \\quad \\mu_w = \\frac{n(n+1)}{4}"
+                }
+              ]
+            }
+          ]
         },
         {
-          "t": "p",
-          "text": "p value= 0.011976",
-          "page": 10
+          "t": "formula",
+          "text": "",
+          "tex": "\\sigma_W = \\sqrt{\\frac{n(n+1)(2n+1)}{24} - \\frac{t^3 - t}{48}}",
+          "page": 9,
+          "from": "image"
         },
         {
           "t": "figure",
+          "page": 9,
+          "src": "kb/figures/bios-14/p09-1.webp",
+          "width": 718,
+          "height": 417,
+          "kind": "text",
+          "rebuilt": "text"
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "z = \\frac{W - \\mu_W}{\\sigma_W}",
+          "page": 10,
+          "from": "image"
+        },
+        {
+          "t": "p",
+          "text": "W= 7 ExpW= 39 Xbar-U= 32 sigw = 12.73447 z= 2.512865 z= -2.51287 p value= 0.011976",
           "page": 10
         },
         {
+          "t": "p",
+          "page": 10,
+          "from": "image",
+          "text": "약물 치료 효과 검증 시험 데이터"
+        },
+        {
+          "t": "table",
+          "page": 10,
+          "from": "image",
+          "rows": [
+            [
+              "id",
+              "treat",
+              "group",
+              "beforetx",
+              "aftertx",
+              "diff",
+              "sign",
+              "absdiff",
+              "absdiffrank",
+              "signed rank",
+              "W+",
+              "W-"
+            ],
+            [
+              "1",
+              "1",
+              "1",
+              "2",
+              "3.5",
+              "1.5",
+              "1",
+              "1.5",
+              "5",
+              "5",
+              "5",
+              "0"
+            ],
+            [
+              "2",
+              "1",
+              "1",
+              "3.6",
+              "5.7",
+              "2.1",
+              "1",
+              "2.1",
+              "9",
+              "9",
+              "9",
+              "0"
+            ],
+            [
+              "3",
+              "1",
+              "1",
+              "2.6",
+              "2.9",
+              "0.3",
+              "1",
+              "0.3",
+              "3",
+              "3",
+              "3",
+              "0"
+            ],
+            [
+              "4",
+              "1",
+              "2",
+              "2.6",
+              "2.4",
+              "-0.2",
+              "-1",
+              "0.2",
+              "2",
+              "-2",
+              "0",
+              "-2"
+            ],
+            [
+              "5",
+              "1",
+              "2",
+              "7.3",
+              "9.9",
+              "2.6",
+              "1",
+              "2.6",
+              "11",
+              "11",
+              "11",
+              "0"
+            ],
+            [
+              "6",
+              "1",
+              "2",
+              "3.4",
+              "3.3",
+              "-0.1",
+              "-1",
+              "0.1",
+              "1",
+              "-1",
+              "0",
+              "-1"
+            ],
+            [
+              "7",
+              "2",
+              "3",
+              "14.9",
+              "16.7",
+              "1.8",
+              "1",
+              "1.8",
+              "7",
+              "7",
+              "7",
+              "0"
+            ],
+            [
+              "8",
+              "2",
+              "3",
+              "6.6",
+              "6",
+              "-0.6",
+              "-1",
+              "0.6",
+              "4",
+              "-4",
+              "0",
+              "-4"
+            ],
+            [
+              "9",
+              "2",
+              "3",
+              "2.3",
+              "3.8",
+              "1.5",
+              "1",
+              "1.5",
+              "5",
+              "5",
+              "5",
+              "0"
+            ],
+            [
+              "10",
+              "2",
+              "4",
+              "2",
+              "4",
+              "2",
+              "1",
+              "2",
+              "8",
+              "8",
+              "8",
+              "0"
+            ],
+            [
+              "11",
+              "2",
+              "4",
+              "6.8",
+              "9.1",
+              "2.3",
+              "1",
+              "2.3",
+              "10",
+              "10",
+              "10",
+              "0"
+            ],
+            [
+              "12",
+              "2",
+              "4",
+              "8.5",
+              "20.9",
+              "12.4",
+              "1",
+              "12.4",
+              "12",
+              "12",
+              "12",
+              "0"
+            ],
+            [
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "2",
+              "",
+              "70",
+              "7"
+            ]
+          ]
+        },
+        {
+          "t": "list",
+          "page": 10,
+          "from": "image",
+          "items": [
+            {
+              "text": "\\frac{t^3-t}{48}",
+              "math": [
+                {
+                  "text": "\\frac{t^3-t}{48}",
+                  "tex": "\\frac{t^3-t}{48}"
+                }
+              ]
+            },
+            {
+              "text": "normal approximation = 78, \\frac{n(n+1)}{2} is large enough (> 20)",
+              "math": [
+                {
+                  "text": "\\frac{n(n+1)}{2}",
+                  "tex": "\\frac{n(n+1)}{2}"
+                }
+              ]
+            },
+            {
+              "text": "64"
+            },
+            {
+              "text": "5.333333"
+            }
+          ]
+        },
+        {
+          "t": "figure",
+          "page": 10,
+          "src": "kb/figures/bios-14/p10-1.webp",
+          "width": 661,
+          "height": 315,
+          "kind": "table",
+          "rebuilt": "table"
+        },
+        {
+          "t": "figure",
+          "page": 10,
+          "src": "kb/figures/bios-14/p10-2.webp",
+          "width": 217,
+          "height": 38,
+          "kind": "formula",
+          "rebuilt": "tex"
+        },
+        {
+          "t": "figure",
+          "page": 10,
+          "src": "kb/figures/bios-14/p10-3.webp",
+          "width": 81,
+          "height": 39,
+          "kind": "formula",
+          "rebuilt": "tex"
+        },
+        {
           "t": "h3",
-          "text": "3. Rank sum test",
+          "text": "Rank sum test",
           "page": 11
+        },
+        {
+          "t": "formula",
+          "page": 11,
+          "from": "image",
+          "text": "",
+          "tex": "\\begin{aligned} U_1 &= n_1 \\cdot n_2 + \\frac{n_1 \\cdot (n_1 + 1)}{2} - T_1 \\\\ U_2 &= n_1 \\cdot n_2 + \\frac{n_2 \\cdot (n_2 + 1)}{2} - T_2 \\\\ U &= \\min(U_1, U_2) \\\\ \\mu_U &= \\frac{n_1 \\cdot n_2}{2} \\\\ \\sigma_U &= \\sqrt{\\frac{n_1 \\cdot n_2 \\cdot (n_1 + n_2 + 1)}{12}} \\\\ z &= \\frac{U - \\mu_U}{\\sigma_U} \\end{aligned}"
         },
         {
           "t": "table",
@@ -328,58 +913,268 @@
             [
               "muU=",
               "8"
+            ],
+            [
+              "sigmaU=",
+              "3.464102"
+            ],
+            [
+              "z=",
+              "-0.57735"
+            ],
+            [
+              "",
+              "0.324605"
             ]
           ],
           "page": 11
         },
         {
-          "t": "p",
-          "text": "sigmaU= 3.464102",
-          "page": 11
+          "t": "table",
+          "page": 11,
+          "from": "image",
+          "rows": [
+            [
+              "id",
+              "treat",
+              "score"
+            ],
+            [
+              "1",
+              "1",
+              "0"
+            ],
+            [
+              "2",
+              "1",
+              "7"
+            ],
+            [
+              "3",
+              "1",
+              "11"
+            ],
+            [
+              "4",
+              "1",
+              "16"
+            ],
+            [
+              "5",
+              "2",
+              "8"
+            ],
+            [
+              "6",
+              "2",
+              "10"
+            ],
+            [
+              "7",
+              "2",
+              "12"
+            ],
+            [
+              "8",
+              "2",
+              "15"
+            ]
+          ]
         },
         {
-          "t": "p",
-          "text": "z= -0.57735",
-          "page": 11
+          "t": "table",
+          "page": 11,
+          "from": "image",
+          "rows": [
+            [
+              "score",
+              "treat",
+              "Rank"
+            ],
+            [
+              "0",
+              "1",
+              "8"
+            ],
+            [
+              "7",
+              "1",
+              "7"
+            ],
+            [
+              "11",
+              "1",
+              "4"
+            ],
+            [
+              "16",
+              "1",
+              "1"
+            ],
+            [
+              "8",
+              "2",
+              "6"
+            ],
+            [
+              "10",
+              "2",
+              "5"
+            ],
+            [
+              "12",
+              "2",
+              "3"
+            ],
+            [
+              "15",
+              "2",
+              "2"
+            ]
+          ]
         },
         {
-          "t": "h4",
-          "text": "0.324605",
-          "page": 11
+          "t": "table",
+          "page": 11,
+          "from": "image",
+          "rows": [
+            [
+              "",
+              "treat1",
+              "rank",
+              "treat2",
+              "rank"
+            ],
+            [
+              "",
+              "1",
+              "8",
+              "2",
+              "6"
+            ],
+            [
+              "",
+              "1",
+              "7",
+              "2",
+              "5"
+            ],
+            [
+              "",
+              "1",
+              "4",
+              "2",
+              "3"
+            ],
+            [
+              "",
+              "1",
+              "1",
+              "2",
+              "2"
+            ],
+            [
+              "sum=",
+              "T1=",
+              "20",
+              "T2=",
+              "16"
+            ]
+          ]
         },
         {
           "t": "figure",
-          "page": 11
+          "page": 11,
+          "src": "kb/figures/bios-14/p11-1.webp",
+          "width": 766,
+          "height": 186,
+          "kind": "table",
+          "rebuilt": "table"
         },
         {
-          "t": "p",
+          "t": "figure",
+          "page": 11,
+          "src": "kb/figures/bios-14/p11-2.webp",
+          "width": 228,
+          "height": 38,
+          "kind": "formula",
+          "rebuilt": "tex"
+        },
+        {
+          "t": "figure",
+          "page": 11,
+          "src": "kb/figures/bios-14/p11-3.webp",
+          "width": 229,
+          "height": 36,
+          "kind": "formula",
+          "rebuilt": "tex"
+        },
+        {
+          "t": "figure",
+          "page": 11,
+          "src": "kb/figures/bios-14/p11-4.webp",
+          "width": 101,
+          "height": 30,
+          "kind": "formula",
+          "rebuilt": "tex"
+        },
+        {
+          "t": "figure",
+          "page": 11,
+          "src": "kb/figures/bios-14/p11-5.webp",
+          "width": 78,
+          "height": 32,
+          "kind": "formula",
+          "rebuilt": "tex"
+        },
+        {
+          "t": "figure",
+          "page": 11,
+          "src": "kb/figures/bios-14/p11-6.webp",
+          "width": 151,
+          "height": 96,
+          "kind": "formula",
+          "rebuilt": "tex"
+        },
+        {
+          "t": "figure",
+          "page": 11,
+          "src": "kb/figures/bios-14/p11-7.webp",
+          "width": 162,
+          "height": 58,
+          "kind": "formula",
+          "rebuilt": "tex"
+        },
+        {
+          "t": "h3",
           "text": "모수적 검정 vs. 비모수 검정",
           "page": 12
         },
         {
-          "t": "p",
-          "text": "모수적 검정 비모수 검정",
-          "page": 12
-        },
-        {
-          "t": "p",
-          "text": "Paired t test Signed rank test",
-          "page": 12
-        },
-        {
-          "t": "p",
-          "text": "Independent t test Wilcoxon rank sum test",
-          "page": 12
-        },
-        {
-          "t": "p",
-          "text": "ANOVA Kruskal-Wallis",
-          "page": 12
-        },
-        {
-          "t": "p",
-          "text": "Pearson correlation Spearman correlation",
-          "page": 12
+          "t": "table",
+          "page": 12,
+          "rows": [
+            [
+              "모수적 검정",
+              "비모수 검정"
+            ],
+            [
+              "Paired t test",
+              "Signed rank test"
+            ],
+            [
+              "Independent t test",
+              "Wilcoxon rank sum test"
+            ],
+            [
+              "ANOVA",
+              "Kruskal-Wallis"
+            ],
+            [
+              "Pearson correlation",
+              "Spearman correlation"
+            ]
+          ]
         }
       ]
     },
@@ -434,32 +1229,207 @@
             {
               "text": "정보의 소스 : 선행연구 (논문, Pilot study)",
               "level": 1
-            },
-            {
-              "text": "개요",
-              "level": 0
             }
           ],
           "page": 13
         },
         {
-          "t": "p",
-          "text": "독립된 두 그룹의 평균 차이를 검정하기 위한 임상시험 표본 수",
+          "t": "h4",
+          "text": "표본 수 계산 식",
           "page": 14
         },
         {
-          "t": "list",
-          "items": [
-            {
-              "text": "표본 수 계산 식",
-              "level": 0
-            }
-          ],
-          "page": 14
+          "t": "formula",
+          "text": "",
+          "tex": "z = \\frac{(\\overline{x_1} - \\overline{x_2}) - (\\mu_1 - \\mu_2)}{\\sqrt{\\frac{\\sigma_1^2}{n_1} + \\frac{\\sigma_2^2}{n_2}}}",
+          "page": 14,
+          "from": "image"
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "n_1 \\ge \\frac{(r + 1)}{r} \\times \\frac{(z_{\\alpha/2} + z_\\beta)^2 \\sigma^2}{(\\mu_1 - \\mu_2)^2}",
+          "page": 14,
+          "from": "image"
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "SD_{\\text{pooled}} = \\sqrt{\\frac{(SD_1^2 + SD_2^2)}{2}}",
+          "page": 14,
+          "from": "image"
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "n_1 \\ge \\frac{2(z_{\\alpha/2} + z_\\beta)^2 \\sigma^2}{(\\mu_1 - \\mu_2)^2}",
+          "page": 14,
+          "from": "image"
         },
         {
           "t": "figure",
-          "page": 14
+          "page": 14,
+          "src": "kb/figures/bios-14/p14-1.webp",
+          "width": 304,
+          "height": 68,
+          "kind": "formula",
+          "rebuilt": "tex"
+        },
+        {
+          "t": "figure",
+          "page": 14,
+          "src": "kb/figures/bios-14/p14-2.webp",
+          "width": 285,
+          "height": 119,
+          "kind": "formula",
+          "rebuilt": "tex"
+        },
+        {
+          "t": "figure",
+          "page": 14,
+          "src": "kb/figures/bios-14/p14-3.webp",
+          "width": 213,
+          "height": 81,
+          "kind": "formula",
+          "rebuilt": "tex"
+        },
+        {
+          "t": "chart",
+          "page": 14,
+          "from": "image",
+          "spec": {
+            "type": "fn",
+            "title": "유의수준과 검정력",
+            "x": [
+              -3.2,
+              6
+            ],
+            "y": [
+              0,
+              0.42
+            ],
+            "xTicks": [
+              -3,
+              -2,
+              -1,
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "yTicks": [
+              0,
+              0.1,
+              0.2,
+              0.3
+            ],
+            "format": 1,
+            "xFormat": 0,
+            "legend": false,
+            "width": 560,
+            "series": [
+              {
+                "name": "귀무가설",
+                "fn": "normal",
+                "params": {
+                  "mu": 0,
+                  "sigma": 1
+                },
+                "color": 1
+              },
+              {
+                "name": "대립가설",
+                "fn": "normal",
+                "params": {
+                  "mu": 2.8,
+                  "sigma": 1
+                },
+                "color": 0,
+                "dashed": true
+              }
+            ],
+            "bands": [
+              {
+                "from": -3.2,
+                "to": 1.96,
+                "series": 1,
+                "color": 0,
+                "opacity": 0.3
+              },
+              {
+                "from": 1.96,
+                "to": 6,
+                "series": 0,
+                "color": 1,
+                "opacity": 0.35
+              }
+            ],
+            "marks": [
+              {
+                "x": -1.96
+              },
+              {
+                "x": 1.96,
+                "label": "임계값 z = 1.96"
+              }
+            ],
+            "notes": [
+              {
+                "x": 1.56,
+                "y": 0.08,
+                "text": "β"
+              },
+              {
+                "x": 2.46,
+                "y": 0.07,
+                "text": "α/2"
+              },
+              {
+                "x": -0.9,
+                "y": 0.36,
+                "text": "귀무가설",
+                "anchor": "end"
+              },
+              {
+                "x": 3.6999999999999997,
+                "y": 0.36,
+                "text": "대립가설",
+                "anchor": "start"
+              }
+            ]
+          },
+          "caption": "가정: t 분포 대신 정규분포(표준편차 1), 양측 α = 0.05, 효과 크기 0.28, n = 100",
+          "interactive": {
+            "kind": "power",
+            "params": {
+              "alpha": 0.05,
+              "effect": 0.28,
+              "n": 100,
+              "tails": 2,
+              "title": "유의수준과 검정력"
+            }
+          }
+        },
+        {
+          "t": "figure",
+          "page": 14,
+          "src": "kb/figures/bios-14/p14-4.webp",
+          "width": 480,
+          "height": 183,
+          "kind": "chart",
+          "rebuilt": "svg"
+        },
+        {
+          "t": "figure",
+          "page": 14,
+          "src": "kb/figures/bios-14/p14-5.webp",
+          "width": 214,
+          "height": 65,
+          "kind": "formula",
+          "rebuilt": "tex"
         },
         {
           "t": "h3",
@@ -482,13 +1452,32 @@
           "page": 15
         },
         {
-          "t": "p",
-          "text": "alpha alpha/2 beta 0.05 0.025 0.200",
-          "page": 15
+          "t": "formula",
+          "text": "",
+          "tex": "SD_{\\text{pooled}} = \\sqrt{\\frac{(SD_1^2 + SD_2^2)}{2}}",
+          "page": 15,
+          "from": "image"
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "n_1 \\ge \\frac{2(z_{\\alpha/2} + z_\\beta)^2 \\sigma^2}{(\\mu_1 - \\mu_2)^2}",
+          "page": 15,
+          "from": "image"
         },
         {
           "t": "table",
           "rows": [
+            [
+              "alpha",
+              "alpha/2",
+              "beta"
+            ],
+            [
+              "0.05",
+              "0.025",
+              "0.200"
+            ],
             [
               "mean group1=",
               "u1",
@@ -514,36 +1503,29 @@
         },
         {
           "t": "figure",
-          "page": 15
-        },
-        {
-          "t": "list",
-          "items": [
-            {
-              "text": "표본 수 계산 실습",
-              "level": 0
-            }
-          ],
-          "page": 16
-        },
-        {
-          "t": "p",
-          "text": "독립된 두 그룹의 평균 차이를 검정하기 위한 임상시험 표본 수",
-          "page": 16
-        },
-        {
-          "t": "list",
-          "items": [
-            {
-              "text": "표본 수 계산",
-              "level": 0
-            }
-          ],
-          "page": 16
+          "page": 15,
+          "src": "kb/figures/bios-14/p15-1.webp",
+          "width": 225,
+          "height": 85,
+          "kind": "formula",
+          "rebuilt": "tex"
         },
         {
           "t": "figure",
-          "page": 16
+          "page": 15,
+          "src": "kb/figures/bios-14/p15-2.webp",
+          "width": 249,
+          "height": 76,
+          "kind": "formula",
+          "rebuilt": "tex"
+        },
+        {
+          "t": "figure",
+          "page": 16,
+          "src": "kb/figures/bios-14/p16-1.webp",
+          "width": 504,
+          "height": 363,
+          "kind": "screen"
         }
       ]
     },
@@ -559,96 +1541,283 @@
       "basis": "number",
       "body": [
         {
-          "t": "list",
-          "items": [
-            {
-              "text": "임상시험 통계 분석 실습",
-              "level": 0
-            }
-          ],
+          "t": "h3",
+          "text": "임상시험 통계 분석 실습",
           "page": 17
         },
         {
-          "t": "h3",
+          "t": "h4",
           "text": "1. Baseline characteristics",
           "page": 17
         },
         {
+          "t": "table",
+          "page": 17,
+          "from": "image",
+          "rows": [
+            [
+              "",
+              "Treatment: Placebo (0)",
+              "Treatment: treatment (1)",
+              "Total",
+              "p-value"
+            ],
+            [
+              "Sex",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "Female (0)",
+              "14 (45.16)",
+              "17 (54.84)",
+              "31",
+              "0.438"
+            ],
+            [
+              "Male (1)",
+              "16 (55.76)",
+              "13 (44.83)",
+              "29",
+              ""
+            ],
+            [
+              "Age",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "Mean (SD)",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "20-25",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "26-30",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "SES",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "상위층(1)",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "중위층(2)",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "하위층(3)",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "QOL",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "Mean (SD)",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "MMPI 1st visit",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "Mean (SD)",
+              "",
+              "",
+              "",
+              ""
+            ]
+          ]
+        },
+        {
           "t": "figure",
-          "page": 17
+          "page": 17,
+          "src": "kb/figures/bios-14/p17-1.webp",
+          "width": 498,
+          "height": 411,
+          "kind": "table",
+          "rebuilt": "table"
         },
         {
-          "t": "list",
-          "items": [
-            {
-              "text": "임상시험 통계 분석 실습",
-              "level": 0
-            }
-          ],
-          "page": 18
-        },
-        {
-          "t": "p",
+          "t": "h4",
           "text": "Table 2. Correlation between quality of life, Treatment cost, MMPI",
           "page": 18
         },
         {
+          "t": "table",
+          "page": 18,
+          "from": "image",
+          "rows": [
+            [
+              "",
+              "quality of life",
+              "cost",
+              "mmpi1"
+            ],
+            [
+              "quality of life",
+              "1.00",
+              "",
+              ""
+            ],
+            [
+              "cost",
+              "",
+              "1.00",
+              ""
+            ],
+            [
+              "mmpi1",
+              "",
+              "",
+              "1.00"
+            ]
+          ]
+        },
+        {
           "t": "figure",
-          "page": 18
+          "page": 18,
+          "src": "kb/figures/bios-14/p18-1.webp",
+          "width": 403,
+          "height": 174,
+          "kind": "table",
+          "rebuilt": "table"
         },
         {
-          "t": "list",
-          "items": [
-            {
-              "text": "임상시험 통계 분석 실습",
-              "level": 0
-            }
-          ],
-          "page": 19
-        },
-        {
-          "t": "p",
+          "t": "h4",
           "text": "Table 3. MMPI score improvement for both groups",
           "page": 19
         },
         {
-          "t": "figure",
-          "page": 19
-        },
-        {
-          "t": "list",
-          "items": [
-            {
-              "text": "임상시험 통계 분석 실습",
-              "level": 0
-            }
-          ],
-          "page": 20
+          "t": "table",
+          "page": 19,
+          "from": "image",
+          "rows": [
+            [
+              "",
+              "Placebo (0) Pre",
+              "Placebo (0) Post",
+              "p-value",
+              "treatment (1) Pre",
+              "treatment (1) Post",
+              "p-value",
+              "p-value (difference)"
+            ],
+            [
+              "MMPI",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "difference",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ]
+          ]
         },
         {
           "t": "p",
+          "page": 19,
+          "from": "image",
+          "text": "Pre and post scores were analyzed using paired t test, and difference between pre and post scores of two groups were analyzed using student t test."
+        },
+        {
+          "t": "figure",
+          "page": 19,
+          "src": "kb/figures/bios-14/p19-1.webp",
+          "width": 748,
+          "height": 248,
+          "kind": "table",
+          "rebuilt": "table"
+        },
+        {
+          "t": "h4",
           "text": "Table 4. Sample size calculation using G-power program",
           "page": 20
         },
         {
-          "t": "p",
-          "text": "Primary endpoint : MMPI difference",
-          "page": 20
-        },
-        {
-          "t": "p",
-          "text": "Alpha = 0.05",
-          "page": 20
-        },
-        {
-          "t": "p",
-          "text": "Beta = 0.2",
-          "page": 20
-        },
-        {
-          "t": "p",
-          "text": "Drop out rate = 0.1",
-          "page": 20
+          "t": "list",
+          "page": 20,
+          "items": [
+            {
+              "text": "Primary endpoint : MMPI difference",
+              "level": 0
+            },
+            {
+              "text": "Alpha = 0.05",
+              "level": 0,
+              "math": [
+                {
+                  "text": "Alpha = 0.05",
+                  "tex": "\\alpha = 0.05"
+                }
+              ]
+            },
+            {
+              "text": "Beta = 0.2",
+              "level": 0,
+              "math": [
+                {
+                  "text": "Beta = 0.2",
+                  "tex": "\\beta = 0.2"
+                }
+              ]
+            },
+            {
+              "text": "Drop out rate = 0.1",
+              "level": 0
+            }
+          ]
         }
       ]
     }
@@ -659,6 +1828,15 @@
     "digest": "d2640bcc2ad8d13c"
   },
   "updated": "2026-12-29",
+  "math": {
+    "by": "Claude Code (편집 시안)",
+    "date": "2026-12-29"
+  },
+  "edited": {
+    "by": "Claude Code (편집 시안)",
+    "date": "2026-12-29",
+    "rules": "verbatim"
+  },
   "practices": [
     "bios-14-1",
     "bios-14-2",

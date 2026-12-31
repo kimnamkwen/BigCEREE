@@ -13,16 +13,13 @@
   "sections": [
     {
       "id": "section-1",
-      "title": "강의 개요",
+      "title": "경제성평가 연구",
       "pages": [
         5,
         6,
         7,
         8,
-        9,
-        10,
-        11,
-        12
+        9
       ],
       "basis": "number",
       "body": [
@@ -37,8 +34,252 @@
           "page": 5
         },
         {
+          "t": "diagram",
+          "page": 5,
+          "from": "image",
+          "spec": {
+            "type": "flow",
+            "title": "임상시험과 함께하는 보건경제 활동의 단계",
+            "col": 200,
+            "row": 52,
+            "nodes": [
+              {
+                "id": "hp",
+                "label": "Phase",
+                "x": 0,
+                "y": 0,
+                "w": 170
+              },
+              {
+                "id": "ha",
+                "label": "Health economic activity",
+                "x": 1,
+                "y": 0,
+                "w": 380
+              },
+              {
+                "id": "p1",
+                "label": "I. Health economic\ngroup activities for\neconomic evaluation\nalongside trials\nbefore funding\napproval",
+                "x": 0,
+                "y": 3,
+                "w": 170,
+                "h": 250,
+                "tone": "green"
+              },
+              {
+                "id": "p2",
+                "label": "Funding approved",
+                "x": 0,
+                "y": 6.5,
+                "w": 170,
+                "h": 94
+              },
+              {
+                "id": "p3",
+                "label": "II. Health economics\ngroup evaluation\nactivities alongside\ntrials during data\ncollection",
+                "x": 0,
+                "y": 10,
+                "w": 170,
+                "h": 250
+              },
+              {
+                "id": "p4",
+                "label": "III. Health economics\ngroup evaluation\nactivities alongside\ntrials after data\ncollection",
+                "x": 0,
+                "y": 14.5,
+                "w": 170,
+                "h": 198
+              },
+              {
+                "id": "a1",
+                "label": "Ensure sustainability of health economics group",
+                "x": 1,
+                "y": 1,
+                "w": 380
+              },
+              {
+                "id": "a2",
+                "label": "Discuss & agree role of health economists in specific RCT\nwith particular reference to securing research funding",
+                "x": 1,
+                "y": 2,
+                "w": 380
+              },
+              {
+                "id": "a3",
+                "label": "Select health economists to work on that RCT",
+                "x": 1,
+                "y": 3,
+                "w": 380
+              },
+              {
+                "id": "a4",
+                "label": "Systematic review of economic evaluation\nof specific policy, intervention or process",
+                "x": 1,
+                "y": 4,
+                "w": 380
+              },
+              {
+                "id": "a5",
+                "label": "Health economists contribute as full members of Trial\nDevelopment Group to developing grant application",
+                "x": 1,
+                "y": 5,
+                "w": 380
+              },
+              {
+                "id": "a6",
+                "label": "Trial funding approved",
+                "x": 1,
+                "y": 6,
+                "w": 380
+              },
+              {
+                "id": "a7",
+                "label": "Select health economists to join Trial Management Group",
+                "x": 1,
+                "y": 7,
+                "w": 380
+              },
+              {
+                "id": "a8",
+                "label": "Incorporate economic evaluation into paperless trial when\nnecessary",
+                "x": 1,
+                "y": 8,
+                "w": 380
+              },
+              {
+                "id": "a9",
+                "label": "Design and manage economic database",
+                "x": 1,
+                "y": 9,
+                "w": 380
+              },
+              {
+                "id": "a10",
+                "label": "Contemporaneous monitoring of economic data collection",
+                "x": 1,
+                "y": 10,
+                "w": 380
+              },
+              {
+                "id": "a11",
+                "label": "Update systematic review of economic evaluation\nof specific policy, intervention or process",
+                "x": 1,
+                "y": 11,
+                "w": 380
+              },
+              {
+                "id": "a12",
+                "label": "Report progress and interim results",
+                "x": 1,
+                "y": 12,
+                "w": 380
+              },
+              {
+                "id": "a13",
+                "label": "Economic & statistical analysis – incorporate general principles",
+                "x": 1,
+                "y": 13,
+                "w": 380
+              },
+              {
+                "id": "a14",
+                "label": "Undertake economic and statistical analyses",
+                "x": 1,
+                "y": 14,
+                "w": 380
+              },
+              {
+                "id": "a15",
+                "label": "Report and publish",
+                "x": 1,
+                "y": 15,
+                "w": 380
+              },
+              {
+                "id": "a16",
+                "label": "Undertake critical review",
+                "x": 1,
+                "y": 16,
+                "w": 380
+              }
+            ],
+            "edges": [
+              {
+                "from": "a1",
+                "to": "a2"
+              },
+              {
+                "from": "a2",
+                "to": "a3"
+              },
+              {
+                "from": "a3",
+                "to": "a4"
+              },
+              {
+                "from": "a4",
+                "to": "a5"
+              },
+              {
+                "from": "a5",
+                "to": "a6"
+              },
+              {
+                "from": "a6",
+                "to": "a7"
+              },
+              {
+                "from": "a7",
+                "to": "a8"
+              },
+              {
+                "from": "a8",
+                "to": "a9"
+              },
+              {
+                "from": "a9",
+                "to": "a10"
+              },
+              {
+                "from": "a10",
+                "to": "a11"
+              },
+              {
+                "from": "a11",
+                "to": "a12"
+              },
+              {
+                "from": "a12",
+                "to": "a13"
+              },
+              {
+                "from": "a13",
+                "to": "a14"
+              },
+              {
+                "from": "a14",
+                "to": "a15"
+              },
+              {
+                "from": "a15",
+                "to": "a16"
+              },
+              {
+                "from": "a16",
+                "to": "a1",
+                "route": "M216,868 H204 V88 H215"
+              }
+            ]
+          }
+        },
+        {
           "t": "figure",
-          "page": 5
+          "page": 5,
+          "src": "kb/figures/econ-01/p05-1.webp",
+          "width": 785,
+          "height": 294,
+          "kind": "diagram",
+          "rebuilt": "svg"
         },
         {
           "t": "h3",
@@ -92,8 +333,159 @@
           "page": 6
         },
         {
+          "t": "diagram",
+          "page": 7,
+          "from": "image",
+          "spec": {
+            "type": "flow",
+            "title": "임상연구팀과 경제성평가팀의 단계별 역할",
+            "col": 120,
+            "row": 62,
+            "nodes": [
+              {
+                "id": "h1",
+                "label": "임상연구팀",
+                "x": 1,
+                "y": 0,
+                "w": 300,
+                "tone": "blue"
+              },
+              {
+                "id": "h2",
+                "label": "경제성평가팀",
+                "x": 4,
+                "y": 0,
+                "w": 300,
+                "tone": "red"
+              },
+              {
+                "id": "s1",
+                "label": "준비\n단계",
+                "x": 0,
+                "y": 1,
+                "w": 70,
+                "shape": "pill",
+                "tone": "green"
+              },
+              {
+                "id": "a1",
+                "label": "임상연구의 계획",
+                "x": 1,
+                "y": 1,
+                "w": 300,
+                "tone": "blue"
+              },
+              {
+                "id": "b1",
+                "label": "경제성평가 선행연구에 대한 고찰 및\nSystematic Review",
+                "x": 4,
+                "y": 1,
+                "w": 300,
+                "tone": "orange"
+              },
+              {
+                "id": "s2",
+                "label": "기획\n단계",
+                "x": 0,
+                "y": 2,
+                "w": 70,
+                "shape": "pill",
+                "tone": "green"
+              },
+              {
+                "id": "a2",
+                "label": "경제성평가 연구계획서 증례보고서 개발",
+                "x": 1,
+                "y": 2,
+                "w": 300,
+                "tone": "blue"
+              },
+              {
+                "id": "b2",
+                "label": "경제성평가 연구계획서 증례보고서 개발",
+                "x": 4,
+                "y": 2,
+                "w": 300,
+                "tone": "orange"
+              },
+              {
+                "id": "s3",
+                "label": "수행\n단계",
+                "x": 0,
+                "y": 3,
+                "w": 70,
+                "shape": "pill",
+                "tone": "green"
+              },
+              {
+                "id": "a3",
+                "label": "임상연구의 수행",
+                "x": 1,
+                "y": 3,
+                "w": 300,
+                "tone": "blue"
+              },
+              {
+                "id": "b3",
+                "label": "임상연구 병행 경제성평가 수행",
+                "x": 4,
+                "y": 3,
+                "w": 300,
+                "tone": "orange"
+              },
+              {
+                "id": "b4",
+                "label": "모델링을 이용한 경제성평가",
+                "x": 4,
+                "y": 4,
+                "w": 300,
+                "tone": "orange"
+              },
+              {
+                "id": "s4",
+                "label": "종료\n단계",
+                "x": 0,
+                "y": 5,
+                "w": 70,
+                "shape": "pill",
+                "tone": "green"
+              },
+              {
+                "id": "z",
+                "label": "연구 대상 치료기술의 효과성 및 비용효과성에 근거 확보 및 치료기술의 보장성 강화",
+                "x": 1,
+                "y": 5,
+                "w": 660,
+                "tone": "green"
+              }
+            ],
+            "edges": [
+              {
+                "from": "a1",
+                "to": "b1",
+                "both": true
+              },
+              {
+                "from": "a2",
+                "to": "b2",
+                "both": true
+              },
+              {
+                "from": "a3",
+                "to": "b3",
+                "both": true
+              }
+            ]
+          }
+        },
+        {
           "t": "figure",
-          "page": 7
+          "page": 7,
+          "src": "kb/figures/econ-01/p07-1.webp",
+          "width": 757,
+          "height": 328,
+          "kind": "diagram",
+          "rebuilt": "svg"
         },
         {
           "t": "h3",
@@ -136,7 +528,27 @@
         },
         {
           "t": "figure",
-          "page": 8
+          "page": 8,
+          "src": "kb/figures/econ-01/p08-1.webp",
+          "width": 262,
+          "height": 150,
+          "kind": "screen"
+        },
+        {
+          "t": "figure",
+          "page": 8,
+          "src": "kb/figures/econ-01/p08-2.webp",
+          "width": 243,
+          "height": 319,
+          "kind": "screen"
+        },
+        {
+          "t": "figure",
+          "page": 8,
+          "src": "kb/figures/econ-01/p08-3.webp",
+          "width": 265,
+          "height": 279,
+          "kind": "screen"
         },
         {
           "t": "list",
@@ -183,18 +595,6 @@
             }
           ],
           "page": 9
-        },
-        {
-          "t": "figure",
-          "page": 10
-        },
-        {
-          "t": "figure",
-          "page": 11
-        },
-        {
-          "t": "figure",
-          "page": 12
         }
       ]
     },
@@ -202,6 +602,9 @@
       "id": "section-2",
       "title": "경제성평가의 개요",
       "pages": [
+        10,
+        11,
+        12,
         13,
         14,
         15,
@@ -221,6 +624,45 @@
       ],
       "basis": "number",
       "body": [
+        {
+          "t": "h3",
+          "text": "Individual economic decision",
+          "page": 10,
+          "from": "original"
+        },
+        {
+          "t": "figure",
+          "page": 10,
+          "src": "kb/figures/econ-01/p10-original.webp",
+          "width": 671,
+          "height": 411,
+          "original": true,
+          "kind": "screen"
+        },
+        {
+          "t": "h3",
+          "text": "Social economic decision",
+          "page": 11,
+          "from": "original"
+        },
+        {
+          "t": "figure",
+          "page": 11,
+          "src": "kb/figures/econ-01/p11-original.webp",
+          "width": 680,
+          "height": 428,
+          "original": true,
+          "kind": "screen"
+        },
+        {
+          "t": "figure",
+          "page": 12,
+          "src": "kb/figures/econ-01/p12-original.webp",
+          "width": 636,
+          "height": 430,
+          "original": true,
+          "kind": "screen"
+        },
         {
           "t": "h3",
           "text": "Definition and Research areas",
@@ -378,16 +820,233 @@
           "page": 15
         },
         {
-          "t": "figure",
-          "page": 16
+          "t": "h3",
+          "text": "Example – Competing choice",
+          "page": 16,
+          "from": "original"
+        },
+        {
+          "t": "p",
+          "page": 16,
+          "from": "image",
+          "text": "Cost effectiveness analysis of antihypertensive drugs –S.Y.Kim et al. Korean Health Economic Review, Vol.6(1), 2000."
+        },
+        {
+          "t": "h4",
+          "page": 16,
+          "from": "image",
+          "text": "Incremental cost effectiveness(life year gained) ratio of all alternatives (Table 11)"
+        },
+        {
+          "t": "table",
+          "page": 16,
+          "from": "image",
+          "rows": [
+            [
+              "대안 약물",
+              "효과 (E)",
+              "비용(C)",
+              "ΔE (년)",
+              "ΔC",
+              "ΔC/ΔE"
+            ],
+            [
+              "HCTZ",
+              "0.2063",
+              "1,267,336",
+              "0.2063",
+              "1,267,336",
+              "6,143,170"
+            ],
+            [
+              "ATEN",
+              "0.2082",
+              "2,354,462",
+              "0.0019",
+              "1,087,126",
+              "572,171,579"
+            ],
+            [
+              "DOXA",
+              "0.2439",
+              "3,504,692",
+              "0.0357",
+              "1,150,230",
+              "32,219,328"
+            ],
+            [
+              "NFED",
+              "0.2825",
+              "2,467,250",
+              "0.0386",
+              "-1,037,442",
+              "-26,876,736"
+            ],
+            [
+              "LOSA",
+              "0.4010",
+              "4,899,913",
+              "0.1185",
+              "2,432,663",
+              "20,528,802"
+            ],
+            [
+              "CAPT",
+              "0.4363",
+              "3,394,082",
+              "0.0353",
+              "-1,505,831",
+              "-42,658,102"
+            ]
+          ]
         },
         {
           "t": "figure",
-          "page": 17
+          "page": 16,
+          "src": "kb/figures/econ-01/p16-original.webp",
+          "width": 751,
+          "height": 369,
+          "original": true,
+          "kind": "table",
+          "rebuilt": "table"
+        },
+        {
+          "t": "h3",
+          "text": "Example – Shopping Spree",
+          "page": 17,
+          "from": "original"
+        },
+        {
+          "t": "h4",
+          "page": 17,
+          "from": "image",
+          "text": "Cost Effectiveness Ratio and Life Year per $1 Million(Sources : Russel)"
+        },
+        {
+          "t": "p",
+          "page": 17,
+          "from": "image",
+          "text": "$1 Million = 100,000"
+        },
+        {
+          "t": "table",
+          "page": 17,
+          "from": "image",
+          "rows": [
+            [
+              "Intervention",
+              "순위",
+              "cost/Year",
+              "Life years/$1M"
+            ],
+            [
+              "1. Propranolol U.S. pop.",
+              "5",
+              "19,700",
+              "51"
+            ],
+            [
+              "2. Pap smear every 3 years",
+              "6",
+              "27,500",
+              "36"
+            ],
+            [
+              "3. Bypass surgery, left main disease, middle aged men",
+              "4",
+              "10,800",
+              "93"
+            ],
+            [
+              "4. Lovastatin low-risk men aged 35-44 with no heart disease",
+              "",
+              "",
+              "1"
+            ],
+            [
+              "5. Influenza vaccine for person aged over 65",
+              "1",
+              "130",
+              "7,750"
+            ],
+            [
+              "6. Coronary Care U for low risk patients",
+              "",
+              "",
+              "2"
+            ],
+            [
+              "7. Thyroid screening every 5 years for women",
+              "3",
+              "10,300",
+              "98"
+            ],
+            [
+              "8. Total hip arthroplasty for osteoarthritis of hip white men aged 85",
+              "2",
+              "6,064",
+              "165"
+            ],
+            [
+              "9. Tetanus booster every 10 years",
+              "",
+              "",
+              "4"
+            ]
+          ]
+        },
+        {
+          "t": "h3",
+          "text": "경제성평가 vs. RCT",
+          "page": 18,
+          "from": "original"
+        },
+        {
+          "t": "p",
+          "text": "Drummond et al. Methods for the Economic evaluation of health care programmes",
+          "page": 18,
+          "from": "original"
+        },
+        {
+          "t": "p",
+          "page": 18,
+          "from": "image",
+          "text": "가로는 대안들의 비용과 결과를 모두 살펴보는지(Are both costs and consequences of the alternatives examined?), 세로는 두 개 이상의 대안을 비교하는지(Is there comparison of two or more alternatives?)를 나타냄."
+        },
+        {
+          "t": "table",
+          "page": 18,
+          "from": "image",
+          "rows": [
+            [
+              "대안 비교 ↓ / 비용과 결과 →",
+              "No: Only consequence",
+              "No: Only cost",
+              "Yes"
+            ],
+            [
+              "No",
+              "Outcome description",
+              "Cost description",
+              "Cost-outcome description"
+            ],
+            [
+              "Yes",
+              "R.C.T",
+              "Cost analysis",
+              "Full economic evaluation (CEA, CUA, CBA)"
+            ]
+          ]
         },
         {
           "t": "figure",
-          "page": 18
+          "page": 18,
+          "src": "kb/figures/econ-01/p18-original.webp",
+          "width": 747,
+          "height": 339,
+          "original": true,
+          "kind": "table",
+          "rebuilt": "table"
         },
         {
           "t": "h3",
@@ -442,7 +1101,19 @@
         },
         {
           "t": "figure",
-          "page": 20
+          "page": 20,
+          "src": "kb/figures/econ-01/p20-1.webp",
+          "width": 391,
+          "height": 179,
+          "kind": "screen"
+        },
+        {
+          "t": "figure",
+          "page": 20,
+          "src": "kb/figures/econ-01/p20-2.webp",
+          "width": 401,
+          "height": 150,
+          "kind": "screen"
         },
         {
           "t": "h3",
@@ -509,24 +1180,333 @@
           "page": 22
         },
         {
-          "t": "figure",
-          "page": 22
+          "t": "table",
+          "page": 22,
+          "from": "image",
+          "rows": [
+            [
+              "1. Research Interest",
+              "",
+              "",
+              ""
+            ],
+            [
+              "질환",
+              "",
+              "",
+              ""
+            ],
+            [
+              "행위",
+              "",
+              "",
+              ""
+            ],
+            [
+              "비교 대안",
+              "",
+              "",
+              ""
+            ],
+            [
+              "이유",
+              "현황",
+              "",
+              ""
+            ],
+            [
+              "",
+              "관점",
+              "",
+              ""
+            ],
+            [
+              "기타",
+              "",
+              "",
+              ""
+            ]
+          ]
         },
         {
           "t": "figure",
-          "page": 23
+          "page": 22,
+          "src": "kb/figures/econ-01/p22-1.webp",
+          "width": 750,
+          "height": 368,
+          "kind": "table",
+          "rebuilt": "table"
+        },
+        {
+          "t": "table",
+          "page": 23,
+          "from": "image",
+          "rows": [
+            [
+              "2. Research Question",
+              ""
+            ],
+            [
+              "Patient",
+              ""
+            ],
+            [
+              "Intervention",
+              ""
+            ],
+            [
+              "Comparator",
+              ""
+            ],
+            [
+              "Outcome",
+              ""
+            ],
+            [
+              "Setting",
+              ""
+            ],
+            [
+              "Study Design",
+              ""
+            ],
+            [
+              "References",
+              ""
+            ]
+          ]
         },
         {
           "t": "figure",
-          "page": 24
+          "page": 23,
+          "src": "kb/figures/econ-01/p23-1.webp",
+          "width": 760,
+          "height": 370,
+          "kind": "table",
+          "rebuilt": "table"
+        },
+        {
+          "t": "table",
+          "page": 24,
+          "from": "image",
+          "rows": [
+            [
+              "Research Question Evaluation Form",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "Feasibility",
+              "1점",
+              "2점",
+              "3점",
+              "4점",
+              "5점"
+            ],
+            [
+              "Interesting",
+              "1점",
+              "2점",
+              "3점",
+              "4점",
+              "5점"
+            ],
+            [
+              "Novel",
+              "1점",
+              "2점",
+              "3점",
+              "4점",
+              "5점"
+            ],
+            [
+              "G.F.C",
+              "1점",
+              "2점",
+              "3점",
+              "4점",
+              "5점"
+            ],
+            [
+              "Ethical",
+              "1점",
+              "2점",
+              "3점",
+              "4점",
+              "5점"
+            ],
+            [
+              "Relevant",
+              "1점",
+              "2점",
+              "3점",
+              "4점",
+              "5점"
+            ],
+            [
+              "기타",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ]
+          ]
         },
         {
           "t": "figure",
-          "page": 25
+          "page": 24,
+          "src": "kb/figures/econ-01/p24-1.webp",
+          "width": 668,
+          "height": 463,
+          "kind": "table",
+          "rebuilt": "table"
+        },
+        {
+          "t": "table",
+          "page": 25,
+          "from": "image",
+          "rows": [
+            [
+              "3. Study Plan(Systematic Review)",
+              "",
+              ""
+            ],
+            [
+              "검색엔진",
+              "국내",
+              "국외"
+            ],
+            [
+              "검색전략",
+              "",
+              ""
+            ],
+            [
+              "검색식",
+              "",
+              ""
+            ],
+            [
+              "검색결과",
+              "",
+              ""
+            ],
+            [
+              "질평가",
+              "",
+              ""
+            ],
+            [
+              "논문선정",
+              "",
+              ""
+            ],
+            [
+              "모델추출",
+              "",
+              ""
+            ],
+            [
+              "논문정리",
+              "",
+              ""
+            ],
+            [
+              "기타",
+              "",
+              ""
+            ]
+          ]
         },
         {
           "t": "figure",
-          "page": 26
+          "page": 25,
+          "src": "kb/figures/econ-01/p25-1.webp",
+          "width": 668,
+          "height": 470,
+          "kind": "table",
+          "rebuilt": "table"
+        },
+        {
+          "t": "h4",
+          "page": 26,
+          "from": "image",
+          "text": "4. Study Plan(Modelling)"
+        },
+        {
+          "t": "table",
+          "page": 26,
+          "from": "image",
+          "rows": [
+            [
+              "항목",
+              "",
+              ""
+            ],
+            [
+              "분석전략",
+              "",
+              ""
+            ],
+            [
+              "모델개발",
+              "",
+              ""
+            ],
+            [
+              "모수설정",
+              "",
+              ""
+            ],
+            [
+              "기저분석",
+              "",
+              ""
+            ],
+            [
+              "민감도 분석항목",
+              "",
+              ""
+            ],
+            [
+              "민감도 분석",
+              "",
+              ""
+            ],
+            [
+              "정보가치 분석",
+              "",
+              ""
+            ],
+            [
+              "결과고찰",
+              "",
+              ""
+            ],
+            [
+              "논문정리",
+              "",
+              ""
+            ],
+            [
+              "기타",
+              "",
+              ""
+            ]
+          ]
+        },
+        {
+          "t": "figure",
+          "page": 26,
+          "src": "kb/figures/econ-01/p26-1.webp",
+          "width": 628,
+          "height": 466,
+          "kind": "table",
+          "rebuilt": "table"
         },
         {
           "t": "h3",
@@ -535,11 +1515,182 @@
         },
         {
           "t": "figure",
-          "page": 27
+          "page": 27,
+          "src": "kb/figures/econ-01/p27-1.webp",
+          "width": 342,
+          "height": 275,
+          "kind": "screen"
         },
         {
           "t": "figure",
-          "page": 28
+          "page": 27,
+          "src": "kb/figures/econ-01/p27-2.webp",
+          "width": 431,
+          "height": 273,
+          "kind": "screen"
+        },
+        {
+          "t": "figure",
+          "page": 28,
+          "src": "kb/figures/econ-01/p28-1.webp",
+          "width": 455,
+          "height": 190,
+          "kind": "screen"
+        },
+        {
+          "t": "p",
+          "text": "status - ovals, transition - arrow, cycle - 3months",
+          "page": 28,
+          "from": "image"
+        },
+        {
+          "t": "diagram",
+          "page": 28,
+          "from": "image",
+          "spec": {
+            "type": "states",
+            "title": "Markov model of chronic low back pain",
+            "col": 230,
+            "nodes": [
+              {
+                "id": "a",
+                "label": "Acute LBP",
+                "sub": "cALBP, uALBP",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "c",
+                "label": "Chronic LBP",
+                "sub": "cCLBP, uCLBP",
+                "x": 1,
+                "y": 1
+              },
+              {
+                "id": "w",
+                "label": "Well",
+                "sub": "cWell, uWell",
+                "x": 0,
+                "y": 2
+              },
+              {
+                "id": "d",
+                "label": "Death",
+                "x": 2,
+                "y": 0,
+                "tone": "red"
+              }
+            ],
+            "edges": [
+              {
+                "from": "a",
+                "to": "c",
+                "label": "tATC"
+              },
+              {
+                "from": "a",
+                "to": "w",
+                "label": "tATW"
+              },
+              {
+                "from": "a",
+                "to": "d",
+                "label": "MP[sex,age]"
+              },
+              {
+                "from": "c",
+                "to": "d",
+                "label": "MP[sex,age]"
+              },
+              {
+                "from": "c",
+                "to": "w",
+                "label": "tCTW",
+                "offset": 7
+              },
+              {
+                "from": "w",
+                "to": "c",
+                "label": "tWTC",
+                "offset": 7
+              },
+              {
+                "from": "w",
+                "to": "d",
+                "label": "MP[sex,age]"
+              }
+            ],
+            "loops": [
+              {
+                "id": "c",
+                "side": "right",
+                "label": "tCTC"
+              },
+              {
+                "id": "w",
+                "side": "left",
+                "label": "tWTW"
+              }
+            ]
+          },
+          "caption": "Figure 1 Markov model of chronic low back pain"
+        },
+        {
+          "t": "table",
+          "rows": [
+            [
+              "Transition Matrix",
+              "aLBP",
+              "cLBP",
+              "Well",
+              "Death"
+            ],
+            [
+              "aLBP",
+              "–",
+              "tATC",
+              "tATW",
+              "MP"
+            ],
+            [
+              "cLBP",
+              "–",
+              "tCTC",
+              "tCTW",
+              "MP"
+            ],
+            [
+              "Well",
+              "–",
+              "tWTC",
+              "tWTW",
+              "MP"
+            ],
+            [
+              "Death",
+              "–",
+              "–",
+              "–",
+              "–"
+            ]
+          ],
+          "page": 28,
+          "from": "image"
+        },
+        {
+          "t": "p",
+          "text": "전이확률 변수는 t, 상태 비용 변수는 c, 상태 효용 변수는 u로 시작함. 표의 –는 전이가 없는 칸임.",
+          "page": 28,
+          "from": "image"
+        },
+        {
+          "t": "figure",
+          "page": 28,
+          "src": "kb/figures/econ-01/p28-2.webp",
+          "width": 479,
+          "height": 302,
+          "kind": "diagram",
+          "rebuilt": "svg"
         }
       ]
     }
@@ -554,6 +1705,10 @@
     "by": "Claude Code (편집 시안)",
     "date": "2026-12-29",
     "rules": "verbatim"
+  },
+  "math": {
+    "by": "Claude Code (편집 시안)",
+    "date": "2026-12-29"
   },
   "practices": [
     "econ-01-1",

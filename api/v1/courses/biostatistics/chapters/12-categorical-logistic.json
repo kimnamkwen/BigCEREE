@@ -35,12 +35,125 @@
           "page": 5
         },
         {
-          "t": "figure",
-          "page": 5
+          "t": "h4",
+          "page": 5,
+          "from": "image",
+          "text": "1. 카이제곱분포(Chi-squared, \\chi^2)의 특성",
+          "math": [
+            {
+              "text": "\\chi^2",
+              "tex": "\\chi^2"
+            }
+          ]
+        },
+        {
+          "t": "list",
+          "page": 5,
+          "from": "image",
+          "items": [
+            {
+              "text": "정규분포에서 유도됨."
+            },
+            {
+              "text": "정규분포 확률변수 Y가 평균이 \\mu, 분산이 \\sigma^2일 때 크기가 1인 표본을 확률적, 독립적으로 뽑을 때 각 뽑힌 값 들은 표준정규분포의 값으로 변환됨 z = \\frac{y_i - \\mu}{\\sigma}",
+              "math": [
+                {
+                  "text": "\\mu",
+                  "tex": "\\mu"
+                },
+                {
+                  "text": "\\sigma^2",
+                  "tex": "\\sigma^2"
+                },
+                {
+                  "text": "z = \\frac{y_i - \\mu}{\\sigma}",
+                  "tex": "z = \\frac{y_i - \\mu}{\\sigma}"
+                }
+              ]
+            },
+            {
+              "text": "이상의 공식을 제곱하면 자유도가 1인 카이제곱분포를 함. \\chi^2_{(1)} = \\left(\\frac{y - \\mu}{\\sigma}\\right)^2 = z^2",
+              "math": [
+                {
+                  "text": "\\chi^2_{(1)} = \\left(\\frac{y - \\mu}{\\sigma}\\right)^2 = z^2",
+                  "tex": "\\chi^2_{(1)} = \\left(\\frac{y - \\mu}{\\sigma}\\right)^2 = z^2"
+                }
+              ]
+            },
+            {
+              "text": "자유도가 2인 카이제곱분포 (크기가 2인 확률표본)"
+            }
+          ]
+        },
+        {
+          "t": "formula",
+          "page": 5,
+          "from": "image",
+          "text": "",
+          "tex": "\\chi^2_{(2)} = \\left(\\frac{y_1 - \\mu}{\\sigma}\\right)^2 + \\left(\\frac{y_2 - \\mu}{\\sigma}\\right)^2 = z_1^2 + z_2^2"
+        },
+        {
+          "t": "list",
+          "page": 5,
+          "from": "image",
+          "items": [
+            {
+              "text": "일반화 공식 \\chi^2_{(n)} = z_1^2 + z_2^2 + \\cdots + z_n^2",
+              "math": [
+                {
+                  "text": "\\chi^2_{(n)} = z_1^2 + z_2^2 + \\cdots + z_n^2",
+                  "tex": "\\chi^2_{(n)} = z_1^2 + z_2^2 + \\cdots + z_n^2"
+                }
+              ]
+            },
+            {
+              "text": "카이제곱분포의 평균과 분산 : 평균 = 자유도, 분산 = 2×자유도"
+            }
+          ]
         },
         {
           "t": "figure",
-          "page": 6
+          "page": 5,
+          "src": "kb/figures/bios-12/p05-1.webp",
+          "width": 747,
+          "height": 374,
+          "kind": "text",
+          "rebuilt": "text"
+        },
+        {
+          "t": "h4",
+          "page": 6,
+          "from": "image",
+          "text": "2. 카이제곱분포를 이용한 통계적 검정"
+        },
+        {
+          "t": "list",
+          "page": 6,
+          "from": "image",
+          "items": [
+            {
+              "text": "1. 적합도 검정(Tests of goodness-of-fit)"
+            },
+            {
+              "text": "기대도수와 관찰도수의 일치 정도를 검정, 표본분포와 모집단의 이론분포와의 일치 여부를 검정",
+              "level": 1
+            },
+            {
+              "text": "2. 독립성 검정(Tests of independence)"
+            },
+            {
+              "text": "3. 동일성 검정(Tests of homogeneity)"
+            }
+          ]
+        },
+        {
+          "t": "figure",
+          "page": 6,
+          "src": "kb/figures/bios-12/p06-1.webp",
+          "width": 743,
+          "height": 273,
+          "kind": "text",
+          "rebuilt": "text"
         },
         {
           "t": "h3",
@@ -48,16 +161,184 @@
           "page": 7
         },
         {
-          "t": "figure",
-          "page": 7
+          "t": "h4",
+          "page": 7,
+          "from": "image",
+          "text": "1. 개요"
+        },
+        {
+          "t": "h5",
+          "page": 7,
+          "from": "image",
+          "text": "1. 기본개념"
+        },
+        {
+          "t": "list",
+          "page": 7,
+          "from": "image",
+          "items": [
+            {
+              "text": "관찰 자료의 분포가 미리 생각한 혹은 가설상의 분포와의 일치 여부를 결정하고자 검정"
+            },
+            {
+              "text": "예 : 어떤 확률변수의 관찰 표본들이 정규분포 모집단으로부터 추출되었는지의 가설 검정"
+            }
+          ]
+        },
+        {
+          "t": "h5",
+          "page": 7,
+          "from": "image",
+          "text": "2. 검정과정"
+        },
+        {
+          "t": "list",
+          "page": 7,
+          "from": "image",
+          "items": [
+            {
+              "text": "① 관찰 값들을 서로 배반적(mutually exclusive)인 구간으로 구분"
+            },
+            {
+              "text": "② 각 구분 구간에서의 발생빈도를 관찰도수로 함."
+            },
+            {
+              "text": "③ 정규분포 모집단이라 하면 각 구간의 정규분포에 대한 기대도수를 결정"
+            },
+            {
+              "text": "④ 관찰도수와 기대도수의 차이가 어느 정도 크게 나타나는지를 계산"
+            },
+            {
+              "text": "⑤ 차이 값이 우연히 생길 정도라고 하면 그 표본이 정규분포 하는 모집단에서 나온 것으로 결론."
+            }
+          ]
         },
         {
           "t": "figure",
-          "page": 8
+          "page": 7,
+          "src": "kb/figures/bios-12/p07-1.webp",
+          "width": 750,
+          "height": 422,
+          "kind": "text",
+          "rebuilt": "text"
+        },
+        {
+          "t": "h4",
+          "page": 8,
+          "from": "image",
+          "text": "2. 공식"
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "\\chi^2 = \\sum_{i=1}^{n} \\frac{(O_i - E_i)^2}{E_i}",
+          "page": 8,
+          "from": "image"
+        },
+        {
+          "t": "h4",
+          "page": 8,
+          "from": "image",
+          "text": "3. 예제"
+        },
+        {
+          "t": "list",
+          "page": 8,
+          "from": "image",
+          "items": [
+            {
+              "text": "병원들의 병상이용률을 조사하였는데 이 데이터가 정규분포 하는지 적합도 검정"
+            }
+          ]
+        },
+        {
+          "t": "table",
+          "page": 8,
+          "from": "image",
+          "rows": [
+            [
+              "병상이용률",
+              "병원수"
+            ],
+            [
+              "0-39",
+              "16"
+            ],
+            [
+              "40-49",
+              "18"
+            ],
+            [
+              "50-59",
+              "22"
+            ],
+            [
+              "60-69",
+              "81"
+            ],
+            [
+              "70-79",
+              "62"
+            ],
+            [
+              "80-89",
+              "55"
+            ],
+            [
+              "90-99",
+              "22"
+            ],
+            [
+              "100-109",
+              "4"
+            ]
+          ]
         },
         {
           "t": "figure",
-          "page": 9
+          "page": 8,
+          "src": "kb/figures/bios-12/p08-1.webp",
+          "width": 705,
+          "height": 466,
+          "kind": "text",
+          "rebuilt": "text"
+        },
+        {
+          "t": "h4",
+          "page": 9,
+          "from": "image",
+          "text": "4. 계산"
+        },
+        {
+          "t": "list",
+          "page": 9,
+          "from": "image",
+          "items": [
+            {
+              "text": "① 구분 자료를 이용한 평균 계산 = 69.46"
+            },
+            {
+              "text": "② 구분 자료를 이용한 표준편차 계산 = 19.02"
+            },
+            {
+              "text": "③ Z 분포를 이용하여 각 구간의 기대도수를 계산"
+            },
+            {
+              "text": "④ 기대도수와 관측도수의 차이를 공식으로 계산하여 chi square 값 도출"
+            },
+            {
+              "text": "⑤ chi square 값을 critical value와 비교하여 수용역이나 기각역 중 어디에 속하는지 확인"
+            }
+          ]
+        },
+        {
+          "t": "figure",
+          "page": 9,
+          "src": "kb/figures/bios-12/p09-1.webp",
+          "width": 748,
+          "height": 225,
+          "kind": "text",
+          "rebuilt": "text"
         },
         {
           "t": "h3",
@@ -65,16 +346,135 @@
           "page": 10
         },
         {
-          "t": "figure",
-          "page": 10
+          "t": "h4",
+          "page": 10,
+          "from": "image",
+          "text": "1. 개요"
+        },
+        {
+          "t": "h5",
+          "page": 10,
+          "from": "image",
+          "text": "1. 기본개념"
+        },
+        {
+          "t": "list",
+          "page": 10,
+          "from": "image",
+          "items": [
+            {
+              "text": "자료를 분류하는 2가지 기준들이 서로 독립인가를 검정"
+            },
+            {
+              "text": "어떤 하나의 기준에 의한 분포가 다른 기준의 분포에 관계없이 동일하다면 이때의 두 가지 분류 방법은 서로 독립임."
+            },
+            {
+              "text": "예 : 주민들의 인구 사회경제적 수준과 흡연 여부. 이 때 두 가지 분류 방법이 서로 독립이라면 상, 중, 하류층의 사회경제적 수준에 속하는 흡연 비율이 같을 것임."
+            },
+            {
+              "text": "귀무가설은 두 분류기준이 서로 독립이라는 것이며, 대립가설은 독립이 아니라는 것임."
+            },
+            {
+              "text": "결국, 독립이라는 귀무가설에서의 기대치와 현제 데이터의 관찰치의 차이를 검정하는 것"
+            }
+          ]
         },
         {
           "t": "figure",
-          "page": 11
+          "page": 10,
+          "src": "kb/figures/bios-12/p10-1.webp",
+          "width": 750,
+          "height": 342,
+          "kind": "text",
+          "rebuilt": "text"
+        },
+        {
+          "t": "h5",
+          "page": 11,
+          "from": "image",
+          "text": "2. 검정과정"
+        },
+        {
+          "t": "list",
+          "page": 11,
+          "from": "image",
+          "items": [
+            {
+              "text": "① 각 분류표의 셀의 기대빈도를 구함."
+            },
+            {
+              "text": "② 관측빈도와 기대빈도에 대한 각 셀의 계산"
+            },
+            {
+              "text": "③ 전체 셀의 값을 합쳐서 카이제곱 값을 구한 후 카이제곱 분포의 critical value(0.05)와 비교"
+            },
+            {
+              "text": "④ 독립성 검정의 자유도는 (Column-1)*(Row-1)"
+            }
+          ]
+        },
+        {
+          "t": "h5",
+          "page": 11,
+          "from": "image",
+          "text": "3. Fisher’s exact test"
+        },
+        {
+          "t": "list",
+          "page": 11,
+          "from": "image",
+          "items": [
+            {
+              "text": "만일 한 cell에서라도 expected value의 값이 5보다 작을 경우 Pearson chi square test 대신에 Fisher’s exact test를 사용함"
+            }
+          ]
         },
         {
           "t": "figure",
-          "page": 12
+          "page": 11,
+          "src": "kb/figures/bios-12/p11-1.webp",
+          "width": 743,
+          "height": 326,
+          "kind": "text",
+          "rebuilt": "text"
+        },
+        {
+          "t": "h4",
+          "page": 12,
+          "from": "image",
+          "text": "2. 공식"
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "\\chi^2 = \\sum_{i=1}^{n} \\frac{(O_i - E_i)^2}{E_i}",
+          "page": 12,
+          "from": "image"
+        },
+        {
+          "t": "h4",
+          "page": 12,
+          "from": "image",
+          "text": "3. 예제"
+        },
+        {
+          "t": "list",
+          "page": 12,
+          "from": "image",
+          "items": [
+            {
+              "text": "MMPI : 흡연과 고혈압의 독립성 검정"
+            }
+          ]
+        },
+        {
+          "t": "figure",
+          "page": 12,
+          "src": "kb/figures/bios-12/p12-1.webp",
+          "width": 750,
+          "height": 252,
+          "kind": "text",
+          "rebuilt": "text"
         },
         {
           "t": "h3",
@@ -82,12 +482,104 @@
           "page": 13
         },
         {
-          "t": "figure",
-          "page": 13
+          "t": "h4",
+          "page": 13,
+          "from": "image",
+          "text": "1. 개요"
+        },
+        {
+          "t": "h5",
+          "page": 13,
+          "from": "image",
+          "text": "1. 기본개념"
+        },
+        {
+          "t": "list",
+          "page": 13,
+          "from": "image",
+          "items": [
+            {
+              "text": "Matched pair data의 분석에 사용"
+            },
+            {
+              "text": "치료에 따른 MMPI의 효과의 차이를 전후 비교 하고 싶음."
+            },
+            {
+              "text": "종속변수 : 범주 형으로 변수를 바꾼 MMPI1 -> MMPIb, MMPI2 -> MMPIa"
+            },
+            {
+              "text": "귀무가설 : 두 치료의 전후 MMPI의 범주형 결과는 차이가 없다."
+            }
+          ]
+        },
+        {
+          "t": "h5",
+          "page": 13,
+          "from": "image",
+          "text": "2. 검정과정"
+        },
+        {
+          "t": "list",
+          "page": 13,
+          "from": "image",
+          "items": [
+            {
+              "text": "① 일치하는 군(Concordance pair)과 일치하지 않는 군(Discordance pair)을 계산"
+            },
+            {
+              "text": "② 일치하지 않는 군을 가지고 계산함."
+            },
+            {
+              "text": "③ 이 분석은 일치하지 않는 군의 수의 합이 20 이상인 경우에 시행"
+            }
+          ]
         },
         {
           "t": "figure",
-          "page": 14
+          "page": 13,
+          "src": "kb/figures/bios-12/p13-1.webp",
+          "width": 750,
+          "height": 393,
+          "kind": "text",
+          "rebuilt": "text"
+        },
+        {
+          "t": "h4",
+          "page": 14,
+          "from": "image",
+          "text": "2. 공식"
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "\\chi^2 = \\frac{(|b - c| - 1)^2}{b + c}",
+          "page": 14,
+          "from": "image"
+        },
+        {
+          "t": "h4",
+          "page": 14,
+          "from": "image",
+          "text": "3. 예제"
+        },
+        {
+          "t": "list",
+          "page": 14,
+          "from": "image",
+          "items": [
+            {
+              "text": "MMPI : 치료 전후의 MMPIb와 MMPIa로 확인된 효과 여부"
+            }
+          ]
+        },
+        {
+          "t": "figure",
+          "page": 14,
+          "src": "kb/figures/bios-12/p14-1.webp",
+          "width": 750,
+          "height": 228,
+          "kind": "text",
+          "rebuilt": "text"
         },
         {
           "t": "h3",
@@ -95,8 +587,64 @@
           "page": 15
         },
         {
+          "t": "h4",
+          "page": 15,
+          "from": "image",
+          "text": "1. 개요"
+        },
+        {
+          "t": "list",
+          "page": 15,
+          "from": "image",
+          "items": [
+            {
+              "text": "범주 형으로 처리된 두 변수의 진단적 연관성을 분석"
+            },
+            {
+              "text": "두 설문 결과의 일치도, 두 검사 결과의 일치도 등"
+            },
+            {
+              "text": "해석"
+            },
+            {
+              "text": "① K > 0.75 : Excellent"
+            },
+            {
+              "text": "② 0.4 <= K <= 0.75 : Good"
+            },
+            {
+              "text": "③ 0 <= K <= 0.4 : Marginal"
+            }
+          ]
+        },
+        {
+          "t": "h4",
+          "page": 15,
+          "from": "image",
+          "text": "2. 공식"
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "K = \\frac{P_{\\text{observed}} - P_{\\text{expected}}}{1 - P_{\\text{expected}}}",
+          "page": 15,
+          "from": "image"
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "se(k) = \\sqrt{\\frac{1}{n(1 - p_e)^2} \\times \\left(P_e + P_e^2 - \\sum_{i=1}^{c} [a_i b_i (a_i + b_i)]\\right)}",
+          "page": 15,
+          "from": "image"
+        },
+        {
           "t": "figure",
-          "page": 15
+          "page": 15,
+          "src": "kb/figures/bios-12/p15-1.webp",
+          "width": 700,
+          "height": 465,
+          "kind": "text",
+          "rebuilt": "text"
         }
       ]
     },
@@ -121,12 +669,150 @@
           "page": 16
         },
         {
-          "t": "figure",
-          "page": 16
+          "t": "h4",
+          "page": 16,
+          "from": "image",
+          "text": "1. Limited dependent variable regression"
+        },
+        {
+          "t": "list",
+          "page": 16,
+          "from": "image",
+          "items": [
+            {
+              "text": "1. Logit, probit 모형 : 종속변수가 binary 형태"
+            },
+            {
+              "text": "2. Ordered logit, probit 모형 : 종속변수가 순서형 자료"
+            },
+            {
+              "text": "3. Multinominal logit : 종속변수가 순서 없는 categorical 자료"
+            },
+            {
+              "text": "4. Tobit 모형 : 종속변수 자료가 0에 집중되어 있으며, 오른쪽 꼬리가 기다란 자료."
+            },
+            {
+              "text": "예 : 자동차에 대한 가계지출, 0에 많이 몰려있지만 의미가 있음.",
+              "level": 1
+            }
+          ]
+        },
+        {
+          "t": "h4",
+          "page": 16,
+          "from": "image",
+          "text": "2. Y(종속변수)가 binary인 경우 사례들"
+        },
+        {
+          "t": "list",
+          "page": 16,
+          "from": "image",
+          "items": [
+            {
+              "text": "1. Private health insurance 가입 : 1=가입, 0=기타"
+            },
+            {
+              "text": "2. Health service utilization : 1=사용, 0=기타"
+            },
+            {
+              "text": "3. Self-assessed health : 1=건강, 0=불 건강"
+            },
+            {
+              "text": "4. Medical use : 1=이용, 0= 불이용"
+            }
+          ]
         },
         {
           "t": "figure",
-          "page": 17
+          "page": 16,
+          "src": "kb/figures/bios-12/p16-1.webp",
+          "width": 750,
+          "height": 404,
+          "kind": "text",
+          "rebuilt": "text"
+        },
+        {
+          "t": "h4",
+          "page": 17,
+          "from": "image",
+          "text": "3. Binary dependent variable의 해석"
+        },
+        {
+          "t": "list",
+          "page": 17,
+          "from": "image",
+          "items": [
+            {
+              "text": "Y가 binary 인 경우 \\beta_1 \\hat{Y} 등의 해석은 어떻게 하는가?",
+              "math": [
+                {
+                  "text": "\\beta_1",
+                  "tex": "\\beta_1"
+                },
+                {
+                  "text": "\\hat{Y}",
+                  "tex": "\\hat{Y}"
+                }
+              ]
+            },
+            {
+              "text": "LSA #1을 대입하면 결국 Y의 기대치는 Y가 1일 확률임. 즉 의료 이용이 종속변수인 경우에는 “의료를 이용할 확률”로 해석함."
+            }
+          ]
+        },
+        {
+          "t": "p",
+          "page": 17,
+          "from": "image",
+          "text": "Recall assumption #1: E(u_i \\mid X_i) = 0, so",
+          "math": [
+            {
+              "text": "E(u_i \\mid X_i) = 0",
+              "tex": "E(u_i \\mid X_i) = 0"
+            }
+          ]
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "E(Y_i \\mid X_i) = E(\\beta_0 + \\beta_1 X_i + u_i \\mid X_i) = \\beta_0 + \\beta_1 X_i",
+          "page": 17,
+          "from": "image"
+        },
+        {
+          "t": "p",
+          "page": 17,
+          "from": "image",
+          "text": "When Y is binary,"
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "E(Y) = 1 \\times \\Pr(Y=1) + 0 \\times \\Pr(Y=0) = \\Pr(Y=1)",
+          "page": 17,
+          "from": "image"
+        },
+        {
+          "t": "p",
+          "page": 17,
+          "from": "image",
+          "text": "so"
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "E(Y \\mid X) = \\Pr(Y=1 \\mid X)",
+          "page": 17,
+          "from": "image"
+        },
+        {
+          "t": "figure",
+          "page": 17,
+          "src": "kb/figures/bios-12/p17-1.webp",
+          "width": 750,
+          "height": 355,
+          "kind": "text",
+          "rebuilt": "text"
         },
         {
           "t": "h3",
@@ -134,20 +820,227 @@
           "page": 18
         },
         {
-          "t": "figure",
-          "page": 18
+          "t": "h4",
+          "page": 18,
+          "from": "image",
+          "text": "1. Linear probability model"
+        },
+        {
+          "t": "list",
+          "page": 18,
+          "from": "image",
+          "items": [
+            {
+              "text": "1. 정의"
+            },
+            {
+              "text": "Y가 binary data인 경우 선형회귀모형인 Y = \\beta_0 + \\beta_1 X_1 + u_i을 사용한 경우",
+              "level": 1,
+              "math": [
+                {
+                  "text": "Y = \\beta_0 + \\beta_1 X_1 + u_i",
+                  "tex": "Y = \\beta_0 + \\beta_1 X_1 + u_i"
+                }
+              ]
+            },
+            {
+              "text": "선형확률모형(linear probability model)이라고 함.",
+              "level": 1
+            },
+            {
+              "text": "2. linear predicted model의 predicted value : probability(확률) 개념임"
+            },
+            {
+              "text": "E(Y/X=x) = Pr(Y=1/X=x) = x가 주어졌을 때 Y=1",
+              "level": 1
+            },
+            {
+              "text": "\\hat{Y} = x가 주어졌을 때 Y가 1이 될 예측 확률 (predicted probability)",
+              "level": 1,
+              "math": [
+                {
+                  "text": "\\hat{Y}",
+                  "tex": "\\hat{Y}"
+                }
+              ]
+            },
+            {
+              "text": "\\beta_1 = \\Delta x 에 대한 Y=1의 확률 변화",
+              "level": 1,
+              "math": [
+                {
+                  "text": "\\beta_1",
+                  "tex": "\\beta_1"
+                },
+                {
+                  "text": "\\Delta x",
+                  "tex": "\\Delta x"
+                }
+              ]
+            },
+            {
+              "text": "\\beta_1 = \\frac{\\Pr(Y=1 \\mid X=x+\\Delta x) - \\Pr(Y=1 \\mid X=x)}{\\Delta x}",
+              "level": 1,
+              "math": [
+                {
+                  "text": "\\beta_1 = \\frac{\\Pr(Y=1 \\mid X=x+\\Delta x) - \\Pr(Y=1 \\mid X=x)}{\\Delta x}",
+                  "tex": "\\beta_1 = \\frac{\\Pr(Y=1 \\mid X=x+\\Delta x) - \\Pr(Y=1 \\mid X=x)}{\\Delta x}"
+                }
+              ]
+            },
+            {
+              "text": "즉 \\Delta x만큼 변할 때 Y가 1이 될 확률의 변화",
+              "level": 1,
+              "math": [
+                {
+                  "text": "\\Delta x",
+                  "tex": "\\Delta x"
+                }
+              ]
+            }
+          ]
         },
         {
           "t": "figure",
-          "page": 19
+          "page": 18,
+          "src": "kb/figures/bios-12/p18-1.webp",
+          "width": 750,
+          "height": 374,
+          "kind": "text",
+          "rebuilt": "text"
         },
         {
           "t": "figure",
-          "page": 20
+          "page": 19,
+          "src": "kb/figures/bios-12/p19-replaced.webp",
+          "width": 713,
+          "height": 445,
+          "replaced": true,
+          "kind": "notice"
+        },
+        {
+          "t": "h4",
+          "page": 20,
+          "from": "image",
+          "text": "3. 분석 사례"
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "\\widehat{\\mathit{deny}} = \\underset{(.032)}{-.080} + \\underset{(.098)}{.604}\\,\\mathit{P/I\\ ratio} \\qquad (n = 2380)",
+          "page": 20,
+          "from": "image"
+        },
+        {
+          "t": "list",
+          "page": 20,
+          "from": "image",
+          "items": [
+            {
+              "text": "Predicted value for P/I ratio = .3? \\Pr(\\widehat{\\mathit{deny} = 1 \\mid \\mathit{P/I\\ ratio} = .3}) = -.080 + .604 \\times .3 = .151",
+              "math": [
+                {
+                  "text": "\\Pr(\\widehat{\\mathit{deny} = 1 \\mid \\mathit{P/I\\ ratio} = .3}) = -.080 + .604 \\times .3 = .151",
+                  "tex": "\\Pr(\\widehat{\\mathit{deny} = 1 \\mid \\mathit{P/I\\ ratio} = .3}) = -.080 + .604 \\times .3 = .151"
+                }
+              ]
+            },
+            {
+              "text": "Calculating “effects:” increase P/I ratio from .3 to .4: \\Pr(\\widehat{\\mathit{deny} = 1 \\mid \\mathit{P/I\\ ratio} = .4}) = -.080 + .604 \\times .4 = .212",
+              "math": [
+                {
+                  "text": "\\Pr(\\widehat{\\mathit{deny} = 1 \\mid \\mathit{P/I\\ ratio} = .4}) = -.080 + .604 \\times .4 = .212",
+                  "tex": "\\Pr(\\widehat{\\mathit{deny} = 1 \\mid \\mathit{P/I\\ ratio} = .4}) = -.080 + .604 \\times .4 = .212"
+                }
+              ]
+            },
+            {
+              "text": "Marginal effect를 구하려면 특정 x값을 주고 계산해서 값을 구해야 함."
+            },
+            {
+              "text": "\\Pr(\\mathit{deny} = 1 \\mid \\mathit{P/I\\ ratio} = 0.3) 소득 부채 상환비율이 30%인 경우 대출 거절 확률은 15.1%",
+              "math": [
+                {
+                  "text": "\\Pr(\\mathit{deny} = 1 \\mid \\mathit{P/I\\ ratio} = 0.3)",
+                  "tex": "\\Pr(\\mathit{deny} = 1 \\mid \\mathit{P/I\\ ratio} = 0.3)"
+                }
+              ]
+            },
+            {
+              "text": "\\Pr(\\mathit{deny} = 1 \\mid \\mathit{P/I\\ ratio} = 0.4) 소득 부채 상환비율이 40%인 경우 대출 거절 확률은 21.2%",
+              "math": [
+                {
+                  "text": "\\Pr(\\mathit{deny} = 1 \\mid \\mathit{P/I\\ ratio} = 0.4)",
+                  "tex": "\\Pr(\\mathit{deny} = 1 \\mid \\mathit{P/I\\ ratio} = 0.4)"
+                }
+              ]
+            },
+            {
+              "text": "결국 : 소득 중 부채 상환비율이 30%에서 40%로 높아지면 대출이 거절될 확률은 15.1%에서 21.2%로 6% point 올라감."
+            },
+            {
+              "text": "% 와 % point의 차이 : %는 비율을 의미함. % point는 비율의 차이를 의미함."
+            }
+          ]
         },
         {
           "t": "figure",
-          "page": 21
+          "page": 20,
+          "src": "kb/figures/bios-12/p20-1.webp",
+          "width": 750,
+          "height": 461,
+          "kind": "text",
+          "rebuilt": "text"
+        },
+        {
+          "t": "h4",
+          "page": 21,
+          "from": "image",
+          "text": "3. Linear Probability model summary"
+        },
+        {
+          "t": "list",
+          "page": 21,
+          "from": "image",
+          "items": [
+            {
+              "text": "1. Pr(Y=1/X)는 X의 선형 함수임."
+            },
+            {
+              "text": "2. 장점"
+            },
+            {
+              "text": "① 해석이 용이함",
+              "level": 1
+            },
+            {
+              "text": "② 추정이 다중회귀분석의 방법과 동일함. (heteroskedasticity robust standard error가 필요함)",
+              "level": 1
+            },
+            {
+              "text": "3. 단점"
+            },
+            {
+              "text": "① X의 변화량에 따라 확률이 항상 일정하다는 것이 과연 옳은 가정일까? : 등분산성 가정",
+              "level": 1
+            },
+            {
+              "text": "② 예측 확률이 0보다 작거나 1보가 큰 경우도 있다. (선형모델은 좌우로 뻗어나가므로)",
+              "level": 1
+            },
+            {
+              "text": "4. 이런 단점들을 해결하기 위해 비선형확률모형(non-linear probability model)인 probit regression 이나 logit regression을 사용함."
+            }
+          ]
+        },
+        {
+          "t": "figure",
+          "page": 21,
+          "src": "kb/figures/bios-12/p21-1.webp",
+          "width": 750,
+          "height": 378,
+          "kind": "text",
+          "rebuilt": "text"
         },
         {
           "t": "h3",
@@ -155,8 +1048,219 @@
           "page": 22
         },
         {
+          "t": "h4",
+          "page": 22,
+          "from": "image",
+          "text": "1. 비선형 확률모형 (non-linear probability model)의 장점"
+        },
+        {
+          "t": "list",
+          "page": 22,
+          "from": "image",
+          "items": [
+            {
+              "text": "1. 모형의 필요성"
+            },
+            {
+              "text": "① 종속변수가 binary인 경우 모든 X에 대해 0 \\le \\Pr(Y=1 \\mid X) \\le 1 인 함수가 필요함",
+              "level": 1,
+              "math": [
+                {
+                  "text": "0 \\le \\Pr(Y=1 \\mid X) \\le 1",
+                  "tex": "0 \\le \\Pr(Y=1 \\mid X) \\le 1"
+                }
+              ]
+            },
+            {
+              "text": "② 선형은 아니지만 같은 방향으로 증가하는 함수의 필요성 : \\beta_1>0 인 경우, 모든 X에서 Pr(Y=1/X)가 증가해야 함.",
+              "level": 1,
+              "math": [
+                {
+                  "text": "\\beta_1",
+                  "tex": "\\beta_1"
+                }
+              ]
+            },
+            {
+              "text": "이런 필요성이 probability에 대한 non linear function을 만들게 하였음."
+            }
+          ]
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "p(x) = \\frac{1}{1 + e^{-(x - \\mu)/s}}",
+          "page": 22,
+          "from": "image"
+        },
+        {
           "t": "figure",
-          "page": 22
+          "page": 22,
+          "src": "kb/figures/bios-12/p22-1.webp",
+          "width": 605,
+          "height": 443,
+          "kind": "text",
+          "rebuilt": "text"
+        },
+        {
+          "t": "chart",
+          "page": 22,
+          "from": "image",
+          "spec": {
+            "type": "line",
+            "title": "Logistic regression 함수",
+            "x": [
+              -15,
+              15
+            ],
+            "y": [
+              0,
+              1.2
+            ],
+            "xTicks": [
+              -15,
+              -10,
+              -5,
+              0,
+              5,
+              10,
+              15
+            ],
+            "xFormat": 0,
+            "yTicks": [
+              0,
+              0.2,
+              0.4,
+              0.6,
+              0.8,
+              1,
+              1.2
+            ],
+            "legend": false,
+            "series": [
+              {
+                "name": "p(x)",
+                "markers": true,
+                "points": [
+                  [
+                    -10,
+                    0.000045
+                  ],
+                  [
+                    -9,
+                    0.000123
+                  ],
+                  [
+                    -8,
+                    0.000335
+                  ],
+                  [
+                    -7,
+                    0.000911
+                  ],
+                  [
+                    -6,
+                    0.002473
+                  ],
+                  [
+                    -5,
+                    0.006693
+                  ],
+                  [
+                    -4,
+                    0.017986
+                  ],
+                  [
+                    -3,
+                    0.047426
+                  ],
+                  [
+                    -2,
+                    0.119203
+                  ],
+                  [
+                    -1,
+                    0.268941
+                  ],
+                  [
+                    0,
+                    0.5
+                  ],
+                  [
+                    1,
+                    0.731059
+                  ],
+                  [
+                    2,
+                    0.880797
+                  ],
+                  [
+                    3,
+                    0.952574
+                  ],
+                  [
+                    4,
+                    0.982014
+                  ],
+                  [
+                    5,
+                    0.993307
+                  ],
+                  [
+                    6,
+                    0.997527
+                  ],
+                  [
+                    7,
+                    0.999089
+                  ],
+                  [
+                    8,
+                    0.999665
+                  ],
+                  [
+                    9,
+                    0.999877
+                  ],
+                  [
+                    10,
+                    0.999955
+                  ]
+                ]
+              }
+            ]
+          },
+          "caption": "가정: p(x) = 1 / (1 + e^(−(x − μ)/s)), μ = 0, s = 1",
+          "interactive": {
+            "kind": "logistic",
+            "params": {
+              "mu": 0,
+              "s": 1
+            }
+          }
+        },
+        {
+          "t": "figure",
+          "page": 22,
+          "src": "kb/figures/bios-12/p22-2.webp",
+          "width": 462,
+          "height": 283,
+          "kind": "chart",
+          "rebuilt": "svg"
+        },
+        {
+          "t": "figure",
+          "page": 22,
+          "src": "kb/figures/bios-12/p22-3.webp",
+          "width": 199,
+          "height": 60,
+          "kind": "formula",
+          "rebuilt": "tex"
+        },
+        {
+          "t": "h3",
+          "text": "4. 로짓회귀분석",
+          "page": 23
         },
         {
           "t": "h4",
@@ -168,7 +1272,13 @@
           "items": [
             {
               "text": "ln(p/1-p) = b0 + b1*x1",
-              "level": 0
+              "level": 0,
+              "math": [
+                {
+                  "text": "ln(p/1-p) = b0 + b1*x1",
+                  "tex": "\\ln\\left(\\frac{p}{1-p}\\right) = b_0 + b_1 x_1"
+                }
+              ]
             }
           ],
           "page": 23
@@ -182,27 +1292,28 @@
           "t": "list",
           "items": [
             {
-              "text": "b1을 exp 하여 x1이 한 단위 증가할 때 종속변수의 승산이 몇 배 증가한다",
-              "level": 0
-            }
-          ],
-          "page": 23
-        },
-        {
-          "t": "p",
-          "text": "고 해석",
-          "page": 23
-        },
-        {
-          "t": "list",
-          "items": [
-            {
-              "text": "승산의 확률 변환 = p = odd/(1+odd)",
+              "text": "b1을 exp 하여 x1이 한 단위 증가할 때 종속변수의 승산이 몇 배 증가한다고 해석",
               "level": 0
             },
             {
+              "text": "승산의 확률 변환 = p = odd/(1+odd)",
+              "level": 0,
+              "math": [
+                {
+                  "text": "p = odd/(1+odd)",
+                  "tex": "p = \\frac{\\text{odd}}{1 + \\text{odd}}"
+                }
+              ]
+            },
+            {
               "text": "Ex) b1 = 0.2 -> exp(0.2) = 1.22 (승산 비)",
-              "level": 0
+              "level": 0,
+              "math": [
+                {
+                  "text": "b1 = 0.2 -> exp(0.2) = 1.22",
+                  "tex": "b_1 = 0.2 \\rightarrow \\exp(0.2) = 1.22"
+                }
+              ]
             },
             {
               "text": "b1 이 한 단위 증가하면 종속변수의 승산비는 1.22배 증가 = 종속변수의 승산이 22% 증가",
@@ -210,7 +1321,13 @@
             },
             {
               "text": "확률로 변환하면 p =1.22/2.22 종속변수의 발생 확률은 0.55 (55%)",
-              "level": 0
+              "level": 0,
+              "math": [
+                {
+                  "text": "p =1.22/2.22",
+                  "tex": "p = \\frac{1.22}{2.22}"
+                }
+              ]
             }
           ],
           "page": 23
@@ -227,18 +1344,14 @@
       "basis": "number",
       "body": [
         {
-          "t": "list",
-          "items": [
-            {
-              "text": "범주형 자료분석",
-              "level": 0
-            },
-            {
-              "text": "로짓회귀분석",
-              "level": 0
-            }
-          ],
+          "t": "h3",
+          "text": "범주형 자료분석",
           "page": 24
+        },
+        {
+          "t": "h3",
+          "text": "로짓회귀분석",
+          "page": 25
         }
       ]
     }
@@ -249,6 +1362,15 @@
     "digest": "8f205291687b4b1e"
   },
   "updated": "2026-12-29",
+  "math": {
+    "by": "Claude Code (편집 시안)",
+    "date": "2026-12-29"
+  },
+  "edited": {
+    "by": "Claude Code (편집 시안)",
+    "date": "2026-12-29",
+    "rules": "verbatim"
+  },
   "practices": [
     "bios-12-1",
     "bios-12-2",

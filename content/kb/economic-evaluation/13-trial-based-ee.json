@@ -115,7 +115,7 @@
           "t": "list",
           "items": [
             {
-              "text": "CBA, CEA, CMA 중 어떤 것을 CT와 같이할 지 에 대해 골고루 고려",
+              "text": "CBA, CEA, CMA 중 어떤 것을 CT와 같이할지에 대해 골고루 고려",
               "level": 0
             }
           ],
@@ -438,7 +438,12 @@
         },
         {
           "t": "figure",
-          "page": 14
+          "page": 14,
+          "src": "kb/figures/econ-13/p14-original.webp",
+          "width": 765,
+          "height": 422,
+          "original": true,
+          "kind": "chart"
         },
         {
           "t": "h5",
@@ -494,15 +499,21 @@
             },
             {
               "text": "To rule out unacceptably high cost-effectiveness ratio",
-              "level": 0
+              "level": 1
             },
             {
               "text": "To rule out NMB of Tx are less than 0.",
-              "level": 0
+              "level": 1
             },
             {
               "text": "이상의 H0 를 위해서는 더 많은 정보가 필요함.",
-              "level": 0
+              "level": 0,
+              "math": [
+                {
+                  "text": "H0",
+                  "tex": "H_0"
+                }
+              ]
             }
           ],
           "page": 16
@@ -632,8 +643,20 @@
           "page": 19
         },
         {
-          "t": "figure",
-          "page": 19
+          "t": "diagram",
+          "spec": {
+            "type": "timeline",
+            "title": "발톱 하나당 치료 비용과 지불의사",
+            "gap": 150,
+            "points": [
+              "$0",
+              "$5.67",
+              "$8.88",
+              "$100"
+            ]
+          },
+          "page": 19,
+          "from": "image"
         },
         {
           "t": "h4",
@@ -910,7 +933,7 @@
               "level": 1
             },
             {
-              "text": "다른 세팅 에서 많은 치료가 발생하거나, 다른 세팅에서 치료 대안 간에 차이가 있는 것이 확실하다면 -> 데이터 수집을 이 세팅으로 확대해야 함.",
+              "text": "다른 세팅에서 많은 치료가 발생하거나, 다른 세팅에서 치료 대안 간에 차이가 있는 것이 확실하다면 -> 데이터 수집을 이 세팅으로 확대해야 함.",
               "level": 1
             }
           ],
@@ -920,12 +943,8 @@
           "t": "list",
           "items": [
             {
-              "text": "Overview",
-              "level": 0
-            },
-            {
               "text": "Unaffiliated hospital로 데이터 수집을 확대한 경우",
-              "level": 1
+              "level": 0
             },
             {
               "text": "-> 환자가 작성하거나, 건강보험 데이터 등을 확보하는 방법을 사용",
@@ -1042,24 +1061,23 @@
           "page": 31
         },
         {
-          "t": "p",
-          "text": "Data collection burden 을 줄이는 대안",
-          "page": 32
-        },
-        {
           "t": "list",
           "items": [
             {
-              "text": "Limit the economic assessment to the study center",
+              "text": "Data collection burden 을 줄이는 대안",
               "level": 0
+            },
+            {
+              "text": "Limit the economic assessment to the study center",
+              "level": 1
             },
             {
               "text": "Problem : study center 중에서 협조적인 센터와 비협조적인 센터 사이의 차이가 발생",
-              "level": 0
+              "level": 1
             },
             {
               "text": "비협조적인 센터의 missing data를 해결하기 위해 복잡한 imputation을 해야 함.",
-              "level": 0
+              "level": 1
             }
           ],
           "page": 32
@@ -1109,7 +1127,13 @@
             },
             {
               "text": "Medical cost : medical service use(count) ⅹ price weight",
-              "level": 1
+              "level": 1,
+              "math": [
+                {
+                  "text": "ⅹ",
+                  "tex": "\\times"
+                }
+              ]
             },
             {
               "text": "Medical service aggregation level (Inpatient care)",
@@ -1163,7 +1187,13 @@
             },
             {
               "text": "Types of services count X price weight",
-              "level": 1
+              "level": 1,
+              "math": [
+                {
+                  "text": "X",
+                  "tex": "\\times"
+                }
+              ]
             },
             {
               "text": "Common approach",
@@ -1185,7 +1215,13 @@
           "items": [
             {
               "text": "Example : Estimation of cost per day ⅹ number of days",
-              "level": 0
+              "level": 0,
+              "math": [
+                {
+                  "text": "ⅹ",
+                  "tex": "\\times"
+                }
+              ]
             },
             {
               "text": "Least specific approach",
@@ -1297,31 +1333,31 @@
             },
             {
               "text": "Purpose of E.E is to inform real world decision makers about real word CEA information",
-              "level": 0
+              "level": 1
             },
             {
               "text": "Naturalistic model could answer directly to the decision question",
-              "level": 0
+              "level": 1
             },
             {
               "text": "Contents of naturalistic design",
-              "level": 0
+              "level": 1
             },
             {
               "text": "Sample inclusion criteria",
-              "level": 1
+              "level": 2
             },
             {
               "text": "ITT analysis",
-              "level": 1
+              "level": 2
             },
             {
               "text": "Loss to F/U",
-              "level": 1
+              "level": 2
             },
             {
               "text": "Protocol induced cost and effect",
-              "level": 1
+              "level": 2
             }
           ],
           "page": 39
@@ -1650,7 +1686,7 @@
               "level": 1
             },
             {
-              "text": "Protocol induced service에 대한 영향을 보정하기가 불가능하지는 않더라도 매우 어려움 .",
+              "text": "Protocol induced service에 대한 영향을 보정하기가 불가능하지는 않더라도 매우 어려움.",
               "level": 1
             }
           ],
@@ -1720,7 +1756,7 @@
         },
         {
           "t": "h4",
-          "text": "2. Developing decision analytic models directly from trials",
+          "text": "Developing decision analytic models directly from trials",
           "page": 53
         },
         {
@@ -1750,8 +1786,88 @@
           "page": 53
         },
         {
+          "t": "p",
+          "text": "6. What should we do if the full benefit and cost of the therapy are not expected to be observed during the period of observation in the",
+          "page": 54,
+          "from": "original"
+        },
+        {
+          "t": "p",
+          "page": 54,
+          "from": "image",
+          "text": "Table 2.1 Cost-effectiveness evaluated by years of follow-up within the trial and by projected years (Glick 외)"
+        },
+        {
+          "t": "table",
+          "page": 54,
+          "from": "image",
+          "rows": [
+            [
+              "Years of follow-up",
+              "Point estimate",
+              "95% CI"
+            ],
+            [
+              "Within the trial",
+              "",
+              ""
+            ],
+            [
+              "1",
+              "Dominated",
+              "168,884 to Dominated"
+            ],
+            [
+              "2",
+              "282,857",
+              "45,577 to Dominated"
+            ],
+            [
+              "3",
+              "73,529",
+              "Dominates to Dominated"
+            ],
+            [
+              "4",
+              "12,074",
+              "Dominates to Dominated"
+            ],
+            [
+              "5",
+              "15,258",
+              "Dominates to 122,772"
+            ],
+            [
+              "Longer-term projection",
+              "",
+              ""
+            ],
+            [
+              "10",
+              "12,246",
+              "Dominates to 42,263"
+            ],
+            [
+              "15",
+              "8578",
+              "Dominates to 26,721"
+            ],
+            [
+              "20",
+              "7320",
+              "681 to 21,841"
+            ]
+          ]
+        },
+        {
           "t": "figure",
-          "page": 54
+          "page": 54,
+          "src": "kb/figures/econ-13/p54-original.webp",
+          "width": 639,
+          "height": 360,
+          "original": true,
+          "kind": "table",
+          "rebuilt": "table"
         }
       ]
     },
@@ -1857,6 +1973,11 @@
           "page": 56
         },
         {
+          "t": "h3",
+          "text": "3. Least successful",
+          "page": 57
+        },
+        {
           "t": "list",
           "items": [
             {
@@ -1921,5 +2042,9 @@
     "by": "Claude Code (편집 시안)",
     "date": "2026-12-29",
     "rules": "verbatim"
+  },
+  "math": {
+    "by": "Claude Code (편집 시안)",
+    "date": "2026-12-29"
   }
 }

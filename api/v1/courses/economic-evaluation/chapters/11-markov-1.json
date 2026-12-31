@@ -51,8 +51,40 @@
           "page": 5
         },
         {
+          "t": "table",
+          "page": 5,
+          "from": "image",
+          "rows": [
+            [
+              "감염",
+              "기간",
+              "결과"
+            ],
+            [
+              "HIV",
+              "12 Years ->",
+              "AIDS"
+            ],
+            [
+              "Hepatitis B and C",
+              "30 Years ->",
+              "Liver failure and cancer"
+            ],
+            [
+              "Human Pipilloma Virus",
+              "25 Years ->",
+              "Cervical cancer"
+            ]
+          ]
+        },
+        {
           "t": "figure",
-          "page": 5
+          "page": 5,
+          "src": "kb/figures/econ-11/p05-1.webp",
+          "width": 748,
+          "height": 114,
+          "kind": "table",
+          "rebuilt": "table"
         },
         {
           "t": "h3",
@@ -60,8 +92,101 @@
           "page": 6
         },
         {
+          "t": "diagram",
+          "page": 6,
+          "from": "image",
+          "spec": {
+            "type": "tree",
+            "title": "C형 간염 선별검사 결정나무",
+            "root": {
+              "kind": "decision",
+              "children": [
+                {
+                  "edge": "No Screen",
+                  "node": {
+                    "kind": "chance",
+                    "children": [
+                      {
+                        "edge": "Chronic HCV",
+                        "node": {
+                          "kind": "terminal",
+                          "label": "□"
+                        }
+                      },
+                      {
+                        "edge": "No HCV",
+                        "node": {
+                          "kind": "terminal",
+                          "label": "□"
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "edge": "Screen",
+                  "node": {
+                    "kind": "chance",
+                    "children": [
+                      {
+                        "edge": "Test Positive",
+                        "node": {
+                          "kind": "chance",
+                          "children": [
+                            {
+                              "edge": "Chronic HCV",
+                              "node": {
+                                "kind": "terminal",
+                                "label": "□"
+                              }
+                            },
+                            {
+                              "edge": "No HCV",
+                              "node": {
+                                "kind": "terminal",
+                                "label": "□"
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "edge": "Test Negative",
+                        "node": {
+                          "kind": "chance",
+                          "children": [
+                            {
+                              "edge": "Chronic HCV",
+                              "node": {
+                                "kind": "terminal",
+                                "label": "□"
+                              }
+                            },
+                            {
+                              "edge": "No HCV",
+                              "node": {
+                                "kind": "terminal",
+                                "label": "□"
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
           "t": "figure",
-          "page": 6
+          "page": 6,
+          "src": "kb/figures/econ-11/p06-1.webp",
+          "width": 598,
+          "height": 359,
+          "kind": "diagram",
+          "rebuilt": "svg"
         },
         {
           "t": "h3",
@@ -87,8 +212,102 @@
           "page": 7
         },
         {
+          "t": "diagram",
+          "page": 7,
+          "from": "image",
+          "spec": {
+            "type": "tree",
+            "title": "만성 C형 간염의 진행",
+            "root": {
+              "kind": "chance",
+              "label": "Chronic HCV",
+              "children": [
+                {
+                  "edge": "Progress",
+                  "node": {
+                    "kind": "chance",
+                    "children": [
+                      {
+                        "edge": "Cirrhosis",
+                        "node": {
+                          "kind": "chance",
+                          "children": [
+                            {
+                              "edge": "Decompensate",
+                              "node": {
+                                "kind": "chance",
+                                "children": [
+                                  {
+                                    "edge": "Variceal Bleeding",
+                                    "node": {
+                                      "kind": "chance",
+                                      "children": [
+                                        {
+                                          "edge": "Survive",
+                                          "node": {
+                                            "kind": "end"
+                                          }
+                                        },
+                                        {
+                                          "edge": "Die",
+                                          "node": {
+                                            "kind": "end"
+                                          }
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  {
+                                    "edge": "Encephalopathy",
+                                    "node": {
+                                      "kind": "end"
+                                    }
+                                  },
+                                  {
+                                    "edge": "Ascites",
+                                    "node": {
+                                      "kind": "end"
+                                    }
+                                  }
+                                ]
+                              }
+                            },
+                            {
+                              "edge": "No Decompensate",
+                              "node": {
+                                "kind": "end"
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "edge": "No Cirrhosis",
+                        "node": {
+                          "kind": "end"
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "edge": "No Progress",
+                  "node": {
+                    "kind": "end"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
           "t": "figure",
-          "page": 7
+          "page": 7,
+          "src": "kb/figures/econ-11/p07-1.webp",
+          "width": 504,
+          "height": 336,
+          "kind": "diagram",
+          "rebuilt": "svg"
         },
         {
           "t": "list",
@@ -101,8 +320,131 @@
           "page": 8
         },
         {
+          "t": "diagram",
+          "page": 8,
+          "from": "image",
+          "spec": {
+            "type": "tree",
+            "title": "해마다 반복되는 결정나무 (1st, 2nd, 3rd Year)",
+            "root": {
+              "kind": "chance",
+              "label": "Chronic HCV",
+              "children": [
+                {
+                  "edge": "No progress",
+                  "node": {
+                    "kind": "end"
+                  }
+                },
+                {
+                  "edge": "Progress",
+                  "node": {
+                    "kind": "chance",
+                    "children": [
+                      {
+                        "edge": "Cirrhosis 1st yr",
+                        "node": {
+                          "kind": "chance",
+                          "children": [
+                            {
+                              "edge": "Major Complications",
+                              "node": {
+                                "kind": "end",
+                                "label": "//"
+                              }
+                            },
+                            {
+                              "edge": "No Major Complications",
+                              "node": {
+                                "kind": "end",
+                                "label": "//"
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "edge": "No Cirrhosis",
+                        "node": {
+                          "kind": "chance",
+                          "children": [
+                            {
+                              "edge": "Cirrhosis 2nd yr",
+                              "node": {
+                                "kind": "chance",
+                                "children": [
+                                  {
+                                    "edge": "Major Complications",
+                                    "node": {
+                                      "kind": "end",
+                                      "label": "//"
+                                    }
+                                  },
+                                  {
+                                    "edge": "No Major Complications",
+                                    "node": {
+                                      "kind": "end",
+                                      "label": "//"
+                                    }
+                                  }
+                                ]
+                              }
+                            },
+                            {
+                              "edge": "No Cirrhosis",
+                              "node": {
+                                "kind": "chance",
+                                "children": [
+                                  {
+                                    "edge": "Cirrhosis 3rd yr",
+                                    "node": {
+                                      "kind": "chance",
+                                      "children": [
+                                        {
+                                          "edge": "Major Complications",
+                                          "node": {
+                                            "kind": "end",
+                                            "label": "//"
+                                          }
+                                        },
+                                        {
+                                          "edge": "No Major Complications",
+                                          "node": {
+                                            "kind": "end",
+                                            "label": "//"
+                                          }
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  {
+                                    "edge": "No Cirrhosis",
+                                    "node": {
+                                      "kind": "end",
+                                      "label": "//"
+                                    }
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
           "t": "figure",
-          "page": 8
+          "page": 8,
+          "src": "kb/figures/econ-11/p08-1.webp",
+          "width": 561,
+          "height": 374,
+          "kind": "diagram",
+          "rebuilt": "svg"
         },
         {
           "t": "h3",
@@ -157,7 +499,11 @@
         },
         {
           "t": "figure",
-          "page": 9
+          "page": 9,
+          "src": "kb/figures/econ-11/p09-1.webp",
+          "width": 186,
+          "height": 269,
+          "kind": "screen"
         }
       ]
     },
@@ -185,6 +531,11 @@
       ],
       "basis": "number",
       "body": [
+        {
+          "t": "h3",
+          "text": "Markov model building 순서",
+          "page": 11
+        },
         {
           "t": "list",
           "items": [
@@ -272,8 +623,42 @@
           "page": 12
         },
         {
+          "t": "diagram",
+          "page": 12,
+          "from": "image",
+          "spec": {
+            "type": "states",
+            "title": "Markov 모형의 건강 상태",
+            "nodes": [
+              {
+                "id": "w",
+                "label": "Well",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "s",
+                "label": "Sick",
+                "x": 2,
+                "y": 0
+              },
+              {
+                "id": "d",
+                "label": "Dead",
+                "x": 1,
+                "y": 1
+              }
+            ]
+          }
+        },
+        {
           "t": "figure",
-          "page": 12
+          "page": 12,
+          "src": "kb/figures/econ-11/p12-1.webp",
+          "width": 315,
+          "height": 189,
+          "kind": "diagram",
+          "rebuilt": "svg"
         },
         {
           "t": "h3",
@@ -308,7 +693,7 @@
           "t": "list",
           "items": [
             {
-              "text": "Well -> Disease,",
+              "text": "Well -> Disease",
               "level": 0
             },
             {
@@ -363,8 +748,70 @@
           "page": 14
         },
         {
+          "t": "diagram",
+          "page": 14,
+          "from": "image",
+          "spec": {
+            "type": "states",
+            "title": "Well, Sick, Dead 사이의 전이",
+            "nodes": [
+              {
+                "id": "w",
+                "label": "Well",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "s",
+                "label": "Sick",
+                "x": 2,
+                "y": 0
+              },
+              {
+                "id": "d",
+                "label": "Dead",
+                "x": 1,
+                "y": 1
+              }
+            ],
+            "edges": [
+              {
+                "from": "w",
+                "to": "s"
+              },
+              {
+                "from": "w",
+                "to": "d"
+              },
+              {
+                "from": "s",
+                "to": "d"
+              }
+            ],
+            "loops": [
+              {
+                "id": "w",
+                "side": "left"
+              },
+              {
+                "id": "s",
+                "side": "right"
+              },
+              {
+                "id": "d",
+                "side": "right"
+              }
+            ]
+          }
+        },
+        {
           "t": "figure",
-          "page": 14
+          "page": 14,
+          "src": "kb/figures/econ-11/p14-1.webp",
+          "width": 372,
+          "height": 223,
+          "kind": "diagram",
+          "rebuilt": "svg"
         },
         {
           "t": "h3",
@@ -394,16 +841,325 @@
           "page": 15
         },
         {
-          "t": "figure",
-          "page": 16
+          "t": "h3",
+          "text": "4. Estimate transition probability",
+          "page": 16,
+          "from": "original"
+        },
+        {
+          "t": "h4",
+          "text": "1. 개요",
+          "page": 16,
+          "from": "original"
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "환자들이 1 cycle 동안 특정 건강 state에서 다른 건강 state로 이동할 확률"
+            }
+          ],
+          "page": 16,
+          "from": "original"
+        },
+        {
+          "t": "h4",
+          "text": "2. Transition probability data source",
+          "page": 16,
+          "from": "original"
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "Mortality : life table"
+            },
+            {
+              "text": "Clinical trials, registries, retrospective databases"
+            },
+            {
+              "text": "Literature"
+            },
+            {
+              "text": "Expert opinion"
+            },
+            {
+              "text": "Pure assumptions"
+            }
+          ],
+          "page": 16,
+          "from": "original"
+        },
+        {
+          "t": "diagram",
+          "page": 16,
+          "from": "image",
+          "spec": {
+            "type": "states",
+            "title": "전이확률 Pij",
+            "nodes": [
+              {
+                "id": "w",
+                "label": "WELL",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "s",
+                "label": "SICK",
+                "x": 2,
+                "y": 0
+              },
+              {
+                "id": "d",
+                "label": "DEAD",
+                "x": 1,
+                "y": 1
+              }
+            ],
+            "edges": [
+              {
+                "from": "w",
+                "to": "s",
+                "label": "P12"
+              },
+              {
+                "from": "w",
+                "to": "d",
+                "label": "P13"
+              },
+              {
+                "from": "s",
+                "to": "d",
+                "label": "P23"
+              }
+            ],
+            "loops": [
+              {
+                "id": "w",
+                "side": "left",
+                "label": "P11"
+              },
+              {
+                "id": "s",
+                "side": "right",
+                "label": "P22"
+              },
+              {
+                "id": "d",
+                "side": "bottom",
+                "label": "P33"
+              }
+            ],
+            "notes": [
+              {
+                "x": 1,
+                "y": -0.45,
+                "text": "Pij = transition probability from state i to state j"
+              },
+              {
+                "x": 2.1,
+                "y": 1.05,
+                "text": "1. WELL\n2. SICK\n3. DEAD",
+                "size": 12
+              }
+            ]
+          }
         },
         {
           "t": "figure",
-          "page": 17
+          "page": 16,
+          "src": "kb/figures/econ-11/p16-original.webp",
+          "width": 374,
+          "height": 158,
+          "original": true,
+          "kind": "diagram",
+          "rebuilt": "svg"
+        },
+        {
+          "t": "h3",
+          "text": "5. Assign state utilities and costs",
+          "page": 17,
+          "from": "original"
+        },
+        {
+          "t": "h4",
+          "text": "1. Outcomes of Markov models",
+          "page": 17,
+          "from": "original"
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "Life expectancy : live state 들에 머물렀던 평균 수"
+            },
+            {
+              "text": "Weighted life expectancy : live state 들에 머물렀던 숫자에 각 state의 utility를 가중치"
+            }
+          ],
+          "page": 17,
+          "from": "original"
+        },
+        {
+          "t": "h4",
+          "text": "2. Life expectancy",
+          "page": 17,
+          "from": "original"
+        },
+        {
+          "t": "diagram",
+          "page": 17,
+          "from": "image",
+          "spec": {
+            "type": "states",
+            "title": "상태별 효용 (WELL 1.0, SICK 1.0)",
+            "nodes": [
+              {
+                "id": "w",
+                "label": "WELL",
+                "sub": "1.0",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "s",
+                "label": "SICK",
+                "sub": "1.0",
+                "x": 2,
+                "y": 0
+              },
+              {
+                "id": "d",
+                "label": "DEAD",
+                "sub": "0.0",
+                "x": 1,
+                "y": 1
+              }
+            ],
+            "edges": [
+              {
+                "from": "w",
+                "to": "s"
+              },
+              {
+                "from": "s",
+                "to": "w"
+              },
+              {
+                "from": "w",
+                "to": "d"
+              },
+              {
+                "from": "s",
+                "to": "d"
+              }
+            ],
+            "loops": [
+              {
+                "id": "w",
+                "side": "left"
+              },
+              {
+                "id": "s",
+                "side": "right"
+              },
+              {
+                "id": "d",
+                "side": "bottom"
+              }
+            ]
+          }
         },
         {
           "t": "figure",
-          "page": 18
+          "page": 17,
+          "src": "kb/figures/econ-11/p17-original.webp",
+          "width": 311,
+          "height": 148,
+          "original": true,
+          "kind": "diagram",
+          "rebuilt": "svg"
+        },
+        {
+          "t": "h4",
+          "text": "3. Quality adjusted life expectancy",
+          "page": 18,
+          "from": "original"
+        },
+        {
+          "t": "diagram",
+          "page": 18,
+          "from": "image",
+          "spec": {
+            "type": "states",
+            "title": "상태별 효용 (WELL 1.0, SICK 0.7)",
+            "nodes": [
+              {
+                "id": "w",
+                "label": "WELL",
+                "sub": "1.0",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "s",
+                "label": "SICK",
+                "sub": "0.7",
+                "x": 2,
+                "y": 0
+              },
+              {
+                "id": "d",
+                "label": "DEAD",
+                "sub": "0.0",
+                "x": 1,
+                "y": 1
+              }
+            ],
+            "edges": [
+              {
+                "from": "w",
+                "to": "s"
+              },
+              {
+                "from": "s",
+                "to": "w"
+              },
+              {
+                "from": "w",
+                "to": "d"
+              },
+              {
+                "from": "s",
+                "to": "d"
+              }
+            ],
+            "loops": [
+              {
+                "id": "w",
+                "side": "left"
+              },
+              {
+                "id": "s",
+                "side": "right"
+              },
+              {
+                "id": "d",
+                "side": "bottom"
+              }
+            ]
+          }
+        },
+        {
+          "t": "figure",
+          "page": 18,
+          "src": "kb/figures/econ-11/p18-original.webp",
+          "width": 318,
+          "height": 153,
+          "original": true,
+          "kind": "diagram",
+          "rebuilt": "svg"
         },
         {
           "t": "h3",
@@ -488,30 +1244,309 @@
           "page": 20
         },
         {
+          "t": "formula",
+          "text": "",
+          "tex": "\\begin{array}{c|ccc} & \\text{W} & \\text{S} & \\text{D} \\\\ \\hline \\text{W} & a_{11} & a_{12} & a_{13} \\\\ \\text{S} & a_{21} & a_{22} & a_{23} \\\\ \\text{D} & a_{31} & a_{32} & a_{33} \\end{array}",
+          "page": 20,
+          "from": "image"
+        },
+        {
+          "t": "p",
+          "page": 20,
+          "from": "image",
+          "text": "Where a_{ij} represents the transition probability of transitioning from state i to state j",
+          "math": [
+            {
+              "text": "a_{ij}",
+              "tex": "a_{ij}"
+            }
+          ]
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "\\sum a_{ij} = 1 \\quad \\text{for all } i \\text{ (rows sum to 1)}",
+          "page": 20,
+          "from": "image"
+        },
+        {
+          "t": "diagram",
+          "page": 20,
+          "from": "image",
+          "spec": {
+            "type": "states",
+            "title": "시점 t에서 t+1로의 전이 aij",
+            "row": 140,
+            "nodes": [
+              {
+                "id": "w0",
+                "label": "Well",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "s0",
+                "label": "Sick",
+                "x": 1,
+                "y": 0
+              },
+              {
+                "id": "d0",
+                "label": "Dead",
+                "x": 2,
+                "y": 0
+              },
+              {
+                "id": "w1",
+                "label": "Well",
+                "x": 0,
+                "y": 1
+              },
+              {
+                "id": "s1",
+                "label": "Sick",
+                "x": 1,
+                "y": 1
+              },
+              {
+                "id": "d1",
+                "label": "Dead",
+                "x": 2,
+                "y": 1
+              }
+            ],
+            "edges": [
+              {
+                "from": "w0",
+                "to": "w1",
+                "label": "a11",
+                "labelAt": [
+                  -16,
+                  0
+                ]
+              },
+              {
+                "from": "w0",
+                "to": "s1",
+                "label": "a12",
+                "labelAt": [
+                  -18,
+                  -10
+                ]
+              },
+              {
+                "from": "w0",
+                "to": "d1",
+                "label": "a13",
+                "labelAt": [
+                  -40,
+                  -30
+                ]
+              },
+              {
+                "from": "s0",
+                "to": "w1",
+                "label": "a21",
+                "labelAt": [
+                  12,
+                  14
+                ]
+              },
+              {
+                "from": "s0",
+                "to": "s1",
+                "label": "a22",
+                "labelAt": [
+                  16,
+                  10
+                ]
+              },
+              {
+                "from": "s0",
+                "to": "d1",
+                "label": "a23",
+                "labelAt": [
+                  18,
+                  -12
+                ]
+              },
+              {
+                "from": "d0",
+                "to": "d1",
+                "label": "a33",
+                "labelAt": [
+                  18,
+                  0
+                ]
+              }
+            ],
+            "notes": [
+              {
+                "x": -0.55,
+                "y": 0,
+                "text": "t"
+              },
+              {
+                "x": -0.55,
+                "y": 1,
+                "text": "t+1"
+              }
+            ]
+          }
+        },
+        {
           "t": "figure",
-          "page": 20
+          "page": 20,
+          "src": "kb/figures/econ-11/p20-1.webp",
+          "width": 288,
+          "height": 144,
+          "kind": "diagram",
+          "rebuilt": "svg"
+        },
+        {
+          "t": "figure",
+          "page": 20,
+          "src": "kb/figures/econ-11/p20-2.webp",
+          "width": 372,
+          "height": 223,
+          "kind": "diagram",
+          "rebuilt": "text"
+        },
+        {
+          "t": "h5",
+          "page": 21,
+          "text": "Matrix multiplication"
         },
         {
           "t": "list",
           "items": [
             {
-              "text": "Matrix multiplication",
-              "level": 0
-            },
-            {
               "text": "P0 · A = p1, p1 · A = p2 -> 일반화 : pk = pk-1 · Ak (pk의 총합 =1)",
-              "level": 0
-            },
-            {
-              "text": "Fundamental Matrix solution",
-              "level": 0
+              "level": 0,
+              "math": [
+                {
+                  "text": "P0 · A = p1",
+                  "tex": "P_0 \\cdot A = p_1"
+                },
+                {
+                  "text": "p1 · A = p2",
+                  "tex": "p_1 \\cdot A = p_2"
+                },
+                {
+                  "text": "pk = pk-1 · Ak",
+                  "tex": "p_k = p_{k-1} \\cdot A_k"
+                },
+                {
+                  "text": "pk",
+                  "tex": "p_k"
+                }
+              ]
             }
           ],
           "page": 21
         },
         {
+          "t": "formula",
+          "text": "",
+          "tex": "\\begin{bmatrix} 1 & 0 & 0 \\end{bmatrix} \\begin{bmatrix} 0.3 & 0.5 & 0.2 \\\\ 0.4 & 0.2 & 0.4 \\\\ 0 & 0 & 1 \\end{bmatrix} = \\begin{bmatrix} 0.3 & 0.5 & 0.2 \\end{bmatrix}",
+          "page": 21,
+          "from": "image"
+        },
+        {
+          "t": "h5",
+          "page": 21,
+          "text": "Fundamental Matrix solution"
+        },
+        {
           "t": "figure",
-          "page": 21
+          "page": 21,
+          "src": "kb/figures/econ-11/p21-1.webp",
+          "width": 344,
+          "height": 86,
+          "kind": "formula",
+          "rebuilt": "tex"
+        },
+        {
+          "t": "figure",
+          "page": 21,
+          "src": "kb/figures/econ-11/p21-2.webp",
+          "width": 272,
+          "height": 272,
+          "kind": "table",
+          "rebuilt": "table"
+        },
+        {
+          "t": "table",
+          "page": 21,
+          "from": "image",
+          "rows": [
+            [
+              "",
+              "1",
+              "0",
+              "0"
+            ],
+            [
+              "1 cycle",
+              "0.300",
+              "0.500",
+              "0.200"
+            ],
+            [
+              "2 cycle",
+              "0.290",
+              "0.250",
+              "0.460"
+            ],
+            [
+              "3 cycle",
+              "0.187",
+              "0.195",
+              "0.618"
+            ],
+            [
+              "4 cycle",
+              "0.134",
+              "0.133",
+              "0.733"
+            ],
+            [
+              "5 cycle",
+              "0.093",
+              "0.094",
+              "0.813"
+            ],
+            [
+              "6 cycle",
+              "0.065",
+              "0.065",
+              "0.869"
+            ],
+            [
+              "7 cycle",
+              "0.046",
+              "0.046",
+              "0.908"
+            ],
+            [
+              "8 cycle",
+              "0.032",
+              "0.032",
+              "0.936"
+            ],
+            [
+              "9 cycle",
+              "0.022",
+              "0.022",
+              "0.955"
+            ],
+            [
+              "10 cycle",
+              "0.016",
+              "0.016",
+              "0.969"
+            ]
+          ]
         },
         {
           "t": "h4",
@@ -544,7 +1579,13 @@
             },
             {
               "text": "개인/코호트가 t에서 t+1로 이동",
-              "level": 0
+              "level": 0,
+              "math": [
+                {
+                  "text": "t+1",
+                  "tex": "t+1"
+                }
+              ]
             },
             {
               "text": "Markov trace를 제공, 각 cycle에서 사람들의 분포를 제공",
@@ -566,8 +1607,298 @@
           "page": 22
         },
         {
+          "t": "h4",
+          "page": 23,
+          "from": "image",
+          "text": "2. Markov Trace"
+        },
+        {
+          "t": "table",
+          "page": 23,
+          "from": "image",
+          "rows": [
+            [
+              "Cycle",
+              "Well",
+              "Sick",
+              "Dead",
+              "Cycle Reward",
+              "Total Reward"
+            ],
+            [
+              "0",
+              "1",
+              "0",
+              "0",
+              "0.5",
+              "0.5"
+            ],
+            [
+              "1",
+              "0.30",
+              "0.50",
+              "0.20",
+              "0.80",
+              "1.30"
+            ],
+            [
+              "2",
+              "0.29",
+              "0.25",
+              "0.46",
+              "0.54",
+              "1.84"
+            ],
+            [
+              "3",
+              "0.19",
+              "0.20",
+              "0.62",
+              "0.38",
+              "2.22"
+            ],
+            [
+              "…",
+              "…",
+              "…",
+              "…",
+              "…",
+              "…"
+            ],
+            [
+              "N",
+              "0",
+              "0",
+              "1",
+              "0",
+              "3.1"
+            ],
+            [
+              "Sum",
+              "2.2",
+              "1.4",
+              "= 3.6",
+              "",
+              ""
+            ]
+          ]
+        },
+        {
+          "t": "table",
+          "page": 23,
+          "from": "image",
+          "rows": [
+            [
+              "",
+              "1",
+              "0",
+              "0",
+              "Cycle reward 1",
+              "Total reward 1"
+            ],
+            [
+              "1 cycle",
+              "0.300",
+              "0.500",
+              "0.200",
+              "0.800",
+              "1.800"
+            ],
+            [
+              "2 cycle",
+              "0.290",
+              "0.250",
+              "0.460",
+              "0.540",
+              "2.340"
+            ],
+            [
+              "3 cycle",
+              "0.187",
+              "0.195",
+              "0.618",
+              "0.382",
+              "2.722"
+            ],
+            [
+              "4 cycle",
+              "0.134",
+              "0.133",
+              "0.733",
+              "0.267",
+              "2.989"
+            ],
+            [
+              "5 cycle",
+              "0.093",
+              "0.094",
+              "0.813",
+              "0.187",
+              "3.175"
+            ],
+            [
+              "6 cycle",
+              "0.065",
+              "0.065",
+              "0.869",
+              "0.131",
+              "3.306"
+            ],
+            [
+              "7 cycle",
+              "0.046",
+              "0.046",
+              "0.908",
+              "0.092",
+              "3.398"
+            ],
+            [
+              "8 cycle",
+              "0.032",
+              "0.032",
+              "0.936",
+              "0.064",
+              "3.462"
+            ],
+            [
+              "9 cycle",
+              "0.022",
+              "0.022",
+              "0.955",
+              "0.045",
+              "3.506"
+            ],
+            [
+              "10 cycle",
+              "0.016",
+              "0.016",
+              "0.969",
+              "0.031",
+              "3.538"
+            ],
+            [
+              "11 cycle",
+              "0.011",
+              "0.011",
+              "0.978",
+              "0.022",
+              "3.560"
+            ],
+            [
+              "12 cycle",
+              "0.008",
+              "0.008",
+              "0.985",
+              "0.015",
+              "3.575"
+            ],
+            [
+              "13 cycle",
+              "0.005",
+              "0.005",
+              "0.989",
+              "0.011",
+              "3.586"
+            ],
+            [
+              "14 cycle",
+              "0.004",
+              "0.004",
+              "0.992",
+              "0.008",
+              "3.594"
+            ],
+            [
+              "15 cycle",
+              "0.003",
+              "0.003",
+              "0.995",
+              "0.005",
+              "3.599"
+            ],
+            [
+              "16 cycle",
+              "0.002",
+              "0.002",
+              "0.996",
+              "0.004",
+              "3.602"
+            ],
+            [
+              "17 cycle",
+              "0.001",
+              "0.001",
+              "0.997",
+              "0.003",
+              "3.605"
+            ],
+            [
+              "18 cycle",
+              "0.001",
+              "0.001",
+              "0.998",
+              "0.002",
+              "3.607"
+            ],
+            [
+              "19 cycle",
+              "0.001",
+              "0.001",
+              "0.999",
+              "0.001",
+              "3.608"
+            ],
+            [
+              "20 cycle",
+              "0.000",
+              "0.000",
+              "0.999",
+              "0.001",
+              "3.609"
+            ],
+            [
+              "21 cycle",
+              "0.000",
+              "0.000",
+              "0.999",
+              "0.001",
+              "3.610"
+            ],
+            [
+              "22 cycle",
+              "0.000",
+              "0.000",
+              "1.000",
+              "0.000",
+              "3.610"
+            ],
+            [
+              "sum",
+              "2.222",
+              "1.388",
+              "19.390",
+              "3.610",
+              "3.610"
+            ],
+            [
+              "",
+              "",
+              "3.610",
+              "",
+              "",
+              ""
+            ]
+          ]
+        },
+        {
           "t": "figure",
-          "page": 23
+          "page": 23,
+          "src": "kb/figures/econ-11/p23-original.webp",
+          "width": 775,
+          "height": 327,
+          "original": true,
+          "kind": "table",
+          "rebuilt": "table"
         },
         {
           "t": "h4",
@@ -621,8 +1952,113 @@
           "page": 24
         },
         {
+          "t": "diagram",
+          "page": 25,
+          "from": "image",
+          "spec": {
+            "type": "states",
+            "title": "한 사람의 경로 WWSD: Well, Well, Sick, Dead",
+            "col": 150,
+            "nodes": [
+              {
+                "id": "w0",
+                "label": "Well",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "s0",
+                "label": "Sick",
+                "x": 1,
+                "y": 0
+              },
+              {
+                "id": "d0",
+                "label": "Dead",
+                "x": 2,
+                "y": 0
+              },
+              {
+                "id": "w1",
+                "label": "Well",
+                "x": 0,
+                "y": 1
+              },
+              {
+                "id": "s1",
+                "label": "Sick",
+                "x": 1,
+                "y": 1
+              },
+              {
+                "id": "d1",
+                "label": "Dead",
+                "x": 2,
+                "y": 1
+              },
+              {
+                "id": "w2",
+                "label": "Well",
+                "x": 0,
+                "y": 2
+              },
+              {
+                "id": "s2",
+                "label": "Sick",
+                "x": 1,
+                "y": 2
+              },
+              {
+                "id": "d2",
+                "label": "Dead",
+                "x": 2,
+                "y": 2
+              },
+              {
+                "id": "w3",
+                "label": "Well",
+                "x": 0,
+                "y": 3
+              },
+              {
+                "id": "s3",
+                "label": "Sick",
+                "x": 1,
+                "y": 3
+              },
+              {
+                "id": "d3",
+                "label": "Dead",
+                "x": 2,
+                "y": 3
+              }
+            ],
+            "edges": [
+              {
+                "from": "w0",
+                "to": "w1"
+              },
+              {
+                "from": "w1",
+                "to": "s2"
+              },
+              {
+                "from": "s2",
+                "to": "d3"
+              }
+            ]
+          },
+          "caption": "줄마다 한 cycle, 화살표는 이 사람이 다음 cycle에 있는 상태"
+        },
+        {
           "t": "figure",
-          "page": 25
+          "page": 25,
+          "src": "kb/figures/econ-11/p25-original.webp",
+          "width": 361,
+          "height": 179,
+          "original": true,
+          "kind": "diagram",
+          "rebuilt": "svg"
         },
         {
           "t": "h3",
@@ -744,8 +2180,174 @@
           "page": 29
         },
         {
+          "t": "diagram",
+          "page": 29,
+          "from": "image",
+          "spec": {
+            "type": "states",
+            "title": "이력이 없는 상태와 이력이 있는 상태",
+            "col": 160,
+            "nodes": [
+              {
+                "id": "w",
+                "label": "Well",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "dp",
+                "label": "Depressed",
+                "x": 1,
+                "y": 0
+              },
+              {
+                "id": "w2",
+                "label": "Well",
+                "x": 2.4,
+                "y": 0
+              },
+              {
+                "id": "dp2",
+                "label": "Depressed",
+                "x": 3.6,
+                "y": 0
+              },
+              {
+                "id": "wh",
+                "label": "Well",
+                "sub": "(history)",
+                "x": 2.4,
+                "y": 0.9
+              }
+            ],
+            "edges": [
+              {
+                "from": "w",
+                "to": "dp"
+              },
+              {
+                "from": "dp",
+                "to": "w"
+              },
+              {
+                "from": "w2",
+                "to": "dp2",
+                "label": "x"
+              },
+              {
+                "from": "dp2",
+                "to": "wh"
+              },
+              {
+                "from": "wh",
+                "to": "dp2",
+                "label": "y ≠ x",
+                "labelAt": [
+                  30,
+                  14
+                ]
+              }
+            ],
+            "notes": [
+              {
+                "x": 0.5,
+                "y": 1.2,
+                "text": "No history state"
+              },
+              {
+                "x": 3,
+                "y": 1.6,
+                "text": "With history state"
+              }
+            ]
+          }
+        },
+        {
           "t": "figure",
-          "page": 29
+          "page": 29,
+          "src": "kb/figures/econ-11/p29-1.webp",
+          "width": 472,
+          "height": 157,
+          "kind": "diagram",
+          "rebuilt": "svg"
+        },
+        {
+          "t": "figure",
+          "page": 29,
+          "src": "kb/figures/econ-11/p29-2.webp",
+          "width": 265,
+          "height": 220,
+          "kind": "diagram",
+          "rebuilt": "svg"
+        },
+        {
+          "t": "diagram",
+          "page": 29,
+          "from": "image",
+          "spec": {
+            "type": "states",
+            "title": "우울 개월 수에 따른 상태 (터널 상태)",
+            "col": 200,
+            "row": 95,
+            "nodes": [
+              {
+                "id": "w",
+                "label": "Well",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "m1",
+                "label": "Depressed",
+                "sub": "(month 1)",
+                "x": 1,
+                "y": 0
+              },
+              {
+                "id": "m2",
+                "label": "Depressed",
+                "sub": "(month 2)",
+                "x": 1,
+                "y": 1
+              },
+              {
+                "id": "m3",
+                "label": "Depressed",
+                "sub": "(month 3)",
+                "x": 1,
+                "y": 2
+              }
+            ],
+            "edges": [
+              {
+                "from": "w",
+                "to": "m1"
+              },
+              {
+                "from": "m1",
+                "to": "w",
+                "label": "z"
+              },
+              {
+                "from": "m1",
+                "to": "m2"
+              },
+              {
+                "from": "m2",
+                "to": "m3"
+              },
+              {
+                "from": "m2",
+                "to": "w",
+                "label": "z*0.5"
+              },
+              {
+                "from": "m3",
+                "to": "w",
+                "label": "z*0.1"
+              }
+            ]
+          }
         },
         {
           "t": "h4",
@@ -767,12 +2369,1702 @@
           "page": 30
         },
         {
-          "t": "figure",
-          "page": 30
+          "t": "diagram",
+          "page": 30,
+          "from": "image",
+          "spec": {
+            "type": "states",
+            "title": "가족력에 따라 나뉜 상태",
+            "col": 190,
+            "row": 100,
+            "nodes": [
+              {
+                "id": "w",
+                "label": "Well",
+                "x": 1,
+                "y": 0
+              },
+              {
+                "id": "f1",
+                "label": "Depressed",
+                "sub": "(family hx 1)",
+                "x": 0,
+                "y": 1
+              },
+              {
+                "id": "n1",
+                "label": "Depressed",
+                "sub": "(no hx 1)",
+                "x": 2,
+                "y": 1
+              },
+              {
+                "id": "f2",
+                "label": "Depressed",
+                "sub": "(fam hx 2)",
+                "x": 0,
+                "y": 2
+              },
+              {
+                "id": "n2",
+                "label": "Depressed",
+                "sub": "(no hx 2)",
+                "x": 2,
+                "y": 2
+              },
+              {
+                "id": "f3",
+                "label": "…",
+                "x": 0,
+                "y": 3
+              },
+              {
+                "id": "n3",
+                "label": "…",
+                "x": 2,
+                "y": 3
+              }
+            ],
+            "edges": [
+              {
+                "from": "w",
+                "to": "f1"
+              },
+              {
+                "from": "w",
+                "to": "n1"
+              },
+              {
+                "from": "f1",
+                "to": "f2"
+              },
+              {
+                "from": "n1",
+                "to": "n2"
+              },
+              {
+                "from": "f2",
+                "to": "f3",
+                "dashed": true
+              },
+              {
+                "from": "n2",
+                "to": "n3",
+                "dashed": true
+              }
+            ]
+          }
         },
         {
           "t": "figure",
-          "page": 31
+          "page": 30,
+          "src": "kb/figures/econ-11/p30-1.webp",
+          "width": 285,
+          "height": 238,
+          "kind": "diagram",
+          "rebuilt": "svg"
+        },
+        {
+          "t": "h4",
+          "text": "3. Half-cycle correction",
+          "page": 31,
+          "from": "original"
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "Transition이 cycle의 시작점이나 종료점에서 시행된다는 가정은 과소, 과대 추정의 문제"
+            },
+            {
+              "text": "실제 transition은 지속적으로 발생하고, cycle의 1/2에서 발생하는 것으로 해야 함."
+            }
+          ],
+          "page": 31,
+          "from": "original"
+        },
+        {
+          "t": "chart",
+          "page": 31,
+          "from": "image",
+          "spec": {
+            "type": "line",
+            "title": "cycle 끝에서 전이한다고 볼 때 (과소 추정)",
+            "x": [
+              0,
+              16.6
+            ],
+            "y": [
+              0,
+              105
+            ],
+            "xTicks": [
+              1,
+              4,
+              8,
+              12,
+              16
+            ],
+            "yTicks": [
+              0,
+              25,
+              50,
+              75,
+              100
+            ],
+            "format": 0,
+            "xFormat": 0,
+            "xLabel": "Cycle",
+            "yLabel": "Fraction of cohort in state (%)",
+            "legend": false,
+            "width": 360,
+            "height": 220,
+            "polygons": [
+              {
+                "points": [
+                  [
+                    0.06,
+                    0
+                  ],
+                  [
+                    0.06,
+                    95.1
+                  ],
+                  [
+                    0.94,
+                    95.1
+                  ],
+                  [
+                    0.94,
+                    0
+                  ]
+                ],
+                "opacity": 0.22
+              },
+              {
+                "points": [
+                  [
+                    1.06,
+                    0
+                  ],
+                  [
+                    1.06,
+                    90.5
+                  ],
+                  [
+                    1.94,
+                    90.5
+                  ],
+                  [
+                    1.94,
+                    0
+                  ]
+                ],
+                "opacity": 0.22
+              },
+              {
+                "points": [
+                  [
+                    2.06,
+                    0
+                  ],
+                  [
+                    2.06,
+                    86.1
+                  ],
+                  [
+                    2.94,
+                    86.1
+                  ],
+                  [
+                    2.94,
+                    0
+                  ]
+                ],
+                "opacity": 0.22
+              },
+              {
+                "points": [
+                  [
+                    3.06,
+                    0
+                  ],
+                  [
+                    3.06,
+                    81.9
+                  ],
+                  [
+                    3.94,
+                    81.9
+                  ],
+                  [
+                    3.94,
+                    0
+                  ]
+                ],
+                "opacity": 0.22
+              },
+              {
+                "points": [
+                  [
+                    4.06,
+                    0
+                  ],
+                  [
+                    4.06,
+                    77.9
+                  ],
+                  [
+                    4.9399999999999995,
+                    77.9
+                  ],
+                  [
+                    4.9399999999999995,
+                    0
+                  ]
+                ],
+                "opacity": 0.22
+              },
+              {
+                "points": [
+                  [
+                    5.06,
+                    0
+                  ],
+                  [
+                    5.06,
+                    74.1
+                  ],
+                  [
+                    5.9399999999999995,
+                    74.1
+                  ],
+                  [
+                    5.9399999999999995,
+                    0
+                  ]
+                ],
+                "opacity": 0.22
+              },
+              {
+                "points": [
+                  [
+                    6.06,
+                    0
+                  ],
+                  [
+                    6.06,
+                    70.5
+                  ],
+                  [
+                    6.9399999999999995,
+                    70.5
+                  ],
+                  [
+                    6.9399999999999995,
+                    0
+                  ]
+                ],
+                "opacity": 0.22
+              },
+              {
+                "points": [
+                  [
+                    7.06,
+                    0
+                  ],
+                  [
+                    7.06,
+                    67
+                  ],
+                  [
+                    7.9399999999999995,
+                    67
+                  ],
+                  [
+                    7.9399999999999995,
+                    0
+                  ]
+                ],
+                "opacity": 0.22
+              },
+              {
+                "points": [
+                  [
+                    8.06,
+                    0
+                  ],
+                  [
+                    8.06,
+                    63.8
+                  ],
+                  [
+                    8.94,
+                    63.8
+                  ],
+                  [
+                    8.94,
+                    0
+                  ]
+                ],
+                "opacity": 0.22
+              },
+              {
+                "points": [
+                  [
+                    9.06,
+                    0
+                  ],
+                  [
+                    9.06,
+                    60.7
+                  ],
+                  [
+                    9.94,
+                    60.7
+                  ],
+                  [
+                    9.94,
+                    0
+                  ]
+                ],
+                "opacity": 0.22
+              },
+              {
+                "points": [
+                  [
+                    10.06,
+                    0
+                  ],
+                  [
+                    10.06,
+                    57.7
+                  ],
+                  [
+                    10.94,
+                    57.7
+                  ],
+                  [
+                    10.94,
+                    0
+                  ]
+                ],
+                "opacity": 0.22
+              },
+              {
+                "points": [
+                  [
+                    11.06,
+                    0
+                  ],
+                  [
+                    11.06,
+                    54.9
+                  ],
+                  [
+                    11.94,
+                    54.9
+                  ],
+                  [
+                    11.94,
+                    0
+                  ]
+                ],
+                "opacity": 0.22
+              },
+              {
+                "points": [
+                  [
+                    12.06,
+                    0
+                  ],
+                  [
+                    12.06,
+                    52.2
+                  ],
+                  [
+                    12.94,
+                    52.2
+                  ],
+                  [
+                    12.94,
+                    0
+                  ]
+                ],
+                "opacity": 0.22
+              },
+              {
+                "points": [
+                  [
+                    13.06,
+                    0
+                  ],
+                  [
+                    13.06,
+                    49.7
+                  ],
+                  [
+                    13.94,
+                    49.7
+                  ],
+                  [
+                    13.94,
+                    0
+                  ]
+                ],
+                "opacity": 0.22
+              },
+              {
+                "points": [
+                  [
+                    14.06,
+                    0
+                  ],
+                  [
+                    14.06,
+                    47.2
+                  ],
+                  [
+                    14.94,
+                    47.2
+                  ],
+                  [
+                    14.94,
+                    0
+                  ]
+                ],
+                "opacity": 0.22
+              },
+              {
+                "points": [
+                  [
+                    15.06,
+                    0
+                  ],
+                  [
+                    15.06,
+                    44.9
+                  ],
+                  [
+                    15.94,
+                    44.9
+                  ],
+                  [
+                    15.94,
+                    0
+                  ]
+                ],
+                "opacity": 0.22
+              }
+            ],
+            "series": [
+              {
+                "name": "S(t)",
+                "color": 1,
+                "points": [
+                  [
+                    0,
+                    100
+                  ],
+                  [
+                    0.5,
+                    97.5
+                  ],
+                  [
+                    1,
+                    95.1
+                  ],
+                  [
+                    1.5,
+                    92.8
+                  ],
+                  [
+                    2,
+                    90.5
+                  ],
+                  [
+                    2.5,
+                    88.2
+                  ],
+                  [
+                    3,
+                    86.1
+                  ],
+                  [
+                    3.5,
+                    83.9
+                  ],
+                  [
+                    4,
+                    81.9
+                  ],
+                  [
+                    4.5,
+                    79.9
+                  ],
+                  [
+                    5,
+                    77.9
+                  ],
+                  [
+                    5.5,
+                    76
+                  ],
+                  [
+                    6,
+                    74.1
+                  ],
+                  [
+                    6.5,
+                    72.3
+                  ],
+                  [
+                    7,
+                    70.5
+                  ],
+                  [
+                    7.5,
+                    68.7
+                  ],
+                  [
+                    8,
+                    67
+                  ],
+                  [
+                    8.5,
+                    65.4
+                  ],
+                  [
+                    9,
+                    63.8
+                  ],
+                  [
+                    9.5,
+                    62.2
+                  ],
+                  [
+                    10,
+                    60.7
+                  ],
+                  [
+                    10.5,
+                    59.2
+                  ],
+                  [
+                    11,
+                    57.7
+                  ],
+                  [
+                    11.5,
+                    56.3
+                  ],
+                  [
+                    12,
+                    54.9
+                  ],
+                  [
+                    12.5,
+                    53.5
+                  ],
+                  [
+                    13,
+                    52.2
+                  ],
+                  [
+                    13.5,
+                    50.9
+                  ],
+                  [
+                    14,
+                    49.7
+                  ],
+                  [
+                    14.5,
+                    48.4
+                  ],
+                  [
+                    15,
+                    47.2
+                  ],
+                  [
+                    15.5,
+                    46.1
+                  ],
+                  [
+                    16,
+                    44.9
+                  ]
+                ]
+              }
+            ]
+          },
+          "caption": "가정: S(t) = 100 × exp(−0.05t), 16주기. 막대는 cycle마다 상태에 남은 비율",
+          "interactive": {
+            "kind": "halfcycle",
+            "params": {
+              "rate": 0.05,
+              "cycles": 16,
+              "mode": "end"
+            }
+          }
+        },
+        {
+          "t": "chart",
+          "spec": {
+            "type": "line",
+            "title": "cycle 시작에서 전이한다고 볼 때 (과대 추정)",
+            "x": [
+              0,
+              16.6
+            ],
+            "y": [
+              0,
+              105
+            ],
+            "xTicks": [
+              1,
+              4,
+              8,
+              12,
+              16
+            ],
+            "yTicks": [
+              0,
+              25,
+              50,
+              75,
+              100
+            ],
+            "format": 0,
+            "xFormat": 0,
+            "xLabel": "Cycle",
+            "yLabel": "Fraction of cohort in state (%)",
+            "legend": false,
+            "width": 360,
+            "height": 220,
+            "polygons": [
+              {
+                "points": [
+                  [
+                    0.06,
+                    0
+                  ],
+                  [
+                    0.06,
+                    100
+                  ],
+                  [
+                    0.94,
+                    100
+                  ],
+                  [
+                    0.94,
+                    0
+                  ]
+                ],
+                "opacity": 0.22
+              },
+              {
+                "points": [
+                  [
+                    1.06,
+                    0
+                  ],
+                  [
+                    1.06,
+                    95.1
+                  ],
+                  [
+                    1.94,
+                    95.1
+                  ],
+                  [
+                    1.94,
+                    0
+                  ]
+                ],
+                "opacity": 0.22
+              },
+              {
+                "points": [
+                  [
+                    2.06,
+                    0
+                  ],
+                  [
+                    2.06,
+                    90.5
+                  ],
+                  [
+                    2.94,
+                    90.5
+                  ],
+                  [
+                    2.94,
+                    0
+                  ]
+                ],
+                "opacity": 0.22
+              },
+              {
+                "points": [
+                  [
+                    3.06,
+                    0
+                  ],
+                  [
+                    3.06,
+                    86.1
+                  ],
+                  [
+                    3.94,
+                    86.1
+                  ],
+                  [
+                    3.94,
+                    0
+                  ]
+                ],
+                "opacity": 0.22
+              },
+              {
+                "points": [
+                  [
+                    4.06,
+                    0
+                  ],
+                  [
+                    4.06,
+                    81.9
+                  ],
+                  [
+                    4.9399999999999995,
+                    81.9
+                  ],
+                  [
+                    4.9399999999999995,
+                    0
+                  ]
+                ],
+                "opacity": 0.22
+              },
+              {
+                "points": [
+                  [
+                    5.06,
+                    0
+                  ],
+                  [
+                    5.06,
+                    77.9
+                  ],
+                  [
+                    5.9399999999999995,
+                    77.9
+                  ],
+                  [
+                    5.9399999999999995,
+                    0
+                  ]
+                ],
+                "opacity": 0.22
+              },
+              {
+                "points": [
+                  [
+                    6.06,
+                    0
+                  ],
+                  [
+                    6.06,
+                    74.1
+                  ],
+                  [
+                    6.9399999999999995,
+                    74.1
+                  ],
+                  [
+                    6.9399999999999995,
+                    0
+                  ]
+                ],
+                "opacity": 0.22
+              },
+              {
+                "points": [
+                  [
+                    7.06,
+                    0
+                  ],
+                  [
+                    7.06,
+                    70.5
+                  ],
+                  [
+                    7.9399999999999995,
+                    70.5
+                  ],
+                  [
+                    7.9399999999999995,
+                    0
+                  ]
+                ],
+                "opacity": 0.22
+              },
+              {
+                "points": [
+                  [
+                    8.06,
+                    0
+                  ],
+                  [
+                    8.06,
+                    67
+                  ],
+                  [
+                    8.94,
+                    67
+                  ],
+                  [
+                    8.94,
+                    0
+                  ]
+                ],
+                "opacity": 0.22
+              },
+              {
+                "points": [
+                  [
+                    9.06,
+                    0
+                  ],
+                  [
+                    9.06,
+                    63.8
+                  ],
+                  [
+                    9.94,
+                    63.8
+                  ],
+                  [
+                    9.94,
+                    0
+                  ]
+                ],
+                "opacity": 0.22
+              },
+              {
+                "points": [
+                  [
+                    10.06,
+                    0
+                  ],
+                  [
+                    10.06,
+                    60.7
+                  ],
+                  [
+                    10.94,
+                    60.7
+                  ],
+                  [
+                    10.94,
+                    0
+                  ]
+                ],
+                "opacity": 0.22
+              },
+              {
+                "points": [
+                  [
+                    11.06,
+                    0
+                  ],
+                  [
+                    11.06,
+                    57.7
+                  ],
+                  [
+                    11.94,
+                    57.7
+                  ],
+                  [
+                    11.94,
+                    0
+                  ]
+                ],
+                "opacity": 0.22
+              },
+              {
+                "points": [
+                  [
+                    12.06,
+                    0
+                  ],
+                  [
+                    12.06,
+                    54.9
+                  ],
+                  [
+                    12.94,
+                    54.9
+                  ],
+                  [
+                    12.94,
+                    0
+                  ]
+                ],
+                "opacity": 0.22
+              },
+              {
+                "points": [
+                  [
+                    13.06,
+                    0
+                  ],
+                  [
+                    13.06,
+                    52.2
+                  ],
+                  [
+                    13.94,
+                    52.2
+                  ],
+                  [
+                    13.94,
+                    0
+                  ]
+                ],
+                "opacity": 0.22
+              },
+              {
+                "points": [
+                  [
+                    14.06,
+                    0
+                  ],
+                  [
+                    14.06,
+                    49.7
+                  ],
+                  [
+                    14.94,
+                    49.7
+                  ],
+                  [
+                    14.94,
+                    0
+                  ]
+                ],
+                "opacity": 0.22
+              },
+              {
+                "points": [
+                  [
+                    15.06,
+                    0
+                  ],
+                  [
+                    15.06,
+                    47.2
+                  ],
+                  [
+                    15.94,
+                    47.2
+                  ],
+                  [
+                    15.94,
+                    0
+                  ]
+                ],
+                "opacity": 0.22
+              }
+            ],
+            "series": [
+              {
+                "name": "S(t)",
+                "color": 1,
+                "points": [
+                  [
+                    0,
+                    100
+                  ],
+                  [
+                    0.5,
+                    97.5
+                  ],
+                  [
+                    1,
+                    95.1
+                  ],
+                  [
+                    1.5,
+                    92.8
+                  ],
+                  [
+                    2,
+                    90.5
+                  ],
+                  [
+                    2.5,
+                    88.2
+                  ],
+                  [
+                    3,
+                    86.1
+                  ],
+                  [
+                    3.5,
+                    83.9
+                  ],
+                  [
+                    4,
+                    81.9
+                  ],
+                  [
+                    4.5,
+                    79.9
+                  ],
+                  [
+                    5,
+                    77.9
+                  ],
+                  [
+                    5.5,
+                    76
+                  ],
+                  [
+                    6,
+                    74.1
+                  ],
+                  [
+                    6.5,
+                    72.3
+                  ],
+                  [
+                    7,
+                    70.5
+                  ],
+                  [
+                    7.5,
+                    68.7
+                  ],
+                  [
+                    8,
+                    67
+                  ],
+                  [
+                    8.5,
+                    65.4
+                  ],
+                  [
+                    9,
+                    63.8
+                  ],
+                  [
+                    9.5,
+                    62.2
+                  ],
+                  [
+                    10,
+                    60.7
+                  ],
+                  [
+                    10.5,
+                    59.2
+                  ],
+                  [
+                    11,
+                    57.7
+                  ],
+                  [
+                    11.5,
+                    56.3
+                  ],
+                  [
+                    12,
+                    54.9
+                  ],
+                  [
+                    12.5,
+                    53.5
+                  ],
+                  [
+                    13,
+                    52.2
+                  ],
+                  [
+                    13.5,
+                    50.9
+                  ],
+                  [
+                    14,
+                    49.7
+                  ],
+                  [
+                    14.5,
+                    48.4
+                  ],
+                  [
+                    15,
+                    47.2
+                  ],
+                  [
+                    15.5,
+                    46.1
+                  ],
+                  [
+                    16,
+                    44.9
+                  ]
+                ]
+              }
+            ]
+          },
+          "page": 31,
+          "from": "image",
+          "interactive": {
+            "kind": "halfcycle",
+            "params": {
+              "rate": 0.05,
+              "cycles": 16,
+              "mode": "start"
+            }
+          }
+        },
+        {
+          "t": "chart",
+          "spec": {
+            "type": "line",
+            "title": "Half-cycle correction (cycle 중간)",
+            "x": [
+              0,
+              16.6
+            ],
+            "y": [
+              0,
+              105
+            ],
+            "xTicks": [
+              1,
+              4,
+              8,
+              12,
+              16
+            ],
+            "yTicks": [
+              0,
+              25,
+              50,
+              75,
+              100
+            ],
+            "format": 0,
+            "xFormat": 0,
+            "xLabel": "Cycle",
+            "yLabel": "Fraction of cohort in state (%)",
+            "legend": false,
+            "width": 360,
+            "height": 220,
+            "polygons": [
+              {
+                "points": [
+                  [
+                    0.06,
+                    0
+                  ],
+                  [
+                    0.06,
+                    97.5
+                  ],
+                  [
+                    0.94,
+                    97.5
+                  ],
+                  [
+                    0.94,
+                    0
+                  ]
+                ],
+                "opacity": 0.22
+              },
+              {
+                "points": [
+                  [
+                    1.06,
+                    0
+                  ],
+                  [
+                    1.06,
+                    92.8
+                  ],
+                  [
+                    1.94,
+                    92.8
+                  ],
+                  [
+                    1.94,
+                    0
+                  ]
+                ],
+                "opacity": 0.22
+              },
+              {
+                "points": [
+                  [
+                    2.06,
+                    0
+                  ],
+                  [
+                    2.06,
+                    88.2
+                  ],
+                  [
+                    2.94,
+                    88.2
+                  ],
+                  [
+                    2.94,
+                    0
+                  ]
+                ],
+                "opacity": 0.22
+              },
+              {
+                "points": [
+                  [
+                    3.06,
+                    0
+                  ],
+                  [
+                    3.06,
+                    83.9
+                  ],
+                  [
+                    3.94,
+                    83.9
+                  ],
+                  [
+                    3.94,
+                    0
+                  ]
+                ],
+                "opacity": 0.22
+              },
+              {
+                "points": [
+                  [
+                    4.06,
+                    0
+                  ],
+                  [
+                    4.06,
+                    79.9
+                  ],
+                  [
+                    4.9399999999999995,
+                    79.9
+                  ],
+                  [
+                    4.9399999999999995,
+                    0
+                  ]
+                ],
+                "opacity": 0.22
+              },
+              {
+                "points": [
+                  [
+                    5.06,
+                    0
+                  ],
+                  [
+                    5.06,
+                    76
+                  ],
+                  [
+                    5.9399999999999995,
+                    76
+                  ],
+                  [
+                    5.9399999999999995,
+                    0
+                  ]
+                ],
+                "opacity": 0.22
+              },
+              {
+                "points": [
+                  [
+                    6.06,
+                    0
+                  ],
+                  [
+                    6.06,
+                    72.3
+                  ],
+                  [
+                    6.9399999999999995,
+                    72.3
+                  ],
+                  [
+                    6.9399999999999995,
+                    0
+                  ]
+                ],
+                "opacity": 0.22
+              },
+              {
+                "points": [
+                  [
+                    7.06,
+                    0
+                  ],
+                  [
+                    7.06,
+                    68.7
+                  ],
+                  [
+                    7.9399999999999995,
+                    68.7
+                  ],
+                  [
+                    7.9399999999999995,
+                    0
+                  ]
+                ],
+                "opacity": 0.22
+              },
+              {
+                "points": [
+                  [
+                    8.06,
+                    0
+                  ],
+                  [
+                    8.06,
+                    65.4
+                  ],
+                  [
+                    8.94,
+                    65.4
+                  ],
+                  [
+                    8.94,
+                    0
+                  ]
+                ],
+                "opacity": 0.22
+              },
+              {
+                "points": [
+                  [
+                    9.06,
+                    0
+                  ],
+                  [
+                    9.06,
+                    62.2
+                  ],
+                  [
+                    9.94,
+                    62.2
+                  ],
+                  [
+                    9.94,
+                    0
+                  ]
+                ],
+                "opacity": 0.22
+              },
+              {
+                "points": [
+                  [
+                    10.06,
+                    0
+                  ],
+                  [
+                    10.06,
+                    59.2
+                  ],
+                  [
+                    10.94,
+                    59.2
+                  ],
+                  [
+                    10.94,
+                    0
+                  ]
+                ],
+                "opacity": 0.22
+              },
+              {
+                "points": [
+                  [
+                    11.06,
+                    0
+                  ],
+                  [
+                    11.06,
+                    56.3
+                  ],
+                  [
+                    11.94,
+                    56.3
+                  ],
+                  [
+                    11.94,
+                    0
+                  ]
+                ],
+                "opacity": 0.22
+              },
+              {
+                "points": [
+                  [
+                    12.06,
+                    0
+                  ],
+                  [
+                    12.06,
+                    53.5
+                  ],
+                  [
+                    12.94,
+                    53.5
+                  ],
+                  [
+                    12.94,
+                    0
+                  ]
+                ],
+                "opacity": 0.22
+              },
+              {
+                "points": [
+                  [
+                    13.06,
+                    0
+                  ],
+                  [
+                    13.06,
+                    50.9
+                  ],
+                  [
+                    13.94,
+                    50.9
+                  ],
+                  [
+                    13.94,
+                    0
+                  ]
+                ],
+                "opacity": 0.22
+              },
+              {
+                "points": [
+                  [
+                    14.06,
+                    0
+                  ],
+                  [
+                    14.06,
+                    48.4
+                  ],
+                  [
+                    14.94,
+                    48.4
+                  ],
+                  [
+                    14.94,
+                    0
+                  ]
+                ],
+                "opacity": 0.22
+              },
+              {
+                "points": [
+                  [
+                    15.06,
+                    0
+                  ],
+                  [
+                    15.06,
+                    46.1
+                  ],
+                  [
+                    15.94,
+                    46.1
+                  ],
+                  [
+                    15.94,
+                    0
+                  ]
+                ],
+                "opacity": 0.22
+              }
+            ],
+            "series": [
+              {
+                "name": "S(t)",
+                "color": 1,
+                "points": [
+                  [
+                    0,
+                    100
+                  ],
+                  [
+                    0.5,
+                    97.5
+                  ],
+                  [
+                    1,
+                    95.1
+                  ],
+                  [
+                    1.5,
+                    92.8
+                  ],
+                  [
+                    2,
+                    90.5
+                  ],
+                  [
+                    2.5,
+                    88.2
+                  ],
+                  [
+                    3,
+                    86.1
+                  ],
+                  [
+                    3.5,
+                    83.9
+                  ],
+                  [
+                    4,
+                    81.9
+                  ],
+                  [
+                    4.5,
+                    79.9
+                  ],
+                  [
+                    5,
+                    77.9
+                  ],
+                  [
+                    5.5,
+                    76
+                  ],
+                  [
+                    6,
+                    74.1
+                  ],
+                  [
+                    6.5,
+                    72.3
+                  ],
+                  [
+                    7,
+                    70.5
+                  ],
+                  [
+                    7.5,
+                    68.7
+                  ],
+                  [
+                    8,
+                    67
+                  ],
+                  [
+                    8.5,
+                    65.4
+                  ],
+                  [
+                    9,
+                    63.8
+                  ],
+                  [
+                    9.5,
+                    62.2
+                  ],
+                  [
+                    10,
+                    60.7
+                  ],
+                  [
+                    10.5,
+                    59.2
+                  ],
+                  [
+                    11,
+                    57.7
+                  ],
+                  [
+                    11.5,
+                    56.3
+                  ],
+                  [
+                    12,
+                    54.9
+                  ],
+                  [
+                    12.5,
+                    53.5
+                  ],
+                  [
+                    13,
+                    52.2
+                  ],
+                  [
+                    13.5,
+                    50.9
+                  ],
+                  [
+                    14,
+                    49.7
+                  ],
+                  [
+                    14.5,
+                    48.4
+                  ],
+                  [
+                    15,
+                    47.2
+                  ],
+                  [
+                    15.5,
+                    46.1
+                  ],
+                  [
+                    16,
+                    44.9
+                  ]
+                ]
+              }
+            ]
+          },
+          "page": 31,
+          "from": "image",
+          "interactive": {
+            "kind": "halfcycle",
+            "params": {
+              "rate": 0.05,
+              "cycles": 16,
+              "mode": "half"
+            }
+          }
+        },
+        {
+          "t": "figure",
+          "page": 31,
+          "src": "kb/figures/econ-11/p31-original.webp",
+          "width": 777,
+          "height": 244,
+          "original": true,
+          "kind": "chart",
+          "rebuilt": "svg"
         }
       ]
     },
@@ -814,8 +4106,74 @@
           "page": 33
         },
         {
+          "t": "diagram",
+          "page": 33,
+          "from": "image",
+          "spec": {
+            "type": "states",
+            "title": "무증상, 진행, 사망 상태",
+            "col": 200,
+            "nodes": [
+              {
+                "id": "a",
+                "label": "Asymptomatic\ndisease",
+                "x": 0,
+                "y": 0,
+                "tone": "yellow"
+              },
+              {
+                "id": "p",
+                "label": "Progressive\ndisease",
+                "x": 2,
+                "y": 0,
+                "tone": "yellow"
+              },
+              {
+                "id": "d",
+                "label": "Dead",
+                "x": 1,
+                "y": 1,
+                "tone": "yellow"
+              }
+            ],
+            "edges": [
+              {
+                "from": "a",
+                "to": "p"
+              },
+              {
+                "from": "a",
+                "to": "d"
+              },
+              {
+                "from": "p",
+                "to": "d"
+              }
+            ],
+            "loops": [
+              {
+                "id": "a",
+                "side": "top"
+              },
+              {
+                "id": "p",
+                "side": "top"
+              },
+              {
+                "id": "d",
+                "side": "right"
+              }
+            ]
+          }
+        },
+        {
           "t": "figure",
-          "page": 33
+          "page": 33,
+          "src": "kb/figures/econ-11/p33-1.webp",
+          "width": 358,
+          "height": 179,
+          "kind": "diagram",
+          "rebuilt": "svg"
         },
         {
           "t": "h3",
@@ -860,8 +4218,232 @@
           "page": 34
         },
         {
+          "t": "h3",
+          "text": "4. Estimate transition probability",
+          "page": 35,
+          "from": "original"
+        },
+        {
+          "t": "table",
+          "page": 35,
+          "from": "image",
+          "rows": [
+            [
+              "Transition from:",
+              "Transition to: Asymptomatic",
+              "Transition to: Progressive",
+              "Transition to: Dead"
+            ],
+            [
+              "Asymptomatic",
+              "0.6",
+              "0.3",
+              "0.1"
+            ],
+            [
+              "Progressive",
+              "0",
+              "0.8",
+              "0.2"
+            ],
+            [
+              "Dead",
+              "0",
+              "0",
+              "1"
+            ]
+          ]
+        },
+        {
+          "t": "chart",
+          "page": 35,
+          "spec": {
+            "type": "line",
+            "title": "주기별 상태 비율",
+            "x": [
+              0,
+              7.32
+            ],
+            "y": [
+              0,
+              1
+            ],
+            "yTicks": [
+              0,
+              0.25,
+              0.5,
+              0.75,
+              1
+            ],
+            "format": "%",
+            "xFormat": 0,
+            "xLabel": "Cycle",
+            "yLabel": "코호트 비율",
+            "legend": false,
+            "width": 520,
+            "height": 280,
+            "xTicks": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "series": [
+              {
+                "name": "Well",
+                "markers": true,
+                "points": [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    1,
+                    0.6
+                  ],
+                  [
+                    2,
+                    0.36
+                  ],
+                  [
+                    3,
+                    0.216
+                  ],
+                  [
+                    4,
+                    0.1296
+                  ],
+                  [
+                    5,
+                    0.0778
+                  ],
+                  [
+                    6,
+                    0.0467
+                  ]
+                ],
+                "label": {
+                  "text": "Well",
+                  "at": [
+                    6,
+                    0.0467
+                  ],
+                  "dx": 8,
+                  "dy": -6
+                }
+              },
+              {
+                "name": "Disease",
+                "markers": true,
+                "points": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    0.3
+                  ],
+                  [
+                    2,
+                    0.42
+                  ],
+                  [
+                    3,
+                    0.444
+                  ],
+                  [
+                    4,
+                    0.42
+                  ],
+                  [
+                    5,
+                    0.3749
+                  ],
+                  [
+                    6,
+                    0.3232
+                  ]
+                ],
+                "label": {
+                  "text": "Disease",
+                  "at": [
+                    6,
+                    0.3232
+                  ],
+                  "dx": 8,
+                  "dy": 10
+                }
+              },
+              {
+                "name": "Dead",
+                "markers": true,
+                "points": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    0.1
+                  ],
+                  [
+                    2,
+                    0.22
+                  ],
+                  [
+                    3,
+                    0.34
+                  ],
+                  [
+                    4,
+                    0.4504
+                  ],
+                  [
+                    5,
+                    0.5474
+                  ],
+                  [
+                    6,
+                    0.6301
+                  ]
+                ],
+                "label": {
+                  "text": "Dead",
+                  "at": [
+                    6,
+                    0.6301
+                  ],
+                  "dx": 8,
+                  "dy": 0
+                }
+              }
+            ]
+          },
+          "interactive": {
+            "kind": "markov",
+            "params": {
+              "wellDisease": 0.3,
+              "wellDead": 0.1,
+              "diseaseDead": 0.2,
+              "uDisease": 0.6,
+              "cycles": 6
+            }
+          },
+          "caption": "가정: 1년 주기, 1,000명이 Well에서 시작, Well → Disease 0.3, Well → Dead 0.1, Disease → Dead 0.2, Disease 효용 0.6"
+        },
+        {
           "t": "figure",
-          "page": 35
+          "page": 35,
+          "src": "kb/figures/econ-11/p35-original.webp",
+          "width": 732,
+          "height": 181,
+          "original": true,
+          "kind": "table",
+          "rebuilt": "table"
         },
         {
           "t": "h3",
@@ -869,8 +4451,48 @@
           "page": 36
         },
         {
+          "t": "table",
+          "page": 36,
+          "from": "image",
+          "rows": [
+            [
+              "모수",
+              "값"
+            ],
+            [
+              "c_Well",
+              "0"
+            ],
+            [
+              "c_Disease",
+              "100,000"
+            ],
+            [
+              "c_Dead",
+              "0"
+            ],
+            [
+              "u_Well",
+              "1.00"
+            ],
+            [
+              "u_Disease",
+              "0.60"
+            ],
+            [
+              "u_Dead",
+              "0.00"
+            ]
+          ]
+        },
+        {
           "t": "figure",
-          "page": 36
+          "page": 36,
+          "src": "kb/figures/econ-11/p36-1.webp",
+          "width": 206,
+          "height": 206,
+          "kind": "table",
+          "rebuilt": "table"
         },
         {
           "t": "h3",
@@ -878,8 +4500,177 @@
           "page": 37
         },
         {
+          "t": "p",
+          "page": 37,
+          "from": "image",
+          "text": "Number of initial state = 1000"
+        },
+        {
+          "t": "table",
+          "page": 37,
+          "from": "image",
+          "rows": [
+            [
+              "cycle",
+              "Well",
+              "Disease",
+              "Dead",
+              "Life year gained",
+              "Cost",
+              "QALYs"
+            ],
+            [
+              "0",
+              "1,000",
+              "0",
+              "0",
+              "1,000",
+              "0",
+              "1000"
+            ],
+            [
+              "1",
+              "600",
+              "300",
+              "100",
+              "900",
+              "30,000,000",
+              "780"
+            ],
+            [
+              "2",
+              "360",
+              "420",
+              "220",
+              "780",
+              "42,000,000",
+              "612"
+            ],
+            [
+              "3",
+              "216",
+              "444",
+              "340",
+              "660",
+              "44,400,000",
+              "482.4"
+            ],
+            [
+              "4",
+              "130",
+              "420",
+              "450",
+              "550",
+              "42,000,000",
+              "381.6"
+            ],
+            [
+              "5",
+              "78",
+              "375",
+              "547",
+              "453",
+              "37,488,000",
+              "302.688"
+            ],
+            [
+              "6",
+              "47",
+              "323",
+              "630",
+              "370",
+              "32,323,200",
+              "240.5952"
+            ],
+            [
+              "7",
+              "28",
+              "273",
+              "699",
+              "301",
+              "27,258,240",
+              "191.543"
+            ],
+            [
+              "8",
+              "17",
+              "226",
+              "757",
+              "243",
+              "22,646,400",
+              "152.6746"
+            ],
+            [
+              "9",
+              "10",
+              "186",
+              "804",
+              "196",
+              "18,621,005",
+              "121.8037"
+            ],
+            [
+              "10",
+              "6",
+              "152",
+              "842",
+              "158",
+              "15,199,135",
+              "97.24143"
+            ],
+            [
+              "Sum=",
+              "",
+              "",
+              "",
+              "5,610",
+              "311,935,980",
+              "4362.546"
+            ],
+            [
+              "Cost per life year gained=",
+              "",
+              "",
+              "",
+              "",
+              "55,601",
+              ""
+            ],
+            [
+              "Cost per QALYs=",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "71,503"
+            ]
+          ]
+        },
+        {
+          "t": "try",
+          "page": 37,
+          "id": "econ-11-cohort",
+          "title": "Markov 코호트 6 cycle 계산",
+          "code": "options(scipen = 10)\nP <- matrix(c(0.6, 0.3, 0.1,\n              0,   0.8, 0.2,\n              0,   0,   1), nrow = 3, byrow = TRUE)\ncost <- c(0, 100000, 0)          # Well, Disease, Dead\nutility <- c(1, 0.6, 0)\ntrace <- matrix(0, 7, 3, dimnames = list(cycle = 0:6, c(\"Well\", \"Disease\", \"Dead\")))\ntrace[1, ] <- c(1000, 0, 0)\nfor (k in 2:7) trace[k, ] <- trace[k - 1, ] %*% P\ndata.frame(round(trace), LYG = round(rowSums(trace[, 1:2])),\n           Cost = as.vector(trace %*% cost), QALYs = as.vector(trace %*% utility))",
+          "answer": "  Well Disease Dead  LYG     Cost     QALYs\n0 1000       0    0 1000        0 1000.0000\n1  600     300  100  900 30000000  780.0000\n2  360     420  220  780 42000000  612.0000\n3  216     444  340  660 44400000  482.4000\n4  130     420  450  550 42000000  381.6000\n5   78     375  547  453 37488000  302.6880\n6   47     323  630  370 32323200  240.5952",
+          "checks": [
+            "30000000",
+            "42000000",
+            "44400000",
+            "37488000",
+            "482.4",
+            "302.688"
+          ]
+        },
+        {
           "t": "figure",
-          "page": 37
+          "page": 37,
+          "src": "kb/figures/econ-11/p37-1.webp",
+          "width": 701,
+          "height": 421,
+          "kind": "table",
+          "rebuilt": "table"
         },
         {
           "t": "h3",
@@ -899,6 +4690,10 @@
     "by": "Claude Code (편집 시안)",
     "date": "2026-12-29",
     "rules": "verbatim"
+  },
+  "math": {
+    "by": "Claude Code (편집 시안)",
+    "date": "2026-12-29"
   },
   "practices": [
     "econ-11-1",

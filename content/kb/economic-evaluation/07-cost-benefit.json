@@ -13,7 +13,7 @@
   "sections": [
     {
       "id": "section-1",
-      "title": "개요",
+      "title": "CBA 개념",
       "pages": [
         6,
         7,
@@ -84,7 +84,13 @@
             },
             {
               "text": "분석의 목적 : NSB>0",
-              "level": 0
+              "level": 0,
+              "math": [
+                {
+                  "text": "NSB>0",
+                  "tex": "\\text{NSB}>0"
+                }
+              ]
             },
             {
               "text": "Decision rule : 평가 맥락, 예산고정상태에서의 자원 할당여부",
@@ -92,14 +98,116 @@
             },
             {
               "text": "An alternative form : ratio of benefit/cost >1",
-              "level": 0
+              "level": 0,
+              "math": [
+                {
+                  "text": "benefit/cost >1",
+                  "tex": "\\frac{\\text{benefit}}{\\text{cost}} >1"
+                }
+              ]
             }
           ],
           "page": 7
         },
         {
+          "t": "h4",
+          "page": 8,
+          "from": "image",
+          "text": "Box 7.1 Cost-benefit analysis : a formulation in search of data"
+        },
+        {
+          "t": "p",
+          "page": 8,
+          "from": "image",
+          "text": "Given i = 1, \\dots, I possible investments",
+          "math": [
+            {
+              "text": "i = 1, \\dots, I",
+              "tex": "i = 1, \\dots, I"
+            }
+          ]
+        },
+        {
+          "t": "formula",
+          "page": 8,
+          "from": "image",
+          "text": "",
+          "tex": "NSB_i = \\sum_{t=1}^{n} \\frac{b_i(t) - c_i(t)}{(1+r)^{t-1}}"
+        },
+        {
+          "t": "list",
+          "page": 8,
+          "from": "image",
+          "items": [
+            {
+              "text": "NSB_i = net social benefit of project i (discounted)",
+              "math": [
+                {
+                  "text": "NSB_i",
+                  "tex": "NSB_i"
+                }
+              ]
+            },
+            {
+              "text": "b_i(t) = benefits (in money terms) derived in year t",
+              "math": [
+                {
+                  "text": "b_i(t)",
+                  "tex": "b_i(t)"
+                }
+              ]
+            },
+            {
+              "text": "c_i(t) = costs (in money terms) in year t",
+              "math": [
+                {
+                  "text": "c_i(t)",
+                  "tex": "c_i(t)"
+                }
+              ]
+            },
+            {
+              "text": "\\frac{1}{1+r} = discount factor at annual interest rate r",
+              "math": [
+                {
+                  "text": "\\frac{1}{1+r}",
+                  "tex": "\\frac{1}{1+r}"
+                }
+              ]
+            },
+            {
+              "text": "n = lifetime of project"
+            }
+          ]
+        },
+        {
+          "t": "p",
+          "page": 8,
+          "from": "image",
+          "text": "The primary goal of CBA is to identify projects where NSB>0. It will also be useful, for allocation within a fixed budget, to rank projects according to their NSB. The major issue for health care CBA is the valuation of health outcomes in money bi(t)"
+        },
+        {
+          "t": "try",
+          "page": 8,
+          "id": "econ-07-nsb",
+          "title": "할인한 순사회편익(NSB) 계산",
+          "intro": "가정: 할인율 5%, 1~3년의 편익과 비용은 예시 값",
+          "code": "r <- 0.05                        # 연간 할인율\nbenefit <- c(0, 80, 80)          # 1~3년의 편익(만원)\ncost    <- c(100, 20, 20)        # 1~3년의 비용(만원)\nt <- 1:3\ndiscount <- 1 / (1 + r)^(t - 1)  # 할인 계수\nround(discount, 7)\nNSB <- sum((benefit - cost) * discount)\nround(NSB, 2)                    # 0보다 크면 할 만한 사업",
+          "answer": "[1] 1.0000000 0.9523810 0.9070295\n[1] 11.56",
+          "checks": [
+            "0.9070295",
+            "11.56"
+          ]
+        },
+        {
           "t": "figure",
-          "page": 8
+          "page": 8,
+          "src": "kb/figures/econ-07/p08-original.webp",
+          "width": 744,
+          "height": 431,
+          "original": true,
+          "kind": "text",
+          "rebuilt": "text"
         },
         {
           "t": "h4",
@@ -114,19 +222,63 @@
               "level": 0
             },
             {
-              "text": "Zarnkeet al(1997) 60%가 benefit을 현금화하지 않음",
+              "text": "Zarnke et al(1997) 60%가 benefit을 현금화하지 않음",
               "level": 0
             },
             {
-              "text": "Cost saving만 가치를 부여하므로 자원 할당을 잘못 하는 결과를 초래할 수있음.",
+              "text": "Cost saving만 가치를 부여하므로 자원 할당을 잘못 하는 결과를 초래할 수 있음.",
               "level": 0
             }
           ],
           "page": 9
         },
         {
+          "t": "h4",
+          "page": 10,
+          "from": "image",
+          "text": "Box 7.2 Cost comparisons labelled as cost-benefit analysis : pertussis vaccination"
+        },
+        {
+          "t": "p",
+          "page": 10,
+          "from": "image",
+          "text": "Koplan et al. (1979) pertussis vaccination study"
+        },
+        {
+          "t": "list",
+          "page": 10,
+          "from": "image",
+          "items": [
+            {
+              "text": "Costs : 백신 비용, 백신 접종 합병증 치료비용, 예방접종 이후의 백일해 발병 환자의 치료비용 (costs with the program)"
+            },
+            {
+              "text": "Benefits : 백일해와 후유증의 예방에 의한 의료비용 절감(costs without the program)"
+            }
+          ]
+        },
+        {
+          "t": "formula",
+          "page": 10,
+          "from": "image",
+          "text": "",
+          "tex": "\\text{Ratio} = \\frac{\\text{costs without programme}}{\\text{costs with programme}} = \\frac{\\$1{,}866{,}153}{\\$720{,}862} = 2.6 : 1"
+        },
+        {
+          "t": "p",
+          "page": 10,
+          "from": "image",
+          "text": "비판 : 백신 프로그램에 의한 건강 결과에 대해서는 시도되지 않았음. Benefit이 단지 비용 절감에 초점이 맞추어져 있음. Ratio가 1 미만으로 나오더라도, 즉 프로그램 비용이 증가하더라도 health benefit을 제공한다는 의미. 이런 부분적인 평가는 결국 비용 절감을 위한 프로그램을 이행할 때만 적용 가능"
+        },
+        {
           "t": "figure",
-          "page": 10
+          "page": 10,
+          "src": "kb/figures/econ-07/p10-original.webp",
+          "width": 743,
+          "height": 407,
+          "original": true,
+          "kind": "text",
+          "rebuilt": "text"
         },
         {
           "t": "h3",
@@ -337,7 +489,7 @@
               "level": 1
             },
             {
-              "text": "알츠하이머 환자 와 간병인의 health state preference value",
+              "text": "알츠하이머 환자와 간병인의 health state preference value",
               "level": 1
             },
             {
@@ -452,8 +604,44 @@
           "page": 18
         },
         {
+          "t": "h4",
+          "page": 19,
+          "from": "image",
+          "text": "Box 7.3. The rhetoric of assigning money values to health"
+        },
+        {
+          "t": "p",
+          "page": 19,
+          "from": "image",
+          "text": "The major disadvantage of the benefit-cost framework"
+        },
+        {
+          "t": "p",
+          "page": 19,
+          "from": "image",
+          "text": "benefit-cost framework의 가장 큰 단점은 인간의 삶과 삶의 질을 화폐단위로 가치화한다는 것임. 많은 의사결정자들은 어렵고 비윤리적이라고 하거나, 가치화에 의한 분석을 믿지 않았다."
+        },
+        {
+          "t": "p",
+          "page": 19,
+          "from": "image",
+          "text": "의학이나 간호학이나 기타 “첨단” 학문에서 수련되고, 빈틈없고 냉정한 경제학자들을 상대하기 위해서 인간 생명과 고통을 화폐가치화 하는 것은 많은 사람들에게 저주이다."
+        },
+        {
+          "t": "p",
+          "page": 19,
+          "from": "image",
+          "text": "CBA의 주된 가치화 방법은 WTP이지만, 원래 선호하는 프로그램이 있거나 가난한 사람들에게 더 잘 발생하는 질환들이 있다는 점에서 접근이 어렵다.(Gold et al. 1996)"
+        },
+        {
           "t": "figure",
-          "page": 19
+          "page": 19,
+          "src": "kb/figures/econ-07/p19-original.webp",
+          "width": 737,
+          "height": 325,
+          "original": true,
+          "kind": "text",
+          "rebuilt": "text"
         },
         {
           "t": "h4",
@@ -491,8 +679,48 @@
           "page": 20
         },
         {
+          "t": "h4",
+          "page": 21,
+          "from": "image",
+          "text": "Box 7.4. Cost-benefit analysis using human capital method : rubella vaccination"
+        },
+        {
+          "t": "p",
+          "page": 21,
+          "from": "image",
+          "text": "This study examined costs and consequences of providing rubella vaccination. The consequences were conceptualized as those costs that would be avoided with the vaccination program"
+        },
+        {
+          "t": "list",
+          "page": 21,
+          "from": "image",
+          "items": [
+            {
+              "text": "program consequence : 급성 및 선천성 루벨라 증후군과 관련된 의료비용예방 + 장애와 조산 사망에 따른 경제적 생산성 감소 예방"
+            },
+            {
+              "text": "생산성 감소 : 루벨라 백신이 효과가 없었다면 손실되었을 ① 평균 수명 연장, ② 수입 추정량으로 계산"
+            },
+            {
+              "text": "cost of the program - $ 28 937 400, 생산성 감소의 가치 - $ 9 521 200"
+            }
+          ]
+        },
+        {
+          "t": "p",
+          "page": 21,
+          "from": "image",
+          "text": "(Schoenbaum et al. 1976)"
+        },
+        {
           "t": "figure",
-          "page": 21
+          "page": 21,
+          "src": "kb/figures/econ-07/p21-original.webp",
+          "width": 738,
+          "height": 379,
+          "original": true,
+          "kind": "text",
+          "rebuilt": "text"
         },
         {
           "t": "h4",
@@ -601,7 +829,7 @@
               "level": 0
             },
             {
-              "text": "후생경제학에서 유래한 CBA의 이론적 토대와 일치하지 않는다는 점 (Mishan1971)",
+              "text": "후생경제학에서 유래한 CBA의 이론적 토대와 일치하지 않는다는 점 (Mishan 1971)",
               "level": 0
             },
             {
@@ -678,8 +906,74 @@
           "page": 27
         },
         {
+          "t": "h4",
+          "page": 28,
+          "from": "image",
+          "text": "Box.7.5. Pareto principles in brief"
+        },
+        {
+          "t": "list",
+          "page": 28,
+          "from": "image",
+          "items": [
+            {
+              "text": "Vilfredo Pareto : 19세기 사회학자, 경제 정책평가의 일반적 원칙론으로 알려짐."
+            },
+            {
+              "text": "시대적 배경 : 분배와 형평의 이슈에 대해 관심이 부족한 공리적 효용성이 주 관심사이던 시대에"
+            },
+            {
+              "text": "문제제기 : 정책이나 프로그램에 의해 사회 전체가 더 낳아졌는가를 어떻게 평가할 수 있는가?(바람직한가?)"
+            }
+          ]
+        },
+        {
+          "t": "p",
+          "page": 28,
+          "from": "image",
+          "text": "Key assumptions"
+        },
+        {
+          "t": "list",
+          "page": 28,
+          "from": "image",
+          "items": [
+            {
+              "text": "1. 효용(Utility) : 사회적 후생(효용)은 사회를 구성하는 각 개인의 후생(효용)의 합"
+            },
+            {
+              "text": "2. Consumer Sovereignty : 개인은 자신의 후생에 대해 최선의 판단을 함"
+            }
+          ]
+        },
+        {
+          "t": "p",
+          "page": 28,
+          "from": "image",
+          "text": "Principles"
+        },
+        {
+          "t": "list",
+          "page": 28,
+          "from": "image",
+          "items": [
+            {
+              "text": "1. Actual Pareto improvement : 한사람 이상을 부유하게 하는 것이 다른 사람의 형편을 나빠지게 하지 않는 정책"
+            },
+            {
+              "text": "2. Potential Pareto improvement(Kaldor-Hicks criterion) : 어떤 정책에 의해 후생이 증가하는 자와 감소하는 자가 생기고, 만일 정책 시행 이후에 증가하는 자가 감소하는 자를 보상하고도 이득이 남는다면, 시회 전체로서는 편익이 생기게 됨. 그러나 보상이 실제로 일어나지 않으므로, 이런 원칙은 누가 얻고 누가 잃는가에 대한 형평성의 이슈를 유발 (즉 수혜그룹과 비용 부담 그룹의 한계효용에 대한 동일 가치를 부여하는 역진적인 사고임.)"
+            }
+          ]
+        },
+        {
           "t": "figure",
-          "page": 28
+          "page": 28,
+          "src": "kb/figures/econ-07/p28-original.webp",
+          "width": 739,
+          "height": 463,
+          "original": true,
+          "kind": "text",
+          "rebuilt": "text"
         },
         {
           "t": "h3",
@@ -714,8 +1008,32 @@
           "page": 29
         },
         {
+          "t": "h4",
+          "page": 30,
+          "from": "image",
+          "text": "Box 7.6. Value of statistical life"
+        },
+        {
+          "t": "p",
+          "page": 30,
+          "from": "image",
+          "text": "Wage-risk example"
+        },
+        {
+          "t": "p",
+          "page": 30,
+          "from": "image",
+          "text": "A와 B의 직업은 동일함. 단, A에 종사하는 사람들의 연간 치명손상 위험이 더 높음. A에 종사하는 사람의 연간 직업 관련 사망이 인구 10 000명당 1명이 더 높음, 그리고 A에 종사하는 사람들이 B에 종사하는 사람들에 비해 연간 $ 500이상 더 받음. 연간 위험율을 1/10 000로 줄이기 위해 각각 $500달러를 포기한 B 직업에 종사하는 사람들의 Statistical life의 가치는 $50,000,000"
+        },
+        {
           "t": "figure",
-          "page": 30
+          "page": 30,
+          "src": "kb/figures/econ-07/p30-original.webp",
+          "width": 744,
+          "height": 258,
+          "original": true,
+          "kind": "text",
+          "rebuilt": "text"
         },
         {
           "t": "h4",
@@ -808,8 +1126,184 @@
           "page": 32
         },
         {
+          "t": "chart",
+          "page": 33,
+          "from": "image",
+          "spec": {
+            "type": "line",
+            "title": "소비자 잉여",
+            "x": [
+              0,
+              11
+            ],
+            "y": [
+              0,
+              10.8
+            ],
+            "xTicks": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "yTicks": [
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10
+            ],
+            "format": 0,
+            "xFormat": 0,
+            "xLabel": "Q",
+            "yLabel": "P",
+            "legend": false,
+            "width": 480,
+            "polygons": [
+              {
+                "points": [
+                  [
+                    0,
+                    10
+                  ],
+                  [
+                    6,
+                    4
+                  ],
+                  [
+                    0,
+                    4
+                  ]
+                ],
+                "color": 2,
+                "opacity": 0.3
+              }
+            ],
+            "series": [
+              {
+                "name": "D",
+                "points": [
+                  [
+                    0,
+                    10
+                  ],
+                  [
+                    10,
+                    0
+                  ]
+                ],
+                "color": 1,
+                "label": {
+                  "text": "D",
+                  "at": [
+                    10,
+                    0
+                  ],
+                  "dx": 6,
+                  "dy": -8
+                }
+              }
+            ],
+            "segments": [
+              {
+                "from": [
+                  1,
+                  0
+                ],
+                "to": [
+                  1,
+                  9
+                ]
+              },
+              {
+                "from": [
+                  2,
+                  0
+                ],
+                "to": [
+                  2,
+                  8
+                ]
+              },
+              {
+                "from": [
+                  3,
+                  0
+                ],
+                "to": [
+                  3,
+                  7
+                ]
+              },
+              {
+                "from": [
+                  4,
+                  0
+                ],
+                "to": [
+                  4,
+                  6
+                ]
+              },
+              {
+                "from": [
+                  5,
+                  0
+                ],
+                "to": [
+                  5,
+                  5
+                ]
+              },
+              {
+                "from": [
+                  6,
+                  0
+                ],
+                "to": [
+                  6,
+                  4
+                ]
+              },
+              {
+                "from": [
+                  0,
+                  4
+                ],
+                "to": [
+                  6,
+                  4
+                ]
+              }
+            ],
+            "notes": [
+              {
+                "x": 2,
+                "y": 5.2,
+                "text": "소비자 잉여"
+              },
+              {
+                "x": 5.5,
+                "y": 8.6,
+                "text": "Q=1의 WTP=9원",
+                "anchor": "start"
+              }
+            ]
+          },
+          "caption": "가정: 수요 P = 10 − Q, 가격 4원. 칠한 삼각형이 소비자 잉여"
+        },
+        {
           "t": "figure",
-          "page": 33
+          "page": 33,
+          "src": "kb/figures/econ-07/p33-1.webp",
+          "width": 466,
+          "height": 290,
+          "kind": "chart",
+          "rebuilt": "svg"
         },
         {
           "t": "h4",
@@ -843,8 +1337,65 @@
           "page": 34
         },
         {
+          "t": "h4",
+          "page": 35,
+          "from": "image",
+          "text": "Box 7.7. Value of a statistical life : road safety contingent valuation example"
+        },
+        {
+          "t": "list",
+          "page": 35,
+          "from": "image",
+          "items": [
+            {
+              "text": "당신이 차를 구매한다고 가정하자. 당신이 원하면, 추가 비용으로 차에 적합한 새로운 안전장치를 장착할 수 있다. 다음 질문은 이런 다른 형태들의 안전장치들의 구입에 얼마나 많은 추가 비용을 부담할 준비가 되어 있는가에 대한 질문. 당신은 개인적으로 얼마나 비싸게 구매할 수 있는가를 고려해서 응답하라"
+            },
+            {
+              "text": "자동차 사고에 의한 사망률은 100,000명당 10명임. 만일 안전장치를 달면 사망률이 100,000명당 5명으로 떨어짐. 이런 장치를 개인적으로 얼마에 구입할 지를 고려하고, 당신이 이 장치를 장착하는 데 최대한 지불 용의가 있는 비용은?"
+            }
+          ]
+        },
+        {
+          "t": "p",
+          "page": 35,
+          "from": "image",
+          "text": "Hypothetical Example"
+        },
+        {
+          "t": "list",
+          "page": 35,
+          "from": "image",
+          "items": [
+            {
+              "text": "안전장치가 없는 현재 사망 위험 = 100,000명 중 10명"
+            },
+            {
+              "text": "안전장치를 단 새로운 사망 위험 = 100,000명 중 5명"
+            },
+            {
+              "text": "사망 감소(dR) = 100,000명 중 5명"
+            },
+            {
+              "text": "최대 지불용이(dV) = £50"
+            }
+          ]
+        },
+        {
+          "t": "formula",
+          "page": 35,
+          "from": "image",
+          "text": "",
+          "tex": "\\text{묵시적인 생명의 가치} = \\frac{dV}{dR} = \\frac{\\pounds 50}{5 \\times 10^{-5}} = \\pounds 1{,}000{,}000"
+        },
+        {
           "t": "figure",
-          "page": 35
+          "page": 35,
+          "src": "kb/figures/econ-07/p35-original.webp",
+          "width": 735,
+          "height": 443,
+          "original": true,
+          "kind": "text",
+          "rebuilt": "text"
         },
         {
           "t": "h4",
@@ -886,43 +1437,135 @@
           "page": 36
         },
         {
+          "t": "table",
+          "page": 37,
+          "from": "image",
+          "rows": [
+            [
+              "시점과 프로그램 상태: 전",
+              "시점과 프로그램 상태: 후",
+              "수혜자 vs. 피해자",
+              "CV",
+              "EV"
+            ],
+            [
+              "No program",
+              "Program",
+              "Gain",
+              "A_1 WTP",
+              "A_3 WTA"
+            ],
+            [
+              "",
+              "",
+              "Loss",
+              "A_2 WTA",
+              "A_4 WTP"
+            ],
+            [
+              "Program",
+              "No Program",
+              "Loss",
+              "B_1 WTA",
+              "B_3 WTP"
+            ],
+            [
+              "",
+              "",
+              "Gain",
+              "B_2 WTP",
+              "B_4 WTA"
+            ]
+          ],
+          "math": [
+            {
+              "text": "A_1",
+              "tex": "A_1"
+            },
+            {
+              "text": "A_3",
+              "tex": "A_3"
+            },
+            {
+              "text": "A_2",
+              "tex": "A_2"
+            },
+            {
+              "text": "A_4",
+              "tex": "A_4"
+            },
+            {
+              "text": "B_1",
+              "tex": "B_1"
+            },
+            {
+              "text": "B_3",
+              "tex": "B_3"
+            },
+            {
+              "text": "B_2",
+              "tex": "B_2"
+            },
+            {
+              "text": "B_4",
+              "tex": "B_4"
+            }
+          ]
+        },
+        {
           "t": "figure",
-          "page": 37
+          "page": 37,
+          "src": "kb/figures/econ-07/p37-1.webp",
+          "width": 743,
+          "height": 367,
+          "kind": "table",
+          "rebuilt": "table"
         },
         {
           "t": "list",
           "items": [
             {
               "text": "대부분의 연구에서 A1측정",
-              "level": 0
+              "level": 0,
+              "math": [
+                {
+                  "text": "A1",
+                  "tex": "A_1"
+                }
+              ]
             },
             {
               "text": "이론적으로는 A1=A3, A1=B1(소득효과가 거의 없어 무시할 수 있다는 전제)",
-              "level": 0
+              "level": 0,
+              "math": [
+                {
+                  "text": "A1=A3",
+                  "tex": "A_1=A_3"
+                },
+                {
+                  "text": "A1=B1",
+                  "tex": "A_1=B_1"
+                }
+              ]
             },
             {
               "text": "그러나 실증적 증거는 WTA가 WTP 보다 (매우) 높음.",
               "level": 0
             },
             {
-              "text": "심지어 10배까지 차이가 나는 경우도 있음 -> 소득효과만으로는 설명할 수없음",
+              "text": "심지어 10배까지 차이가 나는 경우도 있음 -> 소득효과만으로는 설명할 수 없음",
               "level": 0
             },
             {
-              "text": "O’Brien and Gafni, 1996 : 평가대상 프로그램과 다른 상품 간의 대체 가능",
+              "text": "O’Brien and Gafni, 1996 : 평가대상 프로그램과 다른 상품 간의 대체 가능성. 프로그램의 손실을 다른 걸로 대체하기가 어려울수록, 요구하는 보상의 정도는 높아질 것임.",
               "level": 0
             },
             {
-              "text": "프로그램의 손실을 다른 걸로 대체하기가 어려울수록, 요구하는 보",
+              "text": "프로그램의 손실을 다른 걸로 대체하기가 어려울수록, 요구하는 보상의 정도는 높아질 것임.",
               "level": 1
             }
           ],
           "page": 38
-        },
-        {
-          "t": "p",
-          "text": "상의 정도는 높아질 것임.",
-          "page": 39
         },
         {
           "t": "list",
@@ -932,11 +1575,11 @@
               "level": 0
             },
             {
-              "text": "Kahnemanand Tversky, 1979 : 질문자와 응답자 간의 반응을 일종의 전략적 게임으로 생각해볼 수 있다. 응답자는 보상의 경우(WTA) 지불 능력에 구속되지 않기 때문에 더 높은 값을 부르는 경향이 있다",
+              "text": "Kahneman and Tversky, 1979 : 질문자와 응답자 간의 반응을 일종의 전략적 게임으로 생각해볼 수 있다. 응답자는 보상의 경우(WTA) 지불 능력에 구속되지 않기 때문에 더 높은 값을 부르는 경향이 있다",
               "level": 0
             },
             {
-              "text": "Gafniand Ravid,1989 : 대부분 사람들은 파는 것보다 사는 것에 익숙함.",
+              "text": "Gafni and Ravid, 1989 : 대부분 사람들은 파는 것보다 사는 것에 익숙함.",
               "level": 0
             }
           ],
@@ -970,8 +1613,89 @@
           "page": 40
         },
         {
+          "t": "h4",
+          "page": 41,
+          "from": "image",
+          "text": "보건의료의 조건부가치측정 연구 (Drummond 외, Box 7.9)"
+        },
+        {
+          "t": "p",
+          "page": 41,
+          "from": "image",
+          "text": "발표된 조건부가치측정(contingent valuation) 연구의 예. 대부분은 완전한 CBA가 아니라 WTP의 실행 가능성 연구나 예비 연구임."
+        },
+        {
+          "t": "table",
+          "page": 41,
+          "from": "image",
+          "rows": [
+            [
+              "연구",
+              "대상"
+            ],
+            [
+              "Thompson (1986)",
+              "New arthritis drug"
+            ],
+            [
+              "Appel et al. (1990)",
+              "Non-ionic contrast media"
+            ],
+            [
+              "Donaldson (1990)",
+              "Care of the elderly"
+            ],
+            [
+              "Berwick and Weinstein (1985)",
+              "Ultrasound with pregnancy"
+            ],
+            [
+              "Johannesson and Jönsson (1991)",
+              "Hypertension/cholesterol lowering"
+            ],
+            [
+              "Neumann and Johannesson (1994)",
+              "In vitro fertilization"
+            ],
+            [
+              "O'Brien and Viramontes (1994)",
+              "Chronic obstructive pulmonary disease"
+            ],
+            [
+              "O'Brien et al. (1995)",
+              "New antidepressant drug"
+            ],
+            [
+              "Ryan et al. (1997)",
+              "Ante-natal care"
+            ],
+            [
+              "Wagner et al. (2000)",
+              "Mammography"
+            ],
+            [
+              "Dalmau-Matarrodona (2001)",
+              "Home care services in day case surgery"
+            ],
+            [
+              "Shackley and Donaldson (2002)",
+              "Programmes for cancer, heart disease, and community care"
+            ],
+            [
+              "Dranitsaris et al. (2004)",
+              "Treatments for ovarian cancer"
+            ]
+          ]
+        },
+        {
           "t": "figure",
-          "page": 41
+          "page": 41,
+          "src": "kb/figures/econ-07/p41-original.webp",
+          "width": 737,
+          "height": 434,
+          "original": true,
+          "kind": "table",
+          "rebuilt": "table"
         }
       ]
     },
@@ -1063,30 +1787,157 @@
           "items": [
             {
               "text": "W : 확실한 결과(outcome)",
-              "level": 0
+              "level": 0,
+              "math": [
+                {
+                  "text": "W",
+                  "tex": "W"
+                }
+              ]
             },
             {
               "text": "W* : 치료 결과가 불확실",
-              "level": 0
+              "level": 0,
+              "math": [
+                {
+                  "text": "W*",
+                  "tex": "W^*"
+                }
+              ]
             },
             {
               "text": "W** : 치료 결과뿐만 아니라 미래 의료 이용 자체가 불확실한 상황에서 치료 프로그램에 대한 접근 보장(건강보험, 보장성 등의 개념 포함)",
-              "level": 0
+              "level": 0,
+              "math": [
+                {
+                  "text": "W**",
+                  "tex": "W^{**}"
+                }
+              ]
             }
           ],
           "page": 44
         },
         {
-          "t": "figure",
-          "page": 45
+          "t": "h4",
+          "page": 45,
+          "from": "image",
+          "text": "지불의사(WTP)의 세 가지 뜻 (Drummond 외, Box 7.10)"
+        },
+        {
+          "t": "table",
+          "page": 45,
+          "from": "image",
+          "rows": [
+            [
+              "WTP estimate",
+              "건강 편익을 기준으로 WTP를 매기는 대상"
+            ],
+            [
+              "W",
+              "확실한 건강 결과 (A certain health outcome)"
+            ],
+            [
+              "W*",
+              "결과가 불확실한 치료 (A treatment with uncertain outcomes)"
+            ],
+            [
+              "W**",
+              "앞으로의 이용 여부와 치료 결과가 모두 불확실한 치료 프로그램에 대한 접근 (Access to a treatment programme)"
+            ]
+          ]
+        },
+        {
+          "t": "p",
+          "page": 45,
+          "from": "image",
+          "text": "세 가지 모두에 건강 외의 편익, 곧 미래 의료비 절감(future health care cost savings)과 생산성 향상 및 소득 효과(production gains and income effects)를 더하거나 뺄 수 있음(+/−). 이런 편익은 보통 시장가격(예: 생산은 임금률)으로 화폐화함. 이론상으로는 모든 재화와 서비스에 순수한 민간 시장이 있다고 가정하고, 응답자에게 프로그램의 모든 결과에 대한 전체 WTP를 묻는 CV 시나리오도 가능함."
         },
         {
           "t": "figure",
-          "page": 46
+          "page": 45,
+          "src": "kb/figures/econ-07/p45-original.webp",
+          "width": 740,
+          "height": 417,
+          "original": true,
+          "kind": "table",
+          "rebuilt": "table"
+        },
+        {
+          "t": "h4",
+          "text": "4. Ex ante question vs. Ex post question",
+          "page": 46,
+          "from": "original"
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "W** 조사에서 개인 부담의 건강보험, 수혜 등을 고려해서 질문 형식에 따른 결과 차이"
+            }
+          ],
+          "page": 46,
+          "from": "original"
+        },
+        {
+          "t": "h4",
+          "page": 46,
+          "from": "image",
+          "text": "Box 7.11 Willingness-to-pay for in vitro fertilization (Drummond 외)"
+        },
+        {
+          "t": "p",
+          "page": 46,
+          "from": "image",
+          "text": "조건부가치측정 질문을 만드는 두 가지 접근을 보여 주는 연구임. 사후(ex post), 곧 이용자 기준 접근은 이용하는 시점에 얼마를 낼지를, 사전(ex ante), 곧 보험 기준 접근은 보험 보장에 얼마를 낼지를 추정함."
         },
         {
           "t": "figure",
-          "page": 47
+          "page": 46,
+          "src": "kb/figures/econ-07/p46-original.webp",
+          "width": 715,
+          "height": 178,
+          "original": true,
+          "kind": "text",
+          "rebuilt": "text"
+        },
+        {
+          "t": "table",
+          "page": 47,
+          "from": "image",
+          "rows": [
+            [
+              "관점",
+              "가정",
+              "평균 WTP"
+            ],
+            [
+              "Ex post perspective (user based)",
+              "불임이고 아이를 원한다. IVF를 구매하면 성공 확률은 10%다.",
+              "$17,730 (성공 확률 10%), $28,054 (25%), $43,576 (50%)"
+            ],
+            [
+              "Ex ante perspective (insurance based)",
+              "불임이 될 확률이 10%, IVF 성공 확률이 10%다. IVF 보장을 위한 1회 보험료를 낼 수 있다.",
+              "$865"
+            ]
+          ]
+        },
+        {
+          "t": "p",
+          "page": 47,
+          "from": "image",
+          "text": "Implied WTP per statistical baby: $177,730 (user based), $1.8m (insurance based). From Neumann and Johannesson (1994)."
+        },
+        {
+          "t": "figure",
+          "page": 47,
+          "src": "kb/figures/econ-07/p47-original.webp",
+          "width": 555,
+          "height": 454,
+          "original": true,
+          "kind": "text",
+          "rebuilt": "text"
         },
         {
           "t": "h3",
@@ -1107,15 +1958,33 @@
             },
             {
               "text": "W : 확실한 건강 성과, 공급자 측면",
-              "level": 1
+              "level": 1,
+              "math": [
+                {
+                  "text": "W",
+                  "tex": "W"
+                }
+              ]
             },
             {
               "text": "W* : 불확실한 치료 가치, 공급자 측면",
-              "level": 1
+              "level": 1,
+              "math": [
+                {
+                  "text": "W*",
+                  "tex": "W^*"
+                }
+              ]
             },
             {
               "text": "W** : 치료 프로그램 접근성에 대한 가치(현재, 미래), 공급자 + 수요자 측면",
-              "level": 1
+              "level": 1,
+              "math": [
+                {
+                  "text": "W**",
+                  "tex": "W^{**}"
+                }
+              ]
             }
           ],
           "page": 48
@@ -1199,8 +2068,81 @@
           "page": 51
         },
         {
+          "t": "h4",
+          "page": 52,
+          "from": "image",
+          "text": "GCSF 지불의사 연구의 입찰 알고리즘 (Drummond 외, Box 7.13)"
+        },
+        {
+          "t": "table",
+          "page": 52,
+          "from": "image",
+          "rows": [
+            [
+              "Bid level",
+              "Insurance-based bid scale ($)",
+              "Bid algorithm #1",
+              "Bid algorithm #2"
+            ],
+            [
+              "1",
+              "1",
+              "시작. Y → 4",
+              "Y → 3"
+            ],
+            [
+              "2",
+              "5",
+              "Y → 3",
+              ""
+            ],
+            [
+              "3",
+              "10",
+              "",
+              "N → 2"
+            ],
+            [
+              "4",
+              "15",
+              "N → 2, Y → 6",
+              "시작. N → 1, Y → 6"
+            ],
+            [
+              "5",
+              "25",
+              "",
+              ""
+            ],
+            [
+              "6",
+              "50",
+              "N → 5, Y → 7",
+              "N → 5, Y → 7"
+            ],
+            [
+              "7",
+              "100",
+              "",
+              ""
+            ]
+          ]
+        },
+        {
+          "t": "p",
+          "page": 52,
+          "from": "image",
+          "text": "두 알고리즘은 각각 1단계와 4단계에서 시작해, 응답에 따라 표의 다음 단계로 옮겨 감. Y는 그 금액을 낼 의사가 있음, N은 없음. 7단계를 수락한 사람에게는 낼 수 있는 최대 금액을 개방형 질문으로 다시 물음. 출처: O'Brien 외(1998)."
+        },
+        {
           "t": "figure",
-          "page": 52
+          "page": 52,
+          "src": "kb/figures/econ-07/p52-original.webp",
+          "width": 733,
+          "height": 417,
+          "original": true,
+          "kind": "table",
+          "rebuilt": "table"
         },
         {
           "t": "h4",
@@ -1473,30 +2415,27 @@
             {
               "text": "describe all possible configurations of the characteristics and levels chosen",
               "level": 0
+            },
+            {
+              "text": "모든 attribute level의 조합.",
+              "level": 1
+            },
+            {
+              "text": "현실적으로 응답자의 인지적, 시간적 제약 때문에 모든 조합에 대해 질문하는 것은 힘듬",
+              "level": 1
+            },
+            {
+              "text": "짝 비교의 수를 줄이기 위해 orthogonal design 이용",
+              "level": 1
             }
           ],
-          "page": 61
-        },
-        {
-          "t": "p",
-          "text": "모든 attribute level의 조합.",
-          "page": 61
-        },
-        {
-          "t": "p",
-          "text": "현실적으로 응답자의 인지적, 시간적 제약 때문에 모든 조합에 대해 질문하는 것은 힘듬",
-          "page": 61
-        },
-        {
-          "t": "p",
-          "text": "짝 비교의 수를 줄이기 위해 orthogonal design 이용",
           "page": 61
         },
         {
           "t": "list",
           "items": [
             {
-              "text": "- Huber and Zwerina, 효율적 설계의 세 가지 특성 제시",
+              "text": "Huber and Zwerina, 효율적 설계의 세 가지 특성 제시",
               "level": 0
             },
             {
@@ -1519,12 +2458,169 @@
           "page": 62
         },
         {
-          "t": "figure",
-          "page": 63
+          "t": "p",
+          "text": "4. Preferences for the scenarios need to be elicited using discrete choices",
+          "page": 63,
+          "from": "original"
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "‘Prefer neither’, 혹은 ‘non-participation’ option 포함"
+            }
+          ],
+          "page": 63,
+          "from": "original"
+        },
+        {
+          "t": "h4",
+          "page": 63,
+          "from": "image",
+          "text": "치료 장소와 대기 시간 사이의 교환 (Drummond 외, Box 7.14)"
+        },
+        {
+          "t": "p",
+          "page": 63,
+          "from": "image",
+          "text": "교정치료 서비스에서 사람들이 중요하게 여기는 속성은 치료 장소(지역 의원 또는 병원)와 대기 시간이었음. 첫 번째와 두 번째 진료, 네 수준의 대기 시간으로 16개의 시나리오가 가능했고, 현재 서비스를 나머지 대안과 비교해 15개의 이산선택 문항을 만듦. 그중 세 문항은 다음과 같음."
+        },
+        {
+          "t": "table",
+          "page": 63,
+          "from": "image",
+          "rows": [
+            [
+              "",
+              "(a) Current: First appointment",
+              "(a) Current: Second appointment",
+              "(a) Current: Waiting time (months)",
+              "(b) Alternative: First appointment",
+              "(b) Alternative: Second appointment",
+              "(b) Alternative: Waiting time (months)"
+            ],
+            [
+              "Choice1",
+              "Hospital",
+              "Hospital",
+              "8",
+              "Local",
+              "Local",
+              "12"
+            ],
+            [
+              "Choice2",
+              "Hospital",
+              "Hospital",
+              "8",
+              "Hospital",
+              "Hospital",
+              "16"
+            ],
+            [
+              "Choice3",
+              "Hospital",
+              "Hospital",
+              "8",
+              "Local",
+              "Local",
+              "16"
+            ]
+          ]
+        },
+        {
+          "t": "p",
+          "page": 63,
+          "from": "image",
+          "text": "응답자는 문항마다 Definitely (a) current, Probably (a) current, No preference, Probably (b) alternative, Definitely (b) alternative 중 하나에 표시함."
         },
         {
           "t": "figure",
-          "page": 64
+          "page": 63,
+          "src": "kb/figures/econ-07/p63-original.webp",
+          "width": 683,
+          "height": 356,
+          "original": true,
+          "kind": "screen",
+          "rebuilt": "table"
+        },
+        {
+          "t": "p",
+          "page": 64,
+          "from": "image",
+          "text": "Random effects ordered probit model을 다음과 같이 적합함."
+        },
+        {
+          "t": "formula",
+          "page": 64,
+          "from": "image",
+          "text": "",
+          "tex": "\\Delta B = B_1\\,\\mathrm{LOC}_1 + B_2\\,\\mathrm{LOC}_2 + B_3\\,\\mathrm{WAIT}"
+        },
+        {
+          "t": "p",
+          "page": 64,
+          "from": "image",
+          "text": "160명 중 73명이 일관된 응답을 함."
+        },
+        {
+          "t": "table",
+          "page": 64,
+          "from": "image",
+          "rows": [
+            [
+              "Variable",
+              "Coefficient",
+              "p value"
+            ],
+            [
+              "\\mathrm{LOC}_1",
+              "-0.77\\ (B_1)",
+              "<0.001"
+            ],
+            [
+              "\\mathrm{LOC}_2",
+              "-0.91\\ (B_2)",
+              "<0.001"
+            ],
+            [
+              "WAIT",
+              "-0.59\\ (B_3)",
+              "<0.001"
+            ]
+          ],
+          "math": [
+            {
+              "text": "\\mathrm{LOC}_1",
+              "tex": "\\mathrm{LOC}_1"
+            },
+            {
+              "text": "-0.77\\ (B_1)",
+              "tex": "-0.77\\ (B_1)"
+            },
+            {
+              "text": "\\mathrm{LOC}_2",
+              "tex": "\\mathrm{LOC}_2"
+            },
+            {
+              "text": "-0.91\\ (B_2)",
+              "tex": "-0.91\\ (B_2)"
+            },
+            {
+              "text": "-0.59\\ (B_3)",
+              "tex": "-0.59\\ (B_3)"
+            }
+          ]
+        },
+        {
+          "t": "figure",
+          "page": 64,
+          "src": "kb/figures/econ-07/p64-original.webp",
+          "width": 689,
+          "height": 270,
+          "original": true,
+          "kind": "table",
+          "rebuilt": "table"
         },
         {
           "t": "h3",
@@ -1584,14 +2680,6 @@
             }
           ],
           "page": 66
-        },
-        {
-          "t": "figure",
-          "page": 67
-        },
-        {
-          "t": "figure",
-          "page": 68
         }
       ]
     }
@@ -1606,5 +2694,9 @@
     "by": "Claude Code (편집 시안)",
     "date": "2026-12-29",
     "rules": "verbatim"
+  },
+  "math": {
+    "by": "Claude Code (편집 시안)",
+    "date": "2026-12-29"
   }
 }

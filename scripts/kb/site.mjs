@@ -7,21 +7,79 @@
 //   practice/<id>/index.html              one practice on its own (class screen, new window)
 //   api/v1/...                            the same data as JSON (docs/specs/api/openapi.yaml)
 // buildSite returns every file with `same` telling whether it is unchanged.
+import { chartHtml } from './chart.mjs';
+import { diagramSvg } from './diagram.mjs';
 import { existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
+import katex from 'katex';
 import { readJson, readText, writeText } from '../lib/files.mjs';
 import { loadRTemplates } from '../lessons/r-template-store.mjs';
 import { fillTemplate } from '../lessons/r-templates.mjs';
 
 const esc = value => String(value ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+// ---------- math ----------
+// LaTeX is set into HTML when the pages are built (KaTeX); the page only loads the
+// stylesheet and fonts. MathML goes along for screen readers.
+// Fractions inside a line are set at full size (\displaystyle), not KaTeX's small text style.
+export const texHtml = (tex, displayMode = false) => katex.renderToString(!displayMode && tex.includes('\\frac') ? `\\displaystyle ${tex}` : tex, { displayMode, throwOnError: true, output: 'htmlAndMathml', strict: 'ignore' });
+
+// Text with inline formulas: each `math` entry names a piece of the text and its LaTeX.
+// Pieces are found in the original text (a repeated piece takes the next unused place),
+// so a later search never lands inside formula markup already inserted.
+function withMath(text, math = []) {
+  // Text that is nothing but one formula is shown as a display formula, so a
+  // wide one scrolls in its own box instead of widening the page.
+  if (math.length === 1 && text.trim() === math[0].text.trim()) return `<span class="kb-math kb-math-inline">${texHtml(math[0].tex, true)}</span>`;
+  const ranges = [];
+  for (const { text: piece, tex } of math) {
+    let at = text.indexOf(piece);
+    while (at >= 0 && ranges.some(range => at < range.end && at + piece.length > range.start)) at = text.indexOf(piece, at + 1);
+    if (at < 0) throw new Error(`수식 자리를 찾지 못했습니다: ${piece}`);
+    ranges.push({ start: at, end: at + piece.length, tex });
+  }
+  ranges.sort((a, b) => a.start - b.start);
+  let html = '';
+  let cursor = 0;
+  for (const range of ranges) {
+    html += esc(text.slice(cursor, range.start)) + texHtml(range.tex);
+    cursor = range.end;
+  }
+  return html + esc(text.slice(cursor));
+}
+const hasMath = chapter => chapter.sections.some(section => section.body.some(node => node.tex || node.math?.length || node.items?.some(item => item.math)));
+
+// Practice notes may hold <sup> and <sub>; everything else is escaped.
+const noteHtml = text => esc(text).replace(/&lt;(\/?)(sup|sub)&gt;/g, '<$1$2>');
+const noTags = text => String(text ?? '').replace(/<\/?(?:sup|sub)>/g, '');
+// Two statements set side by side with \qquad go on two lines, left aligned, so a
+// display formula fits a phone instead of scrolling (braces must be balanced at the split).
+export function stackQquad(tex) {
+  if (/\\begin\{/.test(tex) || !tex.includes('\\qquad')) return tex;
+  const parts = []; let depth = 0; let start = 0;
+  for (let i = 0; i < tex.length; i++) {
+    if (tex[i] === '{') depth++;
+    else if (tex[i] === '}') depth--;
+    else if (depth === 0 && tex.startsWith('\\qquad', i)) { parts.push(tex.slice(start, i)); start = i + 6; }
+  }
+  parts.push(tex.slice(start));
+  return parts.length > 1 ? `\\begin{array}{l} ${parts.map(p => p.trim()).join(' \\\\ ')} \\end{array}` : tex;
+}
 const byNumber = (a, b) => a.localeCompare(b, 'en', { numeric: true });
 const pad = n => String(n).padStart(2, '0');
-const pageImage = (dir, n) => `lessons/${dir}/original-p${pad(n)}.webp`;
+// Source links (to the PDF page a part came from) are for review: a chapter
+// shows them while it is a draft and drops them once it is reviewed.
+const inReview = chapter => chapter.status === 'draft';
 // "1. CUA vs. CEA" under section "1. 개요": the slide's own number is shown lighter
-// than the text so the two numbering levels are not read as one.
-const headingText = (text) => {
+// than the text so the two numbering levels are not read as one. Below a
+// subsection the number changes shape, 1) for an item (h4) and (1) under it (h5),
+// so "1." does not repeat on three levels.
+const NUMBER_SHAPE = { h4: n => `${n})`, h5: n => `(${n})` };
+const headingText = (text, level) => {
   const match = /^((?:\d{1,2}|\(\d{1,2}\)|[ⅠⅡⅢⅣⅤⅥⅦⅧⅨⅩ])[.)]?)\s+(.+)$/u.exec(text);
-  return match ? `<span class="kb-num">${esc(match[1])}</span> ${esc(match[2])}` : esc(text);
+  if (!match) return esc(text);
+  const plain = /^(\d{1,2})\.$/.exec(match[1]);
+  const number = plain && NUMBER_SHAPE[level] ? NUMBER_SHAPE[level](plain[1]) : match[1];
+  return `<span class="kb-num">${esc(number)}</span> ${esc(match[2])}`;
 };
 const pageSpan = pages => (pages.length ? (pages[0] === pages.at(-1) ? `${pages[0]}쪽` : `${pages[0]}–${pages.at(-1)}쪽`) : '');
 
@@ -61,7 +119,7 @@ function listHtml(items) {
       html += '</li>';
       for (let d = depth; d > level; d--) html += '</ul></li>';
     }
-    html += `<li>${esc(item.text)}`;
+    html += `<li>${withMath(item.text, item.math)}`;
     depth = level;
   }
   html += '</li>';
@@ -75,24 +133,65 @@ function nodeHtml(node, chapter, rootPath, ids) {
     case 'h3': case 'h4': case 'h5': {
       const id = ids.next(node.t);
       ids.heading = node.text;
-      return `<${node.t} id="${id}"${src}>${headingText(node.text)}</${node.t}>\n`;
+      return `<${node.t} id="${id}"${src}>${node.math ? withMath(node.text, node.math) : headingText(node.text, node.t)}</${node.t}>\n`;
     }
     case 'list': return listHtml(node.items).replace(/^<ul>/, `<ul${src}>`);
     case 'table': {
       const [head, ...rows] = node.rows;
-      return `<div class="kb-table"${src}><table>\n<thead><tr>${head.map(cell => `<th>${esc(cell)}</th>`).join('')}</tr></thead>\n<tbody>${rows.map(row => `<tr>${row.map(cell => `<td>${esc(cell)}</td>`).join('')}</tr>`).join('\n')}</tbody>\n</table></div>\n`;
+      // A table's `math` entries apply to the cells that hold their piece of text.
+      const cellHtml = cell => withMath(cell, (node.math ?? []).filter(entry => cell.includes(entry.text)));
+      return `<div class="kb-table"${src}><table>\n<thead><tr>${head.map(cell => `<th>${cellHtml(cell)}</th>`).join('')}</tr></thead>\n<tbody>${rows.map(row => `<tr>${row.map(cell => `<td>${cellHtml(cell)}</td>`).join('')}</tr>`).join('\n')}</tbody>\n</table></div>\n`;
     }
     case 'code': return `<pre class="kb-code"${src}><code>${esc(node.text)}</code></pre>\n`;
-    case 'formula': return `<p class="kb-formula"${src}>${esc(node.text)}</p>\n`;
+    // A short R exercise next to an example: runs in the page (webR, loaded on the
+    // first click), and the answer stays folded until the reader opens it.
+    case 'try': return `<section class="kb-practice kb-try" id="try-${node.id}" data-practice="try-${node.id}"${src}>
+<h4 class="kb-try-title">R로 해보기${node.title ? `: ${esc(node.title)}` : ''}</h4>
+${node.intro ? `<p>${esc(node.intro)}</p>\n` : ''}<div class="kb-practice-tools"><button class="kb-btn kb-btn-run" type="button" data-action="run">실행</button><button class="kb-btn" type="button" data-action="check">정답과 비교</button><button class="kb-btn" type="button" data-action="reset">처음으로</button></div>
+<textarea class="kb-practice-code" spellcheck="false" aria-label="R로 해보기 코드">${esc(node.code)}</textarea>
+<p class="kb-practice-status" aria-live="polite"></p>
+<pre class="kb-practice-out" hidden></pre>
+<details class="kb-example"><summary>정답 결과</summary><pre>${esc(node.answer)}</pre></details>
+</section>\n`;
+    case 'formula': return node.tex
+      ? `<div class="kb-math"${src}${node.text ? ` data-text="${esc(node.text)}"` : ''}>${texHtml(stackQquad(node.tex), true)}</div>\n`
+      : `<p class="kb-formula"${src}>${esc(node.text)}</p>\n`;
     case 'note': return `<p class="kb-note"${src}>${esc(node.text)}</p>\n`;
+    // A chart with a model (scripts/kb/models.mjs) gets a button that loads the
+    // controls; without script, or in print, the static chart stays.
+    case 'chart': return node.interactive
+      ? `<figure class="kb-diagram kb-chart kb-viz"${src} data-viz="${esc(JSON.stringify(node.interactive))}">${(node.before ?? []).map(chartHtml).join('')}${chartHtml(node.spec)}${node.caption ? `<figcaption>${esc(node.caption)}</figcaption>` : ''}<button class="kb-btn kb-viz-open" type="button" hidden>직접 조절하기</button></figure>\n`
+      : `<figure class="kb-diagram kb-chart"${src}>${chartHtml(node.spec)}${node.caption ? `<figcaption>${esc(node.caption)}</figcaption>` : ''}</figure>\n`;
+    case 'diagram': return `<figure class="kb-diagram"${src}>${diagramSvg(node.spec)}${node.caption ? `<figcaption>${esc(node.caption)}</figcaption>` : ''}</figure>\n`;
     case 'figure': {
-      // The nearest heading tells a screen reader what the slide is about.
+      // The nearest heading tells a screen reader what the picture is about.
       const about = ids.heading ?? chapter.title;
-      return `<figure class="kb-figure"${src}><img src="${rootPath}${pageImage(chapter.source.dir, node.page)}" alt="${esc(about)} (${node.page}쪽)" loading="lazy" width="1100" height="825"><figcaption>원본 ${node.page}쪽</figcaption></figure>\n`;
+      const caption = inReview(chapter) ? `<figcaption>원본 ${node.page}쪽</figcaption>` : '';
+      const figure = `<figure class="kb-figure${node.replaced ? ' kb-replaced' : ''}${node.original ? ' kb-original' : ''}"${src}><img src="${rootPath}${node.src}" alt="${esc(about)} 그림" loading="lazy" width="${node.width}" height="${node.height}">${caption}</figure>`;
+      // A picture rebuilt as LaTeX, text, a table or a drawing is shown by what
+      // replaced it; the cropped original stays for review.
+      if (node.rebuilt) return inReview(chapter) ? `<details class="kb-source-figure"><summary>원본 그림 (${node.page}쪽)</summary>${figure}</details>\n` : '';
+      return `${figure}\n`;
     }
-    default: return node.strong ? `<p${src}><strong>${esc(node.text)}</strong></p>\n` : `<p${src}>${esc(node.text)}</p>\n`;
+    default: return node.strong ? `<p${src}><strong>${withMath(node.text, node.math)}</strong></p>\n` : `<p${src}>${withMath(node.text, node.math)}</p>\n`;
   }
 }
+
+// Guide boxes: a heading that names an example or a caution opens a box holding
+// it and what follows, up to the next heading of the same or a higher level.
+// Definitions stay in the running text (they are the text, and boxing them all
+// made too many boxes). No new text and no label: the heading says what the box
+// is. Boxes do not nest.
+const BOX_KINDS = [
+  // \b does not work next to Hangul, so the endings are spelled out.
+  ['example', /^(예제|보기|사례)(\s*\d+|\s*\(.*\))?$|예제$|^\d?,?\s*보기$/],
+  ['caution', /(단점|한계점?|제한점|주의)$/],
+];
+export function boxKind(text) {
+  const bare = String(text).replace(/^\s*(\(?\d{1,2}[.),]|[ⅠⅡⅢⅣⅤ][.)]?)\s*/u, '').trim();
+  return BOX_KINDS.find(([, pattern]) => pattern.test(bare))?.[0];
+}
+const LEVEL = { h3: 3, h4: 4, h5: 5 };
 
 function sectionsHtml(chapter, rootPath) {
   const toc = [];
@@ -100,13 +199,31 @@ function sectionsHtml(chapter, rootPath) {
     let count = 0;
     const subs = [];
     const ids = { next: () => `${section.id}-${++count}`, heading: section.title };
-    let html = `<section class="kb-section" aria-labelledby="${section.id}">\n<h2 id="${section.id}"><span class="kb-num">${index + 1}.</span> ${esc(section.title)}</h2>\n`;
-    html += `<p class="kb-source"><a href="${rootPath}lessons/${chapter.source.dir}/${chapter.source.pdf}#page=${section.pages[0]}" target="_blank" rel="noopener">원본 ${pageSpan(section.pages)}</a></p>\n`;
+    // While in review, the source pages sit small at the right of the section heading.
+    const source = inReview(chapter) ? `<a class="kb-source" href="${rootPath}lessons/${chapter.source.dir}/${chapter.source.pdf}#page=${section.pages[0]}" target="_blank" rel="noopener">원본 ${pageSpan(section.pages)}</a>` : '';
+    let html = `<section class="kb-section" aria-labelledby="${section.id}">\n<div class="kb-section-head"><h2 id="${section.id}"><span class="kb-num">${index + 1}.</span> ${esc(section.title)}</h2>${source}</div>\n`;
+    let box = null;
+    // Charts that follow one another (a pair to compare) sit side by side on a wide screen.
+    let row = [];
+    const flushRow = () => {
+      if (row.length > 1) html += `<div class="kb-chart-row">\n${row.join('')}</div>\n`;
+      else html += row.join('');
+      row = [];
+    };
     for (const node of section.body) {
+      if (node.t === 'chart' && !node.interactive) { row.push(nodeHtml(node, chapter, rootPath, ids)); continue; }
+      flushRow();
+      if (LEVEL[node.t]) {
+        if (box && LEVEL[node.t] <= box) { html += '</div>\n'; box = null; }
+        const kind = !box && !node.math ? boxKind(node.text) : undefined;
+        if (kind) { html += `<div class="kb-box kb-box-${kind}">\n`; box = LEVEL[node.t]; }
+      }
       const part = nodeHtml(node, chapter, rootPath, ids);
       if (node.t === 'h3') subs.push({ id: `${section.id}-${count}`, label: node.text });
       html += part;
     }
+    flushRow();
+    if (box) html += '</div>\n';
     toc.push({ id: section.id, label: `${index + 1}. ${section.title}`, children: subs });
     return `${html}</section>\n`;
   }).join('');
@@ -131,7 +248,7 @@ function practiceCard(practice, number, rootPath, { standalone = false } = {}) {
     : '';
   return `<section class="kb-practice" id="practice-${practice.id}" data-practice="${practice.id}">
 <h3>실습 ${number}. ${esc(practice.title)}</h3>
-${practice.intro ? `<p>${esc(practice.intro)}</p>\n` : ''}${packages}${requires}<div class="kb-practice-tools">${tools}</div>
+${practice.intro ? `<p>${noteHtml(practice.intro)}</p>\n` : ''}${packages}${requires}<div class="kb-practice-tools">${tools}</div>
 <textarea class="kb-practice-code" spellcheck="false" aria-label="실습 ${number} R 코드">${esc(practice.starter.code)}</textarea>
 <p class="kb-practice-status" aria-live="polite"></p>
 <pre class="kb-practice-out" hidden></pre>
@@ -141,7 +258,7 @@ ${example}
 }
 
 // Data practice.js needs: the lesson setup and, per practice, checks and order.
-function practiceData(book, practices, rootPath) {
+function practiceData(book, practices, rootPath, tries = []) {
   const envs = {};
   for (const practice of practices) {
     const env = book.envs[practice.env];
@@ -160,6 +277,9 @@ function practiceData(book, practices, rootPath) {
       if (needed && !items[id]) items[id] = { env: needed.env, packages: needed.packages, code: needed.starter.code, checks: [], requires: [], hidden: true };
     }
   }
+  // R exercises in the text need no lesson setup.
+  for (const node of tries) items[`try-${node.id}`] = { env: 'none', packages: [], checks: node.checks.map(value => ({ type: 'output-includes', value })), requires: [] };
+  if (tries.length) envs.none = { setup: '', bind: {}, files: [] };
   return JSON.stringify({ envs, practices: items }).replace(/</g, '\\u003c');
 }
 
@@ -171,12 +291,13 @@ const SITE_MENU = [
   ['경제성평가', 'index.html#economic'], ['강의', 'index.html#lecture'], ['수업', 'classes/index.html'], ['프로젝트', 'index.html#project'],
 ];
 
-function frame({ rootPath, title, book, bodyClass, gate, toc, main, aside, scripts = [], practice }) {
+function frame({ rootPath, title, book, bodyClass, gate, toc, main, aside, scripts = [], practice, math = false }) {
   const practiceLink = practice ?? { href: `${rootPath}practice/index.html`, label: '실습' };
   const practiceAttrs = `href="${practiceLink.href}"${practiceLink.week ? ` data-week="${practiceLink.week}"` : ''}`;
   const bookLink = book ? `<a class="kb-book-link" href="${rootPath}kb/${book.course.id}/index.html">${esc(book.course.name)}</a>` : '';
   // On phones the book, practice and class links move from the top bar into the contents sheet.
-  const sheetLinks = `<ul class="kb-toc-extra">${book ? `<li><a href="${rootPath}kb/${book.course.id}/index.html">${esc(book.course.name)} 표지</a></li>` : ''}<li><a ${practiceAttrs}>${esc(practiceLink.label)}</a></li><li><a href="${rootPath}classes/index.html">수업 목록</a></li></ul>`;
+  // The same names as the top bar: 수업, 수업 자료집, then this book and its practices.
+  const sheetLinks = `<ul class="kb-toc-extra"><li><a href="${rootPath}classes/index.html">수업</a></li><li><a href="${rootPath}kb/index.html">수업 자료집</a></li>${book ? `<li><a href="${rootPath}kb/${book.course.id}/index.html">${esc(book.course.name)} 표지</a></li>` : ''}<li><a ${practiceAttrs}>${esc(practiceLink.label)}</a></li></ul>`;
   return `<!doctype html>
 <html lang="ko">
 <head>
@@ -184,7 +305,7 @@ function frame({ rootPath, title, book, bodyClass, gate, toc, main, aside, scrip
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>${esc(title)} | 수업 자료집</title>
-<link rel="stylesheet" href="${rootPath}kb/assets/kb.css">
+<link rel="stylesheet" href="${rootPath}kb/assets/kb.css">${math ? `\n<link rel="stylesheet" href="${rootPath}kb/assets/katex/katex.min.css">` : ''}
 <script src="${rootPath}kb/assets/kb.js" defer></script>
 ${scripts.map(src => `<script src="${src}" type="module"></script>`).join('\n')}
 </head>
@@ -272,7 +393,12 @@ function bookPage(book) {
 function chapterPage(book, chapter, index) {
   const rootPath = '../../../';
   const { body, toc } = sectionsHtml(chapter, rootPath);
+  // Cover and contents slides before the first section, closing slides after the last.
+  const pageFigures = pages => (pages ?? []).map(page => nodeHtml({ t: 'figure', page }, chapter, rootPath, { heading: chapter.title })).join('');
+  const front = chapter.front?.length ? `<div class="kb-front">\n${pageFigures(chapter.front)}</div>\n` : '';
+  const back = chapter.back?.length ? `<div class="kb-back">\n${pageFigures(chapter.back)}</div>\n` : '';
   const practices = chapterPractices(book, chapter);
+  const tries = chapter.sections.flatMap(section => section.body.filter(node => node.t === 'try'));
   if (practices.length) toc.push({ id: 'practice', label: '실습', children: practices.map((practice, i) => ({ id: `practice-${practice.id}`, label: `실습 ${i + 1}. ${practice.title}` })) });
   const practiceHtml = practices.length
     ? `<section class="kb-section kb-practices" aria-labelledby="practice">\n<h2 id="practice">실습</h2>\n${practiceFiles(book, practices, rootPath)}${practices.map((practice, i) => practiceCard(practice, i + 1, rootPath)).join('')}</section>\n`
@@ -288,21 +414,22 @@ function chapterPage(book, chapter, index) {
 <h1>${chapter.week}. ${esc(chapter.title)}</h1>
 ${status}
 ${body}${practiceHtml}<footer class="kb-chapter-foot">
-<p class="kb-foot-links"><a href="${rootPath}lessons/${chapter.source.dir}/${chapter.source.pdf}" target="_blank" rel="noopener">출처 PDF</a><a href="${rootPath}classes/${book.course.id}/${chapter.slug}/present/index.html">${chapter.week}주차 수업 화면</a></p>
+<p class="kb-foot-links">${inReview(chapter) ? `<a href="${rootPath}lessons/${chapter.source.dir}/${chapter.source.pdf}" target="_blank" rel="noopener">출처 PDF</a>` : ''}<a href="${rootPath}classes/${book.course.id}/${chapter.slug}/present/index.html">${chapter.week}주차 수업 화면</a></p>
 ${pager}
 </footer>
 </div>
-${practices.length ? `<script type="application/json" id="kb-practice-data">${practiceData(book, practices, rootPath)}</script>` : ''}`;
+${practices.length || tries.length ? `<script type="application/json" id="kb-practice-data">${practiceData(book, practices, rootPath, tries)}</script>` : ''}`;
   return frame({
     rootPath,
     title: `${chapter.week}. ${chapter.title}`,
     book,
     bodyClass: 'kb-chapter-page',
+    math: hasMath(chapter),
     gate: `${book.course.id}/${pad(chapter.week)}`,
     toc: bookToc(book, rootPath, chapter, toc),
     main,
     aside: pageToc(toc),
-    scripts: practices.length ? [`${rootPath}kb/assets/practice.js`] : [],
+    scripts: practices.length || tries.length ? [`${rootPath}kb/assets/practice.js`] : [],
     // This lecture's practices, not the list of all of them.
     practice: practices.length ? { href: '#practice', label: `이 장의 실습 ${practices.length}개` } : undefined,
   });
@@ -328,7 +455,7 @@ function practiceListPage(content) {
       if (!practices.length) return '';
       return `<li class="kb-practice-group" data-week="${pad(chapter.week)}" data-course="${book.course.id}">
 <h3><a href="${rootPath}kb/${book.course.id}/${chapter.slug}/index.html#practice" data-week="${pad(chapter.week)}">${chapter.week}. ${esc(chapter.title)}</a></h3>
-<ol>${practices.map((practice, i) => `<li data-search="${esc(`${practice.title} ${practice.packages.join(' ')} ${practice.intro ?? ''}`.toLowerCase())}"><a href="${practice.id}/index.html" data-week="${pad(chapter.week)}">실습 ${i + 1}. ${esc(practice.title)}</a>${practice.packages.length ? ` <small>${practice.packages.map(esc).join(', ')}</small>` : ''}</li>`).join('')}</ol>
+<ol>${practices.map((practice, i) => `<li data-search="${esc(`${practice.title} ${practice.packages.join(' ')} ${noTags(practice.intro)}`.toLowerCase())}"><a href="${practice.id}/index.html" data-week="${pad(chapter.week)}">실습 ${i + 1}. ${esc(practice.title)}</a>${practice.packages.length ? ` <small>${practice.packages.map(esc).join(', ')}</small>` : ''}</li>`).join('')}</ol>
 </li>`;
     }).join('\n');
     return `<section class="kb-practice-book"><h2>${esc(book.course.name)}</h2>\n<ol class="kb-practice-groups" data-course="${book.course.id}">\n${rows}\n</ol></section>`;
@@ -411,7 +538,7 @@ function apiFiles(content, root) {
     }
     for (const practice of book.practices) {
       const chapter = book.chapters.find(item => practice.chapters.includes(item.slug));
-      entries.push({ c: book.course.id, w: practice.id.split('-')[1], u: `practice/${practice.id}/index.html`, t: `실습: ${practice.title}`, p: `${book.course.name} › ${chapter ? `${chapter.week}. ${chapter.title}` : practice.chapters[0]}`, x: [practice.intro, practice.packages.join(' '), practice.starter.code].filter(Boolean).join(' ') });
+      entries.push({ c: book.course.id, w: practice.id.split('-')[1], u: `practice/${practice.id}/index.html`, t: `실습: ${practice.title}`, p: `${book.course.name} › ${chapter ? `${chapter.week}. ${chapter.title}` : practice.chapters[0]}`, x: [noTags(practice.intro), practice.packages.join(' '), practice.starter.code].filter(Boolean).join(' ') });
     }
   }
   files.push({ path: 'api/v1/search-index.json', text: `${JSON.stringify(entries)}\n` });
@@ -431,6 +558,8 @@ export function buildSite(root, { write = false } = {}) {
     for (const practice of book.practices) add(`practice/${practice.id}/index.html`, practicePage(book, practice));
   }
   add('practice/index.html', practiceListPage(content));
+  // The page redraws a chart with the same code the build used.
+  for (const name of ['chart.mjs', 'models.mjs']) add(`kb/assets/viz/${name}`, readText(join(root, 'scripts/kb', name)));
   files.push(...apiFiles(content, root));
   return files.map((file) => {
     const path = join(root, file.path);

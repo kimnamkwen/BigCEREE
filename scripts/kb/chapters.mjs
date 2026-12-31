@@ -12,6 +12,7 @@ import { classify } from '../converter/stages/classify.mjs';
 import { clean } from '../converter/stages/clean.mjs';
 import { outline } from '../converter/stages/outline.mjs';
 import { readJson, writeJson } from '../lib/files.mjs';
+import { extractFigures, placeFigures, removeUnshown } from './figures.mjs';
 
 export const digest = sections => createHash('sha256').update(JSON.stringify(sections)).digest('hex').slice(0, 16);
 
@@ -31,11 +32,47 @@ export function lessonList(root) {
   });
 }
 
-export async function convertChapter(root, lesson) {
+// Marks where each page's pictures go: after the text taken from that page. A page
+// outside the sections (an agenda slide between two of them) opens the section
+// after it; the cover and contents before the first section and the closing
+// slides after the last one go to `front` and `back`, which the book leaves out.
+export function withAllPages(chapter) {
+  const total = chapter.source.pages;
+  const inSections = new Set(chapter.sections.flatMap(section => section.pages));
+  const first = Math.min(...inSections);
+  const last = Math.max(...inSections);
+  const front = [];
+  const back = [];
+  for (let page = 1; page <= total; page++) {
+    if (inSections.has(page)) continue;
+    if (page < first) front.push(page);
+    else if (page > last) back.push(page);
+    else {
+      const section = chapter.sections.find(item => Math.min(...item.pages) > page);
+      section.pages = [...section.pages, page].sort((a, b) => a - b);
+      section.body.unshift({ t: 'figure', page });
+    }
+  }
+  for (const section of chapter.sections) {
+    for (const page of section.pages) {
+      if (section.body.some(node => node.t === 'figure' && node.page === page)) continue;
+      const lastOfPage = section.body.findLastIndex(node => node.page === page);
+      const nextPage = section.body.findIndex(node => node.page > page);
+      const at = lastOfPage >= 0 ? lastOfPage + 1 : nextPage >= 0 ? nextPage : section.body.length;
+      section.body.splice(at, 0, { t: 'figure', page });
+    }
+  }
+  return { ...chapter, front, back };
+}
+
+// With `writeFigures`, also crops the pictures into kb/figures.
+export async function convertChapter(root, lesson, { writeFigures = false } = {}) {
   const bytes = new Uint8Array(readFileSync(join(root, 'lessons', lesson.dir, lesson.pdf)));
   const ir = classify(clean(await readPdf(bytes)));
-  const sections = toBook(outline(ir, { week: lesson.week }));
-  return { sections, pages: ir.pages.length };
+  const marked = withAllPages({ source: { pages: ir.pages.length }, sections: toBook(outline(ir, { week: lesson.week })) });
+  const { byPage, replaced, texts, tops } = await extractFigures(root, lesson, { write: writeFigures });
+  const { sections } = placeFigures(marked, byPage, texts, tops);
+  return { sections, replaced, pages: ir.pages.length };
 }
 
 // Writes every chapter. Returns one line per lesson for the command output.
@@ -47,7 +84,7 @@ export async function convertChapters(root, { force = false, only, date = new Da
     const path = join(root, 'content/kb', lesson.course, `${lesson.slug}.json`);
     const previous = existsSync(path) ? readJson(path) : undefined;
     if (previous && isEdited(previous) && !force) { lines.push(`${lesson.dir}\t건너뜀: 고친 장입니다(--force로 덮어씀)`); continue; }
-    const { sections, pages } = await convertChapter(root, lesson);
+    const { sections, pages } = await convertChapter(root, lesson, { writeFigures: true });
     const sum = digest(sections);
     const same = previous?.generated?.digest === sum;
     const chapter = {
@@ -63,6 +100,7 @@ export async function convertChapters(root, { force = false, only, date = new Da
       updated: same ? previous.updated : date,
     };
     writeJson(path, chapter);
+    removeUnshown(root, chapter);
     const stats = bookStats(sections);
     lines.push(`${lesson.dir}\t${same ? '그대로' : '새로 씀'}\t절 ${stats.sections}, 제목 ${stats.headings}, 그림 ${stats.figures}, 표 ${stats.tables}, 코드 ${stats.code}, 반복 줄 ${stats.repeatedLines}`);
   }

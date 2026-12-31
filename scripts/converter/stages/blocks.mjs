@@ -60,6 +60,16 @@ function markedItems(items) {
   }).map(item => item.id));
 }
 
+// The first column of a line, when a wide gap separates it from the rest. A line that
+// reads as a sentence (two or more Hangul syllables together) is not a formula.
+function formulaPart(item) {
+  const spans = item.spans ?? [];
+  const at = spans.findIndex((span, i) => i > 0 && span.left - spans[i - 1].right > item.size * 1.2);
+  const text = at > 0 ? spans.slice(0, at).map(span => span.text).join(' ').trim() : item.text;
+  const rest = at > 0 ? spans.slice(at).map(span => span.text).join(' ').trim() : '';
+  return /[가-힣]{2,}/u.test(text) ? { text: '' } : { text, rest };
+}
+
 export function pageBlocks(page) {
   const items = page.items.filter(item => !page.titleItems.includes(item.id));
   const body = bodySize(items);
@@ -92,8 +102,11 @@ export function pageBlocks(page) {
       blocks.push({ type: 'heading', text: item.text.replace(/^[■□▶►◆◇]\s*/u, '').trim(), ids: [item.id] });
     } else if (SOURCE.test(item.text)) {
       blocks.push({ type: 'source-note', text: item.text, ids: [item.id] });
-    } else if (isFormula(item.text)) {
-      blocks.push({ type: 'formula', text: item.text, ids: [item.id] });
+    } else if (!marked.has(item.id) && isFormula(item.text) && formulaPart(item).text) {
+      // A formula with its legend in a second column ("p = 1 – exp(-rt)    p = probability, …").
+      const { text, rest } = formulaPart(item);
+      blocks.push({ type: 'formula', text, ids: [item.id] });
+      if (rest) blocks.push({ type: 'text', text: rest, ids: [item.id] });
     } else if (marked.has(item.id)) {
       blocks.push({ type: 'bullet', level: Math.max(0, level(item)), text: item.text.replace(bulletMark, '').trim(), ids: [item.id], left: item.box[0] });
     } else {

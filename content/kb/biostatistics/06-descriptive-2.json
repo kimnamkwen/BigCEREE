@@ -27,17 +27,21 @@
           "page": 4
         },
         {
-          "t": "h4",
-          "text": "1. 추정(Estimation)",
+          "t": "list",
+          "items": [
+            {
+              "text": "1. 추정(Estimation)",
+              "level": 0
+            },
+            {
+              "text": "2. 가설검정(Hypothesis testing)",
+              "level": 0
+            }
+          ],
           "page": 4
         },
         {
-          "t": "h4",
-          "text": "2. 가설검정(Hypothesis testing)",
-          "page": 4
-        },
-        {
-          "t": "h4",
+          "t": "h3",
           "text": "2. 추정의 정의",
           "page": 4
         },
@@ -52,7 +56,7 @@
           "page": 4
         },
         {
-          "t": "h4",
+          "t": "h3",
           "text": "3. 추정을 해야 하는 이유",
           "page": 4
         },
@@ -99,7 +103,7 @@
           "t": "list",
           "items": [
             {
-              "text": "신뢰의 정도와 함께 제시되며, 연구하는 대상인 모집단의 모수를 포함하 는 구간을 나타내는 두 개의 수치로 되어 있음.",
+              "text": "신뢰의 정도와 함께 제시되며, 연구하는 대상인 모집단의 모수를 포함하는 구간을 나타내는 두 개의 수치로 되어 있음.",
               "level": 0
             }
           ],
@@ -111,6 +115,13 @@
           "page": 5
         },
         {
+          "t": "formula",
+          "text": "",
+          "tex": "\\bar{x}=\\frac{\\sum x_i}{n}",
+          "page": 5,
+          "from": "image"
+        },
+        {
           "t": "h4",
           "text": "4. 불편이성(unbiasedness)",
           "page": 5
@@ -119,7 +130,7 @@
           "t": "list",
           "items": [
             {
-              "text": "주어진 모수를 추정하는데 있어 어느 추정식을 택할 것인가? 이 기준에따라 어떤 추정식 들은 다른 추정식보다 낫다고 판단함.",
+              "text": "주어진 모수를 추정하는데 있어 어느 추정식을 택할 것인가? 이 기준에 따라 어떤 추정식들은 다른 추정식보다 낫다고 판단함.",
               "level": 0
             }
           ],
@@ -127,7 +138,12 @@
         },
         {
           "t": "figure",
-          "page": 5
+          "page": 5,
+          "src": "kb/figures/bios-06/p05-1.webp",
+          "width": 124,
+          "height": 82,
+          "kind": "formula",
+          "rebuilt": "tex"
         },
         {
           "t": "h3",
@@ -182,11 +198,159 @@
       ]
     },
     {
+      "id": "section-2-z",
+      "title": "모집단평균의 신뢰구간 : z 분포",
+      "pages": [
+        7,
+        8
+      ],
+      "basis": "number",
+      "body": [
+        {
+          "t": "h3",
+          "page": 7,
+          "from": "image",
+          "text": "1. 개요"
+        },
+        {
+          "t": "h4",
+          "page": 7,
+          "from": "image",
+          "text": "1. 구간추정"
+        },
+        {
+          "t": "list",
+          "page": 7,
+          "from": "image",
+          "items": [
+            {
+              "text": "추정평균(점추정치) ± (신뢰도계수) × (표준오차) = \\bar{x}\\pm z\\times\\frac{\\sigma}{\\sqrt{n}}",
+              "math": [
+                {
+                  "text": "\\bar{x}\\pm z\\times\\frac{\\sigma}{\\sqrt{n}}",
+                  "tex": "\\bar{x}\\pm z\\times\\frac{\\sigma}{\\sqrt{n}}"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "t": "h4",
+          "page": 7,
+          "from": "image",
+          "text": "2. 구간추정의 해석"
+        },
+        {
+          "t": "list",
+          "page": 7,
+          "from": "image",
+          "items": [
+            {
+              "text": "정규분포 모집단으로부터 반복하여 같은 크기의 표본을 100개 추출하여 이들 표본을 가지고 100번의 구간 추정을 구하면, \\bar{x}\\pm z\\times\\frac{\\sigma}{\\sqrt{n}} 형태로 추정된 구간들 중에서 100(1-α)%는 필연적으로 모집단 평균 μ를 포함하게 됨.",
+              "math": [
+                {
+                  "text": "\\bar{x}\\pm z\\times\\frac{\\sigma}{\\sqrt{n}}",
+                  "tex": "\\bar{x}\\pm z\\times\\frac{\\sigma}{\\sqrt{n}}"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "t": "h4",
+          "page": 7,
+          "from": "image",
+          "text": "3. 대표적인 신뢰도계수(z 값)"
+        },
+        {
+          "t": "list",
+          "page": 7,
+          "from": "image",
+          "items": [
+            {
+              "text": "90% : 1.645"
+            },
+            {
+              "text": "95% : 1.96"
+            },
+            {
+              "text": "99% : 2.58"
+            }
+          ]
+        },
+        {
+          "t": "figure",
+          "page": 7,
+          "src": "kb/figures/bios-06/p07-1.webp",
+          "width": 661,
+          "height": 422,
+          "kind": "text",
+          "rebuilt": "text"
+        },
+        {
+          "t": "h3",
+          "page": 8,
+          "from": "image",
+          "text": "2. 공식"
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "\\bar{x}\\pm z\\times\\frac{\\sigma}{\\sqrt{n}}",
+          "page": 8,
+          "from": "image"
+        },
+        {
+          "t": "h3",
+          "page": 8,
+          "from": "image",
+          "text": "3. 예제"
+        },
+        {
+          "t": "h4",
+          "page": 8,
+          "from": "image",
+          "text": "1. 예제 1"
+        },
+        {
+          "t": "p",
+          "page": 8,
+          "from": "image",
+          "text": "환자들의 예약시간 지체를 조사함. 35명의 환자로 구성된 한 표본, 평균 시간은 17.2 분 이었다. 과거의 연구에 의하면 표준편차는 8분 정도 된다고 한다. 모집단의 분포는 정규분포가 아닌 것으로 판단되고 있다. 약속 지체 시간 μ의 90% 신뢰구간은 얼마인가?"
+        },
+        {
+          "t": "h3",
+          "page": 8,
+          "from": "image",
+          "text": "4. 계산"
+        },
+        {
+          "t": "try",
+          "page": 8,
+          "id": "bios-06-ex1",
+          "title": "예약 지체 시간의 90% 신뢰구간",
+          "code": "n <- 35; xbar <- 17.2; sigma <- 8\nz <- qnorm(0.95)                    # 90% 신뢰도계수\nc(z = z, lower = xbar - z * sigma / sqrt(n), upper = xbar + z * sigma / sqrt(n))",
+          "answer": "        z     lower     upper \n 1.644854 14.975752 19.424248 ",
+          "checks": [
+            "14.975752",
+            "19.424248"
+          ]
+        },
+        {
+          "t": "figure",
+          "page": 8,
+          "src": "kb/figures/bios-06/p08-1.webp",
+          "width": 732,
+          "height": 391,
+          "kind": "text",
+          "rebuilt": "text"
+        }
+      ]
+    },
+    {
       "id": "section-2",
       "title": "모집단평균의 신뢰구간 : t 분포",
       "pages": [
-        7,
-        8,
         9,
         10,
         11,
@@ -196,14 +360,6 @@
       "basis": "number",
       "body": [
         {
-          "t": "figure",
-          "page": 7
-        },
-        {
-          "t": "figure",
-          "page": 8
-        },
-        {
           "t": "h3",
           "text": "1. 개요",
           "page": 9
@@ -212,8 +368,14 @@
           "t": "list",
           "items": [
             {
-              "text": "표본수가 30이상으로 클 때 σ의 추정치로 s를 대체하고, 모평균이나 모평 균차이의 신뢰구간을 설정하는데 정규분포이론을 사용하는 것은 타당 한 것으로 알려져 있음.",
-              "level": 0
+              "text": "표본수가 30이상으로 클 때 σ의 추정치로 s를 대체하고, 모평균이나 모평균차이의 신뢰구간을 설정하는데 정규분포이론을 사용하는 것은 타당한 것으로 알려져 있음.",
+              "level": 0,
+              "math": [
+                {
+                  "text": "σ",
+                  "tex": "\\sigma"
+                }
+              ]
             },
             {
               "text": "표본수가 작을 때는 신뢰구간을 설정하는데 약간 다른 방법을 사용함. “Student t분포”",
@@ -221,46 +383,118 @@
             },
             {
               "text": "평균은 0이다.",
-              "level": 0
+              "level": 1
             },
             {
               "text": "평균을 중심으로 좌우 대칭이다.",
-              "level": 0
+              "level": 1
             },
             {
               "text": "일반적으로 분산은 1보다 크나 표본수가 커질수록 1에 접근한다.",
-              "level": 0
+              "level": 1
             },
             {
               "text": "변수 t는 -∞에서 +∞까지의 범위를 갖는다.",
-              "level": 0
-            },
-            {
-              "text": "을 계산할 때 분모로 사용되는 n-1의 수치가 달라질 때마다 다른 분포를 갖게 되므로 t-분포는 여러 분포의 군이다. n-1을 자유도라고 부름.",
-              "level": 0
-            },
-            {
-              "text": "n-1이 무한대로 접근 할수록 t분포는 정규분포로 접근한다.",
-              "level": 0
-            },
-            {
-              "text": "t 분포를 이용하려면 신뢰계수와 자유도를 알아야 함.",
-              "level": 0
-            },
-            {
-              "text": "통계량 :",
-              "level": 0
-            },
-            {
-              "text": "신뢰구간 : 추정평균 (신뢰도 계수) (표준오차)",
-              "level": 0
+              "level": 1,
+              "math": [
+                {
+                  "text": "-∞",
+                  "tex": "-\\infty"
+                },
+                {
+                  "text": "+∞",
+                  "tex": "+\\infty"
+                }
+              ]
             }
           ],
           "page": 9
         },
         {
-          "t": "figure",
+          "t": "list",
+          "items": [
+            {
+              "text": "을 계산할 때 분모로 사용되는 n-1의 수치가 달라질 때마다 다른 분포를 갖게 되므로 t-분포는 여러 분포의 군이다. n-1을 자유도라고 부름.",
+              "level": 1,
+              "math": [
+                {
+                  "text": "n-1",
+                  "tex": "n-1"
+                },
+                {
+                  "text": "n-1",
+                  "tex": "n-1"
+                }
+              ]
+            },
+            {
+              "text": "n-1이 무한대로 접근 할수록 t분포는 정규분포로 접근한다.",
+              "level": 1,
+              "math": [
+                {
+                  "text": "n-1",
+                  "tex": "n-1"
+                }
+              ]
+            },
+            {
+              "text": "t 분포를 이용하려면 신뢰계수와 자유도를 알아야 함.",
+              "level": 1
+            },
+            {
+              "text": "통계량 :",
+              "level": 1
+            }
+          ],
           "page": 10
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "t=\\frac{\\bar{x}-\\mu}{\\frac{s}{\\sqrt{n}}}",
+          "page": 10,
+          "from": "image"
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "신뢰구간 : 추정평균±(신뢰도 계수)×(표준오차)",
+              "level": 1,
+              "math": [
+                {
+                  "text": "추정평균±(신뢰도 계수)×(표준오차)",
+                  "tex": "\\text{추정평균}\\pm(\\text{신뢰도 계수})\\times(\\text{표준오차})"
+                }
+              ]
+            }
+          ],
+          "page": 10
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "\\bar{x}\\pm t_{(1-\\alpha/2)}\\frac{s}{\\sqrt{n}}",
+          "page": 10,
+          "from": "image"
+        },
+        {
+          "t": "figure",
+          "page": 10,
+          "src": "kb/figures/bios-06/p10-1.webp",
+          "width": 107,
+          "height": 92,
+          "kind": "formula",
+          "rebuilt": "tex"
+        },
+        {
+          "t": "figure",
+          "page": 10,
+          "src": "kb/figures/bios-06/p10-2.webp",
+          "width": 258,
+          "height": 84,
+          "kind": "formula",
+          "rebuilt": "tex"
         },
         {
           "t": "h3",
@@ -269,12 +503,7 @@
         },
         {
           "t": "p",
-          "text": "어느 모집단의 평균치에 대한 신뢰구간을 구하고자 할 때 신뢰도 요인으로",
-          "page": 11
-        },
-        {
-          "t": "p",
-          "text": "서 z의 값을 택할 것인지 t의 값을 구할 것인지를 결정하여야 함. 적절한 선택을 하기 위해서는",
+          "text": "어느 모집단의 평균치에 대한 신뢰구간을 구하고자 할 때 신뢰도 요인으로서 z의 값을 택할 것인지 t의 값을 구할 것인지를 결정하여야 함. 적절한 선택을 하기 위해서는",
           "page": 11
         },
         {
@@ -293,7 +522,7 @@
               "level": 0
             },
             {
-              "text": "t 분포는 표본수가 30보다 적어서 중심극한정의를 사용할 수 없으나, 정규 분포 할 때",
+              "text": "t 분포는 표본수가 30보다 적어서 중심극한정의를 사용할 수 없으나, 정규분포 할 때",
               "level": 0
             }
           ],
@@ -306,21 +535,16 @@
         },
         {
           "t": "p",
-          "text": "건강한 사람 15명으로 구성된 표본을 대상으로 혈청 아밀라아제 측정함. 평",
+          "text": "건강한 사람 15명으로 구성된 표본을 대상으로 혈청 아밀라아제 측정함. 평균 96단위/100ml이고 표준편차 35단위/100ml 인 정규분포 함. 모집단의 분산이 알려져 있지 않을 때 95% 신뢰구간은?",
           "page": 12
         },
         {
-          "t": "p",
-          "text": "균 96단위/100ml이고 표준편차 35단위/100ml 인 정규분포 함. 모집단의 분산이 알려져 있지 않을 때 95% 신뢰구간은?",
-          "page": 12
-        },
-        {
-          "t": "h4",
+          "t": "h3",
           "text": "4. 계산",
           "page": 12
         },
         {
-          "t": "h5",
+          "t": "h4",
           "text": "1. 조건",
           "page": 12
         },
@@ -340,35 +564,93 @@
               "level": 0
             },
             {
-              "text": "표본을 취할 때 모집단 평균 의 100(1-α)%의 신뢰구간은",
-              "level": 0
+              "text": "표본을 취할 때 모집단 평균의 100(1-α)%의 신뢰구간은",
+              "level": 0,
+              "math": [
+                {
+                  "text": "100(1-α)%",
+                  "tex": "100(1-\\alpha)\\%"
+                }
+              ]
             }
           ],
           "page": 12
         },
         {
-          "t": "figure",
-          "page": 12
-        },
-        {
-          "t": "h3",
-          "text": "2. 계산",
-          "page": 13
-        },
-        {
           "t": "formula",
-          "text": "① u=96, n=15, df=14, s=35 t(14,0.025)=2.144",
+          "text": "",
+          "tex": "\\bar{x}\\pm t_{(1-\\alpha/2)}\\frac{s}{\\sqrt{n}}",
+          "page": 12,
+          "from": "image"
+        },
+        {
+          "t": "figure",
+          "page": 12,
+          "src": "kb/figures/bios-06/p12-1.webp",
+          "width": 160,
+          "height": 52,
+          "kind": "formula",
+          "rebuilt": "tex"
+        },
+        {
+          "t": "h4",
+          "text": "2. 계산",
           "page": 13
         },
         {
           "t": "list",
           "items": [
             {
-              "text": "CI=96 2.144(9.04) = 76.617, 115.382",
-              "level": 0
+              "text": "u=96, n=15, df=14, s=35 t(14,0.025)=2.144",
+              "level": 0,
+              "math": [
+                {
+                  "text": "u=96",
+                  "tex": "u=96"
+                },
+                {
+                  "text": "n=15",
+                  "tex": "n=15"
+                },
+                {
+                  "text": "df=14",
+                  "tex": "\\text{df}=14"
+                },
+                {
+                  "text": "s=35",
+                  "tex": "s=35"
+                },
+                {
+                  "text": "t(14,0.025)=2.144",
+                  "tex": "t_{(14,\\,0.025)}=2.144"
+                }
+              ]
+            },
+            {
+              "text": "CI=96±2.144(9.04) = 76.617, 115.382",
+              "level": 0,
+              "math": [
+                {
+                  "text": "CI=96±2.144(9.04) = 76.617, 115.382",
+                  "tex": "\\text{CI}=96\\pm 2.144(9.04)=76.617,\\ 115.382"
+                }
+              ]
             }
           ],
           "page": 13
+        },
+        {
+          "t": "try",
+          "page": 13,
+          "id": "bios-06-amylase",
+          "title": "혈청 아밀라아제의 95% 신뢰구간 (t 분포)",
+          "code": "n <- 15; xbar <- 96; s <- 35\nt <- qt(0.975, df = n - 1)          # 자유도 14\nc(t = t, lower = xbar - t * s / sqrt(n), upper = xbar + t * s / sqrt(n))",
+          "answer": "         t      lower      upper \n  2.144787  76.617646 115.382354 ",
+          "checks": [
+            "2.144787",
+            "76.617646",
+            "115.382354"
+          ]
         }
       ]
     },
@@ -382,12 +664,153 @@
       "basis": "number",
       "body": [
         {
-          "t": "figure",
-          "page": 14
+          "t": "h3",
+          "page": 14,
+          "from": "image",
+          "text": "1. 개요"
+        },
+        {
+          "t": "list",
+          "page": 14,
+          "from": "image",
+          "items": [
+            {
+              "text": "① 두 모 평균치 간의 차이를 추정하고자 할 때"
+            },
+            {
+              "text": "② 각 모집단으로부터 독립적으로 표본을 뽑고 각 자료로부터 표본평균 \\bar{x}_1 - \\bar{x}_2 각각 계산",
+              "math": [
+                {
+                  "text": "\\bar{x}_1 - \\bar{x}_2",
+                  "tex": "\\bar{x}_1 - \\bar{x}_2"
+                }
+              ]
+            },
+            {
+              "text": "③ 불편추정치 : \\bar{x}_1 - \\bar{x}_2의 추정치는 \\bar{\\mu}_1 - \\bar{\\mu}_2의 불편추정치가 됨.",
+              "math": [
+                {
+                  "text": "\\bar{x}_1 - \\bar{x}_2",
+                  "tex": "\\bar{x}_1 - \\bar{x}_2"
+                },
+                {
+                  "text": "\\bar{\\mu}_1 - \\bar{\\mu}_2",
+                  "tex": "\\bar{\\mu}_1 - \\bar{\\mu}_2"
+                }
+              ]
+            },
+            {
+              "text": "④ 추정식의 분산 : \\left(\\frac{\\sigma_1^2}{n_1}\\right)+\\left(\\frac{\\sigma_2^2}{n_2}\\right)",
+              "math": [
+                {
+                  "text": "\\left(\\frac{\\sigma_1^2}{n_1}\\right)+\\left(\\frac{\\sigma_2^2}{n_2}\\right)",
+                  "tex": "\\left(\\frac{\\sigma_1^2}{n_1}\\right)+\\left(\\frac{\\sigma_2^2}{n_2}\\right)"
+                }
+              ]
+            },
+            {
+              "text": "⑤ 정규분포 : \\bar{x}_1 - \\bar{x}_2의 표본분포는 적어도 대략 정규분포함. \\bar{\\mu}_1 - \\bar{\\mu}_2의 신뢰구간은 z값.",
+              "math": [
+                {
+                  "text": "\\bar{x}_1 - \\bar{x}_2",
+                  "tex": "\\bar{x}_1 - \\bar{x}_2"
+                },
+                {
+                  "text": "\\bar{\\mu}_1 - \\bar{\\mu}_2",
+                  "tex": "\\bar{\\mu}_1 - \\bar{\\mu}_2"
+                }
+              ]
+            },
+            {
+              "text": "⑥ 신뢰구간 : 모집단의 분산이 알려져 있을 때 \\bar{\\mu}_1 - \\bar{\\mu}_2에 대한 100(1-α)%의 신뢰구간은",
+              "math": [
+                {
+                  "text": "\\bar{\\mu}_1 - \\bar{\\mu}_2",
+                  "tex": "\\bar{\\mu}_1 - \\bar{\\mu}_2"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "\\text{CI}=\\bar{x}_1-\\bar{x}_2\\pm z_{1-\\alpha/2}\\sqrt{\\frac{\\sigma_1^2}{n_1}+\\frac{\\sigma_2^2}{n_2}}",
+          "page": 14,
+          "from": "image"
         },
         {
           "t": "figure",
-          "page": 15
+          "page": 14,
+          "src": "kb/figures/bios-06/p14-1.webp",
+          "width": 743,
+          "height": 364,
+          "kind": "text",
+          "rebuilt": "text"
+        },
+        {
+          "t": "h3",
+          "page": 15,
+          "from": "image",
+          "text": "2. 공식"
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "\\bar{x}_1-\\bar{x}_2\\pm z_{1-\\alpha/2}\\sqrt{\\frac{\\sigma_1^2}{n_1}+\\frac{\\sigma_2^2}{n_2}}",
+          "page": 15,
+          "from": "image"
+        },
+        {
+          "t": "h3",
+          "page": 15,
+          "from": "image",
+          "text": "3. 예제"
+        },
+        {
+          "t": "p",
+          "page": 15,
+          "from": "image",
+          "text": "정신지체아 치료 병원에서 몽골리즘 환자 12명을 표본으로 하여 혈청 요산의 평균치를 측정 x1=4.5mg/100ml을 얻음. 동일연령 동일 성의 15명의 정상인을 종합병원에서 뽑아 측정 x2=3.4mg/100ml, 두 모집단이 동일한 분산 1을 가지고 정규분포를 한다고 가정할 수 있다면 \\bar{\\mu}_1 - \\bar{\\mu}_2의 95% 신뢰구간은?",
+          "math": [
+            {
+              "text": "\\bar{\\mu}_1 - \\bar{\\mu}_2",
+              "tex": "\\bar{\\mu}_1 - \\bar{\\mu}_2"
+            }
+          ]
+        },
+        {
+          "t": "h3",
+          "page": 15,
+          "from": "image",
+          "text": "4. 계산"
+        },
+        {
+          "t": "p",
+          "page": 15,
+          "from": "image",
+          "text": "신뢰구간 = (0.34089, 1.8591)"
+        },
+        {
+          "t": "try",
+          "page": 15,
+          "id": "bios-06-urate",
+          "title": "혈청 요산 평균 차이의 95% 신뢰구간",
+          "code": "x1 <- 4.5; n1 <- 12; x2 <- 3.4; n2 <- 15; v <- 1   # 두 모집단의 분산 1\nz <- qnorm(0.975)\nse <- sqrt(v / n1 + v / n2)\nc(lower = (x1 - x2) - z * se, upper = (x1 - x2) + z * se)",
+          "answer": "    lower     upper \n0.3409092 1.8590908 ",
+          "checks": [
+            "0.3409092",
+            "1.8590908"
+          ]
+        },
+        {
+          "t": "figure",
+          "page": 15,
+          "src": "kb/figures/bios-06/p15-1.webp",
+          "width": 743,
+          "height": 433,
+          "kind": "text",
+          "rebuilt": "text"
         }
       ]
     },
@@ -401,12 +824,143 @@
       "basis": "number",
       "body": [
         {
-          "t": "figure",
-          "page": 16
+          "t": "h3",
+          "page": 16,
+          "from": "image",
+          "text": "1. 개요"
+        },
+        {
+          "t": "list",
+          "page": 16,
+          "from": "image",
+          "items": [
+            {
+              "text": "특정한 방법에 의해 치료받은 환자들 중에 회복되는 비율은 어떠한가?"
+            },
+            {
+              "text": "어느 질병에 면역이 되어 있는 인구의 비율은 어떠한가?"
+            },
+            {
+              "text": "추정비율 ± (신뢰도계수)×(표준오차)"
+            },
+            {
+              "text": "np와 n(1-p)가 5보다 클 때 \\hat{p}의 표본분포는 정규분포에 가까움.",
+              "math": [
+                {
+                  "text": "\\hat{p}",
+                  "tex": "\\hat{p}"
+                }
+              ]
+            },
+            {
+              "text": "모수 p는 알려져 있지 않으므로 \\hat{p}을 추정치로 사용함.",
+              "math": [
+                {
+                  "text": "\\hat{p}",
+                  "tex": "\\hat{p}"
+                }
+              ]
+            },
+            {
+              "text": "SE는 \\sqrt{p(1-p)/n} 임",
+              "math": [
+                {
+                  "text": "\\sqrt{p(1-p)/n}",
+                  "tex": "\\sqrt{\\frac{p(1-p)}{n}}"
+                }
+              ]
+            },
+            {
+              "text": "CI는 \\bar{p}\\pm z_{(1-\\alpha/2)}\\sqrt{\\frac{\\hat{p}(1-\\hat{p})}{n}}\\quad(\\bar{p}\\pm z_{(1-\\alpha/2)}\\text{SE})",
+              "math": [
+                {
+                  "text": "\\bar{p}\\pm z_{(1-\\alpha/2)}\\sqrt{\\frac{\\hat{p}(1-\\hat{p})}{n}}\\quad(\\bar{p}\\pm z_{(1-\\alpha/2)}\\text{SE})",
+                  "tex": "\\bar{p}\\pm z_{(1-\\alpha/2)}\\sqrt{\\frac{\\hat{p}(1-\\hat{p})}{n}}\\quad(\\bar{p}\\pm z_{(1-\\alpha/2)}\\text{SE})"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "t": "h3",
+          "page": 16,
+          "from": "image",
+          "text": "2. 공식"
+        },
+        {
+          "t": "formula",
+          "page": 16,
+          "from": "image",
+          "text": "",
+          "tex": "\\bar{p}\\pm z_{(1-\\alpha/2)}\\sqrt{\\frac{\\hat{p}(1-\\hat{p})}{n}}"
         },
         {
           "t": "figure",
-          "page": 17
+          "page": 16,
+          "src": "kb/figures/bios-06/p16-1.webp",
+          "width": 743,
+          "height": 433,
+          "kind": "text",
+          "rebuilt": "text"
+        },
+        {
+          "t": "h3",
+          "page": 17,
+          "from": "image",
+          "text": "3. 예제"
+        },
+        {
+          "t": "p",
+          "page": 17,
+          "from": "image",
+          "text": "어느 도시 성인 집단을 대상으로 구강 위생의 실행 태도에 관한 조사를 실시하였음. 성인 300명을 면접 조사한 결과 123명이 정기적으로 1년에 2번씩 구강검사를 한다고 대답함. 이 자료에 대한 95% 신뢰구간은?"
+        },
+        {
+          "t": "h3",
+          "page": 17,
+          "from": "image",
+          "text": "4. 계산"
+        },
+        {
+          "t": "list",
+          "page": 17,
+          "from": "image",
+          "items": [
+            {
+              "text": "n수가 크므로 z distribution"
+            },
+            {
+              "text": "n = 300, n(구강검사)=123/300, p^ = 0.41, z = 1.96"
+            },
+            {
+              "text": "SE = 0.028396009,"
+            },
+            {
+              "text": "CI = 0.354343822, 0.465656"
+            }
+          ]
+        },
+        {
+          "t": "try",
+          "page": 17,
+          "id": "bios-06-oral",
+          "title": "구강검사 비율의 95% 신뢰구간",
+          "code": "n <- 300; p <- 123 / n\nz <- qnorm(0.975)\nse <- sqrt(p * (1 - p) / n)\nc(p = p, se = se, lower = p - z * se, upper = p + z * se)",
+          "answer": "         p         se      lower      upper \n0.41000000 0.02839601 0.35434484 0.46565516 ",
+          "checks": [
+            "0.02839601",
+            "0.35434484",
+            "0.46565516"
+          ]
+        },
+        {
+          "t": "figure",
+          "page": 17,
+          "src": "kb/figures/bios-06/p17-1.webp",
+          "width": 743,
+          "height": 375,
+          "kind": "text",
+          "rebuilt": "text"
         }
       ]
     },
@@ -421,16 +975,140 @@
       "basis": "number",
       "body": [
         {
-          "t": "figure",
-          "page": 18
+          "t": "h3",
+          "page": 18,
+          "from": "image",
+          "text": "1. 개요"
+        },
+        {
+          "t": "list",
+          "page": 18,
+          "from": "image",
+          "items": [
+            {
+              "text": "두 모집단 비율의 차이의 규모는 자주 연구 대상이 됨. 다른 연령집단, 다른 경제 집단, 다른 진단 집단의 비율의 차이는 자주 조사 대상이 됨."
+            },
+            {
+              "text": "두 모집단의 비율의 차이의 불편추정치는 표본비율의 차이인 p1-p2로 표현됨."
+            },
+            {
+              "text": "정규분포 : n1과 n2가 크고 모집단 비율이 0이나 1에 아주 가깝지 않을 때 중심극한 정리가 적용됨."
+            }
+          ]
         },
         {
           "t": "figure",
-          "page": 19
+          "page": 18,
+          "src": "kb/figures/bios-06/p18-1.webp",
+          "width": 743,
+          "height": 236,
+          "kind": "text",
+          "rebuilt": "text"
+        },
+        {
+          "t": "h3",
+          "page": 19,
+          "from": "image",
+          "text": "2. 공식"
+        },
+        {
+          "t": "list",
+          "page": 19,
+          "from": "image",
+          "items": [
+            {
+              "text": "추정치의 표준오차(SE) : 추정치의 표준오차는 알려져 있지 않으므로 다음에 의해 구함."
+            }
+          ]
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "\\sigma_{\\hat{p}_1-\\hat{p}_2}=\\sqrt{\\frac{\\hat{p}_1(1-\\hat{p}_1)}{n_1}+\\frac{\\hat{p}_2(1-\\hat{p}_2)}{n_2}}",
+          "page": 19,
+          "from": "image"
+        },
+        {
+          "t": "list",
+          "page": 19,
+          "from": "image",
+          "items": [
+            {
+              "text": "신뢰구간(CI) : p1-p2의 100(1-α)는 다음과 같음"
+            }
+          ]
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "(\\hat{p}_1-\\hat{p}_2)\\pm z_{(1-\\alpha/2)}\\sqrt{\\frac{\\hat{p}_1(1-\\hat{p}_1)}{n_1}+\\frac{\\hat{p}_2(1-\\hat{p}_2)}{n_2}}=(\\hat{p}_1-\\hat{p}_2)\\pm z_{(1-\\alpha/2)}\\text{SE}",
+          "page": 19,
+          "from": "image"
         },
         {
           "t": "figure",
-          "page": 20
+          "page": 19,
+          "src": "kb/figures/bios-06/p19-1.webp",
+          "width": 743,
+          "height": 254,
+          "kind": "text",
+          "rebuilt": "text"
+        },
+        {
+          "t": "h3",
+          "page": 20,
+          "from": "image",
+          "text": "3. 예제"
+        },
+        {
+          "t": "p",
+          "page": 20,
+          "from": "image",
+          "text": "어떤 질병으로 고생하는 환자의 평균 회복시간이 두 가지 치료법에 따라 차이가 있는지 보려고 함. 200명의 환자를 확률적으로 동일한 수의 두 집단으로 구분하였음. 첫 번째 집단에는 표준형의 치료법을 사용한 결과 78명이 3일 이내 회복하였음. 다른 치료법을 사용한 결과는 90명이 3일 이내 회복하였음. 두 치료군의 3일 이내에 회복 비율간의 차이에 대한 참값을 추정하고 95% 신뢰구간을 구하시오."
+        },
+        {
+          "t": "h3",
+          "page": 20,
+          "from": "image",
+          "text": "4. 계산"
+        },
+        {
+          "t": "list",
+          "page": 20,
+          "from": "image",
+          "items": [
+            {
+              "text": "n1=78, n2=90, p1=(78/100), p2=(90/100), p1-p2=0.12, z=1.96"
+            },
+            {
+              "text": "SE = 0.0511468"
+            },
+            {
+              "text": "CI = 0.01975, 0.2202"
+            }
+          ]
+        },
+        {
+          "t": "try",
+          "page": 20,
+          "id": "bios-06-recovery",
+          "title": "두 치료법 회복 비율 차이의 95% 신뢰구간",
+          "code": "p1 <- 90 / 100; p2 <- 78 / 100; n1 <- 100; n2 <- 100\nz <- qnorm(0.975)\nse <- sqrt(p1 * (1 - p1) / n1 + p2 * (1 - p2) / n2)\nc(diff = p1 - p2, se = se, lower = p1 - p2 - z * se, upper = p1 - p2 + z * se)",
+          "answer": "      diff         se      lower      upper \n0.12000000 0.05114685 0.01975402 0.22024598 ",
+          "checks": [
+            "0.05114685",
+            "0.01975402",
+            "0.22024598"
+          ]
+        },
+        {
+          "t": "figure",
+          "page": 20,
+          "src": "kb/figures/bios-06/p20-1.webp",
+          "width": 742,
+          "height": 395,
+          "kind": "text",
+          "rebuilt": "text"
         }
       ]
     },
@@ -453,7 +1131,16 @@
   "generated": {
     "by": "converter",
     "date": "2026-12-29",
-    "digest": "0029f881df386bc5"
+    "digest": "73f05b2adba202ae"
   },
-  "updated": "2026-12-29"
+  "updated": "2026-12-29",
+  "math": {
+    "by": "Claude Code (편집 시안)",
+    "date": "2026-12-29"
+  },
+  "edited": {
+    "by": "Claude Code (편집 시안)",
+    "date": "2026-12-29",
+    "rules": "verbatim"
+  }
 }

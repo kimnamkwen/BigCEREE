@@ -146,7 +146,12 @@
         },
         {
           "t": "p",
-          "text": "연구 종료시 이 환자가 아직 재발이 없는 정보만 있으며 그 후 재발 시점모름 6. Censored data가 생기는 이유",
+          "text": "연구 종료시 이 환자가 아직 재발이 없는 정보만 있으며 그 후 재발 시점모름",
+          "page": 7
+        },
+        {
+          "t": "h4",
+          "text": "6. Censored data가 생기는 이유",
           "page": 7
         },
         {
@@ -176,12 +181,313 @@
           "page": 7
         },
         {
-          "t": "figure",
-          "page": 7
+          "t": "diagram",
+          "page": 7,
+          "from": "image",
+          "spec": {
+            "type": "timeline",
+            "title": "연구 시작, 종료, 관해 시점",
+            "points": [
+              "Study start",
+              "Study end",
+              "Remission"
+            ]
+          }
         },
         {
           "t": "figure",
-          "page": 8
+          "page": 7,
+          "src": "kb/figures/bios-13/p07-1.webp",
+          "width": 397,
+          "height": 91,
+          "kind": "diagram",
+          "rebuilt": "svg"
+        },
+        {
+          "t": "p",
+          "text": "× event, ○ censored",
+          "page": 8,
+          "from": "image"
+        },
+        {
+          "t": "chart",
+          "page": 8,
+          "from": "image",
+          "spec": {
+            "type": "line",
+            "title": "모든 대상자의 추적이 같은 시점에서 시작되는 경우",
+            "x": [
+              -0.3,
+              11.6
+            ],
+            "y": [
+              0.4,
+              5.6
+            ],
+            "xTicks": [],
+            "yTicks": [],
+            "xLabel": "Time",
+            "legend": false,
+            "width": 360,
+            "height": 220,
+            "series": [
+              {
+                "name": "추적",
+                "line": false,
+                "points": [
+                  [
+                    0,
+                    1
+                  ]
+                ]
+              }
+            ],
+            "segments": [
+              {
+                "from": [
+                  0,
+                  5
+                ],
+                "to": [
+                  6.9,
+                  5
+                ]
+              },
+              {
+                "from": [
+                  0,
+                  4
+                ],
+                "to": [
+                  9.5,
+                  4
+                ]
+              },
+              {
+                "from": [
+                  0,
+                  3
+                ],
+                "to": [
+                  4.4,
+                  3
+                ]
+              },
+              {
+                "from": [
+                  0,
+                  2
+                ],
+                "to": [
+                  8.5,
+                  2
+                ]
+              },
+              {
+                "from": [
+                  0,
+                  1
+                ],
+                "to": [
+                  6.5,
+                  1
+                ]
+              },
+              {
+                "from": [
+                  10,
+                  0.4
+                ],
+                "to": [
+                  10,
+                  5.6
+                ]
+              }
+            ],
+            "notes": [
+              {
+                "x": 7.15,
+                "y": 5,
+                "text": "×",
+                "anchor": "start"
+              },
+              {
+                "x": 9.75,
+                "y": 4,
+                "text": "○",
+                "anchor": "start"
+              },
+              {
+                "x": 4.65,
+                "y": 3,
+                "text": "○",
+                "anchor": "start"
+              },
+              {
+                "x": 8.75,
+                "y": 2,
+                "text": "×",
+                "anchor": "start"
+              },
+              {
+                "x": 6.75,
+                "y": 1,
+                "text": "×",
+                "anchor": "start"
+              },
+              {
+                "x": 10.15,
+                "y": 0.6,
+                "text": "연구 종료시점",
+                "anchor": "start"
+              }
+            ]
+          },
+          "caption": "선의 길이와 위치는 근삿값"
+        },
+        {
+          "t": "chart",
+          "spec": {
+            "type": "line",
+            "title": "모든 대상자의 추적이 각기 다른(calendar time) 시점에서부터 시작되는 경우",
+            "x": [
+              -0.3,
+              11.6
+            ],
+            "y": [
+              0.4,
+              5.6
+            ],
+            "xTicks": [],
+            "yTicks": [],
+            "xLabel": "Time",
+            "legend": false,
+            "width": 360,
+            "height": 220,
+            "series": [
+              {
+                "name": "추적",
+                "line": false,
+                "points": [
+                  [
+                    0,
+                    1
+                  ]
+                ]
+              }
+            ],
+            "segments": [
+              {
+                "from": [
+                  0,
+                  5
+                ],
+                "to": [
+                  7,
+                  5
+                ]
+              },
+              {
+                "from": [
+                  4.1,
+                  4
+                ],
+                "to": [
+                  9.7,
+                  4
+                ]
+              },
+              {
+                "from": [
+                  2.2,
+                  3
+                ],
+                "to": [
+                  4.5,
+                  3
+                ]
+              },
+              {
+                "from": [
+                  0,
+                  2
+                ],
+                "to": [
+                  8.6,
+                  2
+                ]
+              },
+              {
+                "from": [
+                  4.2,
+                  1
+                ],
+                "to": [
+                  6.7,
+                  1
+                ]
+              },
+              {
+                "from": [
+                  10,
+                  0.4
+                ],
+                "to": [
+                  10,
+                  5.6
+                ]
+              }
+            ],
+            "notes": [
+              {
+                "x": 7.25,
+                "y": 5,
+                "text": "×",
+                "anchor": "start"
+              },
+              {
+                "x": 9.95,
+                "y": 4,
+                "text": "○",
+                "anchor": "start"
+              },
+              {
+                "x": 4.75,
+                "y": 3,
+                "text": "○",
+                "anchor": "start"
+              },
+              {
+                "x": 8.85,
+                "y": 2,
+                "text": "×",
+                "anchor": "start"
+              },
+              {
+                "x": 6.95,
+                "y": 1,
+                "text": "×",
+                "anchor": "start"
+              },
+              {
+                "x": 10.15,
+                "y": 0.6,
+                "text": "연구 종료시점",
+                "anchor": "start"
+              }
+            ]
+          },
+          "page": 8,
+          "from": "image"
+        },
+        {
+          "t": "figure",
+          "page": 8,
+          "src": "kb/figures/bios-13/p08-1.webp",
+          "width": 752,
+          "height": 272,
+          "kind": "chart",
+          "rebuilt": "svg"
         },
         {
           "t": "h4",
@@ -196,20 +502,9 @@
               "level": 0
             },
             {
-              "text": "Left censoring : 이미 질병에 노출된 후 test를 통해 확인되면 좌측은 관찰",
+              "text": "Left censoring : 이미 질병에 노출된 후 test를 통해 확인되면 좌측은 관찰 시점에서부터 censoring 된 시간임.",
               "level": 0
-            }
-          ],
-          "page": 9
-        },
-        {
-          "t": "p",
-          "text": "시점에서부터 censoring 된 시간임.",
-          "page": 9
-        },
-        {
-          "t": "list",
-          "items": [
+            },
             {
               "text": "Interval censoring",
               "level": 0
@@ -218,49 +513,74 @@
           "page": 9
         },
         {
-          "t": "p",
+          "t": "h4",
           "text": "9. Survival data 구성 (T, δ)",
-          "page": 10
-        },
-        {
-          "t": "p",
-          "text": "T : 연구에 등록된 이후의 시간",
-          "page": 10
-        },
-        {
-          "t": "p",
-          "text": "δ : 실패에 대한 지표 (δ=1 사건이 발생한 경우, δ=0 time censoring 한 경우)",
-          "page": 10
-        },
-        {
-          "t": "p",
-          "text": "U : true survival time",
-          "page": 10
-        },
-        {
-          "t": "p",
-          "text": "V : potential censoring time",
-          "page": 10
+          "page": 10,
+          "math": [
+            {
+              "text": "(T, δ)",
+              "tex": "(T, \\delta)"
+            }
+          ]
         },
         {
           "t": "list",
+          "page": 10,
           "items": [
             {
-              "text": "Observed survival time : T = min(U, V)",
+              "text": "T : 연구에 등록된 이후의 시간",
               "level": 0
+            },
+            {
+              "text": "δ : 실패에 대한 지표 (δ=1 사건이 발생한 경우, δ=0 time censoring 한 경우)",
+              "level": 0,
+              "math": [
+                {
+                  "text": "δ=1",
+                  "tex": "\\delta = 1"
+                },
+                {
+                  "text": "δ=0",
+                  "tex": "\\delta = 0"
+                }
+              ]
+            },
+            {
+              "text": "U : true survival time",
+              "level": 0
+            },
+            {
+              "text": "V : potential censoring time",
+              "level": 0
+            },
+            {
+              "text": "Observed survival time : T = min(U, V)",
+              "level": 0,
+              "math": [
+                {
+                  "text": "T = min(U, V)",
+                  "tex": "T = \\min(U, V)"
+                }
+              ]
             }
-          ],
-          "page": 10
+          ]
         },
         {
           "t": "p",
           "text": "δ = 1, if U ≦ V(When event is observed)",
-          "page": 10
+          "page": 10,
+          "math": [
+            {
+              "text": "δ = 1, if U ≦ V",
+              "tex": "\\delta = 1,\\ \\text{if } U \\le V"
+            }
+          ]
         },
         {
           "t": "formula",
           "text": "δ = 0 , if U>V",
-          "page": 10
+          "page": 10,
+          "tex": "\\delta = 0,\\ \\text{if } U > V"
         },
         {
           "t": "h3",
@@ -268,7 +588,7 @@
           "page": 11
         },
         {
-          "t": "p",
+          "t": "h4",
           "text": "1. data 사례",
           "page": 11
         },
@@ -285,30 +605,14 @@
               "level": 0
             },
             {
-              "text": "Placebo (21 patients) : 1, 1, 2, 2, 3, 4, 4, 5, 5, 8, 8, 8, 8, 11, 11, 12, 12 15, 17, 22,",
+              "text": "Placebo (21 patients) : 1, 1, 2, 2, 3, 4, 4, 5, 5, 8, 8, 8, 8, 11, 11, 12, 12 15, 17, 22, 23",
               "level": 0
-            }
-          ],
-          "page": 11
-        },
-        {
-          "t": "p",
-          "text": "23",
-          "page": 11
-        },
-        {
-          "t": "list",
-          "items": [
+            },
             {
-              "text": "Treatment (21 patients) : 6, 6, 6, 6+, 7+, 9+, 10, 10+, 11+, 13, 16+, 17+, 19+,",
+              "text": "Treatment (21 patients) : 6, 6, 6, 6+, 7+, 9+, 10, 10+, 11+, 13, 16+, 17+, 19+, 20+, 22, 23, 25+, 32+, 32+, 34+, 35+",
               "level": 0
             }
           ],
-          "page": 11
-        },
-        {
-          "t": "p",
-          "text": "20+, 22, 23, 25+, 32+, 32+, 34+, 35+",
           "page": 11
         },
         {
@@ -318,7 +622,11 @@
         },
         {
           "t": "figure",
-          "page": 12
+          "page": 12,
+          "src": "kb/figures/bios-13/p12-1.webp",
+          "width": 706,
+          "height": 476,
+          "kind": "screen"
         },
         {
           "t": "h4",
@@ -333,64 +641,26 @@
               "level": 0
             },
             {
-              "text": "만일 +가 하나라도 있다면 censoring이 있다는 의미이므로 생존분석을 해",
+              "text": "만일 +가 하나라도 있다면 censoring이 있다는 의미이므로 생존분석을 해야 함.",
               "level": 0
-            }
-          ],
-          "page": 13
-        },
-        {
-          "t": "p",
-          "text": "야 함.",
-          "page": 13
-        },
-        {
-          "t": "list",
-          "items": [
+            },
             {
               "text": "censoring이 있다면 누가 먼저 relapse 되었는지 알 수 없음.",
               "level": 0
             },
             {
-              "text": "그럼 event가 있었는지 없었는지에 따라 binary outcome으로 간주하여 로지",
+              "text": "그럼 event가 있었는지 없었는지에 따라 binary outcome으로 간주하여 로지스틱 회귀분석을 할 수 없는가?",
               "level": 0
-            }
-          ],
-          "page": 13
-        },
-        {
-          "t": "p",
-          "text": "스틱 회귀분석을 할 수 없는가?",
-          "page": 13
-        },
-        {
-          "t": "list",
-          "items": [
+            },
             {
-              "text": "불가능하지는 않으나, 이 경우에는 survival time 자체에도 정보가 많이 있",
+              "text": "불가능하지는 않으나, 이 경우에는 survival time 자체에도 정보가 많이 있으므로 그 정보를 활용하는 분석 기법이 필요함.",
               "level": 0
-            }
-          ],
-          "page": 13
-        },
-        {
-          "t": "p",
-          "text": "으므로 그 정보를 활용하는 분석 기법이 필요함.",
-          "page": 13
-        },
-        {
-          "t": "list",
-          "items": [
+            },
             {
-              "text": "또한 모든 사람의 추적기간이 같으면 문제가 없으나, 사람들에 따라 등록",
+              "text": "또한 모든 사람의 추적기간이 같으면 문제가 없으나, 사람들에 따라 등록 시점이 틀리므로, follow up 기간 틀리므로 재발 시간 공평하게 측정 안됨",
               "level": 0
             }
           ],
-          "page": 13
-        },
-        {
-          "t": "p",
-          "text": "시점이 틀리므로, follow up 기간 틀리므로 재발 시간 공평하게 측정 안됨13",
           "page": 13
         },
         {
@@ -426,30 +696,14 @@
           "t": "list",
           "items": [
             {
-              "text": "임상연구에서 탈락자가 임상시험약의 독성에 의해 나타났거나, 증상의",
+              "text": "임상연구에서 탈락자가 임상시험약의 독성에 의해 나타났거나, 증상의 악화에 의해 나타난 경우",
               "level": 0
-            }
-          ],
-          "page": 14
-        },
-        {
-          "t": "p",
-          "text": "악화에 의해 나타난 경우",
-          "page": 14
-        },
-        {
-          "t": "list",
-          "items": [
+            },
             {
-              "text": "informative censoring : censoring과 outcome이 연관성 있는 경우는 복잡한",
+              "text": "informative censoring : censoring과 outcome이 연관성 있는 경우는 복잡한 방법으로 분석해야 함. 내가 보고자 하는 변수와 상관관계가 없으며, 그냥 Kaplan-Meier의 방법으로 분석하면 됨.",
               "level": 0
             }
           ],
-          "page": 14
-        },
-        {
-          "t": "p",
-          "text": "방법으로 분석해야 함. 내가 보고자 하는 변수와 상관관계가 없으며, 그냥 Kaplan-Meier의 방법으로 분석하면 됨.",
           "page": 14
         }
       ]
@@ -476,60 +730,22 @@
               "level": 0
             },
             {
-              "text": "특정 시점에서 생존 함수를 평가할 수 있고 위험 대상수와 사망과 같은 사",
+              "text": "특정 시점에서 생존 함수를 평가할 수 있고 위험 대상수와 사망과 같은 사건(event)수 그리고 중도 절단(censoring) 수를 표시하게 됨.",
               "level": 0
-            }
-          ],
-          "page": 15
-        },
-        {
-          "t": "p",
-          "text": "건(event)수 그리고 중도 절단(censoring) 수를 표시하게 됨.",
-          "page": 15
-        },
-        {
-          "t": "list",
-          "items": [
+            },
             {
-              "text": "이론적으로는 나중에 살펴볼 Kaplan-Meire 생존 추정치에 뒤처지지만, 시",
+              "text": "이론적으로는 나중에 살펴볼 Kaplan-Meire 생존 추정치에 뒤처지지만, 시간 간격이 짧다면 결과는 거의 비슷하게 나옴.",
               "level": 0
-            }
-          ],
-          "page": 15
-        },
-        {
-          "t": "p",
-          "text": "간 간격이 짧다면 결과는 거의 비슷하게 나옴.",
-          "page": 15
-        },
-        {
-          "t": "list",
-          "items": [
+            },
             {
-              "text": "만일 정한 시간 간격 내에 사건 수를 위치시킬 수 있다면 이 방법이 선호됨.",
+              "text": "만일 정한 시간 간격 내에 사건 수를 위치시킬 수 있다면 이 방법이 선호됨. 예를 들면 어떤 질병에 대해 검진을 받게 되어 해당 기간 동안 질병 발생이 있는지 없는지 아는 경우에 해당됨.",
               "level": 0
-            }
-          ],
-          "page": 15
-        },
-        {
-          "t": "p",
-          "text": "예를 들면 어떤 질병에 대해 검진을 받게 되어 해당 기간 동안 질병 발생이 있는지 없는지 아는 경우에 해당됨.",
-          "page": 15
-        },
-        {
-          "t": "list",
-          "items": [
+            },
             {
-              "text": "K-M 방법과 비슷함. risk set마다 구하지 말고 지정한 interval 마다 보여 달",
+              "text": "K-M 방법과 비슷함. risk set마다 구하지 말고 지정한 interval 마다 보여 달라.",
               "level": 0
             }
           ],
-          "page": 15
-        },
-        {
-          "t": "p",
-          "text": "라.",
           "page": 15
         },
         {
@@ -541,20 +757,279 @@
           "t": "list",
           "items": [
             {
-              "text": "12주(3개월)의 생존 확률은 rx투여 안 받은 군에서는 19%이고, rx 투여 받은",
+              "text": "12주(3개월)의 생존 확률은 rx투여 안 받은 군에서는 19%이고, rx 투여 받은 군에서는 74%임.",
               "level": 0
             }
           ],
           "page": 16
         },
         {
-          "t": "p",
-          "text": "군에서는 74%임.",
-          "page": 16
+          "t": "table",
+          "page": 16,
+          "from": "image",
+          "rows": [
+            [
+              "",
+              "Interval",
+              "Beg. Total",
+              "Deaths",
+              "Lost",
+              "Survival",
+              "Death pro.",
+              "Cond.death prob.",
+              "Cumdeath pro",
+              "Survival"
+            ],
+            [
+              "rx = 0",
+              "0",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "1"
+            ],
+            [
+              "",
+              "0 4",
+              "21",
+              "7",
+              "0",
+              "0.6667",
+              "0.3333",
+              "0.3333",
+              "0.3333",
+              "0.6667"
+            ],
+            [
+              "",
+              "4 8",
+              "14",
+              "6",
+              "0",
+              "0.3810",
+              "0.4286",
+              "0.2857",
+              "0.6190",
+              "0.3810"
+            ],
+            [
+              "",
+              "8 12",
+              "8",
+              "4",
+              "0",
+              "0.1905",
+              "0.5000",
+              "0.1905",
+              "0.8095",
+              "0.1905"
+            ],
+            [
+              "",
+              "12 16",
+              "4",
+              "1",
+              "0",
+              "0.1429",
+              "0.2500",
+              "0.0476",
+              "0.8571",
+              "0.1429"
+            ],
+            [
+              "",
+              "16 20",
+              "3",
+              "1",
+              "0",
+              "0.0952",
+              "0.3333",
+              "0.0476",
+              "0.9048",
+              "0.0952"
+            ],
+            [
+              "",
+              "20 24",
+              "2",
+              "2",
+              "0",
+              "0.0000",
+              "1.0000",
+              "0.0952",
+              "1.0000",
+              "0.0000"
+            ],
+            [
+              "",
+              "24 28",
+              "0",
+              "0",
+              "0",
+              "#DIV/0!",
+              "#DIV/0!",
+              "#DIV/0!",
+              "#DIV/0!",
+              "#DIV/0!"
+            ],
+            [
+              "",
+              "28 32",
+              "0",
+              "0",
+              "0",
+              "#DIV/0!",
+              "#DIV/0!",
+              "#DIV/0!",
+              "#DIV/0!",
+              "#DIV/0!"
+            ],
+            [
+              "",
+              "32 36",
+              "0",
+              "0",
+              "0",
+              "#DIV/0!",
+              "#DIV/0!",
+              "#DIV/0!",
+              "#DIV/0!",
+              "#DIV/0!"
+            ],
+            [
+              "rx = 1",
+              "1",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "1.0000"
+            ],
+            [
+              "",
+              "0 4",
+              "21",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0.0000",
+              "1.0000"
+            ],
+            [
+              "",
+              "4 8",
+              "21",
+              "4",
+              "1",
+              "0.8049",
+              "0.1951",
+              "0.1951",
+              "0.1951",
+              "0.8049"
+            ],
+            [
+              "",
+              "8 12",
+              "16",
+              "1",
+              "3",
+              "0.7494",
+              "0.0690",
+              "0.0555",
+              "0.2506",
+              "0.7494"
+            ],
+            [
+              "",
+              "12 16",
+              "12",
+              "2",
+              "0",
+              "0.6245",
+              "0.1667",
+              "0.1249",
+              "0.3755",
+              "0.6245"
+            ],
+            [
+              "",
+              "16 20",
+              "10",
+              "1",
+              "2",
+              "0.5551",
+              "0.1111",
+              "0.0694",
+              "0.4449",
+              "0.5551"
+            ],
+            [
+              "",
+              "20 24",
+              "7",
+              "2",
+              "0",
+              "0.3965",
+              "0.2857",
+              "0.1586",
+              "0.6035",
+              "0.3965"
+            ],
+            [
+              "",
+              "24 28",
+              "5",
+              "1",
+              "0",
+              "0.3172",
+              "0.2000",
+              "0.0793",
+              "0.6828",
+              "0.3172"
+            ],
+            [
+              "",
+              "28 32",
+              "4",
+              "0",
+              "2",
+              "0.3172",
+              "0.0000",
+              "0.0000",
+              "0.6828",
+              "0.3172"
+            ],
+            [
+              "",
+              "32 36",
+              "2",
+              "0",
+              "2",
+              "0.3172",
+              "0.0000",
+              "0.0000",
+              "0.6828",
+              "0.3172"
+            ]
+          ]
         },
         {
           "t": "figure",
-          "page": 16
+          "page": 16,
+          "src": "kb/figures/bios-13/p16-1.webp",
+          "width": 624,
+          "height": 377,
+          "kind": "table",
+          "rebuilt": "table"
         }
       ]
     },
@@ -577,12 +1052,441 @@
           "page": 17
         },
         {
-          "t": "figure",
-          "page": 17
+          "t": "h4",
+          "page": 17,
+          "from": "image",
+          "text": "1. Risk set"
+        },
+        {
+          "t": "list",
+          "page": 17,
+          "from": "image",
+          "items": [
+            {
+              "text": "risk set을 그려서 보는 것을 설명함"
+            }
+          ]
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "\\widehat{P_{(1)}} = \\frac{\\text{투입 환자 수} - \\text{첫 기간에 사망한 환자수}}{\\text{투입 환자수}}",
+          "page": 17,
+          "from": "image"
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "\\widehat{P_{(11)}} = \\frac{\\text{11번째 기간에 투입한 환자수} - \\text{11번째 기간에 사망한 환자수}}{\\text{11번째 기간에 투입한 환자수}}",
+          "page": 17,
+          "from": "image"
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "\\widehat{P_{(j)}} = \\frac{n_j - d_j}{n_j} = 1 - \\hat{q}_j",
+          "page": 17,
+          "from": "image"
+        },
+        {
+          "t": "list",
+          "page": 17,
+          "from": "image",
+          "items": [
+            {
+              "text": "j = risk set의 time"
+            },
+            {
+              "text": "n = 위험 군"
+            },
+            {
+              "text": "d = 사망 군"
+            }
+          ]
         },
         {
           "t": "figure",
-          "page": 18
+          "page": 17,
+          "src": "kb/figures/bios-13/p17-1.webp",
+          "width": 750,
+          "height": 372,
+          "kind": "text",
+          "rebuilt": "text"
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "격자선에 cross 하는 사람만 분모에 들어감"
+            },
+            {
+              "text": "동그라미 표시 - censoring"
+            },
+            {
+              "text": "X 표시 - 사망 혹 event 발생"
+            }
+          ],
+          "page": 18,
+          "from": "image"
+        },
+        {
+          "t": "chart",
+          "spec": {
+            "type": "line",
+            "title": "Kaplan-Meier Curve",
+            "x": [
+              0,
+              6.6
+            ],
+            "y": [
+              0,
+              1.05
+            ],
+            "xTicks": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "yTicks": [
+              0,
+              0.2,
+              0.4,
+              0.6,
+              0.8,
+              1
+            ],
+            "format": 1,
+            "xFormat": 0,
+            "xLabel": "시간(개월)",
+            "yLabel": "생존율",
+            "legend": false,
+            "width": 460,
+            "height": 240,
+            "series": [
+              {
+                "name": "생존율",
+                "step": true,
+                "color": 1,
+                "points": [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    1,
+                    0.8
+                  ],
+                  [
+                    3,
+                    0.6
+                  ],
+                  [
+                    5,
+                    0.3
+                  ],
+                  [
+                    6,
+                    0.3
+                  ]
+                ]
+              }
+            ]
+          },
+          "page": 18,
+          "from": "image",
+          "interactive": {
+            "kind": "km",
+            "params": {
+              "patients": [
+                [
+                  3,
+                  1
+                ],
+                [
+                  5,
+                  1
+                ],
+                [
+                  4,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ],
+                [
+                  6,
+                  0
+                ]
+              ]
+            }
+          },
+          "caption": "가정: 환자 5명, 사망 1, 3, 5개월, 중도절단 4, 6개월",
+          "before": [
+            {
+              "type": "line",
+              "title": "환자별 추적",
+              "x": [
+                -0.6,
+                6.6
+              ],
+              "y": [
+                0.4,
+                5.6
+              ],
+              "xTicks": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "yTicks": [],
+              "xFormat": 0,
+              "xLabel": "시간(개월)",
+              "legend": false,
+              "width": 460,
+              "height": 240,
+              "series": [
+                {
+                  "name": "추적",
+                  "line": false,
+                  "points": [
+                    [
+                      0,
+                      1
+                    ]
+                  ]
+                }
+              ],
+              "segments": [
+                {
+                  "from": [
+                    0,
+                    5
+                  ],
+                  "to": [
+                    3,
+                    5
+                  ]
+                },
+                {
+                  "from": [
+                    0,
+                    4
+                  ],
+                  "to": [
+                    5,
+                    4
+                  ]
+                },
+                {
+                  "from": [
+                    0,
+                    3
+                  ],
+                  "to": [
+                    4,
+                    3
+                  ]
+                },
+                {
+                  "from": [
+                    0,
+                    2
+                  ],
+                  "to": [
+                    1,
+                    2
+                  ]
+                },
+                {
+                  "from": [
+                    0,
+                    1
+                  ],
+                  "to": [
+                    6,
+                    1
+                  ]
+                },
+                {
+                  "from": [
+                    1,
+                    0.4
+                  ],
+                  "to": [
+                    1,
+                    5.4
+                  ],
+                  "dashed": true
+                },
+                {
+                  "from": [
+                    2,
+                    0.4
+                  ],
+                  "to": [
+                    2,
+                    5.4
+                  ],
+                  "dashed": true
+                },
+                {
+                  "from": [
+                    3,
+                    0.4
+                  ],
+                  "to": [
+                    3,
+                    5.4
+                  ],
+                  "dashed": true
+                },
+                {
+                  "from": [
+                    4,
+                    0.4
+                  ],
+                  "to": [
+                    4,
+                    5.4
+                  ],
+                  "dashed": true
+                },
+                {
+                  "from": [
+                    5,
+                    0.4
+                  ],
+                  "to": [
+                    5,
+                    5.4
+                  ],
+                  "dashed": true
+                },
+                {
+                  "from": [
+                    6,
+                    0.4
+                  ],
+                  "to": [
+                    6,
+                    5.4
+                  ],
+                  "dashed": true
+                }
+              ],
+              "notes": [
+                {
+                  "x": 3,
+                  "y": 5,
+                  "text": "×"
+                },
+                {
+                  "x": 5,
+                  "y": 4,
+                  "text": "×"
+                },
+                {
+                  "x": 4,
+                  "y": 3,
+                  "text": "○"
+                },
+                {
+                  "x": 1,
+                  "y": 2,
+                  "text": "×"
+                },
+                {
+                  "x": 6,
+                  "y": 1,
+                  "text": "○"
+                },
+                {
+                  "x": -0.35,
+                  "y": 5,
+                  "text": "환자 1",
+                  "anchor": "end"
+                },
+                {
+                  "x": -0.35,
+                  "y": 4,
+                  "text": "환자 2",
+                  "anchor": "end"
+                },
+                {
+                  "x": -0.35,
+                  "y": 3,
+                  "text": "환자 3",
+                  "anchor": "end"
+                },
+                {
+                  "x": -0.35,
+                  "y": 2,
+                  "text": "환자 4",
+                  "anchor": "end"
+                },
+                {
+                  "x": -0.35,
+                  "y": 1,
+                  "text": "환자 5",
+                  "anchor": "end"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "t": "h4",
+          "page": 18,
+          "from": "image",
+          "text": "각 개월의 생존율"
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "\\begin{aligned} \\text{1개월} &= \\frac{5-1}{5} = 0.8 \\\\ \\text{3개월} &= \\frac{4-1}{4} \\\\ \\text{5개월} &= \\frac{2-1}{2} \\end{aligned}",
+          "page": 18,
+          "from": "image"
+        },
+        {
+          "t": "p",
+          "page": 18,
+          "from": "image",
+          "text": "2개월, 4개월, 6개월 : censoring 되므로 계산 안함"
+        },
+        {
+          "t": "p",
+          "page": 18,
+          "from": "image",
+          "text": "6개월 누적 생존확률 : 조건부 확률이 됨. 각 개월의 확률을 곱해서 계산함."
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "\\left(\\frac{4}{5}\\right) \\times \\left(\\frac{3}{4}\\right) \\times \\left(\\frac{1}{2}\\right)",
+          "page": 18,
+          "from": "image"
+        },
+        {
+          "t": "p",
+          "page": 18,
+          "from": "image",
+          "text": "Median survival time : 생존 확률이 50%가 되는 시점"
+        },
+        {
+          "t": "figure",
+          "page": 18,
+          "src": "kb/figures/bios-13/p18-1.webp",
+          "width": 750,
+          "height": 468,
+          "kind": "chart",
+          "rebuilt": "svg"
         },
         {
           "t": "h3",
@@ -600,8 +1504,33 @@
           "page": 19
         },
         {
+          "t": "formula",
+          "text": "",
+          "tex": "\\widehat{p_{(t)}} = \\prod_{j/t(j) \\le 1} \\widehat{p_{(j)}} = \\prod_{j/t(j) \\le 1} \\frac{n_j - d_j}{n_j}",
+          "page": 19,
+          "from": "image"
+        },
+        {
+          "t": "list",
+          "page": 19,
+          "from": "image",
+          "items": [
+            {
+              "text": "재발 추정 확률은 시간 t에 대한 그래프로 표시됨."
+            },
+            {
+              "text": "event발생 시점마다 변수가 뚝뚝 떨어지는 step function의 형태"
+            }
+          ]
+        },
+        {
           "t": "figure",
-          "page": 19
+          "page": 19,
+          "src": "kb/figures/bios-13/p19-1.webp",
+          "width": 750,
+          "height": 172,
+          "kind": "text",
+          "rebuilt": "text"
         },
         {
           "t": "h3",
@@ -609,12 +1538,139 @@
           "page": 20
         },
         {
-          "t": "figure",
-          "page": 20
+          "t": "code",
+          "page": 20,
+          "from": "image",
+          "text": "> km_fit <- survfit(Surv(survt, status) ~ rx, data = leukemia)\n> summary(km_fit)\nCall: survfit(formula = Surv(survt, status) ~ rx, data = leukemia)\n\n                rx=0\n time n.risk n.event survival std.err lower 95% CI upper 95% CI\n    1     21       2   0.9048  0.0641      0.78754        1.000\n    2     19       2   0.8095  0.0857      0.65785        0.996\n    3     17       1   0.7619  0.0929      0.59988        0.968\n    4     16       2   0.6667  0.1029      0.49268        0.902\n    5     14       2   0.5714  0.1080      0.39455        0.828\n    8     12       4   0.3810  0.1060      0.22085        0.657\n   11      8       2   0.2857  0.0986      0.14529        0.562\n   12      6       2   0.1905  0.0857      0.07887        0.460\n   15      4       1   0.1429  0.0764      0.05011        0.407\n   17      3       1   0.0952  0.0641      0.02549        0.356\n   22      2       1   0.0476  0.0465      0.00703        0.322\n   23      1       1   0.0000     NaN           NA           NA\n\n                rx=1\n time n.risk n.event survival std.err lower 95% CI upper 95% CI\n    6     21       3    0.857  0.0764        0.720        1.000\n    7     17       1    0.807  0.0869        0.653        0.996\n  ..."
         },
         {
           "t": "figure",
-          "page": 21
+          "page": 20,
+          "src": "kb/figures/bios-13/p20-1.webp",
+          "width": 693,
+          "height": 463,
+          "kind": "screen",
+          "rebuilt": "text"
+        },
+        {
+          "t": "chart",
+          "page": 21,
+          "from": "image",
+          "spec": {
+            "type": "line",
+            "title": "Life Table Survival Curve by Treatment Group",
+            "x": [
+              0,
+              36
+            ],
+            "y": [
+              0,
+              1
+            ],
+            "xLabel": "Time",
+            "yLabel": "Survival Probability",
+            "xTicks": [
+              0,
+              5,
+              10,
+              15,
+              20,
+              25,
+              30,
+              35
+            ],
+            "series": [
+              {
+                "name": "Rx0",
+                "points": [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    4,
+                    0.6667
+                  ],
+                  [
+                    8,
+                    0.381
+                  ],
+                  [
+                    12,
+                    0.1905
+                  ],
+                  [
+                    16,
+                    0.1429
+                  ],
+                  [
+                    20,
+                    0.0952
+                  ],
+                  [
+                    24,
+                    0
+                  ]
+                ],
+                "step": true
+              },
+              {
+                "name": "Rx1",
+                "points": [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    4,
+                    0.8049
+                  ],
+                  [
+                    8,
+                    0.7494
+                  ],
+                  [
+                    12,
+                    0.6245
+                  ],
+                  [
+                    16,
+                    0.5551
+                  ],
+                  [
+                    20,
+                    0.3965
+                  ],
+                  [
+                    24,
+                    0.3172
+                  ],
+                  [
+                    28,
+                    0.3172
+                  ],
+                  [
+                    32,
+                    0.3172
+                  ],
+                  [
+                    36,
+                    0.3172
+                  ]
+                ],
+                "step": true
+              }
+            ]
+          }
+        },
+        {
+          "t": "figure",
+          "page": 21,
+          "src": "kb/figures/bios-13/p21-1.webp",
+          "width": 712,
+          "height": 459,
+          "kind": "chart",
+          "rebuilt": "svg"
         },
         {
           "t": "list",
@@ -631,8 +1687,20 @@
           "page": 22
         },
         {
+          "t": "formula",
+          "text": "",
+          "tex": "\\frac{(O_1 - E_1)^2}{E_1} + \\frac{(O_2 - E_2)^2}{E_2}",
+          "page": 22,
+          "from": "image"
+        },
+        {
           "t": "figure",
-          "page": 22
+          "page": 22,
+          "src": "kb/figures/bios-13/p22-1.webp",
+          "width": 522,
+          "height": 87,
+          "kind": "formula",
+          "rebuilt": "tex"
         }
       ]
     },
@@ -671,20 +1739,9 @@
               "level": 0
             },
             {
-              "text": "Cox의 가장 큰 장점 : 시간에 따라 바뀌는 공변량 (time-dependent variable)",
+              "text": "Cox의 가장 큰 장점 : 시간에 따라 바뀌는 공변량 (time-dependent variable)의 경우에도 분석이 가능함",
               "level": 0
-            }
-          ],
-          "page": 23
-        },
-        {
-          "t": "p",
-          "text": "의 경우에도 분석이 가능함",
-          "page": 23
-        },
-        {
-          "t": "list",
-          "items": [
+            },
             {
               "text": "생존자료 분석에 매우 자주 사용되는 모형임.",
               "level": 0
@@ -721,23 +1778,66 @@
           "page": 24
         },
         {
+          "t": "h4",
+          "page": 24,
+          "from": "image",
+          "text": "3. 위험함수 공식 (hazard function) : 기저위험함수 × 지수함수"
+        },
+        {
+          "t": "list",
+          "page": 24,
+          "from": "image",
+          "items": [
+            {
+              "text": "1. 생존시간 = t"
+            },
+            {
+              "text": "2. 생존시간에 영향을 미치는 k개의 공변량이 있을 때 위험함수(hazard function)은"
+            }
+          ]
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "h(t) = h_0(t) \\times \\exp(\\beta_1 x_1 + \\beta_2 x_2 + \\cdots + \\beta_k x_k)",
+          "page": 24,
+          "from": "image"
+        },
+        {
+          "t": "list",
+          "page": 24,
+          "from": "image",
+          "items": [
+            {
+              "text": "h_0(t) 는 기저위험함수, 비모수적 분포 : 모든 공변량의 값들이 0일 때의 위험함수 값 -> 함수의 분포나 형태가 어떤 것이든 무관함",
+              "math": [
+                {
+                  "text": "h_0(t)",
+                  "tex": "h_0(t)"
+                }
+              ]
+            },
+            {
+              "text": "\\exp(\\beta_1 x_1 + \\beta_2 x_2 + \\cdots + \\beta_k x_k) 는 지수함수, 모수적 분포 : 설명변수 k개, 이 부분에는 시간 t에 대한 고려가 들어가지 않음.",
+              "math": [
+                {
+                  "text": "\\exp(\\beta_1 x_1 + \\beta_2 x_2 + \\cdots + \\beta_k x_k)",
+                  "tex": "\\exp(\\beta_1 x_1 + \\beta_2 x_2 + \\cdots + \\beta_k x_k)"
+                }
+              ]
+            },
+            {
+              "text": "결국 기저위험함수 × 지수함수의 형태임."
+            }
+          ]
+        },
+        {
           "t": "list",
           "items": [
             {
-              "text": "x가 treatment(가장 보고 싶은 조건)일 때 해당되는 계수값에 대한 위험함수",
+              "text": "x가 treatment(가장 보고 싶은 조건)일 때 해당되는 계수값에 대한 위험함수 예측",
               "level": 0
-            }
-          ],
-          "page": 24
-        },
-        {
-          "t": "p",
-          "text": "예측",
-          "page": 24
-        },
-        {
-          "t": "list",
-          "items": [
+            },
             {
               "text": "시점에 상관없이 2배라는 것이 가정임. 위험도가 2배이다.",
               "level": 0
@@ -747,11 +1847,79 @@
         },
         {
           "t": "figure",
-          "page": 24
+          "page": 24,
+          "src": "kb/figures/bios-13/p24-1.webp",
+          "width": 752,
+          "height": 315,
+          "kind": "text",
+          "rebuilt": "text"
+        },
+        {
+          "t": "h4",
+          "page": 25,
+          "from": "image",
+          "text": "4. 비례위험모형"
+        },
+        {
+          "t": "list",
+          "page": 25,
+          "from": "image",
+          "items": [
+            {
+              "text": "어느 환자의 위험률과 다른 환자의 위험률이 비가 시간에 대해 일정함을 의미함."
+            },
+            {
+              "text": "I번째 환자와 i번째 환자의 위험함수의 비는"
+            }
+          ]
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "\\begin{aligned} \\frac{h_i(t)}{h_j(t)} &= \\frac{h_0(t) \\times \\exp(\\beta_1 x_{i1} + \\beta_2 x_{i2} + \\cdots + \\beta_k x_{ik})}{h_0(t) \\times \\exp(\\beta_1 x_{j1} + \\beta_2 x_{j2} + \\cdots + \\beta_k x_{jk})} \\\\ &= \\exp(\\beta_1 (x_{i1} - x_{j1}) + \\beta_2 (x_{i2} - x_{j2}) + \\cdots + \\beta_k (x_{ik} - x_{jk})) \\end{aligned}",
+          "page": 25,
+          "from": "image"
+        },
+        {
+          "t": "list",
+          "page": 25,
+          "from": "image",
+          "items": [
+            {
+              "text": "기저위험함수는 상쇄되어 없어짐. 시간에 대해서 상수가 됨."
+            }
+          ]
+        },
+        {
+          "t": "h4",
+          "page": 25,
+          "from": "image",
+          "text": "5. 결과의 해석"
+        },
+        {
+          "t": "list",
+          "page": 25,
+          "from": "image",
+          "items": [
+            {
+              "text": "모수값 추정은 로지스틱 회귀분석과 같이 maximum likelihood를 이용함."
+            },
+            {
+              "text": "Cox모형에서는 partial likelihood를 maximize하여 추정함."
+            },
+            {
+              "text": "모수 추정에 대한 가설검정은 Wald test, Likelihood Ratio Test(LRT)를 사용함."
+            }
+          ]
         },
         {
           "t": "figure",
-          "page": 25
+          "page": 25,
+          "src": "kb/figures/bios-13/p25-1.webp",
+          "width": 730,
+          "height": 385,
+          "kind": "text",
+          "rebuilt": "text"
         },
         {
           "t": "h3",
@@ -759,16 +1927,99 @@
           "page": 26
         },
         {
-          "t": "figure",
-          "page": 26
+          "t": "code",
+          "page": 26,
+          "from": "image",
+          "text": "> cox_fit <- coxph(Surv(survt, status) ~ rx + sex + logwbc, data = leukemia)\n> summary(cox_fit)\nCall:\ncoxph(formula = Surv(survt, status) ~ rx + sex + logwbc, data = leukemia)\n\n  n= 42, number of events= 32\n\n           coef exp(coef) se(coef)      z Pr(>|z|)\nrx     -1.24215   0.28876  0.42807 -2.902  0.00371 **\nsex    -0.07012   0.93229  0.43436 -0.161  0.87176\nlogwbc  1.60502   4.97796  0.32251  4.977 6.47e-07 ***\n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\n       exp(coef) exp(-coef) lower .95 upper .95\nrx        0.2888     3.4630    0.1248    0.6682\nsex       0.9323     1.0726    0.3979    2.1841\nlogwbc    4.9780     0.2009    2.6456    9.3664\n\nConcordance= 0.843  (se = 0.039 )\nLikelihood ratio test= 44.16  on 3 df,   p=1e-09\nWald test            = 33.42  on 3 df,   p=3e-07\nScore (logrank) test = 44.21  on 3 df,   p=1e-09"
         },
         {
           "t": "figure",
-          "page": 27
+          "page": 26,
+          "src": "kb/figures/bios-13/p26-1.webp",
+          "width": 743,
+          "height": 431,
+          "kind": "screen",
+          "rebuilt": "text"
+        },
+        {
+          "t": "code",
+          "page": 27,
+          "from": "image",
+          "text": "> ph_assumption <- cox.zph(cox_fit)\n> print(ph_assumption)\n        chisq df       p\nrx      0.104  1 0.74681\nsex    11.838  1 0.00058\nlogwbc  0.133  1 0.71505\nGLOBAL 12.651  3 0.00545"
         },
         {
           "t": "figure",
-          "page": 28
+          "page": 27,
+          "src": "kb/figures/bios-13/p27-1.webp",
+          "width": 422,
+          "height": 170,
+          "kind": "screen",
+          "rebuilt": "text"
+        },
+        {
+          "t": "figure",
+          "page": 27,
+          "src": "kb/figures/bios-13/p27-2.webp",
+          "width": 498,
+          "height": 296,
+          "kind": "chart"
+        },
+        {
+          "t": "chart",
+          "page": 28,
+          "from": "image",
+          "spec": {
+            "type": "forest",
+            "title": "Hazard ratio",
+            "log": true,
+            "ref": 1,
+            "x": [
+              0.1,
+              10
+            ],
+            "xTicks": [
+              0.1,
+              0.5,
+              1,
+              2,
+              5,
+              10
+            ],
+            "xLabel": "Hazard ratio (로그 눈금)",
+            "rows": [
+              {
+                "label": "rx (N=42)",
+                "est": 0.29,
+                "lo": 0.12,
+                "hi": 0.67,
+                "note": "p = 0.004"
+              },
+              {
+                "label": "sex (N=42)",
+                "est": 0.93,
+                "lo": 0.4,
+                "hi": 2.18,
+                "note": "p = 0.872"
+              },
+              {
+                "label": "logwbc (N=42)",
+                "est": 4.98,
+                "lo": 2.65,
+                "hi": 9.37,
+                "note": "p < 0.001"
+              }
+            ]
+          },
+          "caption": "# Events: 32; Global p-value (Log-Rank): 1.3983e-09; AIC: 156.4; Concordance Index: 0.84"
+        },
+        {
+          "t": "figure",
+          "page": 28,
+          "src": "kb/figures/bios-13/p28-1.webp",
+          "width": 674,
+          "height": 459,
+          "kind": "chart",
+          "rebuilt": "svg"
         }
       ]
     },
@@ -781,13 +2032,8 @@
       "basis": "number",
       "body": [
         {
-          "t": "list",
-          "items": [
-            {
-              "text": "생존분석",
-              "level": 0
-            }
-          ],
+          "t": "h3",
+          "text": "생존분석",
           "page": 29
         }
       ]
@@ -799,6 +2045,15 @@
     "digest": "775f2a45573b6785"
   },
   "updated": "2026-12-29",
+  "math": {
+    "by": "Claude Code (편집 시안)",
+    "date": "2026-12-29"
+  },
+  "edited": {
+    "by": "Claude Code (편집 시안)",
+    "date": "2026-12-29",
+    "rules": "verbatim"
+  },
   "practices": [
     "bios-13-1",
     "bios-13-2",

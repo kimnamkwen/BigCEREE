@@ -1,4 +1,5 @@
-// 실습 카드: 브라우저 안의 R(webR 0.6.1, 수업 페이지와 같은 버전)로 코드를 실행합니다.
+// 실습 카드와 본문의 "R로 해보기": 브라우저 안의 R(webR 0.6.1, 수업 페이지와 같은 버전)로
+// 코드를 실행합니다. webR은 처음 실행 버튼을 누를 때 불러옵니다.
 // 장의 실습은 한 R 세션을 같이 씁니다(수업 페이지와 같음). 장마다 준비 코드와 자료를
 // 먼저 넣고, 앞 실습이 필요한 실습은 그 코드를 먼저 돌립니다.
 const dataTag = document.getElementById('kb-practice-data');
@@ -88,19 +89,19 @@ async function runPractice(id, card, status) {
   return result;
 }
 
-function compare(item, result) {
+function compare(item, result, against = '예시 결과') {
   if (result.error) return { pass: false, text: `R 오류가 났습니다: ${result.error}` };
   const lines = item.checks.filter(check => check.type === 'output-includes');
   const missing = lines.filter(check => !result.raw.includes(check.value));
   if (!lines.length) return { pass: true, text: '오류 없이 끝났습니다.' };
-  if (!missing.length) return { pass: true, text: `예시 결과와 같습니다(확인한 줄 ${lines.length}개).` };
-  return { pass: false, text: `예시 결과와 다른 줄이 있습니다: ${missing.map(check => check.value).join(' / ')}` };
+  if (!missing.length) return { pass: true, text: `${against}과 같습니다(확인한 값 ${lines.length}개).` };
+  return { pass: false, text: `${against}과 다른 값이 있습니다: ${missing.map(check => check.value).join(' / ')}` };
 }
 
 function rScript(id, card) {
   const item = data.practices[id];
   const env = data.envs[item.env];
-  const title = card.querySelector('h1, h3').textContent;
+  const title = card.querySelector('h1, h3, h4').textContent;
   const parts = [`# ${title}`, `# BigCEREE 수업 자료집 실습 ${id}`, ''];
   for (const file of env.files) parts.push(`# 작업 폴더에 ${file.path}를 두세요: ${file.url}`);
   for (const [variable, url] of Object.entries(env.bind)) parts.push(`# ${url.split('/').at(-1)}을 내려받아 작업 폴더에 두세요: ${url}`, `${variable} <- paste(readLines("${url.split('/').at(-1)}", encoding = "UTF-8"), collapse = "\\n")`);
@@ -146,7 +147,7 @@ function setupCard(card) {
         out.after(img);
       }
       if (checkAfter) {
-        const verdict = compare(item, result);
+        const verdict = compare(item, result, card.classList.contains('kb-try') ? '정답' : '예시 결과');
         status(verdict.text, verdict.pass ? 'pass' : 'fail');
       } else {
         status(result.error ? 'R 오류가 났습니다. 출력을 확인하세요.' : '실행했습니다.', result.error ? 'fail' : '');

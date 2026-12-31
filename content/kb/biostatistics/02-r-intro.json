@@ -27,7 +27,19 @@
         },
         {
           "t": "figure",
-          "page": 4
+          "page": 4,
+          "src": "kb/figures/bios-02/p04-1.webp",
+          "width": 756,
+          "height": 310,
+          "kind": "screen"
+        },
+        {
+          "t": "figure",
+          "page": 4,
+          "src": "kb/figures/bios-02/p04-2.webp",
+          "width": 513,
+          "height": 275,
+          "kind": "screen"
         },
         {
           "t": "h3",
@@ -53,8 +65,251 @@
           "page": 5
         },
         {
+          "t": "table",
+          "page": 5,
+          "from": "image",
+          "rows": [
+            [
+              "",
+              "id",
+              "treat",
+              "cost",
+              "sex",
+              "age",
+              "ht",
+              "ses",
+              "smoke",
+              "qol",
+              "mmpi1",
+              "mmpi2"
+            ],
+            [
+              "min",
+              "1",
+              "0",
+              "700",
+              "0",
+              "20",
+              "0",
+              "1",
+              "0",
+              "0.500",
+              "50",
+              "30"
+            ],
+            [
+              "max",
+              "60",
+              "1",
+              "10000",
+              "1",
+              "30",
+              "1",
+              "3",
+              "1",
+              "1.000",
+              "80",
+              "60"
+            ]
+          ]
+        },
+        {
+          "t": "table",
+          "page": 5,
+          "from": "image",
+          "rows": [
+            [
+              "id",
+              "treat",
+              "cost",
+              "sex",
+              "age",
+              "ht",
+              "ses",
+              "smoke",
+              "qol",
+              "mmpi1",
+              "mmpi2"
+            ],
+            [
+              "1",
+              "0",
+              "3533",
+              "0",
+              "22",
+              "0",
+              "3",
+              "1",
+              "0.4429",
+              "67",
+              "64"
+            ],
+            [
+              "2",
+              "0",
+              "2391",
+              "1",
+              "25",
+              "0",
+              "2",
+              "1",
+              "0.8656",
+              "55",
+              "50"
+            ],
+            [
+              "3",
+              "0",
+              "2561",
+              "1",
+              "25",
+              "1",
+              "1",
+              "0",
+              "0.6739",
+              "79",
+              "44"
+            ],
+            [
+              "4",
+              "0",
+              "1287",
+              "1",
+              "21",
+              "0",
+              "3",
+              "1",
+              "0.1880",
+              "58",
+              "66"
+            ],
+            [
+              "5",
+              "0",
+              "701",
+              "0",
+              "27",
+              "0",
+              "3",
+              "1",
+              "0.5541",
+              "56",
+              "48"
+            ],
+            [
+              "6",
+              "0",
+              "1064",
+              "1",
+              "22",
+              "0",
+              "3",
+              "1",
+              "0.2122",
+              "57",
+              "57"
+            ],
+            [
+              "7",
+              "0",
+              "3043",
+              "1",
+              "28",
+              "0",
+              "3",
+              "0",
+              "0.6179",
+              "70",
+              "43"
+            ],
+            [
+              "8",
+              "0",
+              "7899",
+              "1",
+              "27",
+              "0",
+              "3",
+              "1",
+              "0.7593",
+              "65",
+              "50"
+            ],
+            [
+              "9",
+              "0",
+              "1938",
+              "1",
+              "30",
+              "0",
+              "3",
+              "1",
+              "0.8226",
+              "51",
+              "59"
+            ],
+            [
+              "10",
+              "0",
+              "1554",
+              "1",
+              "27",
+              "0",
+              "2",
+              "0",
+              "0.2119",
+              "51",
+              "58"
+            ],
+            [
+              "11",
+              "0",
+              "1520",
+              "1",
+              "25",
+              "0",
+              "3",
+              "0",
+              "0.6876",
+              "74",
+              "59"
+            ],
+            [
+              "12",
+              "0",
+              "3329",
+              "0",
+              "23",
+              "0",
+              "3",
+              "1",
+              "0.1013",
+              "57",
+              "55"
+            ],
+            [
+              "13",
+              "0",
+              "3369",
+              "0",
+              "26",
+              "0",
+              "2",
+              "1",
+              "0.3608",
+              "64",
+              "63"
+            ]
+          ]
+        },
+        {
           "t": "figure",
-          "page": 5
+          "page": 5,
+          "src": "kb/figures/bios-02/p05-1.webp",
+          "width": 633,
+          "height": 320,
+          "kind": "screen",
+          "rebuilt": "text"
         }
       ]
     },
@@ -76,7 +331,7 @@
       "body": [
         {
           "t": "h3",
-          "text": "1. 의학분야 통계분석 프로그램",
+          "text": "의학분야 통계분석 프로그램",
           "page": 6
         },
         {
@@ -111,8 +366,46 @@
         },
         {
           "t": "h3",
-          "text": "1. R program 소개",
+          "text": "R program 소개",
           "page": 7
+        },
+        {
+          "t": "list",
+          "items": [
+            {
+              "text": "R is a language and environment for statistical computing and graphics",
+              "level": 0
+            },
+            {
+              "text": "두 명의 저자(Robert Gentleman과 Ross Ihaka) 이름 맨 앞 철자, 1976년 Bell Lab에서 개발된 ‘S’ 언어의 이름에서",
+              "level": 0
+            },
+            {
+              "text": "R is available as Free Software under the terms of the Free Software Foundation's GNU General Public License in source code form",
+              "level": 0
+            },
+            {
+              "text": "“GNU”라는 이름은 “GNU's Not Unix!”라는 문장의 재귀적 약어",
+              "level": 1
+            },
+            {
+              "text": "GNU는 자유 소프트웨어를 뜻함",
+              "level": 1
+            },
+            {
+              "text": "프로그램을 어떠한 목적으로도 실행할 수 있는 자유",
+              "level": 2
+            },
+            {
+              "text": "자신의 필요에 맞게 개작할 수 있는 자유",
+              "level": 2
+            },
+            {
+              "text": "복제물을 재 배포할 수 있는 자유",
+              "level": 2
+            }
+          ],
+          "page": 8
         },
         {
           "t": "list",
@@ -136,82 +429,35 @@
             {
               "text": "5. 프로그램 개발 및 조작을 위한 프로그래밍 언어로서 S지원",
               "level": 0
-            },
-            {
-              "text": "두 명의 저자(Robert Gentleman과 Ross Ihaka) 이름 맨 앞 철자, 1976년 Bell Lab에서 개발된 ‘S’ 언어의 이름에서",
-              "level": 0
-            },
-            {
-              "text": "R is a language and environment for statistical computing and graphics",
-              "level": 0
-            },
-            {
-              "text": "R is available as Free Software under the terms of the Free Software",
-              "level": 0
-            },
-            {
-              "text": "Foundation's GNU General Public License in source code form",
-              "level": 0
-            },
-            {
-              "text": "“GNU”라는 이름은 “GNU's Not Unix!”라는 문장의 재귀적 약어",
-              "level": 0
-            },
-            {
-              "text": "GNU는 자유 소프트웨어를 뜻함",
-              "level": 0
-            },
-            {
-              "text": "프로그램을 어떠한 목적으로도 실행할 수 있는 자유",
-              "level": 0
-            },
-            {
-              "text": "자신의 필요에 맞게 개작할 수 있는 자유",
-              "level": 0
-            },
-            {
-              "text": "복제물을 재 배포할 수 있는 자유",
-              "level": 0
             }
           ],
           "page": 7
         },
         {
-          "t": "p",
-          "text": "1.",
-          "page": 9
-        },
-        {
-          "t": "list",
-          "items": [
-            {
-              "text": "R studio",
-              "level": 0
-            }
-          ],
-          "page": 9
-        },
-        {
-          "t": "p",
-          "text": "스크립트",
-          "page": 9
-        },
-        {
-          "t": "p",
-          "text": "콘솔",
+          "t": "h4",
+          "text": "R studio",
           "page": 9
         },
         {
           "t": "figure",
-          "page": 9
+          "page": 9,
+          "src": "kb/figures/bios-02/p09-1.webp",
+          "width": 800,
+          "height": 464,
+          "kind": "screen"
         },
         {
           "t": "figure",
-          "page": 10
+          "page": 10,
+          "src": "kb/figures/bios-02/p10-replaced.webp",
+          "width": 713,
+          "height": 201,
+          "replaced": true,
+          "kind": "notice"
         },
         {
           "t": "h3",
-          "text": "1. Data type",
+          "text": "Data type",
           "page": 11
         },
         {
@@ -246,7 +492,7 @@
         },
         {
           "t": "h3",
-          "text": "2. Library",
+          "text": "Library",
           "page": 12
         },
         {
@@ -267,7 +513,13 @@
             {
               "text": "Install.packages()",
               "level": 1
-            },
+            }
+          ],
+          "page": 12
+        },
+        {
+          "t": "list",
+          "items": [
             {
               "text": "Tidyverse",
               "level": 0
@@ -309,11 +561,11 @@
               "level": 1
             }
           ],
-          "page": 12
+          "page": 13
         },
         {
           "t": "h3",
-          "text": "3. R program 실습",
+          "text": "R program 실습",
           "page": 14
         }
       ]
@@ -324,5 +576,14 @@
     "date": "2026-12-29",
     "digest": "b2687bd4b520417a"
   },
-  "updated": "2026-12-29"
+  "updated": "2026-12-29",
+  "edited": {
+    "by": "Claude Code (편집 시안)",
+    "date": "2026-12-29",
+    "rules": "verbatim"
+  },
+  "math": {
+    "by": "Claude Code (편집 시안)",
+    "date": "2026-12-29"
+  }
 }
