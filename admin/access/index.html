@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>수업 입장 관리 · 보건의료 빅데이터 및 비교효과연구 경제성평가 센터</title>
+  <link rel="stylesheet" href="../../style.css">
+  <script src="../../access.js" data-rules-only></script>
+  <style>
+    .layout > .main-content { min-width: 0; }   /* 긴 JSON 줄이 칸을 넓히지 않게 */
+    .board-subject { margin-top: 30px; }
+    .board-subject h4 { margin: 0 0 4px; font-size: 1.12rem; color: var(--accent); }
+    .main-content p.board-now { margin: 0 0 8px; font-size: .96rem; }
+    .board-now strong { color: var(--primary); }
+    .week-item.is-open .week-no { background: var(--primary); color: #fff; }
+    .week-title small.board-state { color: var(--muted); }
+    .week-item.is-open small.board-state { color: var(--primary); }
+    .board-controls { display: flex; align-items: center; gap: 10px; flex: 0 0 auto; }
+    .board-date { display: flex; align-items: center; gap: 6px; font-size: .9rem; color: var(--muted); }
+    .board-date input { font: inherit; color: var(--accent); min-height: 36px; padding: 2px 6px; border: 1px solid #e5e7eb; border-radius: 8px; background: var(--card); }
+    .board-clear { font: inherit; font-size: .88rem; color: var(--primary); background: none; border: 0; padding: 0 4px; min-height: 36px; cursor: pointer; }
+    .board-clear[hidden] { display: none; }
+    .board-switch { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 2px; cursor: pointer; font-size: .92rem; color: var(--accent); }
+    .board-switch input { appearance: none; -webkit-appearance: none; margin: 0; flex: 0 0 auto; width: 42px; height: 24px; border-radius: 999px; background: #e5e7eb; position: relative; cursor: pointer; transition: background .15s; }
+    .board-switch input::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(2,6,23,.2); transition: transform .15s; }
+    .board-switch input:checked { background: var(--primary); }
+    .board-switch input:checked::after { transform: translateX(18px); }
+    .board-switch input:focus-visible, .board-date input:focus-visible, .board-clear:focus-visible, .board-actions button:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+    .board-preview { margin-top: 36px; }
+    .board-preview h4 { margin: 0 0 4px; font-size: 1.12rem; color: var(--accent); }
+    .board-preview pre { margin: 10px 0 0; padding: 14px 16px; background: var(--bg); border: 1px solid #e5e7eb; border-radius: 8px; font-size: .9rem; line-height: 1.55; overflow-x: auto; color: var(--accent); }
+    .board-actions { display: flex; gap: 8px; margin-top: 12px; }
+    .board-actions button { font: inherit; font-size: .92rem; font-weight: 600; min-height: 40px; padding: 6px 18px; border-radius: 999px; border: 1px solid var(--primary); background: var(--card); color: var(--primary); cursor: pointer; }
+    .board-actions button.is-main { background: var(--primary); color: #fff; }
+    .main-content p.access-warning { margin: 0 0 16px; border-radius: 8px; text-align: left; color: var(--accent); }
+    .access-warning ul { margin: 6px 0 0; padding-left: 18px; color: var(--accent); font-size: .9rem; }
+    @media (max-width: 640px) {
+      .main-content { padding: 24px 18px; }
+      .board-subject .week-item { flex-wrap: wrap; row-gap: 4px; }
+      .board-subject .week-title { flex-basis: calc(100% - 52px); }
+      .board-controls { box-sizing: border-box; flex-basis: 100%; padding-left: 52px; justify-content: space-between; flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="main-header">
+      <div class="logo-section">
+        <svg width="46" height="46" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="2" y="3" width="20" height="18" rx="3" fill="#0369a1"></rect>
+          <path d="M7 9h10M7 13h6" stroke="#fff" stroke-width="1.5" stroke-linecap="round"></path>
+        </svg>
+        <div>
+          <a class="home-link" href="../../index.html"><h1>보건의료 빅데이터 및 비교효과연구 경제성평가 센터</h1></a>
+          <div class="lab-title">
+            BigCEREE Lab (Center for Big data &amp; Comparative Effectiveness Research, Economic Evaluation in Health and Medicine)
+          </div>
+        </div>
+      </div>
+      <nav class="menu-bar" id="main-menu">
+        <a class="menu-item" href="../../index.html#center">센터 소개</a>
+        <a class="menu-item" href="../../index.html#clinical">임상 연구</a>
+        <a class="menu-item" href="../../index.html#bigdata">빅데이터 분석</a>
+        <a class="menu-item" href="../../index.html#economic">경제성평가</a>
+        <a class="menu-item" href="../../index.html#lecture">강의</a>
+        <a class="menu-item active" href="../../classes/index.html">수업</a>
+        <a class="menu-item" href="../../index.html#project">프로젝트</a>
+      </nav>
+    </header>
+    <div class="layout">
+      <aside class="side-nav">
+        <h2>수업 입장 관리</h2>
+        <ul class="nav-list" id="board-nav"></ul>
+      </aside>
+      <main class="main-content">
+        <div class="breadcrumb"><a href="../../classes/index.html">수업</a><span class="sep">›</span>입장 관리</div>
+        <h3>수업 입장 관리</h3>
+        <p class="course-intro">주차마다 지금 열지, 정한 날부터 열지 고릅니다. 이 화면은 저장하지 않습니다. 아래에 만들어진 파일을 저장소의 <code>classes/access.json</code>에 커밋하거나 PR로 올리면 사이트에 반영됩니다.</p>
+        <div id="board-warning"></div>
+        <div id="board-subjects"><p>수업 목록을 불러오는 중입니다.</p></div>
+        <section class="board-preview" aria-labelledby="board-preview-title">
+          <h4 id="board-preview-title">바뀐 access.json</h4>
+          <p class="board-now" id="board-diff" role="status"></p>
+          <pre><code id="board-json"></code></pre>
+          <div class="board-actions">
+            <button type="button" class="is-main" id="board-copy">복사</button>
+            <button type="button" id="board-download">내려받기</button>
+          </div>
+        </section>
+      </main>
+    </div>
+    <footer>
+      <div>정적 사이트라 이 화면의 선택은 파일로 내보내야 반영됩니다. 공개 저장소이므로 완전한 접근 차단은 아닙니다(주소와 원본 파일은 공개).</div>
+    </footer>
+  </div>
+  <script src="board.js"></script>
+</body>
+</html>

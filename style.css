@@ -448,3 +448,4 @@ html.access-pending .enter-btn, html.access-pending .lesson-layout { visibility:
 .access-closed h1 { font-size: 1.4em; margin: 0 0 12px; }
 .access-closed p { color: var(--muted); margin: 8px 0; }
 .access-closed .enter-btn { display: inline-block; margin-top: 10px; }
+.access-warning { margin: 0; padding: 10px 20px; background: #e0f2fe; color: var(--accent); font-size: .92rem; text-align: center; }
