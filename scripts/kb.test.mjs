@@ -224,10 +224,9 @@ test('every chapter has a contents list of its own sections beside the text', ()
   }
 });
 
-test('definition, example and caution headings open a guide box, and boxes close', () => {
-  assert.equal(boxKind('1. 정의'), 'definition');
-  assert.equal(boxKind('2. 추정의 정의'), 'definition');
-  assert.equal(boxKind('1. 기본개념'), 'definition');
+test('example and caution headings open a guide box, definitions do not, and boxes close', () => {
+  assert.equal(boxKind('1. 정의'), undefined);
+  assert.equal(boxKind('2. 추정의 정의'), undefined);
   assert.equal(boxKind('3. 예제'), 'example');
   assert.equal(boxKind('7. 예제 (stat5_1)'), 'example');
   assert.equal(boxKind('2, 보기'), 'example');

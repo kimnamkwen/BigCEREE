@@ -164,12 +164,12 @@ ${node.intro ? `<p>${esc(node.intro)}</p>\n` : ''}<div class="kb-practice-tools"
   }
 }
 
-// Guide boxes (three kinds at most): a heading that names a definition, an
-// example or a caution opens a box holding it and what follows, up to the next
-// heading of the same or a higher level. No new text and no label: the heading
-// says what the box is. Boxes do not nest.
+// Guide boxes: a heading that names an example or a caution opens a box holding
+// it and what follows, up to the next heading of the same or a higher level.
+// Definitions stay in the running text (they are the text, and boxing them all
+// made too many boxes). No new text and no label: the heading says what the box
+// is. Boxes do not nest.
 const BOX_KINDS = [
-  ['definition', /^(정의|개념|기본 ?개념)$|(의 |\s)?정의$|개념$/],
   // \b does not work next to Hangul, so the endings are spelled out.
   ['example', /^(예제|보기|사례)(\s*\d+|\s*\(.*\))?$|예제$|^\d?,?\s*보기$/],
   ['caution', /(단점|한계점?|제한점|주의)$/],

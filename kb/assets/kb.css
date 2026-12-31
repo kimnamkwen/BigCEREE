@@ -189,11 +189,11 @@ a { color: var(--primary); }
 html.kb-pending .kb-gated { visibility: hidden; }
 html.kb-pending .kb-main::before { content: "불러오는 중…"; display: block; color: var(--muted); font-size: 0.9rem; }
 
-/* Guide boxes: definition, example, caution. Existing colours only; the heading
-   inside names the kind, so no label or side stripe. */
-.kb-box { margin: 18px 0 22px; padding: 2px 18px 8px; border: 1px solid var(--line); border-radius: var(--radius); }
+/* Guide boxes: example and caution. A faint background and no border, so the
+   box reads as part of the page; the heading inside names the kind, so no label
+   or side stripe. Existing colours only. */
+.kb-box { margin: 18px 0 22px; padding: 2px 18px 8px; border-radius: var(--radius); }
 .kb-box > :is(h3, h4, h5):first-child { margin-top: 14px; }
-.kb-box-definition { background: var(--surface-soft); }
 .kb-box-example { background: var(--card); }
 .kb-box-caution { background: #fff7ed; }
 @media (max-width: 560px) { .kb-box { padding: 2px 12px 6px; } }
