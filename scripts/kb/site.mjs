@@ -166,7 +166,8 @@ ${node.intro ? `<p>${esc(node.intro)}</p>\n` : ''}<div class="kb-practice-tools"
 // says what the box is. Boxes do not nest.
 const BOX_KINDS = [
   ['definition', /^(정의|개념|기본 ?개념)$|(의 |\s)?정의$|개념$/],
-  ['example', /^(예제|보기|사례)\b|예제$|^\d?,?\s*보기$/],
+  // \b does not work next to Hangul, so the endings are spelled out.
+  ['example', /^(예제|보기|사례)(\s*\d+|\s*\(.*\))?$|예제$|^\d?,?\s*보기$/],
   ['caution', /(단점|한계점?|제한점|주의)$/],
 ];
 export function boxKind(text) {
