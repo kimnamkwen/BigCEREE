@@ -953,14 +953,7 @@
                   "tex": "\\Pr(\\widehat{\\mathit{deny} = 1 \\mid \\mathit{P/I\\ ratio} = .4}) = -.080 + .604 \\times .4 = .212"
                 }
               ]
-            }
-          ]
-        },
-        {
-          "t": "list",
-          "page": 20,
-          "from": "image",
-          "items": [
+            },
             {
               "text": "Marginal effect를 구하려면 특정 x값을 주고 계산해서 값을 구해야 함."
             },
@@ -1301,13 +1294,7 @@
             {
               "text": "b1을 exp 하여 x1이 한 단위 증가할 때 종속변수의 승산이 몇 배 증가한다고 해석",
               "level": 0
-            }
-          ],
-          "page": 23
-        },
-        {
-          "t": "list",
-          "items": [
+            },
             {
               "text": "승산의 확률 변환 = p = odd/(1+odd)",
               "level": 0,

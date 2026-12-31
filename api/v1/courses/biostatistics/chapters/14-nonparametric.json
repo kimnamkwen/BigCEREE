@@ -599,13 +599,6 @@
         {
           "t": "formula",
           "text": "",
-          "tex": "\\sigma_W = \\sqrt{\\frac{n(n+1)(2n+1)}{24} - \\frac{t^3 - t}{48}}",
-          "page": 10,
-          "from": "image"
-        },
-        {
-          "t": "formula",
-          "text": "",
           "tex": "z = \\frac{W - \\mu_W}{\\sigma_W}",
           "page": 10,
           "from": "image"
@@ -889,45 +882,10 @@
         },
         {
           "t": "formula",
-          "text": "",
-          "tex": "U_1 = n_1 \\cdot n_2 + \\frac{n_1 \\cdot (n_1 + 1)}{2} - T_1",
           "page": 11,
-          "from": "image"
-        },
-        {
-          "t": "formula",
+          "from": "image",
           "text": "",
-          "tex": "U_2 = n_1 \\cdot n_2 + \\frac{n_2 \\cdot (n_2 + 1)}{2} - T_2",
-          "page": 11,
-          "from": "image"
-        },
-        {
-          "t": "formula",
-          "text": "",
-          "tex": "U = \\min(U_1, U_2)",
-          "page": 11,
-          "from": "image"
-        },
-        {
-          "t": "formula",
-          "text": "",
-          "tex": "\\mu_U = \\frac{n_1 \\cdot n_2}{2}",
-          "page": 11,
-          "from": "image"
-        },
-        {
-          "t": "formula",
-          "text": "",
-          "tex": "\\sigma_U = \\sqrt{\\frac{n_1 \\cdot n_2 \\cdot (n_1 + n_2 + 1)}{12}}",
-          "page": 11,
-          "from": "image"
-        },
-        {
-          "t": "formula",
-          "text": "",
-          "tex": "z = \\frac{U - \\mu_U}{\\sigma_U}",
-          "page": 11,
-          "from": "image"
+          "tex": "\\begin{aligned} U_1 &= n_1 \\cdot n_2 + \\frac{n_1 \\cdot (n_1 + 1)}{2} - T_1 \\\\ U_2 &= n_1 \\cdot n_2 + \\frac{n_2 \\cdot (n_2 + 1)}{2} - T_2 \\\\ U &= \\min(U_1, U_2) \\\\ \\mu_U &= \\frac{n_1 \\cdot n_2}{2} \\\\ \\sigma_U &= \\sqrt{\\frac{n_1 \\cdot n_2 \\cdot (n_1 + n_2 + 1)}{12}} \\\\ z &= \\frac{U - \\mu_U}{\\sigma_U} \\end{aligned}"
         },
         {
           "t": "table",

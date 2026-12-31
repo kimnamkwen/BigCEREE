@@ -1413,12 +1413,13 @@
           "rebuilt": "text"
         },
         {
+          "t": "h5",
+          "page": 21,
+          "text": "Matrix multiplication"
+        },
+        {
           "t": "list",
           "items": [
-            {
-              "text": "Matrix multiplication",
-              "level": 0
-            },
             {
               "text": "P0 · A = p1, p1 · A = p2 -> 일반화 : pk = pk-1 · Ak (pk의 총합 =1)",
               "level": 0,
@@ -1452,14 +1453,9 @@
           "from": "image"
         },
         {
-          "t": "list",
-          "items": [
-            {
-              "text": "Fundamental Matrix solution",
-              "level": 0
-            }
-          ],
-          "page": 21
+          "t": "h5",
+          "page": 21,
+          "text": "Fundamental Matrix solution"
         },
         {
           "t": "figure",

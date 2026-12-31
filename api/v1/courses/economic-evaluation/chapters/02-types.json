@@ -644,9 +644,65 @@
         },
         {
           "t": "h4",
-          "page": 19,
+          "page": 18,
           "from": "image",
           "text": "Cost-effectiveness adjusted for quality of life"
+        },
+        {
+          "t": "table",
+          "page": 18,
+          "from": "image",
+          "rows": [
+            [
+              "Quality-adjusted life years",
+              "",
+              ""
+            ],
+            [
+              "",
+              "Best supportive care",
+              "Chemotherapy"
+            ],
+            [
+              "Utility value",
+              "0.61 ± 0.22",
+              "0.34 ± 0.30"
+            ],
+            [
+              "공식",
+              "Quality-adjusted life-years = Benefit x survival years",
+              "Quality-adjusted life-years = Benefit x survival years"
+            ],
+            [
+              "계산",
+              "0.61 x 0.37 years = 0.226 QALYs",
+              "0.34 x 0.56 years = 0.190 QALYs"
+            ]
+          ]
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "\\text{QALY} = \\text{효용} \\times \\text{생존연수}",
+          "page": 18,
+          "from": "image"
+        },
+        {
+          "t": "formula",
+          "text": "",
+          "tex": "\\text{최선지지요법: } 0.61 \\times 0.37 = 0.226 \\qquad \\text{화학요법: } 0.34 \\times 0.56 = 0.190",
+          "page": 18,
+          "from": "image"
+        },
+        {
+          "t": "figure",
+          "page": 18,
+          "src": "kb/figures/econ-02/p18-original.webp",
+          "width": 653,
+          "height": 373,
+          "original": true,
+          "kind": "table",
+          "rebuilt": "table"
         },
         {
           "t": "table",
@@ -873,68 +929,6 @@
               "yearsB": 8
             }
           }
-        },
-        {
-          "t": "formula",
-          "text": "",
-          "tex": "\\text{QALY} = \\text{효용} \\times \\text{생존연수}",
-          "page": 18,
-          "from": "image"
-        },
-        {
-          "t": "formula",
-          "text": "",
-          "tex": "\\text{최선지지요법: } 0.61 \\times 0.37 = 0.226 \\qquad \\text{화학요법: } 0.34 \\times 0.56 = 0.190",
-          "page": 18,
-          "from": "image"
-        },
-        {
-          "t": "h4",
-          "page": 18,
-          "from": "image",
-          "text": "Cost-effectiveness adjusted for quality of life"
-        },
-        {
-          "t": "table",
-          "page": 18,
-          "from": "image",
-          "rows": [
-            [
-              "Quality-adjusted life years",
-              "",
-              ""
-            ],
-            [
-              "",
-              "Best supportive care",
-              "Chemotherapy"
-            ],
-            [
-              "Utility value",
-              "0.61 ± 0.22",
-              "0.34 ± 0.30"
-            ],
-            [
-              "공식",
-              "Quality-adjusted life-years = Benefit x survival years",
-              "Quality-adjusted life-years = Benefit x survival years"
-            ],
-            [
-              "계산",
-              "0.61 x 0.37 years = 0.226 QALYs",
-              "0.34 x 0.56 years = 0.190 QALYs"
-            ]
-          ]
-        },
-        {
-          "t": "figure",
-          "page": 18,
-          "src": "kb/figures/econ-02/p18-original.webp",
-          "width": 653,
-          "height": 373,
-          "original": true,
-          "kind": "table",
-          "rebuilt": "table"
         },
         {
           "t": "h4",
@@ -1254,14 +1248,10 @@
           "from": "original"
         },
         {
-          "t": "list",
-          "items": [
-            {
-              "text": "EQ-5D"
-            }
-          ],
+          "t": "h4",
           "page": 27,
-          "from": "original"
+          "from": "original",
+          "text": "EQ-5D"
         },
         {
           "t": "figure",
@@ -1273,14 +1263,10 @@
           "kind": "screen"
         },
         {
-          "t": "list",
-          "items": [
-            {
-              "text": "HUI-Ⅲ"
-            }
-          ],
+          "t": "h4",
           "page": 28,
-          "from": "original"
+          "from": "original",
+          "text": "HUI-Ⅲ"
         },
         {
           "t": "figure",
@@ -1292,16 +1278,6 @@
           "kind": "screen"
         },
         {
-          "t": "list",
-          "items": [
-            {
-              "text": "HUI-Ⅲ"
-            }
-          ],
-          "page": 29,
-          "from": "original"
-        },
-        {
           "t": "figure",
           "page": 29,
           "src": "kb/figures/econ-02/p29-original.webp",
@@ -1309,16 +1285,6 @@
           "height": 418,
           "original": true,
           "kind": "screen"
-        },
-        {
-          "t": "list",
-          "items": [
-            {
-              "text": "HUI-Ⅲ"
-            }
-          ],
-          "page": 30,
-          "from": "original"
         },
         {
           "t": "formula",

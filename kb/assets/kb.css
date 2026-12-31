@@ -157,6 +157,11 @@ a { color: var(--primary); }
 /* Charts redrawn from known values (scripts/kb/chart.mjs). */
 .kb-chart-svg { display: block; max-width: 100%; height: auto; }
 @media (max-width: 640px) { .kb-chart-svg { max-width: none; } }
+/* Charts in a row show their narrow copies side by side. */
+.kb-chart-row { display: flex; flex-wrap: wrap; gap: 0 16px; align-items: flex-start; }
+.kb-chart-row > .kb-chart { flex: 1 1 200px; max-width: 340px; min-width: 0; }
+.kb-chart-row .kb-chart-svg.kb-wide { display: none; }
+.kb-chart-row .kb-chart-svg.kb-narrow { display: block; max-width: 100%; }
 /* A chart with a narrow copy shows the copy that fits the screen. */
 .kb-chart-svg.kb-narrow { display: none; }
 @media (max-width: 640px) { .kb-chart-svg.kb-wide { display: none; } .kb-chart-svg.kb-narrow { display: block; max-width: 100%; } }

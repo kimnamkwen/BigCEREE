@@ -203,7 +203,16 @@ function sectionsHtml(chapter, rootPath) {
     const source = inReview(chapter) ? `<a class="kb-source" href="${rootPath}lessons/${chapter.source.dir}/${chapter.source.pdf}#page=${section.pages[0]}" target="_blank" rel="noopener">원본 ${pageSpan(section.pages)}</a>` : '';
     let html = `<section class="kb-section" aria-labelledby="${section.id}">\n<div class="kb-section-head"><h2 id="${section.id}"><span class="kb-num">${index + 1}.</span> ${esc(section.title)}</h2>${source}</div>\n`;
     let box = null;
+    // Charts that follow one another (a pair to compare) sit side by side on a wide screen.
+    let row = [];
+    const flushRow = () => {
+      if (row.length > 1) html += `<div class="kb-chart-row">\n${row.join('')}</div>\n`;
+      else html += row.join('');
+      row = [];
+    };
     for (const node of section.body) {
+      if (node.t === 'chart' && !node.interactive) { row.push(nodeHtml(node, chapter, rootPath, ids)); continue; }
+      flushRow();
       if (LEVEL[node.t]) {
         if (box && LEVEL[node.t] <= box) { html += '</div>\n'; box = null; }
         const kind = !box && !node.math ? boxKind(node.text) : undefined;
@@ -213,6 +222,7 @@ function sectionsHtml(chapter, rootPath) {
       if (node.t === 'h3') subs.push({ id: `${section.id}-${count}`, label: node.text });
       html += part;
     }
+    flushRow();
     if (box) html += '</div>\n';
     toc.push({ id: section.id, label: `${index + 1}. ${section.title}`, children: subs });
     return `${html}</section>\n`;

@@ -1442,10 +1442,10 @@
           ]
         },
         {
-          "t": "p",
-          "text": "각 개월의 생존율",
+          "t": "h4",
           "page": 18,
-          "from": "image"
+          "from": "image",
+          "text": "각 개월의 생존율"
         },
         {
           "t": "formula",
