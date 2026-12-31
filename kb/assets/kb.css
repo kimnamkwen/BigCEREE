@@ -83,16 +83,20 @@ a { color: var(--primary); }
 .kb-crumb { margin-bottom: 8px; color: var(--muted); font-size: 0.9rem; }
 .kb-crumb a { color: var(--muted); text-decoration: none; }
 .kb-crumb a:hover { color: var(--primary); }
-.kb-main h1 { margin: 0 0 10px; font-size: clamp(1.55rem, 3vw, 2rem); line-height: 1.3; letter-spacing: -0.4px; }
+/* Four heading levels: chapter (h1), section (h2), subsection (h3), item (h4),
+   and h5 under an item. Size and weight step down together; space above
+   shrinks with the level so a heading sits closer to its own text. */
+.kb-main h1 { margin: 0 0 12px; font-size: clamp(1.6rem, 3vw, 2rem); font-weight: 800; line-height: 1.3; letter-spacing: -0.4px; }
+.kb-section { margin-top: 48px; }
+.kb-section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--line); margin-bottom: 6px; }
+.kb-section h2 { margin: 0; font-size: 1.5rem; font-weight: 700; line-height: 1.35; letter-spacing: -0.2px; }
+.kb-main h3 { margin: 32px 0 8px; font-size: 1.22rem; font-weight: 700; line-height: 1.4; }
+.kb-main h4 { margin: 22px 0 6px; font-size: 1.06rem; font-weight: 650; line-height: 1.45; }
+.kb-main h5 { margin: 16px 0 4px; font-size: 1rem; font-weight: 600; line-height: 1.5; color: var(--text); }
 .kb-lead { color: var(--text); margin: 0 0 22px; }
 .kb-status { margin: 0 0 26px; padding: 10px 14px; border-radius: 8px; background: #fff7ed; color: #9a3412; font-size: 0.92rem; }
-.kb-section { margin-top: 38px; }
-.kb-section h2 { margin: 0 0 4px; padding-bottom: 8px; border-bottom: 1px solid var(--line); font-size: 1.45rem; line-height: 1.35; }
 .kb-source { margin: 6px 0 14px; font-size: 0.85rem; }
 .kb-source a { color: var(--muted); }
-.kb-main h3 { margin: 28px 0 8px; font-size: 1.18rem; line-height: 1.4; }
-.kb-main h4 { margin: 20px 0 6px; font-size: 1.04rem; }
-.kb-main h5 { margin: 16px 0 4px; font-size: 0.98rem; color: var(--text); }
 .kb-main p, .kb-main li { color: var(--text); overflow-wrap: anywhere; }
 .kb-main ul { margin: 6px 0 12px; padding-left: 1.3em; }
 .kb-main li { margin: 3px 0; }

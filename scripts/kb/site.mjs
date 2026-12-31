@@ -57,10 +57,16 @@ const pad = n => String(n).padStart(2, '0');
 // shows them while it is a draft and drops them once it is reviewed.
 const inReview = chapter => chapter.status === 'draft';
 // "1. CUA vs. CEA" under section "1. 개요": the slide's own number is shown lighter
-// than the text so the two numbering levels are not read as one.
-const headingText = (text) => {
+// than the text so the two numbering levels are not read as one. Below a
+// subsection the number changes shape, 1) for an item (h4) and (1) under it (h5),
+// so "1." does not repeat on three levels.
+const NUMBER_SHAPE = { h4: n => `${n})`, h5: n => `(${n})` };
+const headingText = (text, level) => {
   const match = /^((?:\d{1,2}|\(\d{1,2}\)|[ⅠⅡⅢⅣⅤⅥⅦⅧⅨⅩ])[.)]?)\s+(.+)$/u.exec(text);
-  return match ? `<span class="kb-num">${esc(match[1])}</span> ${esc(match[2])}` : esc(text);
+  if (!match) return esc(text);
+  const plain = /^(\d{1,2})\.$/.exec(match[1]);
+  const number = plain && NUMBER_SHAPE[level] ? NUMBER_SHAPE[level](plain[1]) : match[1];
+  return `<span class="kb-num">${esc(number)}</span> ${esc(match[2])}`;
 };
 const pageSpan = pages => (pages.length ? (pages[0] === pages.at(-1) ? `${pages[0]}쪽` : `${pages[0]}–${pages.at(-1)}쪽`) : '');
 
@@ -114,7 +120,7 @@ function nodeHtml(node, chapter, rootPath, ids) {
     case 'h3': case 'h4': case 'h5': {
       const id = ids.next(node.t);
       ids.heading = node.text;
-      return `<${node.t} id="${id}"${src}>${node.math ? withMath(node.text, node.math) : headingText(node.text)}</${node.t}>\n`;
+      return `<${node.t} id="${id}"${src}>${node.math ? withMath(node.text, node.math) : headingText(node.text, node.t)}</${node.t}>\n`;
     }
     case 'list': return listHtml(node.items).replace(/^<ul>/, `<ul${src}>`);
     case 'table': {
@@ -160,7 +166,7 @@ function sectionsHtml(chapter, rootPath) {
     let count = 0;
     const subs = [];
     const ids = { next: () => `${section.id}-${++count}`, heading: section.title };
-    let html = `<section class="kb-section" aria-labelledby="${section.id}">\n<h2 id="${section.id}"><span class="kb-num">${index + 1}.</span> ${esc(section.title)}</h2>\n`;
+    let html = `<section class="kb-section" aria-labelledby="${section.id}">\n<div class="kb-section-head"><h2 id="${section.id}"><span class="kb-num">${index + 1}.</span> ${esc(section.title)}</h2></div>\n`;
     if (inReview(chapter)) html += `<p class="kb-source"><a href="${rootPath}lessons/${chapter.source.dir}/${chapter.source.pdf}#page=${section.pages[0]}" target="_blank" rel="noopener">원본 ${pageSpan(section.pages)}</a></p>\n`;
     for (const node of section.body) {
       const part = nodeHtml(node, chapter, rootPath, ids);
